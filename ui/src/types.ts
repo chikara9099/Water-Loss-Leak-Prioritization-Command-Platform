@@ -39,6 +39,8 @@ export interface QueueItem {
   alert_bn: string;
   cited_fields: Record<string, string>;
   explain_version: string;
+  narrative?: string | null;
+  mode?: string;
   /** UI-only: set when a role or the ranker is simulated as down */
   simulated?: string[];
 }
@@ -52,6 +54,45 @@ export interface Queue {
   versions: Record<string, string>;
   disabled_roles: string[];
   scenarios: string[];
+  /** live API: "intel" when the intelligence service ranked it, "fallback" when the backend did */
+  source?: "intel" | "fallback";
+  fallback_reason?: string;
+}
+
+/** Where the screens get their data */
+export type DataMode = "connecting" | "live" | "snapshot";
+
+export interface Sensor {
+  sensor_id: string;
+  dma_id: string;
+  feed_status: "live" | "stale" | "offline";
+  last_live_at: string;
+}
+
+export interface DmaRow {
+  dma_id: string;
+  name: string;
+  centroid_lat: number;
+  centroid_lon: number;
+}
+
+export interface Site {
+  site_id: string;
+  name: string;
+  site_type: string;
+  dma_id: string;
+  lat: number;
+  lon: number;
+}
+
+/** Everything besides the queue that the screens read (GET /context, or the bundled snapshot) */
+export interface Ctx {
+  dma_master: DmaRow[];
+  dma_boundaries: GeoJSON.FeatureCollection;
+  critical_sites: Site[];
+  crews: Crew[];
+  metrics_history: MetricPoint[];
+  sensors: Sensor[];
 }
 
 export type CaseStatus = "new" | "assigned" | "acknowledged" | "in_progress" | "escalated" | "closed";
@@ -73,6 +114,8 @@ export interface Case {
   owner_role: string | null;
   crew_id: string | null;
   resolution?: string;
+  /** set when the case was opened; assigning needs the review tick first */
+  review_required?: boolean;
   review_acknowledged: boolean;
   timeline: AuditEntry[];
 }
@@ -87,7 +130,7 @@ export interface Crew {
   shift_end: string;
   status: string;
   base_zone_code: string;
-  max_jobs_per_shift: string;
+  max_jobs_per_shift: string | number;
   source: string;
 }
 

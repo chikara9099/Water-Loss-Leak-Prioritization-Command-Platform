@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { baselineBand, evidenceSource, fmtBand, isoFind, prettyTimes, seriesFor } from "../data";
 import { FACTOR_LABEL, HYPOTHESIS, NEXT_STEP, ROLE_LABEL, RULE } from "../labels";
 import type { Queue, QueueItem } from "../types";
+import { useCtx } from "../store";
 import { Bar } from "./bits";
 
 const ROLES = ["temporal", "hydraulic", "reports"];
@@ -10,7 +11,8 @@ const ROLES = ["temporal", "hydraulic", "reports"];
 /** Night flow / loss / consumption against the trailing 28-day band. One accent: the line. */
 export function TrendChart({ it, q, compact }: { it: QueueItem; q: Queue; compact?: boolean }) {
   const [metric, setMetric] = useState<"nf" | "loss" | "cons">("nf");
-  const pts = useMemo(() => seriesFor(it.dma_id, q), [it.dma_id, q]);
+  const ctx = useCtx();
+  const pts = useMemo(() => seriesFor(ctx, it.dma_id, q.now), [ctx, it.dma_id, q.now]);
   const vals = pts.map((p) => (metric === "nf" ? p.nf : metric === "cons" ? p.cons : p.inflow == null ? NaN : p.inflow - p.cons));
   const flagged = pts.map((p) => p.flags.some((f) => f !== "ok"));
   const band = baselineBand(vals, flagged);
@@ -52,7 +54,7 @@ export function TrendChart({ it, q, compact }: { it: QueueItem; q: Queue; compac
         {[lo, hi].map((v) => (
           <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--hairline)" /><text x={L - 6} y={y(v) + 3} textAnchor="end" className="axis">{fmt(v)}</text></g>
         ))}
-        <path d={area} fill="rgba(141,151,184,0.12)" />
+        <path d={area} fill="var(--chart-band)" />
         <path d={line} fill="none" stroke="var(--accent-2)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         {pts.map((p, i) => (p.flags.includes("billing_batch") && Number.isFinite(vals[i]) ? <rect key={i} x={x(i) - 3} y={y(vals[i]) - 3} width="6" height="6" rx="1.5" fill="var(--frame)" stroke="var(--p2)" strokeWidth="1.5"><title>billing batch</title></rect> : null))}
         {stale && Number.isFinite(cur) && <path d={`M${x(last)},${y(cur)}L${x(last + 1)},${y(cur)}`} stroke="var(--feed-stale)" strokeDasharray="3 3" strokeWidth="2" />}
@@ -102,10 +104,17 @@ export function Why({ it }: { it: QueueItem }) {
           {it.alternatives.length > 0 && <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>Alternatives considered: {it.alternatives.map((a) => NEXT_STEP[a] ?? a).join(" · ")}</div>}
         </div>
       </section>
+      {it.narrative && (
+        <section className="sec">
+          <h4>What is going on</h4>
+          <div className="alert-text">{prettyTimes(it.narrative)}</div>
+        </section>
+      )}
       <section className="sec">
         <h4><span className="grow">Why it ranks #{it.rank}</span><span className="mono faint" title={`likelihood ${it.likelihood.toFixed(2)} · consequence ${it.consequence.toFixed(2)} · urgency ${it.urgency.toFixed(2)} · confidence ${it.confidence.toFixed(2)}`}>score {it.rank_score.toFixed(2)}</span></h4>
         <div className="muted" style={{ fontSize: 13, marginBottom: 14 }}>
-          <span className="hi">{ROLE_LABEL[lead.r]}</span> drives {(lead.v * 100).toFixed(0)}% of the likelihood
+          {lead.v > 0 ? <><span className="hi">{ROLE_LABEL[lead.r]}</span> drives {(lead.v * 100).toFixed(0)}% of the likelihood</>
+            : <>No role breakdown: this rank comes from the <span className="hi">fallback rule ranker</span></>}
           {it.roles_missing.length ? <>; <span className="hi">{it.roles_missing.map((r) => ROLE_LABEL[r]).join(", ")}</span> missing</> : null}
         </div>
         <div className="bars">

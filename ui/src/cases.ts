@@ -2,8 +2,29 @@ import { useCallback, useEffect, useState } from "react";
 import { originalWorkOrders, workOrderUpdateE } from "./data";
 import type { AuditEntry, Case, CaseStatus } from "./types";
 
-// Mock case service. The real one is POST /cases/{id}/transition with server-side audit.
+// Case service. Live mode: store.ts calls the backend (server-side audit).
+// Snapshot mode (backend unreachable): this local version, kept in localStorage.
 const KEY = "nrw-cases-v1";
+
+type Act = Promise<void> | void;
+export interface CasesApi {
+  cases: Case[];
+  byDma: (dma: string) => Case | undefined;
+  open: (dma: string, actor: string) => Act;
+  ackReview: (id: string, actor: string) => Act;
+  assign: (id: string, actor: string, crewId: string, ownerRole: string) => Act;
+  acknowledge: (id: string, actor: string) => Act;
+  start: (id: string, actor: string) => Act;
+  escalate: (id: string, actor: string, note: string) => Act;
+  close: (id: string, actor: string, code: string, note: string) => Act;
+  note: (id: string, actor: string, note: string) => Act;
+  reset: () => Act;
+  exportCsv: () => Act;
+}
+
+/** the DMA's open case, else its latest closed one */
+export const pickCase = (cases: Case[], dma: string) =>
+  cases.filter((c) => c.dma_id === dma).sort((a, b) => Number(a.status === "closed") - Number(b.status === "closed"))[0];
 
 const WO_STATUS: Record<string, CaseStatus> = { open: "new", assigned: "assigned", in_progress: "in_progress", closed: "closed" };
 
@@ -36,7 +57,7 @@ function load(): Case[] {
   return seed();
 }
 
-export function useCases(simNow: () => string) {
+export function useLocalCases(simNow: () => string) {
   const [cases, setCases] = useState<Case[]>(load);
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(cases)), [cases]);
 
@@ -53,12 +74,11 @@ export function useCases(simNow: () => string) {
 
   const api = {
     cases,
-    byDma: (dma: string) => cases.filter((c) => c.dma_id === dma).sort((a, b) => Number(a.status === "closed") - Number(b.status === "closed"))[0],
+    byDma: (dma: string) => pickCase(cases, dma),
     open(dma: string, actor: string) {
       const id = `CASE-${dma.slice(4)}-${String(cases.length + 1).padStart(2, "0")}`;
       const c: Case = { id, dma_id: dma, status: "new", owner_role: null, crew_id: null, review_acknowledged: false, timeline: [] };
       setCases((cs) => [...cs, log(c, actor, "Case opened from priority queue", "new")]);
-      return id;
     },
     ackReview: (id: string, actor: string) => update(id, (c) => { c.review_acknowledged = true; return log(c, actor, "Reviewed evidence and caveats before assignment"); }),
     assign: (id: string, actor: string, crewId: string, ownerRole: string) =>
@@ -94,4 +114,3 @@ export function useCases(simNow: () => string) {
   };
   return api;
 }
-export type CasesApi = ReturnType<typeof useCases>;

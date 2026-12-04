@@ -1,4 +1,4 @@
-# Operator UI (mock data)
+# Operator UI
 
 Control-room app for the NRW / leak prioritization platform: ranked queue, DMA map,
 evidence and case workflow. It follows `skills/Water ops frontend-v1` and runs fully
@@ -13,16 +13,29 @@ npm run build      # type-check + production build in ui/dist
 
 ## Data
 
-The API is mocked. Everything the screens read is in `ui/mock/`:
+The UI talks to the live backend (see `docs/UI_WIRING.md` for every endpoint):
 
-| File | What |
-|---|---|
-| `queue_<scenario>.json` | `/queue` snapshots from the intel service: baseline, A, B, C, B+C, D, E, H (holdout) |
-| `static/*.json` | context exported by `python ui/scripts/export_mock.py` (`npm run mock`): DMA polygons, critical sites, crews, original work orders, 60-day metric history, scenario overlays, scenario C feed status, scenario E work-order update |
+```bash
+docker compose up --build -d     # backend on :8000 (wait for: curl localhost:8000/ready)
+cd ui && npm run dev             # http://localhost:5173, /api is proxied to :8000
+API_URL=http://otherhost:8000 npm run dev   # backend somewhere else
+```
 
-`src/data.ts` is the only module that touches mock files, so switching to the live API
-means replacing `getQueue()` and the static imports with fetches. Cases are kept in
-`localStorage` by `src/cases.ts` (mock of the case service, with an audit timeline and CSV export).
+* **Live** (pill "API live" in the top bar): queue, context, cases and audit come from the API and refresh
+  every 10 s. The Replay menu calls `POST /replay` (fresh baseline + the scenario; cases start over, about
+  20 s in Docker). Case actions are server transitions: the review gate and crew checks are enforced there,
+  and refusals show as a toast. Feeds and roles switches a role off in the intel service for real; for the
+  intel-down demo run `docker compose stop intel` and the queue shows the fallback ranker banner.
+* **Snapshot** (pill "Snapshot"): when the API cannot be reached, the screens use the bundled files in
+  `ui/mock/` and cases stay in `localStorage`, so the demo still runs offline. Click the pill to reconnect.
+  Force it with `VITE_DATA=snapshot npm run dev`.
+* `npm run mock` (`scripts/export_mock.py`) refreshes the snapshot files from the generated data.
+
+Code: `src/api.ts` (HTTP client, backend → UI shapes), `src/store.ts` (live/snapshot, polling, replay,
+case actions), `src/data.ts` (pure helpers + snapshot loader).
+
+**Theme**: dark ("midnight") or light ("daylight"), toggled with the sun/moon button, remembered per browser,
+defaulting to the OS setting. Both palettes are CSS variables in `src/styles.css`; the map repaints from them.
 
 ## Design
 
@@ -52,8 +65,9 @@ Content, status colours and wording: `skills/Water ops frontend-v1`.
   the app lands on My jobs; Acknowledge and Start from the row, close with a resolution code.
   Switch to analyst for Signal review. Export the audit as CSV.
 * **Scenario E**: WO-8831 closes in the audit with its owner kept; GUL-014 drops to P3.
-* **Resilience**: Feeds and roles view (or the feed pill in the top bar). Toggle a role or the ranking model down
-  (UI simulation) to show the gap, the fallback ranker banner and review on every item.
+* **Resilience**: Feeds and roles view (or the feed pill in the top bar). Switch a role off (live: re-ranked by the
+  intel service) to show the gap and the review gate; `docker compose stop intel` shows the fallback ranker banner.
+  Stop the backend entirely and reload: the UI falls back to the offline snapshot.
 
 Keyboard: ↑/↓ queue, Enter case, A assign, E escalate, / search, Esc close.
 

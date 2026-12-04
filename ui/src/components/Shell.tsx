@@ -1,9 +1,10 @@
-import { Activity, Bell, ClipboardCheck, ScanSearch, CalendarClock, ChevronDown, Download, Droplets, FolderKanban, History, LayoutList, ListTree, Map as MapIcon, RotateCcw } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Activity, Bell, ClipboardCheck, ScanSearch, CalendarClock, ChevronDown, Download, Droplets, FolderKanban, History, LayoutList, ListTree, Map as MapIcon, Moon, RotateCcw, Sun } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CasesApi } from "../cases";
 import { dayLabel, hhmm, ROLES } from "../data";
 import { ROLE_LABEL, SCENARIOS, STATUS_LABEL, USER_ROLE } from "../labels";
-import type { FeedChip, Queue, UserRole } from "../types";
+import type { Theme } from "../theme";
+import type { DataMode, FeedChip, Queue, UserRole } from "../types";
 import { StatusPill } from "./bits";
 
 export type View = "queue" | "jobs" | "review" | "map" | "cases" | "alerts" | "system";
@@ -46,23 +47,38 @@ export function Sidebar(props: { view: View; onView: (v: View) => void; counts: 
   );
 }
 
-export function TopBar(props: { title: string; q: Queue; scenario: string; onScenario: (s: string) => void; chips: FeedChip[]; onFeeds: () => void; alerts: number; onAlerts: () => void }) {
+export function TopBar(props: {
+  title: string; q: Queue; scenario: string; onScenario: (s: string) => void; chips: FeedChip[]; onFeeds: () => void; alerts: number; onAlerts: () => void;
+  mode: DataMode; lost: boolean; syncedAt: number; busy: boolean; theme: Theme; onTheme: () => void; onReconnect: () => void;
+}) {
   const [open, setOpen] = useState(false);
-  const cur = SCENARIOS.find((s) => s.id === props.scenario)!;
+  const menuRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const cur = SCENARIOS.find((s) => s.id === props.scenario);
+  const curLabel = !cur ? props.q.scenarios.map((x) => x.toUpperCase()).join(" + ") : cur.id === "baseline" ? "Baseline" : `${cur.short} · ${cur.label}`;
+  const live = props.mode === "live";
   const worst = props.chips.some((c) => c.state === "offline") ? "offline" : props.chips.some((c) => c.state === "stale") ? "stale" : "live";
   const down = props.chips.filter((c) => c.state !== "live").length;
   return (
     <header className="topbar">
       <div className="crumbs"><ListTree className="ico sm" />Control room<span className="sep">/</span><span className="hi">{props.title}</span></div>
       <span className="grow" />
-      <span className="rel">
-        <button className="pill" onClick={() => setOpen((o) => !o)} aria-expanded={open} title="Replay scenario">
-          <History className="ico sm" style={{ color: "var(--accent-2)" }} />Replay <b>{cur.id === "baseline" ? "Baseline" : `${cur.short} · ${cur.label}`}</b><ChevronDown className="ico sm" />
+      <span className="rel" ref={menuRef}>
+        <button className="pill" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" title="Replay scenario" disabled={props.busy}>
+          <History className="ico sm" style={{ color: "var(--accent-2)" }} />Replay <b>{curLabel}</b><ChevronDown className="ico sm" />
         </button>
         {open && (
-          <div className="menu">
+          <div className="menu" role="menu">
+            <div className="menu-h">{live ? "Replays on the server: fresh baseline, then the scenario. Cases start over" : "Offline snapshot: switches the bundled queue"}</div>
             {SCENARIOS.map((s) => (
-              <button key={s.id} className={s.id === props.scenario ? "on" : ""} onClick={() => { props.onScenario(s.id); setOpen(false); }}>
+              <button key={s.id} role="menuitem" className={s.id === props.scenario ? "on" : ""} onClick={() => { props.onScenario(s.id); setOpen(false); }}>
                 <span className="k">{s.short}</span><span><span className="hi">{s.label}</span><br />{s.desc}</span>
               </button>
             ))}
@@ -75,8 +91,27 @@ export function TopBar(props: { title: string; q: Queue; scenario: string; onSce
       <button className="pill" onClick={props.onFeeds} title="Feed health">
         <span className={`dot ${worst}`} />{down ? <b>{down} feed{down > 1 ? "s" : ""} degraded</b> : "All feeds live"}
       </button>
+      <Connection mode={props.mode} lost={props.lost} syncedAt={props.syncedAt} onReconnect={props.onReconnect} />
+      <button className="icobtn" onClick={props.onTheme} aria-label={props.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={props.theme === "dark" ? "Light theme" : "Dark theme"}>
+        {props.theme === "dark" ? <Sun className="ico" /> : <Moon className="ico" />}
+      </button>
       <button className="icobtn" onClick={props.onAlerts} aria-label={`${props.alerts} alerts`}><Bell className="ico" />{props.alerts > 0 && <span className="badge" />}</button>
     </header>
+  );
+}
+
+/** where the data comes from: live API (with last sync), lost connection, or the offline snapshot */
+function Connection({ mode, lost, syncedAt, onReconnect }: { mode: DataMode; lost: boolean; syncedAt: number; onReconnect: () => void }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 5000); return () => clearInterval(t); }, []);
+  if (mode === "live" && !lost) {
+    const s = Math.max(0, Math.round((Date.now() - syncedAt) / 1000));
+    return <span className="pill" title="Connected to the backend API, refreshed every 10 s"><span className="dot live pulse" />API live<span className="faint">{s < 5 ? "now" : `${s}s ago`}</span></span>;
+  }
+  return (
+    <button className="pill" onClick={onReconnect} title="Try the backend again">
+      <span className={`dot ${lost ? "offline" : "stale"}`} /><b>{lost ? "API lost" : "Snapshot"}</b><span className="faint">retry</span>
+    </button>
   );
 }
 
@@ -92,7 +127,7 @@ export function CasesView({ api, names, onOpen }: { api: CasesApi; names: Record
         const last = c.timeline[c.timeline.length - 1];
         return (
           <div key={c.id} className="qrow" onClick={() => onOpen(c.dma_id)}>
-            <span className="rk">{c.wo_id ? c.wo_id.slice(3, 5) : "··"}</span>
+            <span className="rk" title={c.id}>{c.id.replace(/\D/g, "").slice(-2).padStart(2, "0")}</span>
             <span className="nm ellipsis">{names[c.dma_id] ?? c.dma_id}</span>
             <StatusPill status={c.status} />
             <div className="sub">
@@ -120,7 +155,7 @@ export function AlertsView({ events, onPick }: { events: { ts: string; text: str
   );
 }
 
-export function SystemView({ q, chips, down, onToggle }: { q: Queue; chips: FeedChip[]; down: string[]; onToggle: (r: string) => void }) {
+export function SystemView({ q, chips, down, live, onToggle }: { q: Queue; chips: FeedChip[]; down: string[]; live: boolean; onToggle: (r: string) => void }) {
   return (
     <>
       <div className="grid2">
@@ -133,15 +168,18 @@ export function SystemView({ q, chips, down, onToggle }: { q: Queue; chips: Feed
         ))}
       </div>
       <div className="card">
-        <div className="card-h"><h3 className="grow">Role health</h3><span className="muted" style={{ fontSize: 12 }}>Simulate an outage for the resilience demo · changes the UI only</span></div>
+        <div className="card-h"><h3 className="grow">Role health</h3><span className="muted" style={{ fontSize: 12 }}>{live ? "Switching a role off re-ranks the queue in the intel service" : "Simulate an outage for the resilience demo · changes this browser only"}</span></div>
         <div style={{ padding: "8px 0 4px" }}>
           {[...ROLES, "ranker"].map((r) => {
-            const isDown = down.includes(r) || q.disabled_roles.includes(r);
+            const ranker = r === "ranker";
+            const isDown = ranker ? q.source === "fallback" || down.includes(r) : down.includes(r) || q.disabled_roles.includes(r);
             return (
               <div key={r} className="rolerow">
-                <span><span className="hi">{r === "ranker" ? "Ranking model" : ROLE_LABEL[r]}</span><br /><span className="mono faint">{q.versions[r] ?? q.ranker_version}</span></span>
-                <span style={{ color: isDown ? "var(--feed-offline)" : "var(--feed-live)", fontSize: 12 }}>{isDown ? "down" : "up"}</span>
-                <button className={`switch ${down.includes(r) ? "on" : ""}`} onClick={() => onToggle(r)} aria-pressed={down.includes(r)} aria-label={`Simulate ${r} down`} />
+                <span><span className="hi">{ranker ? "Ranking model (intel service)" : ROLE_LABEL[r]}</span><br /><span className="mono faint">{q.versions[r] ?? q.ranker_version}</span></span>
+                <span style={{ color: isDown ? "var(--feed-offline)" : "var(--feed-live)", fontSize: 12 }}>{isDown ? (ranker ? "down · fallback" : "down") : "up"}</span>
+                {live && ranker
+                  ? <span className="mono faint" style={{ fontSize: 11 }} title="The whole intel service goes down, not one role">docker compose stop intel</span>
+                  : <button className={`switch ${isDown ? "on" : ""}`} onClick={() => onToggle(r)} aria-pressed={isDown} aria-label={`${live ? "Switch" : "Simulate"} ${r} ${isDown ? "up" : "down"}`} />}
               </div>
             );
           })}
