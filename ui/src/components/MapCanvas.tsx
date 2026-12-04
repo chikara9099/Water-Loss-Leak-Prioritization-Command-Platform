@@ -8,9 +8,40 @@ import { useCtx } from "../store";
 import { cssVar, type Theme } from "../theme";
 import type { Queue, QueueItem } from "../types";
 
-const CENTER: [number, number] = [90.395, 23.79];
-// Offline style: no tiles, no glyphs. Labels are HTML markers. Colours come from the theme's CSS variables.
-const style = (): maplibregl.StyleSpecification => ({ version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": cssVar("--map-bg") } }] });
+// Street basemap: OpenStreetMap standard raster tiles. No key needed; attribution is required and shown.
+// (CARTO's free basemaps now need an API key, so they are not used.) One tile set serves both themes:
+// light = desaturated, dark = brightness inverted + hue turned back (water stays blue, parks green).
+// If the tiles cannot load (no internet at the venue), the map keeps working on the plain background:
+// polygons, labels and sites never depend on the tiles. VITE_BASEMAP=off skips the tiles entirely.
+const BASEMAP_ON = import.meta.env.VITE_BASEMAP !== "off";
+const ATTRIBUTION = "© OpenStreetMap contributors";
+const TILE_TIMEOUT_MS = 8000;
+const OSM_TILES = ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"];
+
+const rasterPaint = (theme: Theme) => theme === "dark"
+  ? { "raster-brightness-min": 1, "raster-brightness-max": 0, "raster-hue-rotate": 180, "raster-saturation": -0.55, "raster-contrast": 0.1, "raster-opacity": 0.78 }
+  : { "raster-brightness-min": 0.05, "raster-brightness-max": 1, "raster-hue-rotate": 0, "raster-saturation": -0.65, "raster-contrast": -0.1, "raster-opacity": 0.95 };
+
+const style = (theme: Theme): maplibregl.StyleSpecification => ({
+  version: 8,
+  sources: BASEMAP_ON ? { osm: { type: "raster", tiles: OSM_TILES, tileSize: 256, maxzoom: 19 } } : {},
+  layers: [
+    { id: "bg", type: "background", paint: { "background-color": cssVar("--map-bg") } },
+    ...(BASEMAP_ON ? [{ id: "osm", type: "raster" as const, source: "osm", paint: { ...rasterPaint(theme), "raster-fade-duration": 150 } }] : []),
+  ],
+});
+
+/** bounding box of every DMA polygon, so the view always frames the whole network */
+function boundsOf(fc: GeoJSON.FeatureCollection): maplibregl.LngLatBoundsLike | null {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const f of fc.features) {
+    if (f.geometry.type !== "Polygon") continue;
+    for (const [x, y] of f.geometry.coordinates[0]) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y); }
+  }
+  return Number.isFinite(w) ? [[w, s], [e, n]] : null;
+}
+
+type Basemap = "loading" | "ok" | "offline" | "off";
 const tierColor = (): maplibregl.ExpressionSpecification =>
   ["match", ["get", "tier"], 1, cssVar("--p1"), 2, cssVar("--p2"), 3, cssVar("--p3"), cssVar("--p4")];
 
@@ -23,6 +54,12 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
   const [ready, setReady] = useState(false);
   const [sites, setSites] = useState(false);
   const [cluster, setCluster] = useState<QueueItem | null>(null);
+  const [basemap, setBasemap] = useState<Basemap>(BASEMAP_ON ? "loading" : "off");
+  const bounds = useMemo(() => boundsOf(ctx.dma_boundaries), [ctx.dma_boundaries]);
+  const boundsRef = useRef(bounds);
+  boundsRef.current = bounds;
+  const padding = big ? 80 : 28;
+  const frame = (duration = 400) => { if (boundsRef.current) map.current?.fitBounds(boundsRef.current, { padding, duration, maxZoom: 14 }); };
   const cb = useRef(props);
   cb.current = props;
   const byDma = useMemo(() => new Map(q.items.map((i) => [i.dma_id, i])), [q]);
@@ -39,8 +76,26 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
 
   useEffect(() => {
     if (!el.current) return;
-    const m = new maplibregl.Map({ container: el.current, style: style(), center: CENTER, zoom: big ? 11.9 : 10.6, attributionControl: false, dragRotate: false });
+    const m = new maplibregl.Map({
+      container: el.current, style: style(cb.current.theme), attributionControl: false, dragRotate: false,
+      bounds: boundsRef.current ?? [[90.33, 23.7], [90.45, 23.88]], fitBoundsOptions: { padding },
+    });
     map.current = m;
+
+    // basemap health: one loaded tile = ok; errors or silence = offline, hide the layer, keep the map usable
+    let tileOk = false, errors = 0;
+    const offline = () => { if (tileOk || !m.getLayer("osm")) return; m.setLayoutProperty("osm", "visibility", "none"); setBasemap("offline"); };
+    const timer = BASEMAP_ON ? window.setTimeout(offline, TILE_TIMEOUT_MS) : 0;
+    m.on("sourcedata", (e) => {
+      if (e.sourceId === "osm" && e.tile && !tileOk) { tileOk = true; clearTimeout(timer); setBasemap("ok"); }
+    });
+    m.on("error", (e) => {
+      if ((e as unknown as { sourceId?: string }).sourceId !== "osm") return;
+      if (++errors >= 3) offline();
+    });
+    m.on("zoomend", () => declutter());
+    m.on("resize", () => declutter());
+
     m.on("load", () => {
       m.addSource("dma", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       m.addSource("sites", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -57,8 +112,8 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
       m.on("mouseleave", "sites", () => pop.remove());
       setReady(true);
     });
-    return () => m.remove();
-  }, [big]);
+    return () => { clearTimeout(timer); m.remove(); };
+  }, [big]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (ready) (map.current!.getSource("dma") as GeoJSONSource).setData(fc as GeoJSON.FeatureCollection); }, [fc, ready]);
   useEffect(() => {
@@ -74,6 +129,7 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
     const m = map.current!;
     const tc = tierColor();
     m.setPaintProperty("bg", "background-color", cssVar("--map-bg"));
+    if (m.getLayer("osm")) for (const [k, v] of Object.entries(rasterPaint(theme))) m.setPaintProperty("osm", k, v);
     m.setPaintProperty("dma-fill", "fill-color", tc);
     m.setPaintProperty("dma-line", "line-color", tc);
     m.setPaintProperty("dma-stale", "line-color", cssVar("--feed-stale"));
@@ -97,6 +153,7 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
       const n = document.createElement("div");
       n.className = "dma-label";
       n.dataset.dma = d.dma_id;
+      n.dataset.rank = String(it.rank);
       n.style.setProperty("--tier", `var(--p${tierOf(it.rank_score)})`);
       n.title = `${it.rank} · ${d.name}`;
       n.innerHTML = `<span class="r">${it.rank}</span><span class="nm">${d.name}</span>`;
@@ -112,7 +169,7 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
       n.onmouseenter = () => cb.current.onHover(d.dma_id);
       n.onmouseleave = () => cb.current.onHover(null);
       n.onclick = () => cb.current.onSelect(d.dma_id);
-      markers.current.push(new maplibregl.Marker({ element: n, anchor: "bottom", offset: [0, -12] }).setLngLat([d.centroid_lon, d.centroid_lat]).addTo(map.current!));
+      markers.current.push(new maplibregl.Marker({ element: n, anchor: "center" }).setLngLat([d.centroid_lon, d.centroid_lat]).addTo(map.current!));
     }
     paint();
   }, [byDma, ready, ctx.dma_master]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -123,6 +180,32 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
       const id = n.dataset.dma;
       n.classList.toggle("sel", id === cb.current.selected);
       n.classList.toggle("show", id === cb.current.selected || id === cb.current.hovered);
+    }
+    declutter();
+  };
+
+  /** place labels best rank first: above the DMA, else below, right or left, whichever does not overlap */
+  const declutter = () => {
+    const m = map.current;
+    if (!m) return;
+    const GAP = 12;
+    const placed: { x1: number; y1: number; x2: number; y2: number }[] = [];
+    const sorted = [...markers.current].sort((a, b) => {
+      const ea = a.getElement(), eb = b.getElement();
+      // the selected label keeps its preferred spot; the rest go by rank
+      const sa = ea.classList.contains("sel") ? -1 : Number(ea.dataset.rank);
+      const sb = eb.classList.contains("sel") ? -1 : Number(eb.dataset.rank);
+      return sa - sb;
+    });
+    for (const mk of sorted) {
+      const n = mk.getElement();
+      const p = m.project(mk.getLngLat());
+      const w = n.offsetWidth, h = n.offsetHeight;
+      const options: [number, number][] = [[0, -(h / 2 + GAP)], [0, h / 2 + GAP], [w / 2 + GAP, 0], [-(w / 2 + GAP), 0]];
+      const box = ([dx, dy]: [number, number]) => ({ x1: p.x + dx - w / 2 - 2, y1: p.y + dy - h / 2 - 2, x2: p.x + dx + w / 2 + 2, y2: p.y + dy + h / 2 + 2 });
+      const free = options.find((o) => { const b = box(o); return !placed.some((r) => b.x1 < r.x2 && b.x2 > r.x1 && b.y1 < r.y2 && b.y2 > r.y1); }) ?? options[0];
+      mk.setOffset(free);
+      placed.push(box(free));
     }
   };
   useEffect(paint, [selected, hovered]);
@@ -138,8 +221,10 @@ export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | nu
       <div ref={el} className="map" aria-label="DMA map" />
       <div className="maptools">
         <button className={`icobtn sm ${sites ? "on" : ""}`} onClick={() => setSites((s) => !s)} aria-pressed={sites} aria-label="Critical sites in selected DMA" title="Critical sites in selected DMA"><Hospital className="ico sm" /></button>
-        <button className="icobtn sm" onClick={() => map.current?.flyTo({ center: CENTER, zoom: big ? 11.9 : 10.6, duration: 400 })} aria-label="Recentre" title="Recentre"><Crosshair className="ico sm" /></button>
+        <button className="icobtn sm" onClick={() => frame()} aria-label="Show all DMAs" title="Show all DMAs"><Crosshair className="ico sm" /></button>
       </div>
+      {basemap === "ok" && <div className="attrib">{ATTRIBUTION}</div>}
+      {basemap === "offline" && <div className="attrib" title="Map tiles could not load: no internet? Polygons and labels still work">street map offline</div>}
       {big && (
         <div className="maplegend overlay">
           {[1, 2, 3, 4].map((t) => <span key={t}><span className="sw" style={{ ["--tier" as string]: `var(--p${t})` }} />P{t}</span>)}
