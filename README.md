@@ -102,8 +102,8 @@ Full report (method, environment, thresholds, results, what we fixed, limits): *
 
 | Document | What |
 |---|---|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | **Start here.** Operational problem, components, data flow, roles and fusion, case workflow, resilience, assumptions, limitations |
-| [FUSION_POLICY.md](docs/FUSION_POLICY.md) | How fusion-1.2 combines the roles: likelihood, rules F1–F8, confidence, next step, human review |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | **Start here.** Architecture diagrams (Mermaid), operational problem, components, data flow, roles and fusion, case workflow, resilience, assumptions, limitations |
+| [FUSION_POLICY.md](docs/FUSION_POLICY.md) | How fusion-1.2 combines the roles: likelihood, rules F1–F9, confidence, next step, human review |
 | [VALIDATION.md](docs/VALIDATION.md) | Leak detection, role ablation, queue ranking, reports NLP, scenario checks, known limits |
 | [LOAD_TEST_REPORT.md](docs/LOAD_TEST_REPORT.md) | **Load test report:** method, results at 20 and 50 operators and with intel down, fixes, limits |
 | [OBSERVABILITY.md](docs/OBSERVABILITY.md) | Metrics, dashboard, alerts, load-test method and measured results |
@@ -111,6 +111,8 @@ Full report (method, environment, thresholds, results, what we fixed, limits): *
 | [EXPERIMENT_TEMPORAL.md](docs/EXPERIMENT_TEMPORAL.md) | R1 model selection: z-score, CUSUM, Isolation Forest, STL, ensembles (Optuna) |
 | [EXPERIMENT_HYDRAULIC.md](docs/EXPERIMENT_HYDRAULIC.md) | R2 model selection: tuned rule, logistic regression, gradient boosting, LightGBM, ensembles |
 | [EXPERIMENT_EXPLAINER.md](docs/EXPERIMENT_EXPLAINER.md) | Explanation role: cause attribution, faithfulness, grounding and hallucination guard; fusion-1.2 evaluation |
+| [RESPONSIBLE_DESIGN.md](docs/RESPONSIBLE_DESIGN.md) | Human review boundaries, failing safely, wording, privacy, known false positives |
+| [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Live demo script |
 | [DATA_NOTE.md](docs/DATA_NOTE.md) | How the extended data was generated, assumptions, limitations |
 | [DATA_PACK_AUDIT.md](docs/DATA_PACK_AUDIT.md) | Data_Pack issues and quirk rules C01–C14 |
 | [DATA_SOURCES.md](docs/DATA_SOURCES.md), [schema_extensions.md](docs/schema_extensions.md) | Data sources and licences; added columns and conventions |
