@@ -267,6 +267,12 @@ def roles():
 def role_switch(role: str, action: str):
     if action not in ("disable", "enable"):
         raise HTTPException(404, "use disable or enable")
+    if role == "ranker":
+        # the whole intel service, not one role: the backend stops calling it and uses the fallback ranker
+        out = intel_link.set_intel_off(action == "disable")
+        ranked.clear()
+        ingest.log_event("role_switched", role=role, action=action)
+        return out
     try:
         out = intel_link.set_role(role, action == "enable")
     except httpx.HTTPStatusError as e:

@@ -18,6 +18,12 @@ def intel_post(url, json, timeout):
     return intel_client.post("/score", json=json)
 
 
+def intel_get(url, timeout):
+    # /health and /roles go to the in-process intel too, so the tests never depend on
+    # a real intel running on localhost:8001 (it does on a dev laptop, not in CI)
+    return intel_client.get(url.replace(intel_link.INTEL_URL, ""))
+
+
 def intel_down(url, json, timeout):
     raise httpx.ConnectError("intel is down")
 
@@ -30,8 +36,10 @@ def fresh(monkeypatch):
     ranked.previous_ranks.clear()
     intel_main.disabled_roles.clear()
     intel_link.reset()
+    intel_link.set_intel_off(False)
     calls["n"] = 0
     monkeypatch.setattr(intel_link.httpx, "post", intel_post)
+    monkeypatch.setattr(intel_link.httpx, "get", intel_get)
     client.post("/api/v1/seed")
     yield
 
@@ -466,3 +474,17 @@ def test_slow_intel_health_probe_does_not_block_other_requests(monkeypatch):
         t.join()
     assert all(times[i] < 0.9 for i in range(1, 6))
     assert client.get("/api/v1/system").json()["intel"] == "down"
+
+
+def test_operator_can_switch_ranking_model_off_and_on():
+    assert client.get("/api/v1/queue").json()["source"] == "intel"
+    assert client.post("/api/v1/roles/ranker/disable").json() == {"ranker": "disabled"}
+    n = calls["n"]
+    q = client.get("/api/v1/queue").json()
+    assert q["source"] == "fallback"
+    assert q["fallback_reason"] == intel_link.SWITCHED_OFF_REASON
+    assert all(i["review_required"] for i in q["items"])
+    assert calls["n"] == n  # intel is not called while switched off
+    assert client.get("/api/v1/system").json()["intel"] == "switched_off"
+    assert client.post("/api/v1/roles/ranker/enable").json() == {"ranker": "up"}
+    assert client.get("/api/v1/queue").json()["source"] == "intel"

@@ -102,7 +102,7 @@ export function usePlatform(notify: Notify) {
   }, [mode, run]);
 
   const setRoleUp = useCallback((role: string, up: boolean) =>
-    run(null, () => api.setRole(role, up), { ok: `${role} role ${up ? "back up" : "switched off"}: queue re-ranked` }), [run]);
+    run(null, () => api.setRole(role, up), { ok: role === "ranker" ? (up ? "Ranking model back up: queue re-ranked by the intel service" : "Ranking model switched off: queue uses the fallback rule ranker") : `${role} role ${up ? "back up" : "switched off"}: queue re-ranked` }), [run]);
 
   const recoverFeeds = useCallback(() =>
     run("Recovering feeds", () => api.recoverFeeds(), { full: true, ok: "Pressure feeds live again: confidence partly restored until fresh readings arrive" }), [run]);
