@@ -246,3 +246,26 @@ def test_replay_e_closes_the_case():
     client.post("/api/v1/replay", json={"scenarios": ["e"]})
     gul = [c for c in client.get("/api/v1/cases").json() if c["wo_id"] == "WO-8831"][0]
     assert gul["status"] == "closed"
+
+
+def test_feeds_recover_after_scenario_c():
+    client.post("/api/v1/scenarios/c/apply")
+    before = {i["dma_id"]: i for i in client.get("/api/v1/queue").json()["items"]}
+    assert client.get("/api/v1/system").json()["global_ingest_status"] == "degraded"
+
+    r = client.post("/api/v1/feeds/recover").json()
+    assert r["rejected"] == [] and sorted(r["recovered"]) == ["SNS-GUL-14A", "SNS-MDP-07B"]
+    system = client.get("/api/v1/system").json()
+    assert system["global_ingest_status"] == "ok"
+    assert all(f["feed_status"] == "live" for f in system["feed"])
+
+    q = client.get("/api/v1/queue").json()
+    after = {i["dma_id"]: i for i in q["items"]}
+    for dma in ("DMA-MDP-007", "DMA-GUL-014"):
+        # confidence comes back, but not to high: the readings are still flagged stale
+        assert after[dma]["confidence"] > before[dma]["confidence"]
+        assert after[dma]["confidence_band"] != "high"
+    assert "hydraulic" not in after["DMA-MDP-007"]["roles_missing"]
+    runs = client.get("/api/v1/ingest/runs").json()
+    runs = runs.get("runs", runs) if isinstance(runs, dict) else runs
+    assert any(x.get("kind") == "recover" for x in runs)

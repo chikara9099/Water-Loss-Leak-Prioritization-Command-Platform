@@ -559,7 +559,7 @@ Phases in order. Each has a check that says it is done. Times assume 4 people wo
 3. MDP-007: "offline since 10:05Z", hydraulic role missing, confidence low. The assign button asks for the review tick.
 4. DHN: live, unchanged.
 5. Bangla alert for GUL says confidence is medium because the sensor is late.
-6. Click "Recover" → confidence comes back. Then `docker compose stop intel` → fallback banner → start again.
+6. System screen → "Recover feeds" (`POST /api/v1/feeds/recover`): banner clears, every sensor live, the pressure caveats go away, and confidence rises (live build: MDP 0.44 → 0.60, GUL 0.49 → 0.60). Both stay **medium**, because the readings are still flagged stale until fresh data arrives: no false certainty. Then `docker compose stop intel` (or stop the intel process) → fallback banner, every item low confidence and review required → start again. The first fallback queue takes about 4–5 s while the intel call times out.
 
 ---
 

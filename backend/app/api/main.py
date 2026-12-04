@@ -315,6 +315,27 @@ def role_switch(role: str, action: str):
     return out
 
 
+@app.post("/api/v1/feeds/recover")
+def recover_feeds():
+    # Scenario C recovery: every pressure sensor reports live again at the sim clock.
+    # Goes through the normal feed_status ingest, so it is validated and logged as a run.
+    # Metric rows keep their stale flags until fresh readings arrive, so confidence
+    # comes back only part of the way (no false certainty).
+    import json
+    with db.get_engine().connect() as conn:
+        now = ingest.get_sim_now(conn)
+        sensors = [dict(r._mapping) for r in conn.execute(select(db.feed_status))]
+    doc = {
+        "global_ingest_status": "ok",
+        "sensors": [{"sensor_id": s["sensor_id"], "dma_id": s["dma_id"], "feed_status": "live",
+                     "last_live_at": now} for s in sensors],
+        "dma_metric_overlay": [],
+    }
+    res = ingest.ingest_feed_status(json.dumps(doc), kind="recover", source_name="feeds_recover")
+    res["recovered"] = [s["sensor_id"] for s in sensors if s["feed_status"] != "live"]
+    return res
+
+
 @app.post("/api/v1/models/intent/{action}")
 def intent_model_switch(action: str):
     # model-down demo: the reports role falls back to its keyword rules

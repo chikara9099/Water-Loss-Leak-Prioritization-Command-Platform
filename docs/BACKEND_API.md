@@ -33,6 +33,7 @@ Postgres is on host port 5440 (set `DB_PORT` to change it). CORS allows the Vite
 | GET | `/api/v1/context?days=60` | UI context in the `ui/mock/static` shape, read from the database: `dma_boundaries`, `dma_master`, `critical_sites` (clinic/hospital/school), `crews`, real `work_orders` with current status, `metrics_history` (overlays merged), `point_checks`, `feed_status`, `scenarios_applied` |
 | GET | `/api/v1/dma/{dma_id}?days=60` | detail: queue item, daily series with a night-flow baseline band (median ± 2 MAD over 28 days), point checks/overlays, reports, pressure events, work orders, given critical sites + count of nearby OSM sites, feed sensors, cases |
 | GET | `/api/v1/roles` · POST `/api/v1/roles/{role}/disable\|enable` | role status and the role-down switch, passed to intel |
+| POST | `/api/v1/feeds/recover` | scenario C recovery: every pressure sensor reports live at the sim clock, global ingest status back to `ok`. Runs through the normal feed_status ingest (logged as a run with kind `recover`). Metric rows keep their stale flags, so confidence comes back only partly |
 | POST | `/api/v1/models/intent/unload\|load` | model-down demo: intel's reports role switches to its keyword rules (and back); the queue is rebuilt |
 | GET | `/api/v1/cases?status=&dma_id=` | cases |
 | POST | `/api/v1/cases` `{dma_id, actor, note}` | open a case from the current queue item (one open case per DMA, else 409) |

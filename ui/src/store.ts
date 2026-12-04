@@ -104,6 +104,9 @@ export function usePlatform(notify: Notify) {
   const setRoleUp = useCallback((role: string, up: boolean) =>
     run(null, () => api.setRole(role, up), { ok: `${role} role ${up ? "back up" : "switched off"}: queue re-ranked` }), [run]);
 
+  const recoverFeeds = useCallback(() =>
+    run("Recovering feeds", () => api.recoverFeeds(), { full: true, ok: "Pressure feeds live again: confidence partly restored until fresh readings arrive" }), [run]);
+
   const liveCases: CasesApi = useMemo(() => {
     const cs = live?.cases ?? [];
     const act = (fn: () => Promise<unknown>, ok?: string) => run(null, fn, { ok });
@@ -126,7 +129,7 @@ export function usePlatform(notify: Notify) {
     };
   }, [live, run, notify]);
 
-  return { mode, q, ctx, scenario, setScenario, busy, lost, syncedAt, liveCases, setRoleUp, reconnect: connect };
+  return { mode, q, ctx, scenario, setScenario, busy, lost, syncedAt, liveCases, setRoleUp, recoverFeeds, reconnect: connect };
 }
 
 export type Platform = ReturnType<typeof usePlatform>;

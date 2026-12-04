@@ -289,7 +289,7 @@ function Workspace({ platform, q0, ctx, theme, onTheme }: { platform: Platform; 
           {view === "cases" && <CasesView api={api} names={names} onOpen={(dma) => { setSelected(dma); setDrawer({ dma, tab: "case" }); }} />}
           {view === "alerts" && <AlertsView events={events} onPick={pick} />}
           {view === "system" && (
-            <SystemView q={q} chips={chips} live={live} down={live ? q.disabled_roles : down}
+            <SystemView q={q} chips={chips} live={live} down={live ? q.disabled_roles : down} onRecover={() => void platform.recoverFeeds()}
               onToggle={(r) => (live ? void platform.setRoleUp(r, q.disabled_roles.includes(r)) : setDown((d) => (d.includes(r) ? d.filter((x) => x !== r) : [...d, r])))} />
           )}
         </div>

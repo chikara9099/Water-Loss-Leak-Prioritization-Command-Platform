@@ -155,9 +155,19 @@ export function AlertsView({ events, onPick }: { events: { ts: string; text: str
   );
 }
 
-export function SystemView({ q, chips, down, live, onToggle }: { q: Queue; chips: FeedChip[]; down: string[]; live: boolean; onToggle: (r: string) => void }) {
+export function SystemView({ q, chips, down, live, onToggle, onRecover }: { q: Queue; chips: FeedChip[]; down: string[]; live: boolean; onToggle: (r: string) => void; onRecover?: () => void }) {
+  const feedsDown = q.global_ingest_status !== "ok" || chips.some((c) => c.key !== "models" && c.state !== "live");
   return (
     <>
+      {live && onRecover && feedsDown && (
+        <div className="card">
+          <div className="card-h">
+            <h3 className="grow">Pressure feeds degraded</h3>
+            <button className="btn sm" onClick={onRecover} title="Every pressure sensor reports live again. Readings stay flagged stale until fresh data arrives">Recover feeds</button>
+          </div>
+          <div className="muted" style={{ fontSize: 12, padding: "0 0 8px" }}>Recovery brings the sensors back; confidence comes back only partly until fresh readings replace the stale ones.</div>
+        </div>
+      )}
       <div className="grid2">
         {chips.map((c) => (
           <div key={c.key} className="card feedcard">

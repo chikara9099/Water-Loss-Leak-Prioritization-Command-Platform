@@ -72,6 +72,8 @@ export async function fetchQueue(ingest?: string): Promise<Queue> {
 /** start over, seed, then apply the scenarios in order (about 2 s) */
 export const replay = (scenarios: string[]) => post<{ applied: string[]; sim_now: string }>("/replay", { scenarios }, 60000);
 export const setRole = (role: string, up: boolean) => post(`/roles/${role}/${up ? "enable" : "disable"}`);
+/** scenario C recovery: every pressure sensor reports live again (metric rows keep their stale flags) */
+export const recoverFeeds = () => post<{ accepted: number; recovered: string[] }>("/feeds/recover");
 
 // ---------------------------------------------------------------- cases
 interface RawCase {
