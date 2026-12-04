@@ -165,3 +165,84 @@ def test_scenario_e_closes_the_gul_case():
     q = client.get("/api/v1/queue").json()
     gul = [i for i in q["items"] if i["dma_id"] == "DMA-GUL-014"][0]
     assert gul["case"] is None and gul["rank_score"] < 0.1
+
+
+# ---------- UI support (step 8a)
+
+def test_context_for_ui():
+    ctx = client.get("/api/v1/context").json()
+    assert len(ctx["dma_master"]) == 8 and "centroid_lat" in ctx["dma_master"][0]
+    assert ctx["dma_boundaries"]["features"]
+    assert {s["site_type"] for s in ctx["critical_sites"]} <= {"clinic", "hospital", "school"}
+    assert all(w["source"] != "generated" for w in ctx["work_orders"])
+    gul = [r for r in ctx["metrics_history"] if r["dma_id"] == "DMA-GUL-014"]
+    assert len(gul) == 60 and gul[-1]["day"] <= ctx["now"][:10]
+
+
+def test_context_shows_applied_scenarios():
+    client.post("/api/v1/scenarios/b/apply")
+    client.post("/api/v1/scenarios/c/apply")
+    ctx = client.get("/api/v1/context").json()
+    assert ctx["scenarios_applied"] == ["b", "c"]
+    assert any(p["obs_type"] == "intraday_check" for p in ctx["point_checks"])
+    assert any(s["feed_status"] != "live" for s in ctx["feed_status"]["sensors"])
+    stale = [r for r in ctx["metrics_history"] if "flags_applied_at" in r]
+    assert stale
+
+
+def test_priority_bands_match_ui():
+    assert ranked.priority_level(0.5) == "P1"
+    assert ranked.priority_level(0.2) == "P2"
+    assert ranked.priority_level(0.05) == "P3"
+    assert ranked.priority_level(0.01) == "P4"
+
+
+def test_cors_allows_vite_dev_server():
+    r = client.get("/health", headers={"Origin": "http://localhost:5173"})
+    assert r.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    r = client.get("/health", headers={"Origin": "http://evil.example"})
+    assert "access-control-allow-origin" not in r.headers
+
+
+def test_ui_flow_assign_acknowledge_start_note():
+    mdp = [c for c in client.get("/api/v1/cases").json() if c["dma_id"] == "DMA-MDP-007"][0]
+    cid = mdp["case_id"]
+    assert mdp["status"] == "assigned"
+    r = client.post("/api/v1/cases/%s/transition" % cid, json={"action": "acknowledge", "actor": "crew_lead_night"})
+    assert r.json()["status"] == "acknowledged" and r.json()["owner_role"] == "zone_engineer_mirpur"
+    r = client.post("/api/v1/cases/%s/transition" % cid, json={"action": "note", "actor": "crew_lead_night"})
+    assert r.status_code == 400
+    r = client.post("/api/v1/cases/%s/transition" % cid,
+                    json={"action": "note", "actor": "crew_lead_night", "note": "on site 21:40"})
+    assert r.json()["status"] == "acknowledged"
+    r = client.post("/api/v1/cases/%s/transition" % cid, json={"action": "start", "actor": "crew_lead_night"})
+    assert r.json()["status"] == "in_progress"
+    actions = [a["action"] for a in client.get("/api/v1/cases/" + cid).json()["audit"]]
+    assert actions[-3:] == ["acknowledge", "note", "start"]
+
+
+def test_start_needs_an_owner():
+    case = [c for c in client.get("/api/v1/cases").json() if c["dma_id"] == "DMA-DHN-003"][0]
+    assert case["owner_role"] is None
+    client.post("/api/v1/cases/%s/transition" % case["case_id"], json={"action": "acknowledge", "actor": "coord"})
+    r = client.post("/api/v1/cases/%s/transition" % case["case_id"], json={"action": "start", "actor": "coord"})
+    assert r.status_code == 409 and "owner" in r.json()["detail"]
+
+
+def test_replay_resets_and_applies_in_order():
+    client.post("/api/v1/scenarios/d/apply")
+    r = client.post("/api/v1/replay", json={"scenarios": ["b", "c"]}).json()
+    assert r["scenarios"] == ["b", "c"]
+    assert client.get("/api/v1/system").json()["scenarios_applied"] == ["b", "c"]
+    q = client.get("/api/v1/queue").json()
+    direct = intel_client.get("/queue", params={"scenarios": "b,c"}).json()
+    assert q["now"] == direct["now"]
+    assert q["scenarios"] == ["b", "c"]
+    assert order(q)[:3] == order(direct)[:3]
+    assert client.post("/api/v1/replay", json={"scenarios": ["z"]}).status_code == 404
+
+
+def test_replay_e_closes_the_case():
+    client.post("/api/v1/replay", json={"scenarios": ["e"]})
+    gul = [c for c in client.get("/api/v1/cases").json() if c["wo_id"] == "WO-8831"][0]
+    assert gul["status"] == "closed"

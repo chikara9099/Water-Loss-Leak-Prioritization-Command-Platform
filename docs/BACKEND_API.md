@@ -9,7 +9,7 @@ curl -X POST localhost:8000/api/v1/scenarios/b/apply
 docker compose exec api python -m app.api.replay reset seed b c    # same from the command line
 ```
 
-Postgres is on host port 5440 (set `DB_PORT` to change it).
+Postgres is on host port 5440 (set `DB_PORT` to change it). CORS allows the Vite UI on `localhost:5173` / `:4173` (`CORS_ORIGINS` to change). How the UI maps to these endpoints: `docs/UI_WIRING.md`.
 
 ## Endpoints
 
@@ -22,13 +22,15 @@ Postgres is on host port 5440 (set `DB_PORT` to change it).
 | POST | `/api/v1/seed?samples_only=&force=` | seed again (does nothing if already seeded, unless `force`) |
 | POST | `/api/v1/reset?reseed=true` | empty every table, seed again |
 | GET | `/api/v1/scenarios` | scenarios and whether each one is applied |
+| POST | `/api/v1/replay` `{"scenarios": ["b","c"]}` | UI scenario picker: reset, seed, apply the list in order (about 2 s) |
 | POST | `/api/v1/scenarios/{a,b,c,d,e,h}/apply` | replay a scenario once. `h` = holdout injection (completed rows) |
 | POST | `/api/v1/clock` `{"to": ts}` | move the simulation clock forward (never back) |
 | GET | `/api/v1/state` | `{now, state}` in the intel `POST /score` format. No `ground_truth_tag` |
 | GET | `/api/v1/metrics/{dma_id}/{day}` | metric of record for the day + intraday point checks |
 | GET | `/api/v1/work_orders/{wo_id}` | work order with its audit history |
 | GET | `/api/v1/system` | clock, ingest status, feed sensors, row counts, last runs, intel up/down |
-| GET | `/api/v1/queue` | ranked queue: state from the database → intel `POST /score`. Cached until new data, a clock move, a case change or a role switch. When intel is down, slow (>3 s) or fails, the **fallback ranker** answers (`source: "fallback"`, every item `review_required`, `mode: verify_first`). Each item also has `priority_level` (P1–P4), `rank_change`, `case`, `owner`, `status` |
+| GET | `/api/v1/queue` | ranked queue: state from the database → intel `POST /score`. Cached until new data, a clock move, a case change or a role switch. When intel is down, slow (>3 s) or fails, the **fallback ranker** answers (`source: "fallback"`, every item `review_required`, `mode: verify_first`). Each item also has `priority_level` (P1 ≥ 0.5, P2 ≥ 0.15, P3 ≥ 0.03, else P4; the same bands as the UI), `rank_change`, `case`, `owner`, `status`. Top level: `source`, `scenarios` (applied), `intent_model` |
+| GET | `/api/v1/context?days=60` | UI context in the `ui/mock/static` shape, read from the database: `dma_boundaries`, `dma_master`, `critical_sites` (clinic/hospital/school), `crews`, real `work_orders` with current status, `metrics_history` (overlays merged), `point_checks`, `feed_status`, `scenarios_applied` |
 | GET | `/api/v1/dma/{dma_id}?days=60` | detail: queue item, daily series with a night-flow baseline band (median ± 2 MAD over 28 days), point checks/overlays, reports, pressure events, work orders, given critical sites + count of nearby OSM sites, feed sensors, cases |
 | GET | `/api/v1/roles` · POST `/api/v1/roles/{role}/disable\|enable` | role status and the role-down switch, passed to intel |
 | POST | `/api/v1/models/intent/unload\|load` | model-down demo: intel's reports role switches to its keyword rules (and back); the queue is rebuilt |
@@ -36,7 +38,7 @@ Postgres is on host port 5440 (set `DB_PORT` to change it).
 | POST | `/api/v1/cases` `{dma_id, actor, note}` | open a case from the current queue item (one open case per DMA, else 409) |
 | GET | `/api/v1/cases/{id}` | case with its audit trail |
 | POST | `/api/v1/cases/{id}/review` `{actor, note}` | review tick (needed before assigning when the queue said `review_required`) |
-| POST | `/api/v1/cases/{id}/transition` `{action, actor, note, owner_role, crew_id, resolution_code}` | actions: `acknowledge`, `assign` (needs `owner_role`; `crew_id` must be on shift and available), `unassign`, `start`, `escalate`, `close` (needs `resolution_code`). Wrong state → 409 |
+| POST | `/api/v1/cases/{id}/transition` `{action, actor, note, owner_role, crew_id, resolution_code}` | actions: `acknowledge` (from new, or from assigned = crew lead accepts), `assign` (needs `owner_role`; `crew_id` must be on shift and available), `unassign`, `start` (needs an owner), `escalate`, `close` (needs `resolution_code`), `note` (text only, status stays). Wrong state → 409 |
 | GET | `/api/v1/audit.csv?case_id=` | audit export |
 | GET | `/metrics` | Prometheus text: requests, errors, ingest rows by entity |
 
@@ -52,7 +54,7 @@ Postgres is on host port 5440 (set `DB_PORT` to change it).
 
 ## Cases
 
-- States: `new → acknowledged → assigned → in_progress → closed`, `escalated` from any open state.
+- States: `new → acknowledged → assigned → in_progress → closed`, or the crew lead's path `assigned → acknowledged → in_progress`. `escalated` from any open state.
 - Every open work order becomes a case at seed time (status and owner taken from the order).
 - The audit table is append-only: who, what, from → to, note, sim time.
 - Closing a case with a work order closes the order too (merged by `wo_id`, owner kept, audited).

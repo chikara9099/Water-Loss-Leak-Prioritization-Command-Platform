@@ -10,7 +10,8 @@ from app.api import records
 from app.api.ingest import get_sim_now, log_event
 from app.common.schema import DAILY
 
-PRIORITY_LEVELS = [(0.6, "P1"), (0.3, "P2"), (0.1, "P3"), (0.0, "P4")]
+# same bands as the operator UI (natural breaks in the ranker output)
+PRIORITY_LEVELS = [(0.5, "P1"), (0.15, "P2"), (0.03, "P3"), (0.0, "P4")]
 FALLBACK_RETRY_SECONDS = 10
 
 cache = {"key": None, "queue": None}
@@ -43,8 +44,10 @@ def get_queue():
         state = records.build_state(conn)
         now = get_sim_now(conn)
         open_cases = records.open_cases_by_dma(conn)
+        applied = [r.scenario for r in conn.execute(select(db.scenario_log).order_by(db.scenario_log.c.id))]
 
     queue = intel_link.score(state, now)
+    queue["scenarios"] = applied
     for item in queue["items"]:
         item["priority_level"] = priority_level(item["rank_score"])
         old = previous_ranks.get(item["dma_id"])

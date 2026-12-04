@@ -7,6 +7,7 @@
 #   GET  /api/v1/system                     counts, clock, feed status, last runs
 #   GET  /api/v1/queue                      ranked queue from intel (fallback ranker when intel is down)
 #   GET  /api/v1/dma/{id}                   detail: queue item, series with baseline band, reports, orders
+#   GET  /api/v1/context                    map and history context for the UI (same shape as ui/mock/static)
 #   GET/POST /api/v1/cases ...              cases with review gate and append-only audit
 import logging
 import os
@@ -14,6 +15,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -26,15 +28,22 @@ from app.api import records
 from app.api import queue as ranked
 from app.api import cases
 from app.api import intel_link
+from app.api import context
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 INTEL_URL = os.getenv("INTEL_URL", "http://localhost:8001")
+# the Vite dev server and preview; set CORS_ORIGINS="a,b" to change
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173").split(",")
 counters = {"requests": 0, "errors": 0}
 
 
 class ClockBody(BaseModel):
     to: str
+
+
+class ReplayBody(BaseModel):
+    scenarios: list[str] = []
 
 
 class OpenCaseBody(BaseModel):
@@ -66,6 +75,8 @@ async def lifespan(app):
 
 
 app = FastAPI(title="NRW Command API", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in CORS_ORIGINS if o.strip()],
+                   allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
 @app.middleware("http")
@@ -162,6 +173,24 @@ def scenario_apply(key: str):
     return scenarios.apply(key)
 
 
+@app.post("/api/v1/replay")
+def replay(body: ReplayBody):
+    # the UI scenario picker: start over, seed, then apply the chosen scenarios in order
+    keys = [k.lower() for k in body.scenarios]
+    bad = [k for k in keys if k not in scenarios.SCENARIOS]
+    if bad:
+        raise HTTPException(404, "unknown scenario " + ", ".join(bad))
+    seeding.reset()
+    ranked.clear()
+    ranked.previous_ranks.clear()
+    seeding.seed()
+    applied = [scenarios.apply(k) for k in keys]
+    with db.get_engine().connect() as conn:
+        now = ingest.get_sim_now(conn)
+    ingest.log_event("replay", scenarios=keys, sim_now=now)
+    return {"scenarios": keys, "sim_now": now, "applied": [a.get("scenario", k) for a, k in zip(applied, keys)]}
+
+
 @app.post("/api/v1/clock")
 def clock(body: ClockBody):
     try:
@@ -224,6 +253,11 @@ def dma(dma_id: str, days: int = 60):
     if out is None:
         raise HTTPException(404, "unknown DMA")
     return out
+
+
+@app.get("/api/v1/context")
+def ui_context(days: int = 60):
+    return context.get_context(days)
 
 
 @app.get("/api/v1/roles")

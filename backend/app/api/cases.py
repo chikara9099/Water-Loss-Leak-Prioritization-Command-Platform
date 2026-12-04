@@ -13,14 +13,16 @@ from app.api.ingest import get_sim_now, log_event
 STATUSES = ["new", "acknowledged", "assigned", "in_progress", "escalated", "closed"]
 OPEN_STATUSES = ["new", "acknowledged", "assigned", "in_progress", "escalated"]
 
-# action -> (states it is allowed from, new state)
+# action -> (states it is allowed from, new state). None = status stays.
+# acknowledge from assigned = the crew lead accepts the job (the UI flow: assign -> acknowledge -> start)
 TRANSITIONS = {
-    "acknowledge": (["new"], "acknowledged"),
+    "acknowledge": (["new", "assigned"], "acknowledged"),
     "assign": (["new", "acknowledged", "escalated"], "assigned"),
-    "unassign": (["assigned"], "acknowledged"),
-    "start": (["assigned"], "in_progress"),
+    "unassign": (["assigned", "acknowledged"], "acknowledged"),
+    "start": (["assigned", "acknowledged"], "in_progress"),
     "escalate": (["new", "acknowledged", "assigned", "in_progress"], "escalated"),
     "close": (OPEN_STATUSES, "closed"),
+    "note": (OPEN_STATUSES, None),
 }
 RESOLUTION_CODES = ["leak_repaired", "no_leak_found", "billing_corrected", "duplicate", "false_alarm",
                     "monitoring_only", "other"]
@@ -116,6 +118,10 @@ def transition(case_id, action, actor, note=None, owner_role=None, crew_id=None,
         if case["status"] not in allowed:
             raise CaseError(409, "cannot %s a case that is %s" % (action, case["status"]))
         now = get_sim_now(conn)
+        if new_status is None:
+            if not note:
+                raise CaseError(400, "a note needs text")
+            new_status = case["status"]
         changes = {"status": new_status, "updated_at": now}
         details = {}
 
@@ -135,6 +141,9 @@ def transition(case_id, action, actor, note=None, owner_role=None, crew_id=None,
             details = {"owner_role": owner_role, "crew_id": crew_id}
         if action == "unassign":
             changes["crew_id"] = None
+            changes["owner_role"] = None
+        if action == "start" and not case["owner_role"]:
+            raise CaseError(409, "assign an owner before starting work")
         if action == "close":
             if resolution_code not in RESOLUTION_CODES:
                 raise CaseError(400, "resolution_code must be one of: " + ", ".join(RESOLUTION_CODES))
