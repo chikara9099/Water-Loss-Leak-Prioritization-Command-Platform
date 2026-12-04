@@ -33,6 +33,8 @@ def build_state(scenarios=()):
         "feed": feed,
         "master": loader.load_dma_master(),
         "gazetteer": loader.load_gazetteer(),
+        "critical_sites": loader.load_critical_sites(),
+        "crews": loader.load_crews(),
     }
 
 

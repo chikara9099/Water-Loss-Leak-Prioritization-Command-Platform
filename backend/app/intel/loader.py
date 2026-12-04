@@ -271,3 +271,45 @@ def load_feed_status():
 def load_work_order_update():
     with open(DATA_PACK_DIR / "scenarios" / "scenario_e_case_closure" / "work_order_update.json", encoding="utf-8") as f:
         return json.load(f)
+
+
+def read_critical_sites(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "site_id": r["site_id"],
+                "name": r["name"],
+                "site_type": r["site_type"],
+                "dma_id": r["dma_id"],
+                "lat": float(r["lat"]),
+                "lon": float(r["lon"]),
+            })
+    return rows
+
+
+def read_crews(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "crew_id": r["crew_id"],
+                "crew_name": r["crew_name"],
+                "crew_type": r["crew_type"],
+                "assignee_role": empty_to_none(r.get("assignee_role")),
+                "shift": r["shift"],
+                "shift_start": r["shift_start"],
+                "shift_end": r["shift_end"],
+                "status": r["status"],
+                "base_zone_code": empty_to_none(r.get("base_zone_code")),
+                "max_jobs_per_shift": int(r["max_jobs_per_shift"]) if r.get("max_jobs_per_shift") else 1,
+            })
+    return rows
+
+
+def load_critical_sites():
+    return read_critical_sites(DATA_PACK_DIR / "samples" / "critical_sites.csv")
+
+
+def load_crews():
+    return read_crews(DATA_PACK_DIR / "samples" / "crews.csv")
