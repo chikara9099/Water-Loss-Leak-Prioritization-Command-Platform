@@ -208,6 +208,93 @@ def pattern_metrics(scores, days, events):
     return out
 
 
+def macro_f1(truth, pred):
+    classes = sorted(set(truth))
+    f1s = []
+    for c in classes:
+        tp = sum(1 for t, p in zip(truth, pred) if t == c and p == c)
+        fp = sum(1 for t, p in zip(truth, pred) if t != c and p == c)
+        fn = sum(1 for t, p in zip(truth, pred) if t == c and p != c)
+        prec = tp / (tp + fp) if tp + fp else 0.0
+        rec = tp / (tp + fn) if tp + fn else 0.0
+        f1s.append(2 * prec * rec / (prec + rec) if prec + rec else 0.0)
+    return sum(f1s) / len(f1s)
+
+
+def rule_intent(text):
+    s = reports_nlp.symptom_of(text)
+    return s if s in ("no_water", "low_pressure", "visible_leak") else "other"
+
+
+def r3_metrics():
+    from app.intel import intent_model
+    intent_model.load()
+    labels = {r["report_id"]: r for r in csv.DictReader(open(LABELS / "report_labels.csv", encoding="utf-8"))}
+    splits = json.loads((LABELS / "splits.json").read_text(encoding="utf-8"))
+    holdout = set(splits["holdout_report_clusters"])
+    master = loader.load_dma_master()
+    aliases = reports_nlp.build_alias_list(loader.load_gazetteer())
+    names = sorted({a for a, _, _ in aliases})
+
+    rows = []
+    for r in loader.load_base_reports():
+        lab = labels.get(r["report_id"])
+        if lab is None:
+            continue
+        loc = reports_nlp.locate(r, aliases, master)
+        intent = reports_nlp.intent_of(r, names)
+        hint = r.get("dma_id_hint") if r.get("dma_id_hint") in master else None
+        # the old rule: a valid hint always won
+        old_dma = hint if hint else loc["dma_id"]
+        reasons = reports_nlp.review_reasons(loc, intent)
+        rows.append({
+            "holdout": lab["cluster_id"] in holdout,
+            "true_intent": lab["intent"], "rule": rule_intent(r["text"]),
+            "model": intent["model_guess"], "final": intent["symptom"], "unsure": intent["unsure"],
+            "true_dma": lab["true_dma_id"] if lab["true_dma_id"] not in ("", "null") else None,
+            "dma": loc["dma_id"], "old_dma": old_dma,
+            "review": len(reasons) > 0, "label_review": lab["needs_review"] == "true",
+        })
+
+    out = {"model": intent_model.status(), "cv": intent_model.get_model()["cv_grouped_5fold"]}
+    hold = [x for x in rows if x["holdout"]]
+    out["holdout_n"] = len(hold)
+    truth = [x["true_intent"] for x in hold]
+    out["intent"] = {
+        "rules": (macro_f1(truth, [x["rule"] for x in hold]),
+                  sum(1 for x in hold if x["rule"] == x["true_intent"]) / len(hold)),
+        "model": (macro_f1(truth, [x["model"] for x in hold]),
+                  sum(1 for x in hold if x["model"] == x["true_intent"]) / len(hold)),
+        "final": (macro_f1(truth, [x["final"] for x in hold]),
+                  sum(1 for x in hold if x["final"] == x["true_intent"]) / len(hold)),
+    }
+    out["holdout_unsure"] = sum(1 for x in hold if x["unsure"])
+    out["holdout_supply_zeroed"] = sum(1 for x in hold if x["true_intent"] != "other" and x["final"] == "other")
+    others = [x for x in rows if x["true_intent"] == "other"]
+    supply = [x for x in rows if x["true_intent"] != "other"]
+    out["all_other_zeroed"] = (sum(1 for x in others if x["final"] == "other"), len(others))
+    out["all_supply_zeroed"] = (sum(1 for x in supply if x["final"] == "other"), len(supply))
+
+    has = [x for x in rows if x["true_dma"]]
+    out["location"] = {}
+    for key, name in (("old_dma", "Old: hint always wins"), ("dma", "New: exact text place wins over hint")):
+        assigned = [x for x in has if x[key]]
+        out["location"][name] = {
+            "accuracy": sum(1 for x in has if x[key] == x["true_dma"]) / len(has),
+            "wrong": sum(1 for x in assigned if x[key] != x["true_dma"]),
+            "unassigned": len(has) - len(assigned),
+        }
+    out["location_n"] = len(has)
+    flagged = [x for x in rows if x["review"]]
+    wanted = [x for x in rows if x["label_review"]]
+    out["review"] = {
+        "precision": sum(1 for x in flagged if x["label_review"]) / max(len(flagged), 1),
+        "recall": sum(1 for x in wanted if x["review"]) / max(len(wanted), 1),
+        "flagged": len(flagged), "wanted": len(wanted),
+    }
+    return out
+
+
 def scenario_checks():
     from app.intel import pipeline
     from app.intel.ranker import build_queue
@@ -229,6 +316,10 @@ def scenario_checks():
     q = queue(["b"])
     d = item(q, "DMA-DHN-003")
     checks.append(("B: DHN report flood is verify-first, review required", d["review_required"] and d["next_step"] == "call_back_reporters"))
+    st = pipeline.build_state(["b"])
+    msgs = pipeline.run(st, auto_now(st))["dmas"]["DMA-DHN-003"]["reports"]["messages"]
+    burst = [m for m in msgs if m["group_id"].startswith("RPT-B")]
+    checks.append(("B: 10 burst reports become 6 distinct messages", len(burst) == 6))
     q = queue(["c"])
     checks.append(("C: stale/offline feed lowers confidence (MDP low, GUL medium)",
                    item(q, "DMA-MDP-007")["confidence_band"] == "low" and item(q, "DMA-GUL-014")["confidence_band"] == "medium"))
@@ -283,8 +374,9 @@ def main():
                                   "fused", inflow, windows, holdout_ids)))
     patterns = pattern_metrics(base_scores, days, events)
     checks = scenario_checks()
+    r3 = r3_metrics()
 
-    lines = format_report(results, patterns, checks, days)
+    lines = format_report(results, patterns, checks, days, r3)
     print("\n".join(lines))
     if write:
         (ROOT / "docs" / "VALIDATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -337,12 +429,50 @@ LIMITS = """
   days are large unlabelled spikes in the generated data.
 * **Hydraulic signal is optimistic in the generator** (work orders close right after repair; see
   `docs/EXPERIMENT_HYDRAULIC.md` section 6). The ablation shows the queue relies mainly on R1.
-* **Reports (R3)** are checked by the scenario tests (B: report flood is verify-first) and unit
-  tests, not by an event metric here.
+* **Reports (R3).** The 4 holdout report clusters hold only 30 reports, almost all `no_water`, so the
+  holdout intent score is a rough check; the grouped cross-validation score from training is the
+  better number. Location and review numbers use all 302 labelled reports (rules, no training).
+  The texts are synthetic (template + LLM): training on one and testing on the other drops TF-IDF to
+  macro-F1 about 0.60 (teammate's benchmark), so real complaints will score lower.
 """
 
 
-def format_report(results, patterns, checks, days):
+def format_r3(r3):
+    out = ["## Citizen reports (R3)", ""]
+    m = r3["model"]
+    out.append("Intent model `%s`: TF-IDF char_wb(3,5) on place-masked text + logistic regression, trained on %d "
+               "labelled reports (holdout clusters left out). Grouped 5-fold CV on the train part: macro-F1 %.2f, "
+               "accuracy %.2f." % (m["version"], m["trained_on"]["reports"], r3["cv"]["macro_f1"], r3["cv"]["accuracy"]))
+    out.append("")
+    out.append("### Intent on the holdout clusters (%d reports)" % r3["holdout_n"])
+    out.append("")
+    out.append("| Method | Macro-F1 | Accuracy |")
+    out.append("|---|---|---|")
+    for key, name in (("rules", "Keyword rules (old)"), ("model", "Model guess"),
+                      ("final", "Final decision (model + guards; unsure counts as wrong)")):
+        f1, acc = r3["intent"][key]
+        out.append("| %s | %.2f | %.2f |" % (name, f1, acc))
+    out.append("")
+    out.append("* Unsure answers on the holdout (half weight, sent to review): %d" % r3["holdout_unsure"])
+    out.append("* Water-supply reports given zero weight on the holdout: %d" % r3["holdout_supply_zeroed"])
+    out.append("* All labelled reports (mostly training data, so optimistic): %d of %d `other` reports get zero weight; "
+               "%d of %d water-supply reports are wrongly zeroed" % (r3["all_other_zeroed"] + r3["all_supply_zeroed"]))
+    out.append("")
+    out.append("### Location (%d labelled reports with a true DMA)" % r3["location_n"])
+    out.append("")
+    out.append("| Rule | Accuracy | Wrong DMA | No DMA (review) |")
+    out.append("|---|---|---|---|")
+    for name, v in r3["location"].items():
+        out.append("| %s | %.2f | %d | %d |" % (name, v["accuracy"], v["wrong"], v["unassigned"]))
+    out.append("")
+    rv = r3["review"]
+    out.append("Review flag against the `needs_review` label: precision %.2f, recall %.2f (%d flagged, %d should be)."
+               % (rv["precision"], rv["recall"], rv["flagged"], rv["wanted"]))
+    out.append("")
+    return out
+
+
+def format_report(results, patterns, checks, days, r3=None):
     out = [HEADER.rstrip(), ""]
     out.append("## Leak detection (event level, %s to %s, 8 DMAs)" % (days[0], days[-1]))
     out.append("")
@@ -370,6 +500,8 @@ def format_report(results, patterns, checks, days):
     for name, m in patterns.items():
         out.append("| %s | %.2f | %.2f | %d | %d | %d |" % (name, m["precision"], m["recall"], m["tp"], m["fp"], m["fn"]))
     out.append("")
+    if r3:
+        out.extend(format_r3(r3))
     out.append("## Scenario checks")
     out.append("")
     out.append("| Check | Result |")

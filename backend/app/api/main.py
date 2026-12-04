@@ -249,6 +249,20 @@ def role_switch(role: str, action: str):
     return out
 
 
+@app.post("/api/v1/models/intent/{action}")
+def intent_model_switch(action: str):
+    # model-down demo: the reports role falls back to its keyword rules
+    if action not in ("load", "unload"):
+        raise HTTPException(404, "use load or unload")
+    try:
+        out = intel_link.set_intent_model(action == "load")
+    except httpx.HTTPError:
+        raise HTTPException(503, "intel service unavailable")
+    ranked.clear()
+    ingest.log_event("intent_model_switched", action=action)
+    return out
+
+
 def case_call(fn, *args, **kwargs):
     try:
         out = fn(*args, **kwargs)

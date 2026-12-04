@@ -50,6 +50,13 @@ def set_role(role, enabled):
     return r.json()
 
 
+def set_intent_model(load):
+    action = "load" if load else "unload"
+    r = httpx.post(INTEL_URL + "/models/intent/" + action, timeout=TIMEOUT_SECONDS)
+    r.raise_for_status()
+    return r.json()
+
+
 def roles():
     try:
         r = httpx.get(INTEL_URL + "/roles", timeout=1.0)

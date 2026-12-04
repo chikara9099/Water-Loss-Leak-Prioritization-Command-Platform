@@ -1,5 +1,6 @@
 from app.intel import loader
 from app.intel import reports_nlp as rn
+from app.intel import intent_model
 
 NOW = "2025-12-01T18:00:00Z"
 
@@ -180,3 +181,78 @@ def test_broad_place_alone_is_approximate():
     assert exact["approximate"] is False
     both = rn.locate(fake("Mohammadpur beribadh low pressure"), ALIASES, MASTER)
     assert both["approximate"] is False
+
+
+# ---------- step 7: text over hint, intent model, other, review ----------
+
+def test_text_place_wins_over_wrong_hint():
+    loc = rn.locate(fake("Dhanmondi 27 e pani nai", hint="DMA-MDP-007"), ALIASES, MASTER)
+    assert loc["dma_id"] == "DMA-DHN-003"
+    assert loc["method"] == "text_over_hint"
+    assert loc["needs_review"] is True and loc["hint_disagrees"] is True
+
+
+def test_hint_kept_when_text_is_only_broad():
+    loc = rn.locate(fake("low pressure dhanmondi", hint="DMA-MDP-007"), ALIASES, MASTER)
+    assert loc["dma_id"] == "DMA-MDP-007"
+    assert loc["needs_review"] is True
+
+
+def test_hint_that_agrees_needs_no_review():
+    loc = rn.locate(fake("Dhanmondi 27 e pani nai", hint="DMA-DHN-003"), ALIASES, MASTER)
+    assert loc["method"] == "hint" and loc["needs_review"] is False
+
+
+def test_nearest_centroid_goes_to_review():
+    out = run([fake("no water here", lat=23.7565, lon=90.3690)])
+    item = out["reports"][0]
+    assert "DMA guessed from the nearest centroid" in item["review_reasons"]
+    assert item["report_id"] in [x["report_id"] for x in out["needs_review"]]
+
+
+def test_model_is_used_when_loaded():
+    intent_model.load()
+    out = run([fake("Mirpur 10 e pipe fete rastay pani porche")])
+    assert out["intent_model"]["loaded"] is True
+    assert out["reports"][0]["intent"]["method"].startswith("intent-tfidf")
+
+
+def test_not_water_supply_gets_no_weight():
+    intent_model.load()
+    out = run([fake("olpo brishtitei Mirpur 12 dube jay", hint="DMA-MDP-019")])
+    item = out["reports"][0]
+    assert item["symptom"] == "other" and item["is_water_supply"] is False
+    mdp = out["by_dma"]["DMA-MDP-019"]
+    assert mdp["score"] == 0.0 and mdp["distinct_count"] == 0
+    assert mdp["other_count"] == 1 and mdp["other_reports"][0]["report_id"] == "T"
+
+
+def test_model_cannot_silence_supply_words():
+    intent_model.load()
+    out = by_id(run(loader.load_base_reports())["reports"])
+    r = out["RPT-1020"]
+    assert r["symptom"] == "low_pressure"
+    assert r["intent"]["unsure"] is True and "intent unsure" in r["review_reasons"]
+
+
+def test_model_down_falls_back_to_rules():
+    intent_model.unload()
+    try:
+        reports = loader.load_base_reports() + loader.load_burst_reports()
+        out = run(reports)
+        assert out["intent_model"]["loaded"] is False
+        assert all(x["intent"]["method"] == "rules" for x in out["reports"])
+        assert out["by_dma"]["DMA-DHN-003"]["distinct_count"] >= 6
+    finally:
+        intent_model.load()
+
+
+def test_char_wb_matches_sklearn_rules():
+    # sklearn pads each word with spaces and stops once a word is shorter than n
+    assert intent_model.char_wb_ngrams("ab", 3, 5) == [" ab", "ab ", " ab "]
+    assert intent_model.char_wb_ngrams("a", 3, 5) == [" a "]
+
+
+def test_broad_text_backed_by_landmark_beats_hint():
+    loc = rn.locate(fake("pressure at Mohammadpur is low", landmark="Beribadh", hint="DMA-MDP-007"), ALIASES, MASTER)
+    assert loc["dma_id"] == "DMA-GUL-014" and loc["needs_review"] is True

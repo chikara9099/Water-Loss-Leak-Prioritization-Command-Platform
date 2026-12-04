@@ -31,6 +31,7 @@ Postgres is on host port 5440 (set `DB_PORT` to change it).
 | GET | `/api/v1/queue` | ranked queue: state from the database → intel `POST /score`. Cached until new data, a clock move, a case change or a role switch. When intel is down, slow (>3 s) or fails, the **fallback ranker** answers (`source: "fallback"`, every item `review_required`, `mode: verify_first`). Each item also has `priority_level` (P1–P4), `rank_change`, `case`, `owner`, `status` |
 | GET | `/api/v1/dma/{dma_id}?days=60` | detail: queue item, daily series with a night-flow baseline band (median ± 2 MAD over 28 days), point checks/overlays, reports, pressure events, work orders, given critical sites + count of nearby OSM sites, feed sensors, cases |
 | GET | `/api/v1/roles` · POST `/api/v1/roles/{role}/disable\|enable` | role status and the role-down switch, passed to intel |
+| POST | `/api/v1/models/intent/unload\|load` | model-down demo: intel's reports role switches to its keyword rules (and back); the queue is rebuilt |
 | GET | `/api/v1/cases?status=&dma_id=` | cases |
 | POST | `/api/v1/cases` `{dma_id, actor, note}` | open a case from the current queue item (one open case per DMA, else 409) |
 | GET | `/api/v1/cases/{id}` | case with its audit trail |

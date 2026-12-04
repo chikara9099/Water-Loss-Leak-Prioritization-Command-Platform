@@ -12,12 +12,13 @@ curl "localhost:8001/queue?scenarios=b,c"
 
 | Method | Path | Use |
 |---|---|---|
-| GET | `/health` | status, versions, disabled roles |
+| GET | `/health` | status, versions, disabled roles, intent model status |
 | GET | `/queue?scenarios=b,c&now=...` | queue built from the files: generated extended data (`data/generated/*_extended.csv`, falls back to the Data_Pack samples) plus the Data_Pack scenario files. `scenarios` is any of `a,b,c,d,e`, and `h` adds the completed holdout rows. `now` is optional; by default the clock moves to the newest real timestamp (generated rows are ignored for this) |
 | POST | `/score` | queue built from a state you send (backend → intel). See below |
 | GET | `/roles` | which roles are up |
 | POST | `/roles/{temporal\|hydraulic\|reports}/disable` | switch a role off (role-down demo). `/enable` switches it back |
-| GET | `/metrics` | Prometheus text: requests, errors, rules fired, role up, review count |
+| POST | `/models/intent/unload` | reports role uses its keyword rules (model-down demo). `/load` loads the model file again |
+| GET | `/metrics` | Prometheus text: requests, errors, rules fired, role up, intent model loaded, review count |
 
 ## For the backend: `POST /score`
 
@@ -87,7 +88,7 @@ Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c
 | `cited_fields` | which stored field each number came from |
 | `policy_version`, `model_version`, `ranker_version` | footer |
 
-Top level: `now` (sim clock for the header), `global_ingest_status` (show a banner when it isn't `ok`), `reports_needing_review`, `disabled_roles`, `versions`.
+Top level: `now` (sim clock for the header), `global_ingest_status` (show a banner when it isn't `ok`), `reports_needing_review`, `disabled_roles`, `versions`, `intent_model` (`loaded`, `version`; `fallback: "rules"` when it is off).
 
 ## Model notes (versions in `/health`)
 
@@ -99,6 +100,36 @@ Top level: `now` (sim clock for the header), `global_ingest_status` (show a bann
 - **R2 hydraulic-1.3:** re-tuned weights from `docs/EXPERIMENT_HYDRAULIC.md`: pressure 0.89, work
   orders 0.11, 12 h fade, full work-order weight at 3.3 days, audits ≈ 0.04. SLA counted down from
   the snapshot 2025-12-01T12:00Z. A work order is closed only from its `closed_at`.
+- **R3 reports-1.2:**
+  - **Intent:** `intent-tfidf-1.0` = TF-IDF char_wb(3,5) on text with place names and numbers
+    removed, plus a logistic regression (C 100, balanced classes). This was the best no-download model
+    in the teammate's benchmark (`experiments/reports_nlp/results/ROUGH_SCORES.md`). It is trained by
+    `scripts/train_intent.py` (sklearn, run in the backend image) on the labelled reports, leaving
+    out the holdout clusters, and saved as plain JSON in `backend/app/intel/models/`. The service runs
+    it in plain Python, so it gives the same answers as sklearn (difference < 0.001).
+    Classes: no_water, low_pressure, visible_leak, dirty_water, other.
+  - **Guards:**
+    - a probability under 0.5 counts as `unclear`, at half weight, and the report goes to review
+    - the model cannot zero a report that contains water-supply words (low / pressure / no water /
+      leak); such a report keeps the keyword symptom, marked unsure
+  - **`other`** (waterlogging, billing, gas, garbage...) gets zero weight. It is listed per DMA in
+    `other_reports` and never forms a message or cluster on its own.
+  - **Model down:** if the file is missing or unloaded, the old keyword rules run, and every report
+    says `intent.method: "rules"`.
+  - **Location:** when the text names exactly one place, it wins over a `dma_id_hint` that
+    disagrees. A broad place backed by the landmark field also wins over the hint. Either way the
+    report goes to review. Wrong DMAs on the labelled reports drop from 5 to 0.
+  - **Review flag** (`review_reasons` on each report):
+    - no DMA, or several candidate DMAs
+    - the hint disagrees with the text
+    - the DMA was guessed from the nearest centroid
+    - the place is broad or partial
+    - the intent is unsure
+
+    Recall against the label is 1.00 (was 0.41), precision 0.71.
+  - **Upgrade path, not used:** adding e5-small embeddings to the same regression scored macro-F1
+    0.87 against 0.85 in the benchmark, but needs torch (about 1 GB) and a model download. Copy
+    grouping stays on char TF-IDF, which the benchmark found as good as embeddings.
 - **Fusion-1.1:** rule F7 (contract C09) caps confidence at 0.40 and sets `verify_first` for a
   suspected-leak WO without metric or pressure support.
 - Validation: `docs/VALIDATION.md` (`python scripts/validate.py --write`).

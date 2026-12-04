@@ -31,7 +31,7 @@ only by this script; the pipeline never sees them.
 |---|---|---|---|---|---|---|---|---|---|---|
 | R1 temporal only | 9/10 | 0.90 | 0.66 | 0.96 | 0.78 | 2 | 0.057 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 3/4 |
 | Fused: temporal + hydraulic + reports | 10/10 | 1.00 | 0.69 | 0.94 | 0.79 | 3 | 0.114 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 4/4 |
-| Fused without temporal | 9/10 | 0.90 | 0.37 | 1.00 | 0.54 | 10 | 0.000 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 3/4 |
+| Fused without temporal | 9/10 | 0.90 | 0.34 | 1.00 | 0.51 | 11 | 0.000 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 3/4 |
 | Fused without hydraulic | 9/10 | 0.90 | 0.66 | 0.93 | 0.77 | 2 | 0.114 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 3/4 |
 | Fused without reports | 9/10 | 0.90 | 0.66 | 0.93 | 0.77 | 2 | 0.114 | 0% | 0% | large (>=8%) 3/3, medium (3-8%) 3/3, small (<3%) 3/4 |
 | Fused, holdout period only (time split) | 2/2 | 1.00 | 0.89 | 0.89 | 0.89 | 2 | 0.208 | 0% | 0% | small (<3%) 2/2 |
@@ -50,6 +50,31 @@ only by this script; the pipeline never sees them.
 | demand | 0.50 | 0.22 | 18 | 18 | 63 |
 | billing | 1.00 | 1.00 | 20 | 0 | 0 |
 
+## Citizen reports (R3)
+
+Intent model `intent-tfidf-1.0`: TF-IDF char_wb(3,5) on place-masked text + logistic regression, trained on 272 labelled reports (holdout clusters left out). Grouped 5-fold CV on the train part: macro-F1 0.82, accuracy 0.87.
+
+### Intent on the holdout clusters (30 reports)
+
+| Method | Macro-F1 | Accuracy |
+|---|---|---|
+| Keyword rules (old) | 0.43 | 0.83 |
+| Model guess | 1.00 | 1.00 |
+| Final decision (model + guards; unsure counts as wrong) | 1.00 | 1.00 |
+
+* Unsure answers on the holdout (half weight, sent to review): 0
+* Water-supply reports given zero weight on the holdout: 0
+* All labelled reports (mostly training data, so optimistic): 24 of 30 `other` reports get zero weight; 0 of 272 water-supply reports are wrongly zeroed
+
+### Location (291 labelled reports with a true DMA)
+
+| Rule | Accuracy | Wrong DMA | No DMA (review) |
+|---|---|---|---|
+| Old: hint always wins | 0.96 | 5 | 6 |
+| New: exact text place wins over hint | 0.98 | 0 | 6 |
+
+Review flag against the `needs_review` label: precision 0.71, recall 1.00 (48 flagged, 34 should be).
+
 ## Scenario checks
 
 | Check | Result |
@@ -57,6 +82,7 @@ only by this script; the pipeline never sees them.
 | Baseline: MDP-007 and GUL-014 on top | pass |
 | A: JTR billing artifact, data review, not top 2 | pass |
 | B: DHN report flood is verify-first, review required | pass |
+| B: 10 burst reports become 6 distinct messages | pass |
 | C: stale/offline feed lowers confidence (MDP low, GUL medium) | pass |
 | D: MDP two causes (leak + demand) with narrative | pass |
 | E: GUL drops after WO-8831 repair | pass |
@@ -78,5 +104,8 @@ only by this script; the pipeline never sees them.
   days are large unlabelled spikes in the generated data.
 * **Hydraulic signal is optimistic in the generator** (work orders close right after repair; see
   `docs/EXPERIMENT_HYDRAULIC.md` section 6). The ablation shows the queue relies mainly on R1.
-* **Reports (R3)** are checked by the scenario tests (B: report flood is verify-first) and unit
-  tests, not by an event metric here.
+* **Reports (R3).** The 4 holdout report clusters hold only 30 reports, almost all `no_water`, so the
+  holdout intent score is a rough check; the grouped cross-validation score from training is the
+  better number. Location and review numbers use all 302 labelled reports (rules, no training).
+  The texts are synthetic (template + LLM): training on one and testing on the other drops TF-IDF to
+  macro-F1 about 0.60 (teammate's benchmark), so real complaints will score lower.

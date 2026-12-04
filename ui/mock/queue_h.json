@@ -140,9 +140,9 @@
     {
       "dma_id": "DMA-BRD-005",
       "name": "Johnson Road",
-      "rank_score": 0.682,
-      "priority": 0.726,
-      "likelihood": 0.851,
+      "rank_score": 0.683,
+      "priority": 0.727,
+      "likelihood": 0.852,
       "consequence": 0.755,
       "urgency": 0.0,
       "confidence": 0.85,
@@ -151,16 +151,16 @@
       "factors": {
         "temporal": 1.0,
         "hydraulic": 0.0,
-        "reports": 0.018,
+        "reports": 0.035,
         "critical_sites": 0.65,
         "loss_volume": 1.0,
         "population": 0.475,
         "urgency": 0.0
       },
       "role_contributions": {
-        "temporal": 0.996,
+        "temporal": 0.993,
         "hydraulic": -0.0,
-        "reports": 0.004
+        "reports": 0.007
       },
       "role_confidence": {
         "temporal": 1.0,
@@ -624,9 +624,9 @@
     {
       "dma_id": "DMA-MDP-019",
       "name": "Mirpur-12 Pallabi",
-      "rank_score": 0.001,
-      "priority": 0.001,
-      "likelihood": 0.002,
+      "rank_score": 0.003,
+      "priority": 0.003,
+      "likelihood": 0.004,
       "consequence": 0.46,
       "urgency": 0.0,
       "confidence": 0.85,
@@ -635,7 +635,7 @@
       "factors": {
         "temporal": 0.0,
         "hydraulic": 0.0,
-        "reports": 0.005,
+        "reports": 0.011,
         "critical_sites": 0.65,
         "loss_volume": 0.0,
         "population": 1.0,
@@ -938,12 +938,28 @@
   "versions": {
     "temporal": "temporal-1.2",
     "hydraulic": "hydraulic-1.3",
-    "reports": "reports-1.1",
+    "reports": "reports-1.2",
     "fusion": "fusion-1.1",
     "ranker": "ranker-1.2",
     "explain": "explain-1.0"
   },
   "disabled_roles": [],
+  "intent_model": {
+    "loaded": true,
+    "version": "intent-tfidf-1.0",
+    "classes": [
+      "dirty_water",
+      "low_pressure",
+      "no_water",
+      "other",
+      "visible_leak"
+    ],
+    "trained_on": {
+      "reports": 272,
+      "holdout_clusters_left_out": 30,
+      "trained_at": "2026-12-04T08:03:17Z"
+    }
+  },
   "scenarios": [
     "h"
   ]

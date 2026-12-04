@@ -27,6 +27,7 @@ SYMPTOM_BN = {
     "low_pressure": "পানির চাপ কম থাকার",
     "no_water": "পানি না আসার",
     "visible_leak": "পাইপ লিকের",
+    "dirty_water": "ময়লা পানির",
     "ambiguous": "পানি সংক্রান্ত",
     "unclear": "পানি সংক্রান্ত",
 }
@@ -34,6 +35,7 @@ SYMPTOM_EN = {
     "low_pressure": "low pressure",
     "no_water": "no water",
     "visible_leak": "visible leak",
+    "dirty_water": "dirty water",
     "ambiguous": "unclear water",
     "unclear": "unclear water",
 }

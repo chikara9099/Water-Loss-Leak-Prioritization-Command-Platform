@@ -2,6 +2,7 @@
 #   GET  /queue?scenarios=b,c   queue from the Data_Pack files (for the UI and demos)
 #   POST /score                 queue from a state sent by the backend API (from the database)
 #   POST /roles/{role}/disable  switch a role off (role-down demo), /enable to switch back
+#   POST /models/intent/unload  run the reports role on its keyword rules (model-down demo), /load to switch back
 #   GET  /health, /metrics
 import json
 import logging
@@ -13,6 +14,7 @@ from fastapi.responses import PlainTextResponse
 from app.common.clock import DEFAULT_SIM_NOW
 from app.intel import pipeline
 from app.intel import loader
+from app.intel import intent_model
 from app.intel.ranker import build_queue, RANKER_VERSION
 from app.intel.fusion import POLICY_VERSION
 from app.intel.temporal import ROLE_VERSION as TEMPORAL_VERSION
@@ -41,6 +43,7 @@ VERSIONS = {
 
 disabled_roles = set()
 queue_cache = {}
+intent_model.load()
 
 # simple counters, printed in Prometheus text format at /metrics
 counters = {
@@ -110,13 +113,14 @@ def score_state(state, now, source):
 
     queue["versions"] = VERSIONS
     queue["disabled_roles"] = sorted(disabled_roles)
+    queue["intent_model"] = intent_model.status()
     return queue
 
 
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "intel", "versions": VERSIONS,
-            "disabled_roles": sorted(disabled_roles)}
+            "disabled_roles": sorted(disabled_roles), "intent_model": intent_model.status()}
 
 
 @app.get("/queue")
@@ -175,6 +179,22 @@ def enable_role(role: str):
     return get_roles()
 
 
+@app.post("/models/intent/unload")
+def unload_intent_model():
+    intent_model.unload()
+    queue_cache.clear()
+    log_event("intent_model_unloaded")
+    return intent_model.status()
+
+
+@app.post("/models/intent/load")
+def load_intent_model():
+    intent_model.load()
+    queue_cache.clear()
+    log_event("intent_model_loaded", loaded=intent_model.status()["loaded"])
+    return intent_model.status()
+
+
 @app.get("/metrics", response_class=PlainTextResponse)
 def metrics():
     lines = []
@@ -190,6 +210,8 @@ def metrics():
     lines.append("# TYPE intel_role_up gauge")
     for r in ROLES:
         lines.append('intel_role_up{role="%s"} %d' % (r, 0 if r in disabled_roles else 1))
+    lines.append("# TYPE intel_intent_model_loaded gauge")
+    lines.append("intel_intent_model_loaded %d" % (1 if intent_model.get_model() else 0))
     lines.append("# TYPE intel_queue_review_required gauge")
     lines.append("intel_queue_review_required %d" % counters["review_required"])
     lines.append("# TYPE intel_queue_items gauge")

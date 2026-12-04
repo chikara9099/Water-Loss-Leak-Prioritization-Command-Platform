@@ -83,3 +83,13 @@ def test_metrics_text():
     text = client.get("/metrics").text
     assert "intel_score_requests_total" in text
     assert 'intel_fusion_rules_fired_total{rule="F1"}' in text
+
+
+def test_intent_model_switch():
+    r = client.post("/models/intent/unload").json()
+    assert r["loaded"] is False and r["fallback"] == "rules"
+    q = client.get("/queue", params={"scenarios": "b"}).json()
+    assert q["intent_model"]["loaded"] is False
+    r = client.post("/models/intent/load").json()
+    assert r["loaded"] is True
+    assert client.get("/health").json()["intent_model"]["loaded"] is True

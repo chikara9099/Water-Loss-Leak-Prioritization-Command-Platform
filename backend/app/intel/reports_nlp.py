@@ -6,7 +6,9 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 
-ROLE_VERSION = "reports-1.1"
+from app.intel import intent_model
+
+ROLE_VERSION = "reports-1.2"
 
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 # Bangla endings that can stick to a place name: বেড়িবাধে, ২৭-এ, ১২তে
@@ -33,6 +35,7 @@ LIST_WINDOW_HOURS = 168.0  # reports of the last 7 days are read, located and li
 SCORE_WINDOW_HOURS = 72.0  # only the last 3 days count in the score; older ones are history
 SCORE_SCALE = 2.5
 NEAREST_KM = 1.5
+UNSURE_PROBABILITY = 0.5   # model answers below this count as unclear (half weight, review)
 
 # big areas that the gazetteer maps to one small DMA. A match on these alone is only approximate.
 BROAD_PLACES = ["mohammadpur", "মোহাম্মদপুর", "dhanmondi", "ধানমন্ডি", "uttara"]
@@ -152,22 +155,38 @@ def locate(report, aliases, master):
 
     if hint:
         if text_dmas and hint not in text_dmas:
+            # the experiment showed every wrong DMA came from a hint that disagrees with the text.
+            # One exact place in the text wins over the hint, and a person checks it.
+            if len(text_dmas) == 1 and not approximate:
+                notes.append("text names %s but hint says %s, text used" % (text_dmas[0], hint))
+                return {"dma_id": text_dmas[0], "method": "text_over_hint", "approximate": False,
+                        "needs_review": True, "hint_disagrees": True, "candidates": sorted([hint, text_dmas[0]]),
+                        "notes": notes}
+            # a broad place in the text that the landmark field backs up also beats the hint
+            lm_dmas = sorted({h["dma_id"] for h in find_aliases(report["landmark"], aliases)}) if report.get("landmark") else []
+            if len(text_dmas) == 1 and lm_dmas == text_dmas:
+                notes.append("text and landmark say %s but hint says %s, text used" % (text_dmas[0], hint))
+                return {"dma_id": text_dmas[0], "method": "text_over_hint", "approximate": False,
+                        "needs_review": True, "hint_disagrees": True, "candidates": sorted([hint, text_dmas[0]]),
+                        "notes": notes}
             notes.append("text mentions %s but hint says %s" % (",".join(text_dmas), hint))
+            return {"dma_id": hint, "method": "hint", "approximate": False, "needs_review": True,
+                    "hint_disagrees": True, "candidates": sorted(set(text_dmas + [hint])), "notes": notes}
         return {"dma_id": hint, "method": "hint", "approximate": False, "needs_review": False,
-                "candidates": [], "notes": notes}
+                "hint_disagrees": False, "candidates": [], "notes": notes}
 
     if len(text_dmas) == 1:
         return {"dma_id": text_dmas[0], "method": "text_alias", "approximate": approximate,
-                "needs_review": approximate, "candidates": [], "notes": notes}
+                "needs_review": approximate, "hint_disagrees": False, "candidates": [], "notes": notes}
     if len(text_dmas) > 1:
         return {"dma_id": None, "method": "none", "approximate": False, "needs_review": True,
-                "candidates": text_dmas, "notes": notes + ["text mentions more than one DMA"]}
+                "hint_disagrees": False, "candidates": text_dmas, "notes": notes + ["text mentions more than one DMA"]}
 
     if report.get("landmark"):
         lm_dmas = sorted({h["dma_id"] for h in find_aliases(report["landmark"], aliases)})
         if len(lm_dmas) == 1:
             return {"dma_id": lm_dmas[0], "method": "landmark_field", "approximate": False,
-                    "needs_review": False, "candidates": [], "notes": notes}
+                    "needs_review": False, "hint_disagrees": False, "candidates": [], "notes": notes}
 
     if report.get("lat") is not None and report.get("lon") is not None:
         best, best_km = None, None
@@ -176,8 +195,10 @@ def locate(report, aliases, master):
             if best_km is None or km < best_km:
                 best, best_km = dma_id, km
         if best_km is not None and best_km <= NEAREST_KM:
+            # a point near a centroid is only a guess, so a person checks it
             return {"dma_id": best, "method": "nearest_centroid", "approximate": True,
-                    "needs_review": False, "candidates": [], "notes": notes + ["%.1f km from centroid" % best_km]}
+                    "needs_review": True, "hint_disagrees": False, "candidates": [],
+                    "notes": notes + ["%.1f km from centroid" % best_km]}
 
     candidates = []
     words = normalize(report["text"]).split()
@@ -187,7 +208,7 @@ def locate(report, aliases, master):
     if candidates:
         notes.append("place name is ambiguous")
     return {"dma_id": None, "method": "none", "approximate": False, "needs_review": True,
-            "candidates": sorted(set(candidates)), "notes": notes}
+            "hint_disagrees": False, "candidates": sorted(set(candidates)), "notes": notes}
 
 
 # ---------- symptom ----------
@@ -218,6 +239,73 @@ def symptom_of(text):
     if "low" in c or "pressure" in c:
         return "low_pressure"
     return "unclear"
+
+
+def supply_symptom(text):
+    # keyword symptom without the flood check: is there any water-supply word at all?
+    c = concepts_in(text)
+    if "leak" in c:
+        return "visible_leak"
+    if "none" in c:
+        return "no_water"
+    if "low" in c or "pressure" in c:
+        return "low_pressure"
+    return None
+
+
+def intent_of(report, alias_names):
+    # trained model first (TF-IDF + logistic regression on place-masked text), rules when it is missing
+    rule = symptom_of(report["text"])
+    text = normalize(report["text"])
+    landmark = normalize(report["landmark"]) if report.get("landmark") else None
+    guess = intent_model.predict(intent_model.mask_places(text, alias_names, landmark))
+    if guess is None:
+        return {"symptom": rule, "method": "rules", "probability": None, "model_guess": None,
+                "unsure": rule in ("ambiguous", "unclear"), "note": None}
+
+    out = {"symptom": guess["intent"], "method": intent_model.get_model()["version"],
+           "probability": guess["probability"], "model_guess": guess["intent"], "unsure": False, "note": None}
+    if guess["intent"] == "other":
+        # the model may not silence a report that has clear water-supply words
+        words = supply_symptom(report["text"])
+        if words:
+            out["symptom"] = "ambiguous" if rule == "ambiguous" else words
+            out["unsure"] = True
+            out["note"] = "model says not a supply issue, but the text has %s words" % words
+        elif guess["probability"] < UNSURE_PROBABILITY:
+            out["symptom"] = "unclear"
+            out["unsure"] = True
+            out["note"] = "model unsure (other %.2f)" % guess["probability"]
+    elif guess["probability"] < UNSURE_PROBABILITY:
+        out["symptom"] = "unclear"
+        out["unsure"] = True
+        out["note"] = "model unsure (%s %.2f)" % (guess["intent"], guess["probability"])
+    return out
+
+
+def review_reasons(loc, intent):
+    reasons = []
+    if loc["dma_id"] is None:
+        reasons.append("no DMA found")
+        if len(loc["candidates"]) > 1:
+            reasons.append("several candidate DMAs")
+    if loc.get("hint_disagrees"):
+        reasons.append("dma_id_hint disagrees with the text")
+    if loc["method"] == "nearest_centroid":
+        reasons.append("DMA guessed from the nearest centroid")
+    elif loc["approximate"]:
+        reasons.append("place is broad or partial")
+    if intent["unsure"]:
+        reasons.append("intent unsure")
+    return reasons
+
+
+def clarity_of(item):
+    if item["symptom"] == "other":
+        return 0.0
+    if item["intent"]["unsure"] or item["symptom"] in ("ambiguous", "unclear"):
+        return 0.5
+    return 1.0
 
 
 # ---------- copies (level 1) ----------
@@ -309,6 +397,7 @@ def group_incidents(messages):
 def analyse_reports(reports, gazetteer, master, now_ts):
     now = parse_ts(now_ts)
     aliases = build_alias_list(gazetteer)
+    alias_names = sorted({a for a, _, _ in aliases})
 
     enriched = []
     for r in reports:
@@ -320,14 +409,18 @@ def analyse_reports(reports, gazetteer, master, now_ts):
         item = dict(r)
         item["location"] = loc
         item["dma_id"] = loc["dma_id"]
-        item["symptom"] = symptom_of(r["text"])
+        intent = intent_of(r, alias_names)
+        item["intent"] = intent
+        item["symptom"] = intent["symptom"]
+        item["is_water_supply"] = intent["symptom"] != "other"
+        item["review_reasons"] = review_reasons(loc, intent)
+        item["needs_review"] = len(item["review_reasons"]) > 0
         item["language_detected"] = detected
         item["language_label_wrong"] = label_is_wrong(r["language"], detected)
         item["age_hours"] = round(age_h, 1)
         enriched.append(item)
 
-    review = [x for x in enriched if x["age_hours"] <= SCORE_WINDOW_HOURS
-              and (x["dma_id"] is None or x["location"]["needs_review"])]
+    review = [x for x in enriched if x["age_hours"] <= SCORE_WINDOW_HOURS and x["needs_review"]]
 
     by_dma = {}
     for x in enriched:
@@ -338,14 +431,24 @@ def analyse_reports(reports, gazetteer, master, now_ts):
     for dma_id in master:
         results[dma_id] = score_dma_reports(by_dma.get(dma_id, []), dma_id, now)
 
-    return {"by_dma": results, "needs_review": review, "reports": enriched}
+    return {"by_dma": results, "needs_review": review, "reports": enriched,
+            "intent_model": intent_model.status()}
 
 
-def score_dma_reports(items, dma_id, now):
+def other_list(others):
+    return [{"report_id": x["report_id"], "ts": x["ts"], "text": x["text"],
+             "probability": x["intent"]["probability"]} for x in sorted(others, key=lambda x: x["ts"])]
+
+
+def score_dma_reports(all_items, dma_id, now):
+    # reports that are not about water supply get no weight and never make a message or cluster
+    items = [x for x in all_items if x["symptom"] != "other"]
+    others = [x for x in all_items if x["symptom"] == "other"]
     if not items:
         return {"role": "reports", "version": ROLE_VERSION, "dma_id": dma_id, "score": 0.0,
                 "raw_count": 0, "distinct_count": 0, "incident_count": 0, "effective_weight": 0.0,
-                "social_share": 0.0, "messages": [], "incidents": [], "evidence": []}
+                "social_share": 0.0, "messages": [], "incidents": [], "evidence": [],
+                "other_count": len(others), "other_reports": other_list(others)}
 
     groups = group_copies(items)
     messages = []
@@ -355,7 +458,8 @@ def score_dma_reports(items, dma_id, now):
         first = rows[0]
         newest_age_h = min((now - parse_ts(x["ts"])).total_seconds() / 3600 for x in rows)
         channel_w = max(CHANNEL_WEIGHT.get(x["channel"], 1.0) for x in rows)
-        clarity = 0.5 if first["symptom"] in ("ambiguous", "unclear") else 1.0
+        # if any copy is clear, the message is clear
+        clarity = max(clarity_of(x) for x in rows)
         copies_w = 1 + 0.25 * math.log(len(rows))
         fade = 0.5 ** (newest_age_h / HALF_LIFE_HOURS)
         w = channel_w * clarity * copies_w * fade
@@ -367,6 +471,8 @@ def score_dma_reports(items, dma_id, now):
             "channels": sorted({x["channel"] for x in rows}),
             "symptom": first["symptom"],
             "all_symptoms": sorted({x["symptom"] for x in rows}),
+            "intent_probability": first["intent"]["probability"],
+            "unsure": clarity < 1.0,
             "text": first["text"],
             "first_ts": first["ts"],
             "weight": round(w, 3),
@@ -388,6 +494,8 @@ def score_dma_reports(items, dma_id, now):
     first_ts = min(x["ts"] for x in items)
     last_ts = max(x["ts"] for x in items)
     evidence.append("between %s and %s" % (first_ts, last_ts))
+    if others:
+        evidence.append("%d other reports not about water supply, not counted" % len(others))
 
     return {
         "role": "reports",
@@ -403,4 +511,6 @@ def score_dma_reports(items, dma_id, now):
         "messages": sorted(messages, key=lambda m: m["first_ts"]),
         "incidents": incidents,
         "evidence": evidence,
+        "other_count": len(others),
+        "other_reports": other_list(others),
     }

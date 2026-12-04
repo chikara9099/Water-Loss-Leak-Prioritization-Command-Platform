@@ -2,6 +2,7 @@
   "now": "2025-12-01T18:00:00Z",
   "global_ingest_status": "degraded",
   "reports_needing_review": [
+    "RPT-B-0006",
     "RPT-B-0007",
     "RPT-B-0009"
   ],
@@ -510,9 +511,9 @@
     {
       "dma_id": "DMA-BRD-005",
       "name": "Johnson Road",
-      "rank_score": 0.006,
-      "priority": 0.006,
-      "likelihood": 0.01,
+      "rank_score": 0.012,
+      "priority": 0.012,
+      "likelihood": 0.02,
       "consequence": 0.355,
       "urgency": 0.0,
       "confidence": 0.85,
@@ -521,7 +522,7 @@
       "factors": {
         "temporal": 0.0,
         "hydraulic": 0.0,
-        "reports": 0.025,
+        "reports": 0.049,
         "critical_sites": 0.65,
         "loss_volume": 0.0,
         "population": 0.475,
@@ -620,9 +621,9 @@
     {
       "dma_id": "DMA-MDP-019",
       "name": "Mirpur-12 Pallabi",
-      "rank_score": 0.002,
-      "priority": 0.002,
-      "likelihood": 0.003,
+      "rank_score": 0.004,
+      "priority": 0.004,
+      "likelihood": 0.006,
       "consequence": 0.46,
       "urgency": 0.0,
       "confidence": 0.85,
@@ -631,7 +632,7 @@
       "factors": {
         "temporal": 0.0,
         "hydraulic": 0.0,
-        "reports": 0.008,
+        "reports": 0.015,
         "critical_sites": 0.65,
         "loss_volume": 0.0,
         "population": 1.0,
@@ -934,12 +935,28 @@
   "versions": {
     "temporal": "temporal-1.2",
     "hydraulic": "hydraulic-1.3",
-    "reports": "reports-1.1",
+    "reports": "reports-1.2",
     "fusion": "fusion-1.1",
     "ranker": "ranker-1.2",
     "explain": "explain-1.0"
   },
   "disabled_roles": [],
+  "intent_model": {
+    "loaded": true,
+    "version": "intent-tfidf-1.0",
+    "classes": [
+      "dirty_water",
+      "low_pressure",
+      "no_water",
+      "other",
+      "visible_leak"
+    ],
+    "trained_on": {
+      "reports": 272,
+      "holdout_clusters_left_out": 30,
+      "trained_at": "2026-12-04T08:03:17Z"
+    }
+  },
   "scenarios": [
     "b",
     "c"
