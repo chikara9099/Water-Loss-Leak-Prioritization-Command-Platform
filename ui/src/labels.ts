@@ -14,6 +14,7 @@ export const PATTERN: Record<string, string> = {
   pressure_event: "Pressure event",
   billing_artifact: "Billing artifact suspected",
   stale_data: "Stale data",
+  demand_surge: "Demand surge",
 };
 
 export const HYPOTHESIS: Record<string, string> = {
@@ -30,6 +31,7 @@ export const RULE: Record<string, string> = {
   F4: "Stale feed: confidence reduced, rank frozen",
   F5: "Feed offline or role down: fused from remaining roles",
   F6: "All roles agree",
+  F7: "Suspected-leak work order without metric or pressure support: verification first",
 };
 
 export const ROLE_LABEL: Record<string, string> = {
