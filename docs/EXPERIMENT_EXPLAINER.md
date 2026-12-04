@@ -302,25 +302,32 @@ Tolerance was chosen on scenarios base / A / B / D and is reported on C / E / ho
 * **No LLM was run.** The brief allows "RAG/LLM bound to stored metrics", and this is CPU-only with
   no local model. §5 shows what a guard catches if one is added, not how an LLM would write.
 
-## 7. Recommendation for the backend explainer (explain-1.1)
+## 7. What went into the backend
 
-1. **Add the city-wide demand check to the rule** (§3.3). This is the cheapest big win: heat F1
-   0.30 → 0.72, fully explainable ("demand is up in 6 of 7 other DMAs: likely weather, not a local
-   cause"). It fixes the "Alternatives considered" line for scenario D-type days without a model.
-2. **Keep the rule as the source of the alert text.** If a learned explainer is added, use the
-   **decision tree**, not LightGBM. It is nearly as good on clean data (0.887 vs 0.909), more robust
-   under noise (0.845 vs 0.796, 0.8% vs 5.3% false field calls), and its path *is* the explanation
-   (`dtree_rules.txt`). Show it as "alternatives considered" next to the rule, never as the step
-   that dispatches a crew.
-3. **Show per-item evidence ranks**, from tree path or coefficient × value, as "what drove this"
-   (§4). Never show a global importance list.
-4. **Make the explainer emit a fact sheet** (`facts: {name: {value, source_path}}`). Every number
-   it prints goes in the fact sheet, including the ones it derives (report hours, 12 h counts,
-   "N of 28"). The guard then checks text against the fact sheet instead of all stored values. That
-   closes the shifted-number gap in §5.2, and `cited_fields` becomes complete instead of 36%.
-5. **Run `grounding.check_alert(…, level="G2")` on every alert before it is served**, and fall back
-   to the plain template with a review flag if it fails. This is mandatory before any LLM wording
-   is allowed (brief §15: "LLM text must cite evidence fields").
+1. **Implemented: advisory LightGBM model check with per-item TreeSHAP** (`explainer-lgbm-1.0`,
+   `backend/app/intel/explainer_model.py`, trained by `scripts/train_explainer.py` with the tuned
+   parameters above; fusion rule F9, `docs/FUSION_POLICY.md` §5a).
+   * **Advisory only.** LightGBM is the most accurate explainer on clean data (§3.1) but the least
+     safe under noise (§3.2). So it never picks the causes, step or rank. It only shows
+     probabilities and evidence, and forces review on a clear disagreement with the rules.
+   * **Work-order features removed.** With them in, the top leak feature was "age of the open
+     suspected-leak work order". That flagged WO-9155, which contract C09 says is *not* leak
+     evidence, as a leak at p 0.86. Without them: leak F1 0.944 → 0.936, and WO-9155 shows "no cause
+     flagged".
+   * **F9 evidence.** On the test seeds F9 would fire on 4.6% of DMA-days. When it fires, the model
+     is right 93–99.6% of the time and the rules almost never are.
+   * **The rest is unchanged.** The model sees only stored role outputs, and the backend computes
+     exactly the experiment's features (checked: 1,880 values, 0 mismatches). Every number in the
+     "Model check" line passes the grounding guard (48 demo alerts, 0 flags).
+2. **Still recommended, not yet done:**
+   * Add the city-wide demand check to the *rule* (§3.3), so the alert's cause list itself gets heat
+     right (F1 0.30 → 0.72), not only the advisory line.
+   * Make the template emit a **fact sheet** of every number it prints, with its source. That closes
+     the shifted-number gap in §5.2 and completes `cited_fields`.
+   * Run `grounding.check_alert(…, level="G2")` before an alert is served. This is required before
+     any LLM wording is added.
+   * The decision tree remains the robust alternative if the advisory model must ever become
+     decisive (§3.2).
 
 ## 8. Fusion policy: what the replay showed, and fusion-1.2
 

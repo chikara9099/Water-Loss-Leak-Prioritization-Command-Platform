@@ -367,3 +367,55 @@ def narrative_of(t):
         text += (" Since yesterday demand rose %+.0f kL while loss moved only %+.0f kL: "
                  "the new rise is demand, the leak is unchanged." % (dc["demand_part"], dc["loss_part"]))
     return text
+
+
+# ---------------------------------------------------------------- F9: advisory model check
+# The explainer model (app/intel/explainer_model.py, LightGBM per cause) never decides anything.
+# When it clearly disagrees with the rules about a cause, that is shown as a conflict and the
+# item goes to review. On unseen seeds, when they disagreed this clearly the model was right
+# 94-99.7% of the time (docs/EXPERIMENT_EXPLAINER.md §7). The next step is never changed.
+MODEL_STRONG = 0.90          # model sees a cause the rules do not
+MODEL_WEAK = 0.10            # rules name a cause the model does not
+# heat never sends a crew, and it is where rules and model disagree most (4-7% of DMA-days):
+# shown as a note, no forced review
+MODEL_REVIEW_CAUSES = ("physical_leak", "billing_batch_artifact", "unverified_complaints")
+CAUSE_WORDS = {"physical_leak": "a physical leak", "billing_batch_artifact": "a billing data issue",
+               "heat_demand_surge": "a demand surge", "unverified_complaints": "unconfirmed complaints"}
+
+
+def apply_model_check(f, check):
+    """Add the advisory model check to one fusion output (in place). Returns f."""
+    f["model_check"] = check
+    f["model_notes"] = []
+    if not check or not check.get("available"):
+        return f
+    rule_causes = set(f["active_patterns"])
+    review_msgs = []
+    for cause, v in check["causes"].items():
+        if v["p"] >= MODEL_STRONG and cause not in rule_causes:
+            why = ", ".join(e["label"] for e in check["evidence"].get(cause, []))
+            msg = ("Model check (advisory) sees %s at p %.2f, which the rules do not name%s"
+                   % (CAUSE_WORDS[cause], v["p"], (": driven by " + why) if why else ""))
+        elif v["p"] <= MODEL_WEAK and cause in rule_causes and cause != "heat_demand_surge":
+            # (the model learned heat as a city-wide surge, so it cannot rule out a local one)
+            msg = ("Rules name %s, but the model check (advisory) gives it only p %.2f"
+                   % (CAUSE_WORDS[cause], v["p"]))
+        else:
+            continue
+        if cause in MODEL_REVIEW_CAUSES:
+            review_msgs.append(msg)
+        else:
+            f["model_notes"].append(msg)
+    if review_msgs:
+        f["rules_fired"].append("F9")
+        f["conflicts"].extend(review_msgs)
+        f["humans_decide"].append("Decide between the rules and the model check before acting")
+        # same treatment as any other conflict
+        f["data_quality"] = round(min(f["data_quality"] * CONFLICT_FACTOR, CONFLICT_CAP), 3)
+        f["confidence"] = round(min(f["data_quality"], f["evidence_certainty"]), 3)
+        f["confidence_band"] = band_of(f["confidence"])
+        if not f["review_required"]:
+            f["review_required"] = True
+            f["mode"] = "verify_first"
+            f["humans_decide"].append("Review the evidence before assigning: confidence is %s" % f["confidence_band"])
+    return f

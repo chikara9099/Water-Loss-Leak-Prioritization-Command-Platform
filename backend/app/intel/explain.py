@@ -102,6 +102,25 @@ def plural(n, word):
     return "%d %s" % (n, word if n == 1 else word + "s")
 
 
+MODEL_CAUSE_EN = {"physical_leak": "physical leak", "billing_batch_artifact": "billing data issue",
+                  "heat_demand_surge": "demand surge", "unverified_complaints": "unconfirmed complaints"}
+
+
+def model_check_line(check):
+    # advisory LightGBM check: flagged causes with p, and the top TreeSHAP fields behind each
+    if not check:
+        return None
+    if not check.get("available"):
+        return "Model check: unavailable, rules only (%s)" % check.get("reason", "")
+    parts = []
+    for cause, v in check["causes"].items():
+        if not v["flagged"]:
+            continue
+        why = ", ".join(e["label"] for e in check["evidence"].get(cause, []))
+        parts.append("%s p %.2f%s" % (MODEL_CAUSE_EN[cause], v["p"], (" (driven by " + why + ")") if why else ""))
+    return "Model check (advisory, %s): %s" % (check["version"], "; ".join(parts) if parts else "no cause flagged")
+
+
 def explain_item(item, roles, gazetteer, now_ts):
     t = roles["temporal"]
     h = roles["hydraulic"]
@@ -158,6 +177,12 @@ def explain_item(item, roles, gazetteer, now_ts):
                                           ", review required" if item["review_required"] else ""))
     for c in f["caveats"]:
         en.append("Caveat: " + c)
+    model_line = model_check_line(f.get("model_check"))
+    if model_line:
+        en.append(model_line)
+        cited["model_check"] = "explainer.causes[].p, explainer.evidence"
+    for note in f.get("model_notes", []):
+        en.append("Model note: " + note)
 
     # ---------- Bangla ----------
     bn = []

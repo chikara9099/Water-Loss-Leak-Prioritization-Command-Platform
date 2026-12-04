@@ -18,7 +18,8 @@ curl "localhost:8001/queue?scenarios=b,c"
 | GET | `/roles` | which roles are up |
 | POST | `/roles/{temporal\|hydraulic\|reports}/disable` | switch a role off (role-down demo). `/enable` switches it back |
 | POST | `/models/intent/unload` | reports role uses its keyword rules (model-down demo). `/load` loads the model file again |
-| GET | `/metrics` | Prometheus text: requests, errors, rules fired, role up, intent model loaded, review count |
+| POST | `/models/explainer/unload` | drop the advisory LightGBM model check; fusion runs as before, alerts say "rules only". `/load` loads it again |
+| GET | `/metrics` | Prometheus text: requests, errors, rules fired (incl. F9), role up, intent and explainer model loaded, review count |
 
 ## For the backend: `POST /score`
 
@@ -80,6 +81,8 @@ Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c
 | `mode` | `verify_first` (review needed) or `assign_after_review`. `auto_dispatch` is always `false` |
 | `active_patterns` | every cause active on the day, e.g. `["physical_leak", "heat_demand_surge"]` (scenario D) |
 | `unsupported_work_order` | a suspected-leak WO with no metric or pressure evidence (rule F7, e.g. WO-9155) |
+| `model_check` | advisory: `{available, version, causes: {cause: {p, threshold, flagged}}, evidence: {cause: [{field, label, value, contribution}]}}`. Show as "Model check" with the top fields per flagged cause. `available: false` + `reason` when unloaded or a role is disabled |
+| `model_notes` | demand-surge disagreements between the model check and the rules (no forced review) |
 | `humans_decide` | "Humans still decide" box |
 | `suggested_crew`, `crew_note` | crew suggestion (never automatic) |
 | `nrw_band_kl_day` | NRW band, kL/day |
@@ -152,4 +155,10 @@ Top level: `now` (sim clock for the header), `global_ingest_status` (show a bann
     `pressure_survey` (alternatives `data_billing_review`, `monitor`), `physical_leak` is added to
     `active_patterns`, and a "Signals disagree" line says billing cannot move night flow.
   - F1 now says the meters "do not show it yet": on unseen seeds most F1 days were early real leaks.
+  - **F9 + advisory model check** (`explainer-lgbm-1.0`, `app/intel/explainer_model.py`, trained by
+    `scripts/train_explainer.py`): one LightGBM per cause on the stored role outputs (no work-order
+    features, contract C09), with per-item TreeSHAP evidence. It never changes causes, step or rank.
+    A clear disagreement with the rules (p ≥ 0.90 / ≤ 0.10, for leak, billing or complaints) adds a
+    conflict and forces review. Needs `lightgbm` (+ `libgomp1` in the image); without it, "rules only".
+    Details: `docs/FUSION_POLICY.md` §5a.
 - Validation: `docs/VALIDATION.md` (`python scripts/validate.py --write`).

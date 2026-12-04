@@ -174,6 +174,9 @@ def score_item(dma_id, roles, master, sites, max_pop):
         "auto_dispatch": False,
         "unsupported_work_order": f["unsupported_work_order"],
         "humans_decide": f["humans_decide"],
+        # advisory LightGBM check per cause + per-item TreeSHAP evidence (never decides the step)
+        "model_check": f.get("model_check"),
+        "model_notes": f.get("model_notes", []),
         "roles_used": f["roles_used"],
         "roles_missing": f["roles_missing"],
         "as_of": f["as_of"],

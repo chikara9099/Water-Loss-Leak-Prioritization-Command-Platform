@@ -6,6 +6,7 @@ from app.intel import temporal
 from app.intel import hydraulic
 from app.intel import reports_nlp
 from app.intel import fusion
+from app.intel import explainer_model
 
 
 def build_state(scenarios=()):
@@ -53,6 +54,11 @@ def run(state, now_ts, disabled=()):
             "fusion": fusion.fuse_dma(dma_id, t_out[dma_id], h_out["by_dma"][dma_id],
                                       r_out["by_dma"][dma_id], disabled),
         }
+    # advisory model check (explainer role): needs every DMA's role outputs for the city context
+    checks = explainer_model.model_checks(results, disabled)
+    for dma_id in dma_ids:
+        results[dma_id]["explainer"] = checks[dma_id]
+        fusion.apply_model_check(results[dma_id]["fusion"], checks[dma_id])
     return {
         "now": now_ts,
         "global_ingest_status": h_out["global_ingest_status"],
