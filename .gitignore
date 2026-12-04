@@ -20,3 +20,7 @@ data/external/raw/
 /Data_Pack/samples/
 /Data_Pack/scenarios/
 /Data_Pack/schemas/
+
+# --- experiments --------------------------------------------------------
+# per-seed datagen builds used for tuning/testing; re-created by run_experiment.py
+experiments/**/.cache/

@@ -1,0 +1,6 @@
+# Model-selection experiments (experiments/). CPU only. Also needs requirements-datagen.txt.
+scikit-learn>=1.4
+optuna>=3.6
+tabulate>=0.9      # markdown leaderboard
+lightgbm>=4.0       # hydraulic experiment
+statsmodels>=0.14   # STL in the temporal experiment

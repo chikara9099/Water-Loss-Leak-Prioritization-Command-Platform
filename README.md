@@ -13,6 +13,7 @@
 | `datagen/` | data | reproducible data generator + Data_Pack audit (`python -m datagen ...`) |
 | `tests/datagen/`, `tests/contract/` | data / backend | generator tests; **platform ingest contract** the backend must pass |
 | `ops/` | backend | prometheus, grafana, k6 |
+| `experiments/` | intelligence | model-selection experiments (`temporal_anomaly/`, `hydraulic_stress/`) |
 | `docs/` | all | roadmap, plan, data note |
 
 ## Run
@@ -53,3 +54,5 @@ Raw public downloads (~330 MB) are not committed. Re-create them with
 * `docs/DATA_PACK_AUDIT.md`: Data_Pack issues and rules C01–C14.
 * `docs/DATA_SOURCES.md`: data sources and licences.
 * `docs/schema_extensions.md`: columns and conventions.
+* `docs/EXPERIMENT_TEMPORAL.md`: R1 model selection (Z-score, CUSUM, Isolation Forest, STL, ensembles; Optuna).
+* `docs/EXPERIMENT_HYDRAULIC.md`: R2 model selection (tuned rule, logistic regression, gradient boosting, LightGBM, ensembles; Optuna).

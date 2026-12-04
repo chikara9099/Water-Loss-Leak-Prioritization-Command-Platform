@@ -1,0 +1,106 @@
+{
+  "rule": {
+    "wp": 0.887213675240269,
+    "hl": 12,
+    "full_age": 3.33767178602437,
+    "w_survey": 0.4947866755691273,
+    "w_audit": 0.04121172106104094,
+    "w_icr": 0.033758178917730114,
+    "tau": 0.050572486674278105,
+    "persist": 3
+  },
+  "logreg": {
+    "C": 1.5927068733556446,
+    "balanced": false,
+    "tau": 0.8103002526056732,
+    "persist": 1
+  },
+  "gboost": {
+    "lr": 0.1864172068554089,
+    "depth": 6,
+    "iters": 350,
+    "leaf": 27,
+    "l2": 3.626276254687608,
+    "balanced": false,
+    "tau": 0.73039855234087,
+    "persist": 1
+  },
+  "lightgbm": {
+    "lr": 0.0859257828594075,
+    "leaves": 19,
+    "iters": 200,
+    "min_child": 125,
+    "subsample": 0.5694207992184959,
+    "colsample": 0.8565395108123944,
+    "l2": 0.0010655008850845578,
+    "balanced": false,
+    "tau": 0.8667533910043552,
+    "persist": 1
+  },
+  "weighted_fusion": {
+    "w_rule": 0.4468522792466627,
+    "w_logreg": 0.08874582976965209,
+    "w_gboost": 0.3414005921515495,
+    "w_lightgbm": 0.9333719557713553,
+    "tau": 0.7380349830701813,
+    "persist": 2
+  },
+  "vote": {
+    "members": [
+      "rule",
+      "lightgbm"
+    ],
+    "kmin": 1,
+    "tune_F_all_variants": {
+      "vote_1of2[rule+logreg]": 0.8893,
+      "vote_2of2[rule+logreg]": 0.8226,
+      "vote_1of2[rule+gboost]": 0.9213,
+      "vote_2of2[rule+gboost]": 0.8469,
+      "vote_1of2[rule+lightgbm]": 0.9302,
+      "vote_2of2[rule+lightgbm]": 0.8533,
+      "vote_1of2[logreg+gboost]": 0.8966,
+      "vote_2of2[logreg+gboost]": 0.8902,
+      "vote_1of2[logreg+lightgbm]": 0.9031,
+      "vote_2of2[logreg+lightgbm]": 0.8977,
+      "vote_1of2[gboost+lightgbm]": 0.9186,
+      "vote_2of2[gboost+lightgbm]": 0.9291,
+      "vote_1of3[rule+logreg+gboost]": 0.8975,
+      "vote_2of3[rule+logreg+gboost]": 0.904,
+      "vote_3of3[rule+logreg+gboost]": 0.8234,
+      "vote_1of3[rule+logreg+lightgbm]": 0.9028,
+      "vote_2of3[rule+logreg+lightgbm]": 0.9091,
+      "vote_3of3[rule+logreg+lightgbm]": 0.828,
+      "vote_1of3[rule+gboost+lightgbm]": 0.9216,
+      "vote_2of3[rule+gboost+lightgbm]": 0.9226,
+      "vote_3of3[rule+gboost+lightgbm]": 0.8529,
+      "vote_1of3[logreg+gboost+lightgbm]": 0.8964,
+      "vote_2of3[logreg+gboost+lightgbm]": 0.9248,
+      "vote_3of3[logreg+gboost+lightgbm]": 0.8954,
+      "vote_1of4[rule+logreg+gboost+lightgbm]": 0.8971,
+      "vote_2of4[rule+logreg+gboost+lightgbm]": 0.92,
+      "vote_3of4[rule+logreg+gboost+lightgbm]": 0.9097,
+      "vote_4of4[rule+logreg+gboost+lightgbm]": 0.8271
+    }
+  },
+  "logreg_standardised_coefficients": {
+    "wo_leak_open": 1.609,
+    "wo_leak_age": 1.086,
+    "n_ev_3d": 0.971,
+    "wo_high_open": -0.703,
+    "evening_share_7d": -0.667,
+    "n_ev_7d": 0.594,
+    "p_open": -0.518,
+    "p_dec48": 0.503,
+    "days_since_event": -0.378,
+    "n_ev_1d": 0.288,
+    "n_hi_7d": -0.234,
+    "wo_repaired_3d": -0.184,
+    "p_dec12": -0.153,
+    "min_rel_p_3d": 0.068,
+    "wo_survey_age": 0.051,
+    "wo_icr_age": 0.051,
+    "wo_noleak_7d": 0.05,
+    "wo_audit_age": 0.02,
+    "feed_stale": -0.013
+  }
+}
