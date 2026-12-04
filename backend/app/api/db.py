@@ -194,6 +194,39 @@ scenario_log = Table(
     Column("summary", JSON),
 )
 
+cases = Table(
+    "cases", metadata,
+    Column("case_id", String(20), primary_key=True),
+    Column("dma_id", String(20), index=True),
+    Column("wo_id", String(40)),
+    Column("status", String(20)),          # new / acknowledged / assigned / in_progress / escalated / closed
+    Column("owner_role", String(60)),
+    Column("crew_id", String(20)),
+    Column("priority_level", String(4)),
+    Column("rank_score", Float),
+    Column("review_required", Boolean),
+    Column("reviewed", Boolean),
+    Column("next_step", String(40)),
+    Column("resolution_code", String(40)),
+    Column("opened_at", String(20)),       # sim time
+    Column("updated_at", String(20)),
+    Column("source", String(20)),          # queue / work_order
+)
+
+# append-only: rows are only ever inserted
+case_audit = Table(
+    "case_audit", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("case_id", String(20), index=True),
+    Column("ts", String(20)),              # sim time
+    Column("actor", String(60)),
+    Column("action", String(30)),
+    Column("from_status", String(20)),
+    Column("to_status", String(20)),
+    Column("note", Text),
+    Column("details", JSON),
+)
+
 engine = None
 
 

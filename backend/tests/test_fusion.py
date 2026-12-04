@@ -125,3 +125,27 @@ def test_never_suggests_excavation():
         for f in fused(scen, now).values():
             assert "excavat" not in f["next_step"]
             assert all("excavat" not in a for a in f["alternatives"])
+
+
+def test_unsupported_suspected_leak_is_verify_first():
+    # WO-9155 (JTR): suspected leak, but no metric or pressure evidence (contract C09)
+    st = pipeline.build_state([])
+    out = pipeline.run(st, "2025-12-01T18:00:00Z")
+    f = out["dmas"]["DMA-JTR-002"]["fusion"]
+    assert "F7" in f["rules_fired"]
+    assert f["unsupported_work_order"] == "WO-9155"
+    assert f["mode"] == "verify_first"
+    assert f["confidence_band"] == "low"
+    assert f["auto_dispatch"] is False
+
+
+def test_supported_suspected_leak_is_not_f7():
+    st = pipeline.build_state([])
+    out = pipeline.run(st, "2025-12-01T18:00:00Z")
+    assert "F7" not in out["dmas"]["DMA-GUL-014"]["fusion"]["rules_fired"]
+
+
+def test_two_causes_in_active_patterns():
+    st = pipeline.build_state(["d"])
+    out = pipeline.run(st, "2025-12-03T06:00:00Z")
+    assert {"physical_leak", "heat_demand_surge"} <= set(out["dmas"]["DMA-MDP-007"]["fusion"]["active_patterns"])

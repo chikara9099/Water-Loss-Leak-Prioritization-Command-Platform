@@ -3,6 +3,7 @@ from pathlib import Path
 
 from app.api import db
 from app.api import ingest
+from app.api import cases
 from datagen.paths import SAMPLES, DEFAULT_OUT
 
 GENERATED = DEFAULT_OUT / "generated"
@@ -37,6 +38,8 @@ def seed(use_extended=True, force=False):
         res = ingest.ingest_csv(entity, Path(path), kind="seed", source_name=path.name)
         runs.append({"entity": entity, "file": path.name, "accepted": res["accepted"],
                      "rejected": len(res["rejected"]), "duplicates": res["duplicates"]})
+    opened = cases.cases_from_work_orders()
+    runs.append({"entity": "cases", "file": "open work orders", "accepted": opened, "rejected": 0, "duplicates": 0})
     with db.get_engine().begin() as conn:
         ingest.set_state(conn, "seeded", "yes")
         ingest.set_state(conn, "seed_mode", "extended" if use_extended else "samples")

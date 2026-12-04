@@ -5,6 +5,7 @@ from sqlalchemy import select
 
 from app.api import db
 from app.api import ingest
+from app.api import cases
 from app.common.clock import parse_ts
 from datagen.paths import DATA_PACK
 from app.api.seed import GENERATED
@@ -87,15 +88,22 @@ def apply(key):
         if not path.exists():
             results.append({"entity": entity, "file": filename, "error": "file not found"})
             continue
+        with db.get_engine().begin() as conn:
+            move_clock(conn, newest_ts(file_times(entity, path)))
         if entity == "feed_status":
             res = ingest.ingest_feed_status(path, kind="scenario", source_name=filename)
         elif entity == "work_order_update":
             res = ingest.apply_work_order_update(path, kind="scenario", source_name=filename)
+            if res["accepted"]:
+                closed = cases.sync_work_order_update(ingest.read_json(path)["wo_id"], actor="replay")
+                if closed:
+                    res["case_closed"] = closed["case_id"]
         else:
             res = ingest.ingest_csv(entity, path, kind="scenario", source_name=filename)
         times += file_times(entity, path)
         results.append({"entity": entity, "file": filename, "accepted": res["accepted"],
-                        "duplicates": res["duplicates"], "rejected": res["rejected"]})
+                        "duplicates": res["duplicates"], "rejected": res["rejected"],
+                        "case_closed": res.get("case_closed")})
 
     with db.get_engine().begin() as conn:
         now = move_clock(conn, newest_ts(times))

@@ -80,8 +80,10 @@ def test_scenario_b_dhn_third_and_no_crew():
 
 
 def test_reports_role_moves_dhn_in_b():
-    without = queue(["b"], disabled=["reports"])
-    assert order(without).index("DMA-DHN-003") > 2
+    with_reports = item(queue(["b"]), "DMA-DHN-003")
+    without = item(queue(["b"], disabled=["reports"]), "DMA-DHN-003")
+    assert with_reports["rank"] == 3
+    assert without["rank_score"] < 0.1 < with_reports["rank_score"]
 
 
 def test_temporal_role_changes_order():

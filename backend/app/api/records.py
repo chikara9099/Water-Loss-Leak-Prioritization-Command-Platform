@@ -147,3 +147,17 @@ def system_summary(conn):
                        "accepted": r.accepted, "rejected": r.rejected, "duplicates": r.duplicates}
                       for r in runs],
     }
+
+
+def open_cases_by_dma(conn):
+    out = {}
+    q = select(db.cases).where(db.cases.c.status != "closed").order_by(db.cases.c.case_id)
+    for r in conn.execute(q):
+        out.setdefault(r.dma_id, {"case_id": r.case_id, "status": r.status, "owner": r.owner_role,
+                                  "crew_id": r.crew_id, "wo_id": r.wo_id, "reviewed": r.reviewed})
+    return out
+
+
+def cases_for_dma(conn, dma_id):
+    q = select(db.cases).where(db.cases.c.dma_id == dma_id).order_by(db.cases.c.case_id)
+    return [dict(r._mapping) for r in conn.execute(q)]

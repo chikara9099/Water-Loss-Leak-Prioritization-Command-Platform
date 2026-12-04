@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from app.intel.fusion import WEIGHTS
 from app.intel.explain import explain_item
 
-RANKER_VERSION = "ranker-1.1"
+RANKER_VERSION = "ranker-1.2"
 
 SITE_WEIGHT = {"hospital": 1.0, "clinic": 0.8, "school": 0.6, "other": 0.3}
 # given sites count fully. OSM sites are only placed near the DMA centroid,
@@ -120,9 +120,14 @@ def score_item(dma_id, roles, master, sites, max_pop):
     if r.get("raw_count"):
         evidence.append(r["evidence"][0])
 
-    site_names = [s["name"] + " (" + s["site_type"] + ")" for s in sites if s["dma_id"] == dma_id]
-    if site_names:
-        evidence.append("critical sites in DMA: " + ", ".join(site_names))
+    given = [s["name"] + " (" + s["site_type"] + ")" for s in sites if s["dma_id"] == dma_id and site_is_given(s)]
+    nearby = [s for s in sites if s["dma_id"] == dma_id and not site_is_given(s)]
+    if given or nearby:
+        line = "critical sites in DMA: " + (", ".join(given) if given else "none listed")
+        if nearby:
+            hospitals = sum(1 for s in nearby if s["site_type"] == "hospital")
+            line += "; plus %d mapped facilities near the centroid (%d hospitals, OSM, approximate)" % (len(nearby), hospitals)
+        evidence.append(line)
 
     return {
         "dma_id": dma_id,
@@ -154,8 +159,12 @@ def score_item(dma_id, roles, master, sites, max_pop):
         "conflicts": f["conflicts"],
         "caveats": f["caveats"],
         "rules_fired": f["rules_fired"],
+        "active_patterns": f["active_patterns"],
         "next_step": f["next_step"],
         "alternatives": f["alternatives"],
+        "mode": f["mode"],
+        "auto_dispatch": False,
+        "unsupported_work_order": f["unsupported_work_order"],
         "humans_decide": f["humans_decide"],
         "roles_used": f["roles_used"],
         "roles_missing": f["roles_missing"],

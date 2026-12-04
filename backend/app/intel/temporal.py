@@ -6,8 +6,9 @@ from datetime import date
 from statistics import median
 
 from app.common.schema import DAILY, FLAGS_ONLY
+from app.intel.detectors import run_detectors
 
-ROLE_VERSION = "temporal-1.1"
+ROLE_VERSION = "temporal-1.2"
 
 BASELINE_DAYS = 28
 Z_LIMIT = 3.0
@@ -37,6 +38,12 @@ FULL_NIGHT_FLOW_PCT = 20.0
 FULL_LOSS_SHARE = 0.10
 
 NIGHT_FLOW_ONLY_CAP = 0.6
+
+# a leak found only by the Z-score/CUSUM vote (small or slow) still gets a score;
+# both detectors together count a bit more
+VOTE_FLOOR_ONE = 0.35
+VOTE_FLOOR_BOTH = 0.45
+SMALL_EFFECT = 0.03          # under 3% of the baseline: found only about half the time with noise
 
 
 def clip(x, low=0.0, high=1.0):
@@ -199,6 +206,9 @@ def score_dma(rows, dma_id, now_ts):
     if not night_flow_only and cons_up and loss < 0 and abs(cur["inflow_kl"] - inflow_base) < 0.03 * inflow_base:
         billing = True
 
+    detect = run_detectors([series[d] for d in days])
+    vote_floor = VOTE_FLOOR_BOTH if detect["z_alarm"] and detect["cusum_alarm"] else VOTE_FLOOR_ONE
+
     nf_strength = clip((nf_pct - MIN_NIGHT_FLOW_PCT) / (FULL_NIGHT_FLOW_PCT - MIN_NIGHT_FLOW_PCT))
     loss_strength = 0.0
     if not night_flow_only:
@@ -209,14 +219,17 @@ def score_dma(rows, dma_id, now_ts):
         pattern = "billing_artifact"
         score = 0.0
     elif night_flow_only:
-        if nf_up:
+        if nf_up or detect["alarm"]:
             pattern = "night_flow_uplift"
-            score = min(nf_strength, NIGHT_FLOW_ONLY_CAP)
+            score = nf_strength
+            if detect["alarm"]:
+                score = max(score, vote_floor)
+            score = min(score, NIGHT_FLOW_ONLY_CAP)
         else:
             pattern = "none"
             score = 0.0
     else:
-        leak = nf_up and loss_up
+        leak = (nf_up and loss_up) or detect["alarm"]
         if leak and demand_up:
             pattern = "leak+demand"
         elif leak:
@@ -232,6 +245,8 @@ def score_dma(rows, dma_id, now_ts):
 
         if leak:
             score = 0.6 * nf_strength + 0.4 * loss_strength
+            if detect["alarm"]:
+                score = max(score, vote_floor)
         elif nf_up or loss_up:
             score = 0.5 * max(nf_strength, loss_strength)
         else:
@@ -254,6 +269,15 @@ def score_dma(rows, dma_id, now_ts):
 
     evidence = make_evidence(cur, nf_base, nf_pct, loss_base, excess_loss, cons_base, cons_pct,
                              pattern, len(history), generated, night_flow_only)
+    if detect["z_alarm"]:
+        evidence.append("z-score detector: mean z %.1f of night_flow_kl_h and apparent loss, %d days in a row (21-day baseline)"
+                        % (detect["z_mean"], 2))
+    if detect["cusum_alarm"]:
+        evidence.append("CUSUM detector: running sum %.1f (limit 2.3), building for %d days (56-day baseline)"
+                        % (detect["cusum"], detect["cusum_days"]))
+    small_effect = pattern in ("leak", "leak+demand", "night_flow_uplift") and detect["effect"] < SMALL_EFFECT
+    if small_effect:
+        evidence.append("small effect (%.1f%% of baseline): lower certainty" % (100 * detect["effect"]))
     if steady_level:
         evidence.append("metered_consumption_kl above baseline but level with %s (%+.1f%%): steady level, not a new demand surge"
                         % (clean_days[-1], jump_pct))
@@ -298,6 +322,8 @@ def score_dma(rows, dma_id, now_ts):
         "nrw_band_kl_day": nrw_band,
         "history_days": len(history),
         "weekday_adjusted": cons_factors is not None,
+        "detectors": detect,
+        "small_effect": small_effect,
         "generated_share": round(generated / len(history), 2),
         "evidence": evidence,
     }

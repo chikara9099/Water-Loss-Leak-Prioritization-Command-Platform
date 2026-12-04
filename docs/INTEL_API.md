@@ -75,6 +75,9 @@ Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c
 | `caveats` | warning lines (stale feed, offline, generated baseline) |
 | `narrative` | two-cause text (scenario D) |
 | `next_step`, `alternatives` | recommended action + other options |
+| `mode` | `verify_first` (review needed) or `assign_after_review`. `auto_dispatch` is always `false` |
+| `active_patterns` | every cause active on the day, e.g. `["physical_leak", "heat_demand_surge"]` (scenario D) |
+| `unsupported_work_order` | a suspected-leak WO with no metric or pressure evidence (rule F7, e.g. WO-9155) |
 | `humans_decide` | "Humans still decide" box |
 | `suggested_crew`, `crew_note` | crew suggestion (never automatic) |
 | `nrw_band_kl_day` | NRW band, kL/day |
@@ -85,3 +88,17 @@ Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c
 | `policy_version`, `model_version`, `ranker_version` | footer |
 
 Top level: `now` (sim clock for the header), `global_ingest_status` (show a banner when it isn't `ok`), `reports_needing_review`, `disabled_roles`, `versions`.
+
+## Model notes (versions in `/health`)
+
+- **R1 temporal-1.2:** leak alarm = Z-score OR CUSUM vote, tuned in the teammate's experiment
+  (`docs/EXPERIMENT_TEMPORAL.md`): Z-score on a 21-day baseline (mean z of night flow and loss
+  ≥ 1.65 for 2 days), CUSUM on a 56-day baseline (sum ≥ 2.27). The CUSUM alarm also needs today's
+  effect ≥ 0.65%, so a repaired leak stops alarming. Weekday-aware consumption baseline; demand
+  surge needs inflow to rise too and a fresh jump of ≥ 3%. Small effects (< 3%) lower confidence.
+- **R2 hydraulic-1.3:** re-tuned weights from `docs/EXPERIMENT_HYDRAULIC.md`: pressure 0.89, work
+  orders 0.11, 12 h fade, full work-order weight at 3.3 days, audits ≈ 0.04. SLA counted down from
+  the snapshot 2025-12-01T12:00Z. A work order is closed only from its `closed_at`.
+- **Fusion-1.1:** rule F7 (contract C09) caps confidence at 0.40 and sets `verify_first` for a
+  suspected-leak WO without metric or pressure support.
+- Validation: `docs/VALIDATION.md` (`python scripts/validate.py --write`).

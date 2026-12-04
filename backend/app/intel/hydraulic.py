@@ -6,21 +6,23 @@ from datetime import datetime, timezone
 
 from app.common.clock import DEFAULT_SIM_NOW
 
-ROLE_VERSION = "hydraulic-1.2"
+ROLE_VERSION = "hydraulic-1.3"
 
+# weights re-tuned in the teammate's experiment (docs/EXPERIMENT_HYDRAULIC.md section 8):
+# pressure counts far more than work orders, events fade faster, audits barely count
 SEVERITY = {"low": 0.3, "medium": 0.6, "high": 1.0}
-WO_TYPE = {"suspected_leak": 1.0, "pressure_survey": 0.6, "meter_audit": 0.3, "illegal_connection_review": 0.3}
-WO_FULL_AGE_DAYS = 14.0
-ENDED_HALF_LIFE_HOURS = 24.0
+WO_TYPE = {"suspected_leak": 1.0, "pressure_survey": 0.49, "meter_audit": 0.04, "illegal_connection_review": 0.03}
+WO_FULL_AGE_DAYS = 3.3
+ENDED_HALF_LIFE_HOURS = 12.0
 # an event with no end time counts fully for 48h, then fades like an ended one
 OPEN_FULL_HOURS = 48.0
-PRESSURE_WEIGHT = 0.6
-WO_WEIGHT = 0.4
+PRESSURE_WEIGHT = 0.89
+WO_WEIGHT = 0.11
 FRESHNESS = {"live": 1.0, "stale": 0.4, "offline": 0.0}
 
-# sla_hours_remaining in work_orders.csv has no time of its own.
-# We take it as true at the load time and count it down from there.
-SLA_REFERENCE_TS = DEFAULT_SIM_NOW
+# sla_hours_remaining is the budget left at the snapshot 2025-12-01T12:00:00Z
+# (docs/schema_extensions.md). It is stored as given and counted down from there.
+SLA_REFERENCE_TS = "2025-12-01T12:00:00Z"
 
 
 def parse_ts(text):
@@ -107,7 +109,8 @@ def work_order_part(orders, now):
     lines = []
     open_orders = []
     for wo in orders:
-        if wo["status"] == "closed":
+        closed_at = wo.get("closed_at")
+        if wo["status"] == "closed" and (closed_at is None or parse_ts(closed_at) <= now):
             lines.append("%s closed (%s)" % (wo["wo_id"], wo.get("resolution_code") or "no code"))
             continue
         opened = parse_ts(wo["opened_at"])

@@ -2,7 +2,7 @@
 # Gives likelihood (is something physical wrong?), confidence (how much to trust
 # that), the rules that fired, review_required and the safe next step.
 
-POLICY_VERSION = "fusion-1.0"
+POLICY_VERSION = "fusion-1.1"
 
 # how strongly each role alone can raise suspicion.
 # reports alone can never go above 0.40: a viral post is not the truth.
@@ -13,6 +13,7 @@ MEDIUM = 0.45
 CONFLICT_CAP = 0.55
 STALE_CAP = 0.60
 GENERATED_CAP = 0.85
+UNSUPPORTED_WO_CAP = 0.40     # F7: low band
 MISSING_ROLE_FACTOR = 0.7
 CONFLICT_FACTOR = 0.75
 
@@ -58,6 +59,8 @@ def role_confidence(temporal, hydraulic, reports, available):
             c *= 0.8
         if temporal.get("night_flow_only"):
             c *= 0.7
+        if temporal.get("small_effect"):
+            c *= 0.8
         conf["temporal"] = round(c, 3)
     if available["hydraulic"]:
         conf["hydraulic"] = hydraulic["freshness"]
@@ -95,6 +98,22 @@ def fuse_dma(dma_id, temporal, hydraulic, reports, disabled=()):
         rules.append("F1")
         conflicts.append("Reports are high but night flow, loss and pressure look normal: verify before sending a crew")
         humans_decide.append("Decide if the reports point to a real supply problem after call-backs")
+
+    # F7: a suspected-leak work order with no metric or pressure evidence (contract C09):
+    # verification first, low confidence, never escalated. Work-order age is not leak evidence.
+    unsupported_wo = None
+    if hydraulic and available["hydraulic"] and not billing:
+        for wo in hydraulic.get("open_work_orders", []):
+            if wo["type"] == "suspected_leak":
+                unsupported_wo = wo["wo_id"]
+                break
+    if unsupported_wo and scores["temporal"] < 0.2 and pressure < 0.3:
+        rules.append("F7")
+        conflicts.append("%s is a suspected leak, but night flow, loss and pressure show no sign of it: verify first"
+                         % unsupported_wo)
+        humans_decide.append("Verify %s in the field before any repair is planned" % unsupported_wo)
+    else:
+        unsupported_wo = None
 
     # F3: leak and demand surge at the same time
     if pattern == "leak+demand":
@@ -159,8 +178,12 @@ def fuse_dma(dma_id, temporal, hydraulic, reports, disabled=()):
         caveats.append("Baseline is mostly generated history (%d of %d days)"
                        % (round(temporal["generated_share"] * temporal["history_days"]), temporal["history_days"]))
 
+    if unsupported_wo:
+        confidence = min(confidence, UNSUPPORTED_WO_CAP)
+
     band = band_of(confidence)
     review = band == "low" or bool(conflicts) or stale or offline or bool(missing)
+    mode = "verify_first" if review else "assign_after_review"
 
     next_step, alternatives = choose_action(likelihood, scores, pattern, billing, report_driven, pressure)
     if next_step == "acoustic_survey_verify":
@@ -183,10 +206,14 @@ def fuse_dma(dma_id, temporal, hydraulic, reports, disabled=()):
         "conflicts": conflicts,
         "caveats": caveats,
         "patterns": patterns_of(temporal, hydraulic, reports, available, stale),
+        "active_patterns": active_patterns_of(temporal, billing, report_driven),
         "hypotheses": hypotheses_of(temporal, scores, billing, report_driven),
         "narrative": narrative_of(temporal) if pattern == "leak+demand" else None,
         "next_step": next_step,
         "alternatives": alternatives,
+        "mode": mode,
+        "auto_dispatch": False,
+        "unsupported_work_order": unsupported_wo,
         "humans_decide": humans_decide,
         "as_of": hydraulic["as_of"] if hydraulic and stale else None,
     }
@@ -223,6 +250,22 @@ def patterns_of(temporal, hydraulic, reports, available, stale):
         out.append("pressure_event")
     if stale:
         out.append("stale_data")
+    return out
+
+
+def active_patterns_of(temporal, billing, report_driven):
+    # every cause that is active on the day, in the label names of the data note
+    # (more than one can be active, contract C08)
+    out = []
+    pattern = temporal.get("pattern", "") if temporal else ""
+    if pattern in ("leak", "leak+demand", "night_flow_uplift"):
+        out.append("physical_leak")
+    if pattern in ("demand_surge", "leak+demand"):
+        out.append("heat_demand_surge")
+    if billing:
+        out.append("billing_batch_artifact")
+    if report_driven:
+        out.append("unverified_complaints")
     return out
 
 

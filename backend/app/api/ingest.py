@@ -56,19 +56,22 @@ def ts_ok(text):
 
 
 def read_csv_rows(source):
-    # source is a path or the file text
-    if isinstance(source, (str, Path)) and Path(str(source)).exists():
+    # source is a Path, a path string (one line), bytes, or the file text
+    if isinstance(source, Path) or (isinstance(source, str) and "\n" not in source):
         text = Path(source).read_text(encoding="utf-8-sig")
+    elif isinstance(source, bytes):
+        text = source.decode("utf-8-sig")
     else:
-        text = source.decode("utf-8-sig") if isinstance(source, bytes) else source
+        text = source
     return list(csv.DictReader(io.StringIO(text)))
 
 
 def read_json(source):
-    if isinstance(source, (str, Path)) and Path(str(source)).exists():
-        return json.loads(Path(source).read_text(encoding="utf-8"))
+    # source is a Path, a path string, bytes, or the JSON text
     if isinstance(source, bytes):
         source = source.decode("utf-8")
+    if isinstance(source, Path) or not source.lstrip().startswith(("{", "[")):
+        return json.loads(Path(source).read_text(encoding="utf-8"))
     return json.loads(source)
 
 

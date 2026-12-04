@@ -17,14 +17,14 @@ def order(q):
 def test_health_has_versions():
     r = client.get("/health").json()
     assert r["status"] == "ok"
-    assert r["versions"]["fusion"] == "fusion-1.0"
+    assert r["versions"]["fusion"] == "fusion-1.1"
 
 
 def test_queue_baseline():
     q = client.get("/queue").json()
     assert q["now"] == "2025-12-01T18:00:00Z"
     assert order(q)[:2] == ["DMA-MDP-007", "DMA-GUL-014"]
-    assert q["versions"]["ranker"] == "ranker-1.1"
+    assert q["versions"]["ranker"] == "ranker-1.2"
 
 
 def test_queue_scenario_b():

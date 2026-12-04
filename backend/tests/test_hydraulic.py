@@ -19,7 +19,7 @@ def test_gul_open_event_and_old_work_order():
     assert r["pressure_score"] == 0.6
     assert r["work_order"] == "WO-8831"
     assert r["work_order_score"] > 0.9
-    assert 0.7 < r["score"] < 0.8
+    assert 0.6 < r["score"] < 0.7     # 0.89 x 0.6 + 0.11 x 1.0 (re-tuned weights)
     text = " ".join(r["evidence"])
     assert "PE-4401" in text and "WO-8831" in text and "13 days old" in text
 
@@ -27,7 +27,7 @@ def test_gul_open_event_and_old_work_order():
 def test_mdp_ended_event_fades():
     r = run()["by_dma"]["DMA-MDP-007"]
     assert r["pressure_event"] == "PE-4402"
-    assert 0.5 < r["pressure_score"] < 0.6
+    assert 0.25 < r["pressure_score"] < 0.4   # high event ended 20h ago, 12h half-life
     later = run("2025-12-03T18:00:00Z")["by_dma"]["DMA-MDP-007"]
     assert later["pressure_score"] < r["pressure_score"] / 3
 
@@ -97,12 +97,13 @@ def test_stale_feed_freezes_pressure():
 
 
 def test_scenario_e_closed_work_order():
-    before = run()["by_dma"]["DMA-GUL-014"]
+    later = "2025-12-01T21:00:00Z"      # WO-8831 closes at 20:15
+    before = run(later)["by_dma"]["DMA-GUL-014"]
     wos = loader.merge_work_order_update(loader.load_work_orders(), loader.load_work_order_update())
     closed = [w for w in wos if w["wo_id"] == "WO-8831"][0]
     assert closed["status"] == "closed"
     assert closed["assignee_role"] == "crew_lead_night"
-    after = run(work_orders=wos)["by_dma"]["DMA-GUL-014"]
+    after = run(later, work_orders=wos)["by_dma"]["DMA-GUL-014"]
     assert after["work_order_score"] == 0.0
     assert after["score"] < before["score"]
     assert "WO-8831 closed (leak_repaired)" in " ".join(after["evidence"])
@@ -119,10 +120,19 @@ def test_repair_solves_open_pressure_event():
     assert before["pressure_score"] == 0.6
 
 
+def test_closure_not_seen_before_closed_at():
+    wos = loader.merge_work_order_update(loader.load_work_orders(), loader.load_work_order_update())
+    at_18 = run(work_orders=wos)["by_dma"]["DMA-GUL-014"]
+    assert at_18["work_order"] == "WO-8831"
+
+
 def test_sla_counts_down():
+    # 36h left at the snapshot 2025-12-01T12:00Z
+    snap = run("2025-12-01T12:00:00Z")["by_dma"]["DMA-GUL-014"]["open_work_orders"][0]
+    assert snap["sla_hours_remaining"] == 36
     now = run()["by_dma"]["DMA-GUL-014"]["open_work_orders"][0]
-    assert now["sla_hours_remaining"] == 36
+    assert now["sla_hours_remaining"] == 30
     later = run("2025-12-02T18:00:00Z")["by_dma"]["DMA-GUL-014"]
-    assert later["open_work_orders"][0]["sla_hours_remaining"] == 12
+    assert later["open_work_orders"][0]["sla_hours_remaining"] == 6
     overdue = run("2025-12-03T18:00:00Z")["by_dma"]["DMA-GUL-014"]
     assert "SLA overdue" in " ".join(overdue["evidence"])

@@ -2,31 +2,31 @@
   "now": "2025-12-02T00:00:00Z",
   "global_ingest_status": "ok",
   "reports_needing_review": [],
-  "ranker_version": "ranker-1.1",
+  "ranker_version": "ranker-1.2",
   "items": [
     {
       "dma_id": "DMA-MDP-007",
       "name": "Mirpur-10 Block A",
-      "rank_score": 0.812,
-      "priority": 0.864,
-      "likelihood": 0.882,
+      "rank_score": 0.807,
+      "priority": 0.858,
+      "likelihood": 0.871,
       "consequence": 0.88,
-      "urgency": 0.45,
+      "urgency": 0.5,
       "confidence": 0.85,
       "confidence_band": "high",
       "review_required": false,
       "factors": {
         "temporal": 1.0,
-        "hydraulic": 0.396,
+        "hydraulic": 0.252,
         "reports": 0.041,
         "critical_sites": 0.75,
         "loss_volume": 1.0,
         "population": 0.902,
-        "urgency": 0.45
+        "urgency": 0.5
       },
       "role_contributions": {
-        "temporal": 0.889,
-        "hydraulic": 0.103,
+        "temporal": 0.926,
+        "hydraulic": 0.066,
         "reports": 0.008
       },
       "role_confidence": {
@@ -36,8 +36,7 @@
       },
       "patterns": [
         "night_flow_uplift",
-        "loss_widening",
-        "pressure_event"
+        "loss_widening"
       ],
       "hypotheses": [
         {
@@ -91,20 +90,26 @@
         "WO-G-00005 closed (no_leak_found)",
         "WO-G-00010 closed (leak_repaired)",
         "WO-G-00026 closed (billing_batch_confirmed)",
-        "WO-9012 pressure_survey, status assigned, 7 days old, owner zone_engineer_mirpur, SLA 66h left",
+        "WO-9012 pressure_survey, status assigned, 7 days old, owner zone_engineer_mirpur, SLA 60h left",
         "1 reports -> 1 distinct messages -> 1 incidents",
-        "critical sites in DMA: Mirpur-10 High School (school), My Dentist Point (clinic), Crescent Specialized Dental Service (clinic), Hearing Care Centre (clinic), Mars Hearing & Health (clinic), Madrasa E Baitul Kur'an (school), Shahid Abu Taleb High School (school), Sirajia Islamia Madrasa (school), DR. AZMAL HOSPITAL LTD. (hospital), AALOK HEALTHCARE (hospital), Ideal Hearing Centre (clinic), Shono Bangladesh Hearing (clinic), Mery Stops (clinic), Novo Health Care (hospital), Princess Gallery (clinic), DigiLab (hospital), South Asian Scholars School and College (school), Orchid International School (school), Fiqh Research Center (school), Grameen Shikkha Non-Formal Slum School (school), Unnamed school (OSM node/12196290690) (school), Progress prepratory School (school), Markajut Tanjil Hifzul Quran Madrasha (school), Makrajul Hudda (school), Foyjane Khaja Goribe Newaj (school), Rowjatul Ulum Madrasa (school), Hajrat Aisha Mohila Madrasha (school), Brac Clinic (clinic), Dhaka Ahsania Mission (school), PDAP School (school), Mijamuddin Memmorial Pre School (school), Unnamed school (OSM node/12198873083) (school), Progress preparatory school (school), OGSB HOSPITAL ওজিএসবি হাসপাতাল (hospital), UCEP Mirpur Technical School (school), Apple Tree International School, International school (school), National Healthcare Network, Ibrahim General Hospital, Hospital (hospital), Adarsha High School, High school (school), FSCD Burn Unite Hospital, Hospital (hospital), Radda MCH-FP Centre (Mirpur-10), Hospital (hospital), Government Outdoor Dispensary mirpur 10 (GPD), Hospital (hospital), Al ihsaanah (school), Development Research Initiative (dRi) (school), Al-Sharif International School (school), Hazi Ali Hossain High School (school), Adarsha high school gate (school), Hope International School (school), ERGO Academic Care (school), শিক্ষানীড় একাডেমিক কোচিং (school), আলোক ডায়াগনোস্টিক সেন্টার (clinic), Al-Helal Hospital (hospital), radda (hospital), Mirpur Shaheen School (school), Eye hospital (hospital), Amplifire Coaching Center (school), Mariam Hannan Memorial Model School (school), Sarkar Homeo Hall (clinic), Alor Pothe Community Learning Centre (school), Danida Frame School (school), Marie Stopes Clinic (clinic), Khankah Kaderia Mukhtaria (school), Adiba Consultation Centre (clinic), Cambridge International School and Coaching Centre (school), Rahmania Hafizia Madrasah and Yatimkhana (school), Silver Lining International School (school), Saleha Khatun Memorial School (school), Apollo Dental Clinic & Medical Care (clinic), Saberi International School (school), Tara Medical Centre (hospital), S. B. F. Model School (school), The Learning Coaching Centre (school), Medinova Hospital (hospital), দারুল উলূম মাদ্রাসা Darul Ulum Madrasa (school), Active Social welfare Society Health Clinic(একটিভ সোশাল ওয়েলফেয়ার সোসাইটি হেলথ ক্লিনিক) (clinic), Adorsho Dental Care(আদর্শ ডেন্টাল কেয়ার) (clinic), Baitul Mamur Madrasa Complex (school), Creative Preparatory School(ক্রিয়েটিভ প্রিপারেটরি স্কুল) (school), Dental and Maxilofacial Surgeon (clinic), Diamond Academy High School(ডায়মন্ড একাডেমি হাই স্কুল) (school), Jafiya Islam International School(জাফিয়া ইসলাম ইন্টারন্যাশনাল স্কুল) (school), Maa Dental Care(মা ডেন্টাল কেয়ার) (clinic), Millat-E-Islamia Madrasa and School (school), Pathsala priparetory school and Coaching (school), Unique Grammar School(ইউনিক গ্রামার স্কুল) (school), ability based learning centre(এবিলিটি বেসড লার্নিং সেন্টার) (school), shakti foundation(শক্তি ফাউন্ডেশন) (clinic), BRAC Metarnity Centre(ব্রাক মেটারনিটি সেন্টার) (hospital), Darul Ulum Koraniya Madrasa (school), Dr. Priyanka Aziz Chamber(ডাঃ প্রিয়াংকা আজিজ চেম্বার) (hospital), Fakirbari Bogdadiya Kuraniya Madrasa and Islami Pathhagar (school), Friends Dental Care(ফ্রেন্ডস ডেন্টাল কেয়ার) (clinic), Grameen Shikkha School (GSID group)(গ্রামীন শিক্ষা স্কুল) (school), Icddrb field office(আই সি ডি ডি আর বি ফিল্ড অফিস) (clinic), Joba Shishu Bandhob Shikkha Kendro(জবা শিশু বান্ধব শিক্ষা কেন্দ্র) (school), Makki Jamiya Hafijia Madrasa and Etimkhana (school), Mirpur Ideal School(মিরপুর আইডিয়াল স্কুল) (school), Mirpur Shaheen school(মিরপুর শাহীন স্কুল) (school), Palash Nagar Model School(পলাশ নগর মডেল স্কুল) (school), Progoti High School(প্রগতি উচ্চ বিদ্যালয়) (school), Universal International School(ইউনিভার্সাল ইন্টারন্যাশনাল স্কুল) (school), Universal International School(ইউনিভার্সেল ইন্টারন্যাশনাল স্কুল) (school), Ambission International school (school), Bluming Buds Centre for Autistic Children and Blooming Buds International School (school), Fatema nursing home(ফাতেমা নার্সিং হোম) (clinic), Ikra Ideal School(ইকরা আইডিয়াল স্কুল) (school), Jamiya Islamia Kashemul Ulum Madrasah (school), Jamiya Islamiya Kashemul Ulum Madrasa and Etim Khana (school), Jannat Academy High School(জান্নাত একাডেমী হাই স্কুল) (school), Mirpur Shapla School (school), The Australasian school and college(দি অস্ট্রেলেশিয়ান স্কুল অ্যান্ড কলেজ) (school), Twinkle Kids Grammer School(টুইংকেল কিডস গ্রামার স্কুল) (school), south- east international school(সাউথ-ইস্ট ইন্টারন্যাশনাল স্কুল) (school), Popular Diagnostic Center Ltd Unit-2 (hospital), Preparatory Grammar School (school), Merry's Stops (clinic), মিরপুর আদর্শ উচ্চবিদ্যালয় (school), DAPS (school), Unique Physiotherapy (clinic), Mirpur Academy ( মিরপুর একাডেমি ) s2 (school), Rotary School and College (school), New Life Int School (school), Dr Elias Bhuiyan (clinic), Barakah Homio Centre (clinic), Dr Suja Uddin Ahmed (clinic), Mirpur Eye Hospital (hospital), Al Hera Diagnostic Pvt. Ltd (clinic), Save on Healthcare (hospital), Jamiya Arabia Madinatul Ulum Madrasa (school), Oxford International School (school), Charulata International School (school), Holy Vision International School (school), Alif Homeo Hall (clinic), Homeopathy Pharmacy (clinic), Mirpur English Version school& college (school), Kisur Bidya Niketan (school), PC LAB (clinic), Kishalay Bidya Niketan (school), Kishalay Bidya Niketon B-2 (school), Mirpur Bangla High school (school), Islamee Adarsha Uchcha Bidyalay (school), Haji Ali High School (school), Mirpur Govt. Primary School (school), National Bangla High School (school), Unani and Ayrbedic medical college and hospital (hospital), Mirpur Girls Ideal School and College (school), Shenpara Porbota primary School (school), Madrasah-E-Baitul Mamur (school), Dhaka YMCA School (school), Baptist Mission Intergrated School (school), Monipur High School (school), RADDA (hospital), Unnamed school (OSM way/369449311) (school), Aalok Diagnostic Center (hospital), Poddo Shishu-Bandhob Sikkha Kendra (school), Mirpur Pain Management Centre (clinic), GHT OKAIDI Health Clinic (clinic), Alhajj Abbas Uddin High School (school), Unnamed school (OSM way/432426393) (school), Chetona Model Academy (school), Unnamed school (OSM way/451852026) (school), Monipur High School & College (Girls Section) (school), Ahsania mission cancer hospital (hospital)"
+        "critical sites in DMA: Mirpur-10 High School (school); plus 161 mapped facilities near the centroid (23 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (25 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [
+        "physical_leak"
+      ],
       "next_step": "acoustic_survey_verify",
       "alternatives": [
         "pressure_survey",
         "monitor"
       ],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests",
         "Excavation only after the acoustic survey confirms a leak"
@@ -118,11 +123,11 @@
       "as_of": null,
       "suggested_crew": "CREW-N1",
       "crew_note": "suggested CREW-N1 (Night Acoustic Crew 1), 1 slot(s) left after this",
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 1,
-      "alert_en": "PRIORITY CASE: DMA-MDP-007 | Rank #1\nPattern: night-flow uplift + loss widening + pressure event\nEvidence: night flow +55% vs 28d baseline; WO-9012 open 7d\nImpact: NRW band 144-155 kL/day; critical site in DMA\nNext step: Acoustic crew - verify before excavation\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (25 of 28 days)",
+      "alert_en": "PRIORITY CASE: DMA-MDP-007 | Rank #1\nPattern: night-flow uplift + loss widening\nEvidence: night flow +55% vs 28d baseline; WO-9012 open 7d\nImpact: NRW band 144-155 kL/day; critical site in DMA\nNext step: Acoustic crew - verify before excavation\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (25 of 28 days)",
       "alert_bn": "DMA-MDP-007 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ৫৫% বেশি। তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
       "cited_fields": {
         "night_flow_pct": "temporal.night_flow_pct",
@@ -226,15 +231,19 @@
         "WO-8831 closed (leak_repaired)",
         "WO-G-00038 closed (meter_reading_corrected)",
         "3 reports -> 2 distinct messages -> 1 incidents",
-        "critical sites in DMA: Mohammadpur Community Clinic (clinic), Beribadh Govt Primary School (school), St. Jacob School (school), St. Patrick International School (school), Mohammadpur Swasthoseba Kendra (hospital), Cambridge school and college (school), Bangladesh ENT Hospital (hospital), Neuro ICU, IBN SINA HOSPITAL (hospital), Bangladesh Medical College Hospital (hospital), Mastermind English Medium School (Junior Section) (school), Wisdom International School (school), Borabo Government Primary School (school), Rainbow Heart Limited (hospital), Al-Noor Eye Hospital, Hospita (hospital), Dipalok Ideal School (school), Lalmatia Girls High School and College (school), Summerfield International School (school), Al Noor Eye Hospital ( Permanent Building ) (hospital), Child Heaven International School (school), Drop In Center For Street & Working Children (school), Unnamed school (OSM node/12306592742) (school), Bangladesh Trauma Specialized Hospital, Hospital (hospital), Remedy Care Hospital Limited, Hospital (hospital), Dr. Lina's Skin & Aesthetics (clinic), Maple Leaf International School (school), Monovubon Center (clinic), পপুলার ডায়াগনস্টিক সেন্টার (hospital), IBN Sina Cancer Hospital (clinic), Paediatric Pulmonologist - Dr. MS Khaled (clinic), Cancer Services and Research Center (clinic), Apollo Clinic (clinic), Dr Tamjeed Alam (clinic), Sikder Medical Hall (hospital), Dhaka Cancer and General Hospital (clinic), IBN Sina (Building 6) (hospital), Akij Insaf Diagnostic and Consultation Center (hospital), South Breeze School (Senior Section) (school), Unnamed school (OSM node/14259291962) (school), Dr Hasan Nazir Uddin (clinic), Baitush Sharaf Eye Car Center (clinic), Mohammadpur Prepatory School and College (school), Ibn Sina Hospital (hospital), Oxford International School (school), Inara International School (school), Kochi Kantho School (school), Faizur Rahman Ideal Institute (school), Urban Primary Health Care Center (hospital), Naz-E-Noor Hospital (hospital), Darul Guran Academy (school), Holy Rose School and College (school), Lotas National School (school), Mohammadia Aliya Madrasha (school), Razemosare National Primary School (school), Sinnomul Sonkary Prathomik Biddaloy School (school), West Dhanmondi Ideal School (school), Al-Haj Abdul Hasem Khan UCEP School (school), Confidence Ideal School (school), Jaago Foundation (school), Dhaka Art College (school), Cetona Bikash Kendro (school), Dhaka Real School (school), Pathsala School (school), Safe School (school), Al Hossain Girls High School (school), Dhaka Pre Laboratory High School (school), West Dhanmondi Yusuf High School (school), Children Gordon High School (school), Muhammed Arabi Jalfizul Quran School (school), Shahid Buddhisibi Ideal Acadamy (school), Safs London School and College (school), School of Development (SODA) (school), Bangladesh Eye Hospital (hospital), Eden Multicare Hospital (hospital), Lalmatia Girls High School (school), Lalmatia Mohila College (school), Mokbul Hossain Degree College (school), Unnamed clinic (OSM node/4348283298) (clinic), Unnamed clinic (OSM node/4365984245) (clinic), Mohammadpur Infertility Care & Research Centre (ICRC) (hospital), Mohammadpur Preparatory High School (Boy's Section) (school), Mohammadpur Preparatory High School (Girl's Section) (school), YWCA School (school), St, Joseph School & College (school), SFX Green Herald School And College (school), London Grace School (school), Kriya, Drug Rehabilitation Center (clinic), Mother Care Hospital (hospital), Scholars' School & Collage (C3) (school), Bangladesh Medical Collegee (school), Unnamed clinic (OSM node/4718786289) (clinic), Infertility Care and Research Centre (ICRC) (clinic), Begum Noorjahan Memorial Girls' High School (school), Deen Mohd Eye Hospital & Research Centre (hospital), Bangladesh Institute of Management (BIM) (school), Tokkhoshila Bidyalaya (school), Shaheed Suhrawardi Medical College Hospital (hospital), Swapna Pharmacy (hospital), Winsom School and College (school), Shahid Sohrawardy Medical College and Hospital (hospital), National Center For Prevention Of Rheumatic Heart Diseases (hospital), Jamuna General Hospital (clinic), Prime Hospital (clinic), Royal Multispecialist Hospital &Diagnostic Centre (clinic), Dhaka Healthcare Hospital (clinic), Care Medical College Hospital Ltd (hospital), College gate Diagnostic Center (clinic), Bangladesh Modern Homio Hall (clinic), Community Oncology Center (clinic), Diabetic Care & Advice (clinic), Sopna Pharmacy (hospital), Health Square (clinic), Dr Md Rezaul Karim (clinic), Khandakar Doctors Corner and Pharmacy (clinic), National Diagnostic Complex Specialist Consultant Center (clinic), Unnamed clinic (OSM node/6902628683) (clinic), BDM Hospital (clinic), Dhaka Institute Of Medical Technology (clinic), Popular Facio Dental Clinic (clinic), Sujon Homeo Clinic (clinic), Dhaka General Hospital (hospital), Mononiramoy (hospital), Health Point Diagnostic (clinic), Thikana Madakashakti O Monorog Clinic (clinic), Vital Diagnostic Consultant Center (clinic), Al Shefa Medicine Centre, Dr Nazmul Islam (clinic), Doctors Care (clinic), Dhaka Diagnostic Center (clinic), Ahammed Pharma (hospital), Nagar Sastho Kendro (hospital), Islam's Homio & Harbal Care (clinic), Adorsha Homio Reacher Complex (clinic), Modern Harbal Group (clinic), IBN SINA HOSPITAL (hospital), Dr Mohammad Kamrujjaman (Ontu) (clinic), Farabi General Hospital (clinic), Dental Solution (clinic), Nagar Sastha Kendra (clinic), Japan City Dental (clinic), Khadija Pre-Cadet & High School (school), রাজধানী উচ্চ বিদ্যালয় (school), Dhanmondi Govt. Boys' High School (school), Averroes International School Junior Section (school), CIty Hospital (hospital), Euro Bangla Heart Hospital (hospital), Al-Noor Eye Hospital (hospital), Neonatal-Paediatric and General Hospital (hospital), Govt. Lalmatia Housing Society High School & College (school), Mother Care Hospital (Pvt) Ltd. (hospital), Mohammadpur Government High School (school), Mohammadpur Gov. High School Ground (school), Kisholoy Girls' School (school), Bangabandhu Government Primary School (school), Lyceum International School (school), Academia (school), Bushra Dental Clinic (clinic), Imperial International School & College (school), Motherland Int'L School (school), Wheaton International School (school), Ananda Niketon European School (school), Averroes International School (school), Averroes International School - Girls Campus (school), Mangrove (school), Mohammadpur Girls High School (school), Lalmatia Jamia Madrasha (school), Hercules International School (school), Northern International School (school)"
+        "critical sites in DMA: Mohammadpur Community Clinic (clinic), Beribadh Govt Primary School (school); plus 164 mapped facilities near the centroid (37 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (24 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests"
       ],
@@ -247,9 +256,9 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 2,
       "alert_en": "PRIORITY CASE: DMA-GUL-014 | Rank #2\nPattern: report cluster\nEvidence: 2 distinct reports (3 raw) in 8h, mostly low pressure\nImpact: NRW band 0-10 kL/day; critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.78)\nCaveat: Baseline is mostly generated history (24 of 28 days)",
       "alert_bn": "বেড়িবাঁধ এলাকায় গত ৮ ঘণ্টায় পানির চাপ কম থাকার ২টি আলাদা অভিযোগ এসেছে (মোট ৩টি)। তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
@@ -263,27 +272,27 @@
     {
       "dma_id": "DMA-JTR-002",
       "name": "Jatrabari Kadamtali",
-      "rank_score": 0.041,
+      "rank_score": 0.034,
       "priority": 0.044,
-      "likelihood": 0.033,
+      "likelihood": 0.032,
       "consequence": 0.554,
-      "urgency": 0.65,
-      "confidence": 0.85,
-      "confidence_band": "high",
-      "review_required": false,
+      "urgency": 0.7,
+      "confidence": 0.4,
+      "confidence_band": "low",
+      "review_required": true,
       "factors": {
         "temporal": 0.0,
-        "hydraulic": 0.06,
+        "hydraulic": 0.059,
         "reports": 0.007,
         "critical_sites": 1.0,
         "loss_volume": 0.0,
         "population": 0.77,
-        "urgency": 0.65
+        "urgency": 0.7
       },
       "role_contributions": {
         "temporal": -0.0,
-        "hydraulic": 0.916,
-        "reports": 0.084
+        "hydraulic": 0.914,
+        "reports": 0.086
       },
       "role_confidence": {
         "temporal": 1.0,
@@ -326,19 +335,29 @@
         "WO-G-00021 closed (no_fault_found)",
         "WO-G-00034 closed (leak_repaired)",
         "WO-G-00039 closed (referred_to_dma_review)",
-        "WO-9155 suspected_leak, status open, 2 days old, owner unassigned, SLA 42h left",
+        "WO-9155 suspected_leak, status open, 2 days old, owner unassigned, SLA 36h left",
         "1 reports -> 1 distinct messages -> 1 incidents",
-        "critical sites in DMA: Jatrabari General Hospital (hospital), Asia Digital Eye Hospital, South Jatrabari, West Side of Dholaipar Flyover Toll Plaza, Dhaka (hospital), Scholar Pre-Cadet & High School, Dhaka - Barisal Highway, Dhaka (school), Al Bayt Hospital, Hospital, Dhaka - Mawa Hwy, Dhaka (hospital), Medi Bangla General Hospital, Hospital, New Road, Dhaka (hospital), Al-Hakim eye hospital and Phaco Center, Hospital, Haque Plaza, Dhaka (hospital), Al Baraka Diagnostic Complex ltd, Hospital, Rahman Plaza, Shahid Faruk Sarak, Jatrabari, Dhaka (hospital), Best One Hijama Center, Hospital, Samiullah Plaza, Sahid Faruq Sarak, Dhaka (hospital), Bangladesh Water Development Board Primary School, South Jatrabari, Dhaka (school), Metropolitan School & College, South Jatrabari, Dhaka (school), Safa Marwa Hospital Jatrabari (hospital), ICDDRB, Kamalapur Field office (hospital), Brahmonchiron Government Primary School (school), Al-Karim General Hospital limited (hospital), Rose Garden High School Main Branch (school), Udvash Jatrabari Branch (school), Salman Hospital and Diagnosis center (hospital), জামি'আ ইসলামিয়া আশরাফুল উলূম মহিলা মাদ্রাসা ও এতিমখানা (school), ছন্টেক মহিলা মাদ্রাসা (school), City Ideal School (school), Ideal kindergarten (school), Matuail Adorsho Kidergarden & High School (school), Sristy Madokasokti Punorbason Kendra (hospital), A.K. School & College (2nd Campus) (school), Shamsul Islam Ideal School and College (school), Star Light Pre Cadet School (school), S.R. Model School (school), Deshbangla Hospital and Diagnostic Centre (hospital), Dolairpar High School (school), Jatrabari Ideal High School (school), Unnamed school (OSM way/828864832) (school), Unnamed school (OSM way/830299082) (school)"
+        "critical sites in DMA: Jatrabari General Hospital (hospital); plus 31 mapped facilities near the centroid (12 hospitals, OSM, approximate)"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "WO-9155 is a suspected leak, but night flow, loss and pressure show no sign of it: verify first"
+      ],
       "caveats": [
         "Baseline is mostly generated history (28 of 28 days)"
       ],
-      "rules_fired": [],
+      "rules_fired": [
+        "F7"
+      ],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "verify_first",
+      "auto_dispatch": false,
+      "unsupported_work_order": "WO-9155",
       "humans_decide": [
-        "Confirm any crew dispatch: the system only suggests"
+        "Confirm any crew dispatch: the system only suggests",
+        "Verify WO-9155 in the field before any repair is planned",
+        "Review the evidence before assigning: confidence is low"
       ],
       "roles_used": [
         "temporal",
@@ -349,12 +368,12 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 3,
-      "alert_en": "PRIORITY CASE: DMA-JTR-002 | Rank #3\nPattern: no unusual pattern\nEvidence: WO-9155 open 2d\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
-      "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "alert_en": "PRIORITY CASE: DMA-JTR-002 | Rank #3\nPattern: no unusual pattern\nEvidence: WO-9155 open 2d\nImpact: critical site in DMA\nSignals disagree: WO-9155 is a suspected leak, but night flow, loss and pressure show no sign of it: verify first\nNext step: Keep monitoring\nConfidence: low (0.40), review required\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+      "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা কম। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
       "cited_fields": {
         "WO-9155": "hydraulic.open_work_orders.age_days"
       },
@@ -363,22 +382,22 @@
     {
       "dma_id": "DMA-DHN-003",
       "name": "Dhanmondi Rd 27 West",
-      "rank_score": 0.027,
-      "priority": 0.029,
-      "likelihood": 0.04,
+      "rank_score": 0.031,
+      "priority": 0.033,
+      "likelihood": 0.017,
       "consequence": 0.482,
-      "urgency": 0.05,
+      "urgency": 0.725,
       "confidence": 0.85,
       "confidence_band": "high",
       "review_required": false,
       "factors": {
         "temporal": 0.0,
-        "hydraulic": 0.081,
+        "hydraulic": 0.034,
         "reports": 0.0,
         "critical_sites": 0.95,
         "loss_volume": 0.0,
         "population": 0.508,
-        "urgency": 0.05
+        "urgency": 0.725
       },
       "role_contributions": {
         "temporal": -0.0,
@@ -423,17 +442,21 @@
         "WO-G-00025 closed (no_fault_found)",
         "WO-G-00032 closed (referred_to_dma_review)",
         "WO-G-00033 closed (referred_to_dma_review)",
-        "WO-G-00040 closed (meter_reading_corrected)",
-        "WO-9100 meter_audit, status open, 2 days old, owner unassigned, SLA 114h left",
-        "critical sites in DMA: Dhanmondi Diagnostic Center (clinic), Vision Eye Hospital (hospital), Scholastica Junior Campus Dhanmondi, Dhanmondi, Dhaka (school), General Medical Hospital (hospital), Dr A G Khan (clinic), Vet-RX (hospital), A G Homeo Clinic (clinic), Popular Medical College, Road No. 2, Dhaka (hospital), Sandhani Eye Hospital (hospital), Nilkhet High School, Katabon Rd, Dhaka (school), Shahid Buddhijibi Dr. Amin Uddin Government Primary School, Katabon Rd, Dhaka (school), Module General Hospital, Poribagh Rd Number 2, Dhaka (hospital), BSMMU Outdoor 1 (Medicine), Hospital, BSMMU, Shahbagh Rd, Dhaka (hospital), Bangladesh Endocrine Society (BES), Doctor, Sonargaon Road, Dhaka (clinic), Unico Hospitals PLC, Green Rd, Dhaka (hospital), Padma General Hospital, Sonargaon Road, Dhaka (hospital), SIBL Foundation Hospital, Fattah Plaza, Panthapath, Dhaka (hospital), YWCA Higher Secondary Girls School, Green Corner, Green Square Road, Dhaka (school), Platinum Hospital Limited, Panthapath, Dhaka (hospital), Mukul Dental Clinic, Hospital, Green Square Road, Dhaka (hospital), Khan Hasan Adarsha Government Primary School, Sonargaon Road, Dhaka (school), National Public School Dhaka, Public educational institution, Central Road, Dhaka (school), Green Life Medical College Hospital, Bir Uttam Shafiullah Sarak, Green Rd, Dhaka (hospital), Reliance General & Renal Hospital, Corner, Green Rd, Dhaka (hospital), Labid hospital Dhanmondi, Hospital, Green Square Road, Dhaka (hospital), The International Driving School (school), Apollo Hospital Information Center, Health consultant (hospital), BIAM Model School and College (school), Retina Glaucoma Center & Superspecialty Eye Hospital (hospital), Sunnydale Junior School (I to V) (school), Junior Laboratory High School (school), Green Gems International School (school), Iranian International School (school), Sunnydale Middle School (school), Ispahani Islamia Eye Institute and Hospital (hospital), Square Hospital (hospital), Medicine and Dental OPD PG Hospital (hospital), BMU Surgery OPD (hospital), D Block, BMU (hospital), BRB Hospital (hospital), Labaid Cancer Hospital (hospital), Dhaka Fertility Center (clinic), IBN SINA TRUST (supply chain management) (hospital), Nitor Hospital (clinic), Liver Gastric Colorectal Specialized Hospital (hospital), Professor Dr. Md. Shahidur Rahman (clinic), Women and Children's General Hospital (hospital), Justice Amin Ahmed Charity Clinic (clinic), Laster Medical Center (hospital), Creative Skills Limited (school), New Horizons Computer Learning (school), Creative IT Institute (school), Brighskills (school), Unilink Education (school), Samorita Hospital (hospital), Institute of Nuclear Medicine (hospital), BM Laboratory School (school), Mollick preparatory school / Singing Academy (school), Amin Medical Center (clinic), Ibn Sina Consultation & Diagonastic Center (clinic), Japan Bangladesh Friendship Hospital (hospital), Zigatola Model Government Primary School (school), Mollick Preparatory School (school), Government Remeta Employee Hospital (hospital), Radient Rose School (school), Hieare School (school), Just International School (school), Redient Rose School (school), Vertex Educare (school), Gonoshastha Nagar Hospital (hospital), Meherun Homeo Pharmacy (hospital), Dhanmondi Girls School (school), Prime Bank Eye Hospitals (hospital), Unnamed school (OSM node/4068042738) (school), World University of Bangladesh (school), নিূরাণী কিন্ডার গার্ডেন (school), Unnamed hospital (OSM node/4357401918) (hospital), Modern Physiotherapy (hospital), Anowara Medical Services (clinic), Motojogot Center (clinic), Advanced Laser Cosmetic and Skin Care Center (clinic), Medona Dental Clinic (clinic), Academia (school), Dhanmondi Tutorial School (school), Anwar Khan Modern Medical College Hospital (hospital), Green Life Centre for Rheumatic Care and Research (clinic), Green Life Medical College Hospital (hospital), Scholars' School & Collage (C1) (school), Scholars's School & Collage (C2) (school), Green Life Medical College (hospital), S@IFURS PANTHOPATH BRANCH (school), Square hospital extension bldg (hospital), oronno school (school), kakoli school (school), Ibn Sina Hospital (head office) (hospital), Unnamed hospital (OSM node/5209803627) (hospital), junior labotary (school), Transfusion Unit (hospital), Radiology And Imagine Department (hospital), Physical Medicine and Rehabilitation Ward (hospital), Transfusion Medicine Department (hospital), Mawla Dental Care (hospital), Bangladesh Eye Care Hospital (hospital), Sukrabad High School (school), Unnamed clinic (OSM node/9530788909) (clinic), Oboshorprapto Govt. Employees Hospital (hospital), Green View Clinic (clinic), B K Diagnostic (clinic), Dr. Shariful Alam (clinic), Thyroid Centre (clinic), DG Lab (clinic), Dhanmondi Clinic (clinic), Dr. Md. Abu Hanif (clinic), New Mukta Clinic (clinic), Comfort Doctors Chamber (clinic), Unihealth Specialised Hospital (hospital), Popular Medical College (hospital), Shomrita Pvt Hospital (hospital), Northern International Medical College & Hospital (hospital), IBN Sina Diagonistic and Imaging Centre (hospital), Medinova Medical Services (hospital), Square Hospitals (hospital), Nilkhet Schhol (school), Padma General Hospital (hospital), PG Outdoor (hospital), PG Nursing Department (hospital), Comfort Hospital;Comfort Diagnostic Center (hospital), Harun Eye Foundation Hospital (hospital), Northern Medical College & Hospital (hospital), AB Bank Academy (school), Salvation School (school), Marie Stopes (hospital), Central Hospital Limited (hospital), Dhanmondi Oro-Dental Surgery (clinic), Labaid Specialized Hospital (hospital), Lab Aid Cardiac Hospital (hospital), Saalim Wisdom School (school), Laser Skin (clinic), Gonosastho Pharisaical (clinic), Unnamed school (OSM way/468165190) (school), Unnamed school (OSM way/834548540) (school), Government Laboratory High School (school)"
+        "WO-G-00040 meter_audit, status closed, 3 days old, owner meter_audit_team, SLA 33h left",
+        "WO-9100 meter_audit, status open, 2 days old, owner unassigned, SLA 108h left",
+        "critical sites in DMA: Dhanmondi Diagnostic Center (clinic); plus 141 mapped facilities near the centroid (67 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (26 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests"
       ],
@@ -446,13 +469,14 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 4,
-      "alert_en": "PRIORITY CASE: DMA-DHN-003 | Rank #4\nPattern: no unusual pattern\nEvidence: WO-9100 open 2d\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (26 of 28 days)",
+      "alert_en": "PRIORITY CASE: DMA-DHN-003 | Rank #4\nPattern: no unusual pattern\nEvidence: WO-G-00040 open 3d; WO-9100 open 2d\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (26 of 28 days)",
       "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
       "cited_fields": {
+        "WO-G-00040": "hydraulic.open_work_orders.age_days",
         "WO-9100": "hydraulic.open_work_orders.age_days"
       },
       "explain_version": "explain-1.0"
@@ -460,9 +484,9 @@
     {
       "dma_id": "DMA-BRD-005",
       "name": "Johnson Road",
-      "rank_score": 0.005,
-      "priority": 0.005,
-      "likelihood": 0.008,
+      "rank_score": 0.004,
+      "priority": 0.004,
+      "likelihood": 0.007,
       "consequence": 0.355,
       "urgency": 0.0,
       "confidence": 0.85,
@@ -470,7 +494,7 @@
       "review_required": false,
       "factors": {
         "temporal": 0.0,
-        "hydraulic": 0.001,
+        "hydraulic": 0.0,
         "reports": 0.018,
         "critical_sites": 0.65,
         "loss_volume": 0.0,
@@ -479,8 +503,8 @@
       },
       "role_contributions": {
         "temporal": -0.0,
-        "hydraulic": 0.065,
-        "reports": 0.935
+        "hydraulic": -0.0,
+        "reports": 1.0
       },
       "role_confidence": {
         "temporal": 1.0,
@@ -533,15 +557,19 @@
         "WO-G-00020 closed (pressure_within_normal_range)",
         "WO-G-00031 closed (leak_repaired)",
         "1 reports -> 1 distinct messages -> 1 incidents",
-        "critical sites in DMA: Zindabahar Govment Primary School, Zindabahar 2nd Ln, Dhaka (school), Hammadia High School, Naya Bazar, Dhaka (school), Ahmed Bawany Academy School and College, Kassabtuly/Kasaituly Ln, Dhaka (school), Dhaka Mohanagar General Hospital, Babubazar Bridge, Dhaka (hospital), Dokhin Muhoshindi Sorkari Prathomik Biddaloy, School, Lal Mohan Saha Street, Thana- Sutrapur, Dhaka (school), Muslim Govt. Primary School, Lal Mohan Saha Street, Dhaka (school), Dholaikhal Madrasa, Religious school, Goal Ghat Lane, Dhaka (school), Mitali Biddyapith High School, Swamibagh Rd, Dhaka (school), Bangladesh Oxford School - Wari, Chandi Charan Bosh St, Dhaka (school), Evergreen Education School ~ Wari, Joykali Mondir Road, Wari, Dhaka (school), Wari Abed High School, Jatrabari Gulistan Flyover, Dhaka (school), Ahmed Specialized Hospital, Mazed Sardar Road, Nimtoli Ln, Dhaka (hospital), Royal Care & Surgical Hospital, Hussaini Dalan Rd, Dhaka (hospital), National Veterinary Hospital, Bangabazar Chakkar, Dhaka (hospital), Paranpur A. Rouf Memorial School & College, Hosseni Dalan Road, Dhaka (school), Chowdhury General Hospital, Nazimuddin Rd, Dhaka (hospital), Burn & Plastic Surgery Unit, Hospital, Secretariate Road, Dhaka Medical College Hospital, Dhaka (hospital), Dhaka Medical College Hospital, Government hospital, Secretariat Rd, Dhaka (hospital), Kamrunnesa Govt. Girls High School (school), icddr,b diagnostic laboratories at Motijheel (clinic), Nabab Katra Govt. Primary School (school), Holy Heart International School & College (school), Mowlovibazar Govt. Primary School (school), IET Govt. Primary School (school), Eden English School (school), Unnamed clinic (OSM node/2529403544) (clinic), Unnamed school (OSM node/2529403962) (school), Darut Ta-liz Modrara (school), Polash Academy (school), Free Friday Clinic (hospital), BIRDEM General Hospital 2 (hospital), National Hospital (hospital), Nibedita General Hospital (hospital), Bardem Hospital (hospital), Health Care (hospital), CARS (school), Unnamed school (OSM node/4685660690) (school), Shahid Nabi High School (school), Shegun Bagicha High School (school), Central Law College (school), Mahanagar Law College (school), Unnamed school (OSM node/6906207035) (school), Unnamed hospital (OSM node/6906320136) (hospital), Suborna Phermacy (hospital), Mir Nawab Free Protibondhi School (school), Bongshal Rukon Uddin Tahfijul Kur'an Madrasa (school), Talimul Kur'an Madrasa (school), Old City Hearing Centre (clinic), Armanitola Govt. High School (school), Birsrestha Motiur Rahman Govt High School (school), Mahuttuli Govt Primary Boys & Girls School (school), Arafat General Hospital (hospital), Dhaka Medical College Hospital (hospital), Sher E Bangla Balika Mahavidyalaya (school), Bangladesh Shishu Academy (school), Boston International School (school), Narinda K. E. Hamid Govt. Primary School (school), Diabetic Hospital (hospital), Unnamed school (OSM way/236072231) (school), Kamrunnesa Govt Girls School (school), Bangladesh Oxford International School (school), Narinda Govt. Primary Girls School (school), Narinda Govt. High School (school)"
+        "critical sites in DMA: none listed; plus 63 mapped facilities near the centroid (18 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (28 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests"
       ],
@@ -554,121 +582,11 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 5,
       "alert_en": "PRIORITY CASE: DMA-BRD-005 | Rank #5\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
-      "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
-      "cited_fields": {},
-      "explain_version": "explain-1.0"
-    },
-    {
-      "dma_id": "DMA-MOT-012",
-      "name": "Motijheel Commercial",
-      "rank_score": 0.002,
-      "priority": 0.002,
-      "likelihood": 0.004,
-      "consequence": 0.299,
-      "urgency": 0.0,
-      "confidence": 0.85,
-      "confidence_band": "high",
-      "review_required": false,
-      "factors": {
-        "temporal": 0.0,
-        "hydraulic": 0.009,
-        "reports": 0.0,
-        "critical_sites": 0.65,
-        "loss_volume": 0.0,
-        "population": 0.197,
-        "urgency": 0.0
-      },
-      "role_contributions": {
-        "temporal": -0.0,
-        "hydraulic": 1.0,
-        "reports": -0.0
-      },
-      "role_confidence": {
-        "temporal": 1.0,
-        "hydraulic": 1.0,
-        "reports": 1.0
-      },
-      "patterns": [],
-      "hypotheses": [
-        {
-          "cause": "physical_loss",
-          "score": 0.0
-        },
-        {
-          "cause": "demand_surge",
-          "score": 0.0
-        },
-        {
-          "cause": "data_artifact",
-          "score": 0.0
-        },
-        {
-          "cause": "unverified_complaints",
-          "score": 0.0
-        }
-      ],
-      "narrative": null,
-      "nrw_band_kl_day": null,
-      "evidence": [
-        "night_flow_kl_h 7.1 on 2025-12-01 vs 28-day baseline 7.3 (-3%)",
-        "apparent loss (inflow_kl - metered_consumption_kl) 12 kL vs baseline 16 (-4 kL/day)",
-        "metered_consumption_kl 238 vs baseline 251 (-5%)",
-        "PE-G-00050 low pressure event ended 1069h ago (179 kPa)",
-        "PE-G-00061 low pressure event ended 927h ago (172 kPa)",
-        "PE-G-00062 low pressure event ended 908h ago (167 kPa)",
-        "PE-G-00064 low pressure event ended 856h ago (171 kPa)",
-        "PE-G-00065 low pressure event ended 856h ago (160 kPa)",
-        "PE-G-00066 low pressure event ended 826h ago (162 kPa)",
-        "PE-G-00068 low pressure event ended 812h ago (161 kPa)",
-        "PE-G-00071 low pressure event ended 742h ago (161 kPa)",
-        "PE-G-00072 treated as solved at 2025-11-27T23:35:00Z (WO-G-00035 repaired)",
-        "PE-G-00073 low pressure event ended 685h ago (156 kPa)",
-        "PE-G-00075 low pressure event ended 660h ago (162 kPa)",
-        "PE-G-00076 low pressure event ended 625h ago (160 kPa)",
-        "PE-G-00078 low pressure event ended 604h ago (170 kPa)",
-        "PE-G-00079 low pressure event ended 578h ago (154 kPa)",
-        "PE-G-00081 low pressure event ended 538h ago (163 kPa)",
-        "PE-G-00082 low pressure event ended 517h ago (168 kPa)",
-        "PE-G-00087 low pressure event ended 347h ago (179 kPa)",
-        "PE-G-00088 low pressure event ended 328h ago (179 kPa)",
-        "PE-G-00089 low pressure event ended 277h ago (178 kPa)",
-        "PE-G-00095 low pressure event ended 196h ago (179 kPa)",
-        "PE-G-00098 low pressure event ended 102h ago (179 kPa)",
-        "WO-G-00022 closed (leak_repaired)",
-        "WO-G-00030 closed (no_leak_found)",
-        "WO-G-00035 closed (leak_repaired)",
-        "WO-G-00037 closed (pressure_within_normal_range)",
-        "critical sites in DMA: Siddheswari girls' high school (school), Haji Shakhawat Anwara Eye Hospital, Private hospita (hospital), SKN Health services, Hospital (hospital), Willes Little Flower School And College (school), T&T Colony Clinic, Government hospital (hospital), T & T High School (school), Post Office High School (school), Uttar Brodol Primary School (school), Shiddeshwari Girls High School (school), Aurora Specialized Hospital Ltd. (hospital), Rajarbag Police Lines School And College (school), BNK Hospital Limited (hospital), The Barakah General Hospital Limited, (hospital), Safe Ideal School (school), Ideal Govt. Primary School (school), Motijheel Colony High School (school), Motijheel Government Girls High School (school), Pan Pacific Hospital,Training & Research Institute Ltd (hospital), Motijheel Government Boys High School (school), Ideal School and College (school), Ramakrishna Mission High School (school), Bangladesh Bank Medical Center (clinic), Apollo Hospitals Information Centre (hospital), Atish diponkor sarak, Hospital (hospital), Dharmaragika High School (school), Friends Care Hospital Ltd, Hospital (hospital), Rowshan Ara Hospital, Hospital (hospital), Bismillah Driving School (school), Mugda Medical College & Hospital (hospital), Shaheed Shah Jahan Government Primary School (school), Unnamed hospital (OSM node/14219792419) (hospital), Popular (hospital), Motijheel Model High School and College (school), AL-Barakah General Hospital (hospital), Unnamed hospital (OSM node/3734289774) (hospital), Islami Bank Central Hospital (hospital), Family Dentist (hospital), Islami Bank Hospital Buding 5 (hospital), Pan pacific Hospital (hospital), Central Police Hospital (clinic), Bangladesh Bank High School (school), Alo Art School (school), Shahjahanpur Railway School (school), A Mohammodia Medical Center (clinic), Shantibag High School (school), T&T University School and College (school), প্যান প্যাসিফিক হাসপাতাল (hospital), Railway General Hospital (hospital), Little Jewels Nursery Infant and Junior School (school), ধর্মরাজিক উচ্চ বিদ্যালয় (school), Al Maha Diagnostic Center & Medical Center (clinic), Best Diagnostic & Medical Center (clinic), Desh Diagnostic & Medical Centre (clinic), The Ideal Diagnostic & Medical (clinic), Bangladesh Diagnostic & Medical Centre (clinic), Medi Care Diagnostic & Consultations Centre (clinic), Modern Diagnostic Centre Ltd (clinic), Euro Asia Diagnostic & Medical Centre (clinic), Medicus Diagnostic & Medical Centre;Rahat Trade International (clinic), Asia Diagnostic & Medical Centre (clinic), Ras Health Care (clinic), Proshanti Hospital Limited (hospital), Islami Bank Hospital, Motijheel (hospital), Mugda Medical College Hospital (hospital), Ideal School & College, Mugda Branch (school), Sazzad's Amazing Dental (hospital), Motijheel Government Boys' High School (school), Motijheel Government Girls' High School (school), Siddheshwari Girls High School (school), Wills Little Flower School and College (school)"
-      ],
-      "conflicts": [],
-      "caveats": [
-        "Baseline is mostly generated history (28 of 28 days)"
-      ],
-      "rules_fired": [],
-      "next_step": "monitor",
-      "alternatives": [],
-      "humans_decide": [
-        "Confirm any crew dispatch: the system only suggests"
-      ],
-      "roles_used": [
-        "temporal",
-        "hydraulic",
-        "reports"
-      ],
-      "roles_missing": [],
-      "as_of": null,
-      "suggested_crew": null,
-      "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
-      "rank": 6,
-      "alert_en": "PRIORITY CASE: DMA-MOT-012 | Rank #6\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
       "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
       "cited_fields": {},
       "explain_version": "explain-1.0"
@@ -742,15 +660,19 @@
         "WO-G-00029 closed (no_leak_found)",
         "WO-G-00041 closed (referred_to_dma_review)",
         "1 reports -> 1 distinct messages -> 1 incidents",
-        "critical sites in DMA: Kabi Nazrul Academy School and College (school), Aesthetic amd Baby Care (clinic), Kamal Ahmed Majumdar School and College (school), Ruonagar Central Hospital and Diagnoatics Center (hospital), Nahar Academy (school), IMT Physiotheraphy Centre (clinic), Islami Bank Hospital (hospital), Metro Escape (clinic), Mentors (school), Delta Health Care (hospital), Unique pain and paralysis center (clinic), Twinkle dental center (clinic), Reza's dental care (clinic), Duaripara Government College (school), TA-Block Upashthanik Primary School -1 (school), Shikhon kendro (school), TA-Block Upashthanik Primary School -2 (school), Jamiah Islamiah Hamiussunnah Madrasa (school), Ananda Niketan Primary School (school), Radda HmSfp centre (clinic), Madrashatul Madina (school), Markazul Uloom Al Islamia Madrasha (school), Alokito Mission School (school), Mosjid Bhittik Shishu O Gonoshikkha Karjokrom (school), Alo Clinic (clinic), Brac Primary School (school), Khadimul Quran Madrasha (school), Madrashaye Jillul Quran O Atimkhana (school), Hope Child Day Care & Mother Care Centre (school), Mirpur general hospital (hospital), Zara health care hospital diagnostic center জারা হেলথ কেয়ার হাসপাতাল ও ডায়াগনস্টিক সেন্টার (hospital), কসমো স্কুল (school), Mother Teresa Catholic School (school), Akumunnessa Eye Clinic(আকুমুন্নেসা আই ক্লিনিক) (hospital), BGMEA Oboitinik School(বিজিএমইএ অবৈতনিক স্কুল) (school), BRAC (nurse)(ব্রাক (নার্স)) (clinic), Greenwich Academy(গ্রীনউইচ একাডেমী) (school), Hamdord Laboratory and Health Centre (clinic), Holy Dental Clinic (clinic), Hritage Global School(হেরিটেজ গ্লোবাল স্কুল) (school), Islami Bank Hospital (hospital), JS International Shhool(জে এস ইন্টারন্যাশনাল স্কুল) (school), Lucky Pre Cadet School(লাকি প্রি ক্যাডেট স্কুল) (school), Madrasa Madinatul Ulum Yatimkhana (school), Mariyam Islamiya Madrasa and School (school), Mirpur Ideal Cadet High School(মিরপুর আইডিয়াল কাডেট হাই স্কুল) (school), PDAP Clinic(পি ডি এ পি ক্লিনিক) (clinic), PDAP(পি ডি এ পি) (school), Papyrus International School (school), Popular Dental Care(পপুলার ডেন্টাল কেয়ার) (clinic), Pre Cadet Child Care Home(প্রি ক্যাডেট চাইল্ড কেয়ার হোম) (school), Prime Bank English Medium School (school), Sotata Kindergarten School(সততা কিন্ডারগার্টেন স্কুল) (school), Starlit Grammar School and College(স্টারলিট গ্রামার স্কুল এন্ড কলেজ) (school), Sunmoon International School(সানমুন ইন্টারন্যাশনাল স্কুল) (school), T M I High School (school), The salvation army(দি সালভেসান আর্মি) (clinic), Unnamed clinic (OSM node/4322833416) (clinic), Physiotherapy Centre (hospital), Eden Mats (Eden Medical Assistant Training School)(ইডেন ম্যাটস ( ইডেন মেডিকেল এসিস্ট্যান্ট ট্রেনিং স্কুল)) (school), Layla dental clinic(লায়লা ডেন্টাল ক্লিনিক) (clinic), Madrasah Darus Sunnah (school), Sultan Mollah Adorsho Uccho Bidyaloy(সুলতান মোল্লা আদর্শ উচ্চ বিদ্যালয়) (school), Academia(একাডেমিয়া) (school), Aftab Memorial Academy(আফতাব মেমোরিয়াল একাডেমি) (school), Al Hikmah Hifz Madrasa (school), Alim International School(আ\\'লিম ইন্টারন্যাশনাল স্কুল) (school), Bangladesh Sikkha Niketon High School (বাংলাদেশ আদর্শ শিক্ষা নিকেতন উচ্চ বিদ্যানিকেতন) (school), Dr Ainul Islam Khan Chamber(ড আইনুল ইসলাম চেম্বার) (hospital), Dr Nighat Rahman Chamber(ড নিঘাত রহমান) (hospital), Dr Sayeda Dil Afroz Chamber(ড সায়েদা দিল আফরোজ) (hospital), EL Dorado Preparatory School(এল ডোরাডো প্রিপারেটরী স্কুল) (school), Jamiya Arabia Ashrafia o Etimkhana (school), M D C model institute(এম ডি সি মডেল ইন্সটিটিউট) (school), Madrasatul Darul Kuran (school), Matri Chaya Dustho o Protibondhi Unnoyon school(মাতৃ ছায়া দুস্থ ও প্রতিবন্ধী উন্নয়ন স্কুল) (school), Mirpur Mohila Madrasa (school), Mitu manik kindergarten(মিতু মানিক কিন্ডারগার্টেন) (school), Monoara Dental Care(মনোআরা ডেন্টাল কেয়ার) (clinic), Mysteria School intl(মিস্টেরিয়া স্কুল ইন্টারন্যাশনাল) (school), Nahar academy ucccho biddaloy (নাহার একাডেমী উচ্চ বিদ্যালয়) (school), Oral Dental Care(ওরাল ডেন্টাল কেয়ার) (clinic), Paradise international school (school), Popular Medicine Corner (পপুলার মেডিসিন কর্নার) (hospital), Rabeya Maternity(রাবেয়া ম্যাটারনিটি) (hospital), Shishir Medical Hall(শিশির মেডিক্যাল হল) (hospital), Tabligul Ulum Madrasa o Etimkhana (school), Tamirul Ummah Cadet Academy(তামিরুল উম্মাহ ক্যাডেট একাডেমি) (school), Esha-Atul Ulum Madrasha (school), littel angel international school(লিটল এনজেল ইন্টারন্যাশনাল স্কুল) (school), shaheed Cadet Academy(শহিদ ক্যাডেট একাডেমি) (school), ঝিলের পাড় জামিয়া কিরাতুল হাফিজিয়া মাদ্রাসা (school), Adorsho Mohila Madrasa (school), Alif International School(আলিফ ইন্টারন্যাশনাল স্কুল) (school), Alok health Care(আলোক হেলথ কেয়ার) (hospital), Alokita Mission School(আলোকিত মিশন স্কুল) (school), Anwara Nursing Home(আনোয়ারা নার্সিং হোম) (hospital), Apple tree international school(এ্যাপল ট্রি ইন্টারন্যাশনাল স্কুল) (school), Asia Health Care and Diagonistic Centre(এসিয়া হেলথ কেয়ার অ্যান্ড ডায়াগনিস্টিক সেন্টার) (hospital), BRAC Pre-Primary School(ব্রাক প্রি-প্রাইমারী স্কুল) (school), Brac Maternity Centre(ব্র্যাক মেটার্নিটি সেন্টার) (hospital), CANVAS Educational Institute(ক্যানভাস এডুকেশনাল ইন্সটিটিউট) (school), Candour International School(ক্যানডর ইন্টারন্যাশনাল স্কুল) (school), Chowdury Doctors Chamber(চৌধুরী ডক্টরস চেম্বার) (hospital), Cosmic Health And Dental Care(কসমিক হেলথ এন্ড ডেন্টাল কেয়ার) (clinic), Dentist Square(ডেন্টিস্ট স্কয়ার) (clinic), Dhansiri Preparetory School(ধানসিঁড়ি প্রিপারেটরি স্কুল) (school), Duari Para Darussunnah Adorsho Madrasa (school), Fame International School(ফেইম ইন্টারন্যাশনাল স্কুল) (school), Gonoshasthaya Nagar Hospital mirpur (গণস্বাস্থ্য নগর হাসপাতাল ২ মিরপুর) (clinic), Holy Crisent School and College (school), Hope Bangladesh Matri Seba Dan Kendro(হোপ বাংলাদেশ মাতৃসেবাদান কেন্দ্র) (clinic), Ibne Abbas Rahmatullah Institute (school), Ideal Academy School(আইডিয়াল একাডেমী স্কুল) (school), Juvenile English Medium School(জুভেনাইল ইংলিশ মিডিয়াম স্কুল) (school), Khandakar Chamber(খন্দকার চেম্বার) (hospital), M I Dental Care(এম আই ডেন্টাল কেয়ার) (clinic), Madrasa Markatus Sunnah Tahiyatut Tullah (school), Madrasa Sautul Hera (school), Madrasatus Sufufa Al- Islamia Dhaka (school), Markazud Dawah Al Islamia Dhaka (school), Medic Health Care Ltd.(মেডিক হেলথ কেয়ার লি:) (clinic), Mirpur Cadet Dakhil Madrasa(মিরপুর ক্যাডেট দাখিল মাদ্রাসা) (school), Mosjidul Aman (school), Mou Rong Primary School (school), New international needs school(নিউ ইন্টারন্যাশনাল নিডস স্কুল) (school), Noyontara UCLC(নয়নতারা ইউ সি এল সি) (school), Obhijatrik School(অভিযাত্রিক স্কুল) (school), Pallabi Dental Clinic(পল্লবী ডেন্টাল ক্লিনিক) (clinic), Pallabi Ta'limul Kuran Madrasha (school), Play Land(প্লে ল্যান্ড) (school), Pollobi Degree College(পল্লবী ডিগ্রী কলেজ) (school), Regent Hospital Ltd(রিজেন্ট হসপিটাল লিমিটেড) (hospital), Renaissanace Junior High School(রেনেসাঁ জুনিয়র হাই স্কুল) (school), Sher E Bangla Laboratory School(শের ই বাংলা ল্যাবরেটরি স্কুল) (school), Shishu Niramoy (hospital), Shurjomukhi Bidyaniketon(সুর্যমুখী বিদ্যানিকেতন) (school), সাউথ পয়েন্ট স্কুল অ্যান্ড কলেজ (school), Tahsinul Quran Madrasa (school), Tania Hafij (Mukta) Chamber(তানিয়া হাফিজ (মুক্তা) চেম্বার) (clinic), Trust Model Academy(ট্রাস্ট মডেল একাডেমি) (school), ample education institute(এম্পল এডুকেশন ইন্সটিটিউট) (school), charulata pre school(চারুলতা প্রি স্কুল) (school), Gule Jannat Arifabad Mahila Madrasa (school), orgate creative academy(অরগেট ক্রিয়েটিভ একাডেমী) (school), English (hospital), Dr. Abdullah al Mamun (clinic), Unique Pain & Paralysis Centre (hospital), Dr Z H Basunia (clinic), Mirpur Development College (M.D.C) Model School and College (school), Pallabi Majedul Islam Model High School (school), Government Rupnagar Model School and College (school), ঢাকা আইডিয়াল স্কুল (school), Monipur High School & College Branch-1 (school)"
+        "critical sites in DMA: none listed; plus 154 mapped facilities near the centroid (24 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (28 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests"
       ],
@@ -763,11 +685,125 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
+      "rank": 6,
+      "alert_en": "PRIORITY CASE: DMA-MDP-019 | Rank #6\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+      "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+      "cited_fields": {},
+      "explain_version": "explain-1.0"
+    },
+    {
+      "dma_id": "DMA-MOT-012",
+      "name": "Motijheel Commercial",
+      "rank_score": 0.0,
+      "priority": 0.0,
+      "likelihood": 0.0,
+      "consequence": 0.299,
+      "urgency": 0.0,
+      "confidence": 0.85,
+      "confidence_band": "high",
+      "review_required": false,
+      "factors": {
+        "temporal": 0.0,
+        "hydraulic": 0.001,
+        "reports": 0.0,
+        "critical_sites": 0.65,
+        "loss_volume": 0.0,
+        "population": 0.197,
+        "urgency": 0.0
+      },
+      "role_contributions": {
+        "temporal": -0.0,
+        "hydraulic": 1.0,
+        "reports": -0.0
+      },
+      "role_confidence": {
+        "temporal": 1.0,
+        "hydraulic": 1.0,
+        "reports": 1.0
+      },
+      "patterns": [],
+      "hypotheses": [
+        {
+          "cause": "physical_loss",
+          "score": 0.0
+        },
+        {
+          "cause": "demand_surge",
+          "score": 0.0
+        },
+        {
+          "cause": "data_artifact",
+          "score": 0.0
+        },
+        {
+          "cause": "unverified_complaints",
+          "score": 0.0
+        }
+      ],
+      "narrative": null,
+      "nrw_band_kl_day": null,
+      "evidence": [
+        "night_flow_kl_h 7.1 on 2025-12-01 vs 28-day baseline 7.3 (-3%)",
+        "apparent loss (inflow_kl - metered_consumption_kl) 12 kL vs baseline 16 (-4 kL/day)",
+        "metered_consumption_kl 238 vs baseline 251 (-5%)",
+        "PE-G-00050 low pressure event ended 1069h ago (179 kPa)",
+        "PE-G-00061 low pressure event ended 927h ago (172 kPa)",
+        "PE-G-00062 low pressure event ended 908h ago (167 kPa)",
+        "PE-G-00064 low pressure event ended 856h ago (171 kPa)",
+        "PE-G-00065 low pressure event ended 856h ago (160 kPa)",
+        "PE-G-00066 low pressure event ended 826h ago (162 kPa)",
+        "PE-G-00068 low pressure event ended 812h ago (161 kPa)",
+        "PE-G-00071 low pressure event ended 742h ago (161 kPa)",
+        "PE-G-00072 treated as solved at 2025-11-27T23:35:00Z (WO-G-00035 repaired)",
+        "PE-G-00073 low pressure event ended 685h ago (156 kPa)",
+        "PE-G-00075 low pressure event ended 660h ago (162 kPa)",
+        "PE-G-00076 low pressure event ended 625h ago (160 kPa)",
+        "PE-G-00078 low pressure event ended 604h ago (170 kPa)",
+        "PE-G-00079 low pressure event ended 578h ago (154 kPa)",
+        "PE-G-00081 low pressure event ended 538h ago (163 kPa)",
+        "PE-G-00082 low pressure event ended 517h ago (168 kPa)",
+        "PE-G-00087 low pressure event ended 347h ago (179 kPa)",
+        "PE-G-00088 low pressure event ended 328h ago (179 kPa)",
+        "PE-G-00089 low pressure event ended 277h ago (178 kPa)",
+        "PE-G-00095 low pressure event ended 196h ago (179 kPa)",
+        "PE-G-00098 low pressure event ended 102h ago (179 kPa)",
+        "WO-G-00022 closed (leak_repaired)",
+        "WO-G-00030 closed (no_leak_found)",
+        "WO-G-00035 closed (leak_repaired)",
+        "WO-G-00037 closed (pressure_within_normal_range)",
+        "critical sites in DMA: none listed; plus 70 mapped facilities near the centroid (26 hospitals, OSM, approximate)"
+      ],
+      "conflicts": [],
+      "caveats": [
+        "Baseline is mostly generated history (28 of 28 days)"
+      ],
+      "rules_fired": [],
+      "active_patterns": [],
+      "next_step": "monitor",
+      "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
+      "humans_decide": [
+        "Confirm any crew dispatch: the system only suggests"
+      ],
+      "roles_used": [
+        "temporal",
+        "hydraulic",
+        "reports"
+      ],
+      "roles_missing": [],
+      "as_of": null,
+      "suggested_crew": null,
+      "crew_note": null,
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 7,
-      "alert_en": "PRIORITY CASE: DMA-MDP-019 | Rank #7\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+      "alert_en": "PRIORITY CASE: DMA-MOT-012 | Rank #7\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
       "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
       "cited_fields": {},
       "explain_version": "explain-1.0"
@@ -834,15 +870,19 @@
         "WO-G-00015 closed (review_closed_no_finding)",
         "WO-G-00019 closed (billing_batch_confirmed)",
         "WO-G-00036 closed (no_fault_found)",
-        "critical sites in DMA: Scholastica School Uttara Junior Campus (school), Scholastica School Junior Campus Uttara Sector-04, Uttara , Dhaka (school), QED (school), Millennium Orthopaedic Hospital, Hospital (hospital), RMC Hospital, Hospital (hospital), Averroes International School - Uttara Branch (school), Azampur Darul Ulum Madrasa, Religious school (school), Tongi Gonosastho Hospital (hospital), Monnoo textile mills high school,School administration office (school), Jyoti Hygiene Solution at Ashraf Textile High School (school), Uttara General Hospital (hospital), Uttara Lake View Specialized Hospital (Pvt.) LTD (hospital), GUK EYE HOSPITAL (hospital), Shaheed Monsur Ali medical college and hospital (hospital), American SuperSpecialty Hospital (hospital), Uttara Adhunik Medical College (hospital), Uttara Cresent (hospital), Uttara Community Hospital (hospital), DPS STS School (school), Unnamed clinic (OSM node/3104950858) (clinic), Uttara High School and College (school), Unnamed hospital (OSM node/3734921272) (hospital), Uttara Cresent Hospital (hospital), Yale International School (school), Parashmoni laboratory school. (school), Parashmoni Labrador school (school), PADDO art school (school), Uttara modern hospital (clinic), Dentist's Care (clinic), Paddo Art School (school), Kuwait Bangladesh Friendship Government Hospital (hospital), Mastermind School Uttara Branch (school), Lubana General Hospital & Uttara Cardiac Center (hospital), Rajuk field (school), Malekabanu Ideal School (school)"
+        "critical sites in DMA: none listed; plus 35 mapped facilities near the centroid (15 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
       "caveats": [
         "Baseline is mostly generated history (28 of 28 days)"
       ],
       "rules_fired": [],
+      "active_patterns": [],
       "next_step": "monitor",
       "alternatives": [],
+      "mode": "assign_after_review",
+      "auto_dispatch": false,
+      "unsupported_work_order": null,
       "humans_decide": [
         "Confirm any crew dispatch: the system only suggests"
       ],
@@ -855,9 +895,9 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.0",
-      "model_version": "temporal-1.1",
-      "ranker_version": "ranker-1.1",
+      "policy_version": "fusion-1.1",
+      "model_version": "temporal-1.2",
+      "ranker_version": "ranker-1.2",
       "rank": 8,
       "alert_en": "PRIORITY CASE: DMA-UTT-011 | Rank #8\nPattern: no unusual pattern\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
       "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
@@ -866,11 +906,11 @@
     }
   ],
   "versions": {
-    "temporal": "temporal-1.1",
-    "hydraulic": "hydraulic-1.2",
+    "temporal": "temporal-1.2",
+    "hydraulic": "hydraulic-1.3",
     "reports": "reports-1.1",
-    "fusion": "fusion-1.0",
-    "ranker": "ranker-1.1",
+    "fusion": "fusion-1.1",
+    "ranker": "ranker-1.2",
     "explain": "explain-1.0"
   },
   "disabled_roles": [],
