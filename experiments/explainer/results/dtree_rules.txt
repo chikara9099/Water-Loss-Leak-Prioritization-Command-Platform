@@ -1,0 +1,243 @@
+### physical_leak  (alarm if leaf share >= 0.552)
+|--- h_score <= 0.058
+|   |--- det_cusum_alarm <= 0.500
+|   |   |--- wo_leak_age <= 0.050
+|   |   |   |--- excess_loss_share <= 0.011
+|   |   |   |   |--- r_incidents <= 3.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- r_incidents >  3.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- excess_loss_share >  0.011
+|   |   |   |   |--- dc_loss_share <= 0.042
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- dc_loss_share >  0.042
+|   |   |   |   |   |--- class: 0
+|   |   |--- wo_leak_age >  0.050
+|   |   |   |--- excess_loss_share <= -0.000
+|   |   |   |   |--- det_z_mean <= -15.210
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- det_z_mean >  -15.210
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- excess_loss_share >  -0.000
+|   |   |   |   |--- h_score <= 0.056
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- h_score >  0.056
+|   |   |   |   |   |--- class: 0
+|   |--- det_cusum_alarm >  0.500
+|   |   |--- flag_est_interp <= 0.500
+|   |   |   |--- likelihood <= 0.297
+|   |   |   |   |--- det_cusum <= 22.320
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- det_cusum >  22.320
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- likelihood >  0.297
+|   |   |   |   |--- flag_stale <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- flag_stale >  0.500
+|   |   |   |   |   |--- class: 1
+|   |   |--- flag_est_interp >  0.500
+|   |   |   |--- r_score <= 0.087
+|   |   |   |   |--- z_cons <= 0.600
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- z_cons >  0.600
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- r_score >  0.087
+|   |   |   |   |--- class: 1
+|--- h_score >  0.058
+|   |--- det_cusum <= 0.005
+|   |   |--- wo_leak_age <= 10.750
+|   |   |   |--- likelihood <= 0.116
+|   |   |   |   |--- excess_loss_share <= 0.008
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- excess_loss_share >  0.008
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- likelihood >  0.116
+|   |   |   |   |--- r_incidents <= 2.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- r_incidents >  2.500
+|   |   |   |   |   |--- class: 1
+|   |   |--- wo_leak_age >  10.750
+|   |   |   |--- class: 1
+|   |--- det_cusum >  0.005
+|   |   |--- nf_pct <= -3.700
+|   |   |   |--- likelihood <= 0.172
+|   |   |   |   |--- excess_loss_share <= -0.033
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- excess_loss_share >  -0.033
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- likelihood >  0.172
+|   |   |   |   |--- nf_pct <= -7.850
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- nf_pct >  -7.850
+|   |   |   |   |   |--- class: 1
+|   |   |--- nf_pct >  -3.700
+|   |   |   |--- likelihood <= 0.144
+|   |   |   |   |--- wo_leak_age <= 0.050
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- wo_leak_age >  0.050
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- likelihood >  0.144
+|   |   |   |   |--- det_effect <= -0.022
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- det_effect >  -0.022
+|   |   |   |   |   |--- class: 1
+
+### billing_batch_artifact  (alarm if leaf share >= 0.662)
+|--- flag_billing <= 0.500
+|   |--- pat_loss_widening <= 0.500
+|   |   |--- dc_loss_share <= 0.041
+|   |   |   |--- pat_unknown <= 0.500
+|   |   |   |   |--- dc_loss_share <= -0.079
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- dc_loss_share >  -0.079
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- pat_unknown >  0.500
+|   |   |   |   |--- city_cons_up_share <= 0.214
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- city_cons_up_share >  0.214
+|   |   |   |   |   |--- class: 0
+|   |   |--- dc_loss_share >  0.041
+|   |   |   |--- dc_loss_share <= 0.118
+|   |   |   |   |--- z_nf <= 4.100
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- z_nf >  4.100
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- dc_loss_share >  0.118
+|   |   |   |   |--- z_loss <= 18.550
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- z_loss >  18.550
+|   |   |   |   |   |--- class: 0
+|   |--- pat_loss_widening >  0.500
+|   |   |--- dc_loss_share <= 0.039
+|   |   |   |--- class: 0
+|   |   |--- dc_loss_share >  0.039
+|   |   |   |--- dc_loss_share <= 0.094
+|   |   |   |   |--- city_nf_pct_med <= 1.175
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- city_nf_pct_med >  1.175
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- dc_loss_share >  0.094
+|   |   |   |   |--- class: 1
+|--- flag_billing >  0.500
+|   |--- class: 1
+
+### heat_demand_surge  (alarm if leaf share >= 0.344)
+|--- city_cons_pct_med <= 6.025
+|   |--- loss_missing <= 0.500
+|   |   |--- city_cons_pct_med <= 4.325
+|   |   |   |--- city_cons_pct_med <= 3.225
+|   |   |   |   |--- city_cons_pct_med <= -0.025
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- city_cons_pct_med >  -0.025
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- city_cons_pct_med >  3.225
+|   |   |   |   |--- city_cons_pct_med <= 4.075
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- city_cons_pct_med >  4.075
+|   |   |   |   |   |--- class: 0
+|   |   |--- city_cons_pct_med >  4.325
+|   |   |   |--- confidence <= 0.825
+|   |   |   |   |--- confidence <= 0.746
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- confidence >  0.746
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- confidence >  0.825
+|   |   |   |   |--- city_cons_pct_med <= 5.475
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- city_cons_pct_med >  5.475
+|   |   |   |   |   |--- class: 0
+|   |--- loss_missing >  0.500
+|   |   |--- city_cons_up_share <= 0.071
+|   |   |   |--- likelihood <= 0.003
+|   |   |   |   |--- class: 0
+|   |   |   |--- likelihood >  0.003
+|   |   |   |   |--- class: 0
+|   |   |--- city_cons_up_share >  0.071
+|   |   |   |--- h_score <= 0.002
+|   |   |   |   |--- city_cons_up_share <= 0.214
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- city_cons_up_share >  0.214
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- h_score >  0.002
+|   |   |   |   |--- class: 1
+|--- city_cons_pct_med >  6.025
+|   |--- city_cons_pct_med <= 8.175
+|   |   |--- city_nf_pct_med <= -1.550
+|   |   |   |--- class: 0
+|   |   |--- city_nf_pct_med >  -1.550
+|   |   |   |--- city_cons_up_share <= 0.643
+|   |   |   |   |--- z_loss <= -7.650
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- z_loss >  -7.650
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- city_cons_up_share >  0.643
+|   |   |   |   |--- inflow_pct <= 0.034
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- inflow_pct >  0.034
+|   |   |   |   |   |--- class: 1
+|   |--- city_cons_pct_med >  8.175
+|   |   |--- city_cons_up_share <= 0.643
+|   |   |   |--- dc_loss_share <= -0.008
+|   |   |   |   |--- class: 1
+|   |   |   |--- dc_loss_share >  -0.008
+|   |   |   |   |--- z_cons <= 2.450
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- z_cons >  2.450
+|   |   |   |   |   |--- class: 1
+|   |   |--- city_cons_up_share >  0.643
+|   |   |   |--- city_cons_pct_med <= 9.125
+|   |   |   |   |--- city_cons_pct_med <= 8.775
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- city_cons_pct_med >  8.775
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- city_cons_pct_med >  9.125
+|   |   |   |   |--- city_cons_up_share <= 0.786
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- city_cons_up_share >  0.786
+|   |   |   |   |   |--- class: 1
+
+### unverified_complaints  (alarm if leaf share >= 0.999)
+|--- r_raw <= 6.500
+|   |--- dc_loss_share <= 0.331
+|   |   |--- cons_pct <= -31.800
+|   |   |   |--- pressure_score <= 0.008
+|   |   |   |   |--- excess_loss_share <= -0.003
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- excess_loss_share >  -0.003
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- pressure_score >  0.008
+|   |   |   |   |--- class: 1
+|   |   |--- cons_pct >  -31.800
+|   |   |   |--- nf_pct <= -20.950
+|   |   |   |   |--- dc_demand_share <= -0.231
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- dc_demand_share >  -0.231
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- nf_pct >  -20.950
+|   |   |   |   |--- det_effect <= -0.166
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- det_effect >  -0.166
+|   |   |   |   |   |--- class: 0
+|   |--- dc_loss_share >  0.331
+|   |   |--- pressure_score <= 0.027
+|   |   |   |--- class: 0
+|   |   |--- pressure_score >  0.027
+|   |   |   |--- pressure_score <= 0.036
+|   |   |   |   |--- class: 1
+|   |   |   |--- pressure_score >  0.036
+|   |   |   |   |--- class: 0
+|--- r_raw >  6.500
+|   |--- r_social <= 0.555
+|   |   |--- class: 0
+|   |--- r_social >  0.555
+|   |   |--- r_score <= 0.039
+|   |   |   |--- class: 0
+|   |   |--- r_score >  0.039
+|   |   |   |--- r_incidents <= 5.500
+|   |   |   |   |--- r_score <= 0.057
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- r_score >  0.057
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- r_incidents >  5.500
+|   |   |   |   |--- class: 0
+

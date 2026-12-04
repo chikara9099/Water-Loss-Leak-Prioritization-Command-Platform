@@ -1,0 +1,28 @@
+{
+  "alerts": 1280,
+  "numbers": 8078,
+  "stored_numeric": 7506,
+  "stored_or_role_text": 8024,
+  "cited_field": 2939,
+  "ungrounded_examples": {
+    "Caveat: Baseline is mostly generated history (N of N days)": 454,
+    "PRIORITY CASE: DMA-MDP-N | Rank #N": 8,
+    "মিরপুর N এলাকায় গত N ঘণ্টায় ময়লা পানির Nটি আলাদা অভিযোগ এসেছে (মোট ": 16,
+    "Evidence: N distinct report (N raw) in Nh, mostly dirty water": 16,
+    "জনসন রোড এলাকায় গত N ঘণ্টায় ময়লা পানির Nটি আলাদা অভিযোগ এসেছে (মোট ": 16,
+    "Evidence: night flow +N% vs Nd baseline; N distinct report (N raw) in ": 8,
+    "মিরপুর N এলাকায় গত N ঘণ্টায় পানির চাপ কম থাকার Nটি আলাদা অভিযোগ এসেছ": 8,
+    "ধানমন্ডি N এলাকায় গত N ঘণ্টায় পানি না আসার Nটি আলাদা অভিযোগ এসেছে (ম": 6,
+    "Evidence: N distinct reports (N raw) in Nh, mostly no water; N% of rep": 2,
+    "Caveat: Pressure feed offline since N-N-NTN:N:NZ: hydraulic role left ": 2,
+    "Caveat: Metric readings flagged stale since N-N-NTN:N:NZ: showing last": 16,
+    "Caveat: Pressure feed stale since N-N-NTN:N:NZ (NhNm): pressure factor": 18,
+    "Evidence: N distinct reports (N raw) in Nh, mostly low pressure; N% of": 1,
+    "বেড়িবাঁধ এলাকায় গত N ঘণ্টায় পানির চাপ কম থাকার Nটি আলাদা অভিযোগ এসে": 1
+  },
+  "clean_alerts_flagged": {
+    "G1@0": 27,
+    "G2@0": 27,
+    "G2@1": 8
+  }
+}

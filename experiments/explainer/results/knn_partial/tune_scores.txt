@@ -1,0 +1,4 @@
+  knn     leak     tune OOF F1=0.917 thr=0.439 {'k': 9, 'w': 'distance'}
+  knn     billing  tune OOF F1=0.965 thr=1.000 {'k': 3, 'w': 'uniform'}
+  knn     heat     tune OOF F1=0.769 thr=0.276 {'k': 14, 'w': 'distance'}
+  knn     viral    tune OOF F1=0.783 thr=0.527 {'k': 14, 'w': 'distance'}

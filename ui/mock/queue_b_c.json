@@ -18,6 +18,9 @@
       "urgency": 0.45,
       "confidence": 0.441,
       "confidence_band": "low",
+      "data_quality": 0.441,
+      "evidence_certainty": 1.0,
+      "p_leak": 1.0,
       "review_required": true,
       "factors": {
         "temporal": 1.0,
@@ -75,6 +78,7 @@
         "WO-G-00026 closed (billing_batch_confirmed)",
         "WO-9012 pressure_survey, status assigned, 6 days old, owner zone_engineer_mirpur, SLA 66h left",
         "1 reports -> 1 distinct messages -> 1 incidents",
+        "0% of reports from social media (0 of 1)",
         "critical sites in DMA: Mirpur-10 High School (school); plus 161 mapped facilities near the centroid (23 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
@@ -112,7 +116,7 @@
       "as_of": "2025-12-01T18:00:00Z",
       "suggested_crew": "CREW-N1",
       "crew_note": "suggested CREW-N1 (Night Acoustic Crew 1), 1 slot(s) left after this. Review the evidence before dispatch",
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 1,
@@ -136,6 +140,9 @@
       "urgency": 0.75,
       "confidence": 0.49,
       "confidence_band": "medium",
+      "data_quality": 0.49,
+      "evidence_certainty": 0.999,
+      "p_leak": 0.999,
       "review_required": true,
       "factors": {
         "temporal": 0.655,
@@ -225,6 +232,7 @@
         "WO-8831 suspected_leak, status open, 13 days old, owner crew_lead_night, SLA 30h left",
         "WO-G-00038 closed (meter_reading_corrected)",
         "3 reports -> 2 distinct messages -> 1 incidents",
+        "67% of reports from social media (2 of 3)",
         "critical sites in DMA: Mohammadpur Community Clinic (clinic), Beribadh Govt Primary School (school); plus 164 mapped facilities near the centroid (37 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
@@ -263,17 +271,18 @@
       "as_of": "2025-12-01T14:32:00Z",
       "suggested_crew": "CREW-N1",
       "crew_note": "suggested CREW-N1 (Night Acoustic Crew 1), 0 slot(s) left after this. Review the evidence before dispatch",
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 2,
-      "alert_en": "PRIORITY CASE: DMA-GUL-014 | Rank #2\nPattern: night-flow uplift + loss widening + report cluster + pressure event + stale data\nEvidence: night flow +18% vs 28d baseline; 2 distinct reports (3 raw) in 2h, mostly low pressure; WO-8831 open 13d\nImpact: NRW band 29-44 kL/day; critical site in DMA\nNext step: Acoustic crew - verify before excavation\nConfidence: medium (0.49), review required\nCaveat: Pressure feed stale since 2025-12-01T14:32:00Z (3h28m): pressure factor frozen at that time\nCaveat: Metric readings flagged stale since 2025-12-01T18:00:00Z: showing last known values from 2025-12-01T00:00:00Z\nCaveat: Some readings are estimated\nCaveat: Baseline is mostly generated history (25 of 28 days)",
-      "alert_bn": "বেড়িবাঁধ এলাকায় গত ২ ঘণ্টায় পানির চাপ কম থাকার ২টি আলাদা অভিযোগ এসেছে (মোট ৩টি)। DMA-GUL-014 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ১৮% বেশি। পানির চাপ মাপার সেন্সর থেকে তথ্য আসতে ৩ ঘণ্টা ২৮ মিনিট দেরি হচ্ছে। তাই এই মূল্যায়নের ওপর আস্থা মাঝারি। পরবর্তী নিরাপদ পদক্ষেপ: শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
+      "alert_en": "PRIORITY CASE: DMA-GUL-014 | Rank #2\nPattern: night-flow uplift + loss widening + report cluster + pressure event + stale data\nEvidence: night flow +18% vs 28d baseline; 2 distinct reports (3 raw) in 2h, mostly low pressure; 67% of reports from social media; WO-8831 open 13d\nImpact: NRW band 29-44 kL/day; critical site in DMA\nNext step: Acoustic crew - verify before excavation\nConfidence: medium (0.49), review required\nCaveat: Pressure feed stale since 2025-12-01T14:32:00Z (3h28m): pressure factor frozen at that time\nCaveat: Metric readings flagged stale since 2025-12-01T18:00:00Z: showing last known values from 2025-12-01T00:00:00Z\nCaveat: Some readings are estimated\nCaveat: Baseline is mostly generated history (25 of 28 days)",
+      "alert_bn": "বেড়িবাঁধ এলাকায় গত ২ ঘণ্টায় পানির চাপ কম থাকার ২টি আলাদা অভিযোগ এসেছে (মোট ৩টি)। এর মধ্যে ৬৭% অভিযোগ সামাজিক মাধ্যম থেকে এসেছে। DMA-GUL-014 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ১৮% বেশি। পানির চাপ মাপার সেন্সর থেকে তথ্য আসতে ৩ ঘণ্টা ২৮ মিনিট দেরি হচ্ছে। তাই এই মূল্যায়নের ওপর আস্থা মাঝারি। পরবর্তী নিরাপদ পদক্ষেপ: শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
       "cited_fields": {
         "night_flow_pct": "temporal.night_flow_pct",
         "history_days": "temporal.history_days",
         "distinct_reports": "reports.messages[first_ts within 12h]",
         "raw_reports": "reports.messages[].copies",
+        "social_share": "reports.social_share",
         "WO-8831": "hydraulic.open_work_orders.age_days",
         "nrw_band_kl_day": "temporal.nrw_band_kl_day",
         "stale_minutes": "hydraulic.stale_minutes"
@@ -290,6 +299,9 @@
       "urgency": 0.675,
       "confidence": 0.528,
       "confidence_band": "medium",
+      "data_quality": 0.528,
+      "evidence_certainty": 0.719,
+      "p_leak": 0.719,
       "review_required": true,
       "factors": {
         "temporal": 0.0,
@@ -348,10 +360,11 @@
         "WO-G-00040 meter_audit, status closed, 3 days old, owner meter_audit_team, SLA 39h left",
         "WO-9100 meter_audit, status open, 2 days old, owner unassigned, SLA 114h left",
         "10 reports -> 6 distinct messages -> 4 incidents",
+        "80% of reports from social media (8 of 10)",
         "critical sites in DMA: Dhanmondi Diagnostic Center (clinic); plus 141 mapped facilities near the centroid (67 hospitals, OSM, approximate)"
       ],
       "conflicts": [
-        "Reports are high but night flow, loss and pressure look normal: verify before sending a crew"
+        "Reports are high but night flow, loss and pressure do not show it yet: verify before sending a crew"
       ],
       "caveats": [
         "Baseline is mostly generated history (26 of 28 days)"
@@ -384,15 +397,16 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": "call centre verification, no field crew needed",
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 3,
-      "alert_en": "PRIORITY CASE: DMA-DHN-003 | Rank #3\nPattern: report cluster\nEvidence: 6 distinct reports (10 raw) in 1h, mostly no water; WO-G-00040 open 3d; WO-9100 open 2d\nImpact: critical site in DMA\nSignals disagree: Reports are high but night flow, loss and pressure look normal: verify before sending a crew\nNext step: Call back reporters to confirm before sending a crew\nConfidence: medium (0.53), review required\nCaveat: Baseline is mostly generated history (26 of 28 days)",
-      "alert_bn": "ধানমন্ডি ২৭ এলাকায় গত ১ ঘণ্টায় পানি না আসার ৬টি আলাদা অভিযোগ এসেছে (মোট ১০টি)। মিটার ও পানির চাপের তথ্য স্বাভাবিক আছে, তাই আগে অভিযোগগুলো যাচাই করা দরকার। তাই এই মূল্যায়নের ওপর আস্থা মাঝারি। পরবর্তী নিরাপদ পদক্ষেপ: অভিযোগকারীদের সাথে যোগাযোগ করে সমস্যা নিশ্চিত করা।",
+      "alert_en": "PRIORITY CASE: DMA-DHN-003 | Rank #3\nPattern: report cluster\nEvidence: 6 distinct reports (10 raw) in 1h, mostly no water; 80% of reports from social media; WO-G-00040 open 3d; WO-9100 open 2d\nImpact: critical site in DMA\nSignals disagree: Reports are high but night flow, loss and pressure do not show it yet: verify before sending a crew\nNext step: Call back reporters to confirm before sending a crew\nConfidence: medium (0.53), review required\nCaveat: Baseline is mostly generated history (26 of 28 days)",
+      "alert_bn": "ধানমন্ডি ২৭ এলাকায় গত ১ ঘণ্টায় পানি না আসার ৬টি আলাদা অভিযোগ এসেছে (মোট ১০টি)। এর মধ্যে ৮০% অভিযোগ সামাজিক মাধ্যম থেকে এসেছে। মিটার ও পানির চাপের তথ্য স্বাভাবিক আছে, তাই আগে অভিযোগগুলো যাচাই করা দরকার। তাই এই মূল্যায়নের ওপর আস্থা মাঝারি। পরবর্তী নিরাপদ পদক্ষেপ: অভিযোগকারীদের সাথে যোগাযোগ করে সমস্যা নিশ্চিত করা।",
       "cited_fields": {
         "distinct_reports": "reports.messages[first_ts within 12h]",
         "raw_reports": "reports.messages[].copies",
+        "social_share": "reports.social_share",
         "WO-G-00040": "hydraulic.open_work_orders.age_days",
         "WO-9100": "hydraulic.open_work_orders.age_days"
       },
@@ -408,6 +422,9 @@
       "urgency": 0.65,
       "confidence": 0.4,
       "confidence_band": "low",
+      "data_quality": 0.4,
+      "evidence_certainty": 0.923,
+      "p_leak": 0.077,
       "review_required": true,
       "factors": {
         "temporal": 0.0,
@@ -466,6 +483,7 @@
         "WO-G-00039 closed (referred_to_dma_review)",
         "WO-9155 suspected_leak, status open, 2 days old, owner unassigned, SLA 42h left",
         "1 reports -> 1 distinct messages -> 1 incidents",
+        "0% of reports from social media (0 of 1)",
         "critical sites in DMA: Jatrabari General Hospital (hospital); plus 31 mapped facilities near the centroid (12 hospitals, OSM, approximate)"
       ],
       "conflicts": [
@@ -497,7 +515,7 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 4,
@@ -518,6 +536,9 @@
       "urgency": 0.0,
       "confidence": 0.85,
       "confidence_band": "high",
+      "data_quality": 0.85,
+      "evidence_certainty": 0.946,
+      "p_leak": 0.054,
       "review_required": false,
       "factors": {
         "temporal": 0.0,
@@ -584,6 +605,7 @@
         "WO-G-00020 closed (pressure_within_normal_range)",
         "WO-G-00031 closed (leak_repaired)",
         "1 reports -> 1 distinct messages -> 1 incidents",
+        "0% of reports from social media (0 of 1)",
         "critical sites in DMA: none listed; plus 63 mapped facilities near the centroid (18 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
@@ -609,7 +631,7 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 5,
@@ -628,6 +650,9 @@
       "urgency": 0.0,
       "confidence": 0.85,
       "confidence_band": "high",
+      "data_quality": 0.85,
+      "evidence_certainty": 0.977,
+      "p_leak": 0.023,
       "review_required": false,
       "factors": {
         "temporal": 0.0,
@@ -687,6 +712,7 @@
         "WO-G-00029 closed (no_leak_found)",
         "WO-G-00041 closed (referred_to_dma_review)",
         "1 reports -> 1 distinct messages -> 1 incidents",
+        "0% of reports from social media (0 of 1)",
         "critical sites in DMA: none listed; plus 154 mapped facilities near the centroid (24 hospitals, OSM, approximate)"
       ],
       "conflicts": [],
@@ -712,7 +738,7 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 6,
@@ -731,6 +757,9 @@
       "urgency": 0.0,
       "confidence": 0.85,
       "confidence_band": "high",
+      "data_quality": 0.85,
+      "evidence_certainty": 0.99,
+      "p_leak": 0.01,
       "review_required": false,
       "factors": {
         "temporal": 0.0,
@@ -826,7 +855,7 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 7,
@@ -845,6 +874,9 @@
       "urgency": 0.0,
       "confidence": 0.85,
       "confidence_band": "high",
+      "data_quality": 0.85,
+      "evidence_certainty": 0.991,
+      "p_leak": 0.009,
       "review_required": false,
       "factors": {
         "temporal": 0.0,
@@ -922,7 +954,7 @@
       "as_of": null,
       "suggested_crew": null,
       "crew_note": null,
-      "policy_version": "fusion-1.1",
+      "policy_version": "fusion-1.2",
       "model_version": "temporal-1.2",
       "ranker_version": "ranker-1.2",
       "rank": 8,
@@ -934,9 +966,9 @@
   ],
   "versions": {
     "temporal": "temporal-1.2",
-    "hydraulic": "hydraulic-1.4",
+    "hydraulic": "hydraulic-1.5",
     "reports": "reports-1.2",
-    "fusion": "fusion-1.1",
+    "fusion": "fusion-1.2",
     "ranker": "ranker-1.2",
     "explain": "explain-1.0"
   },
