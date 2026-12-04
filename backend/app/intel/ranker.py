@@ -9,9 +9,16 @@ from datetime import datetime, timezone
 from app.intel.fusion import WEIGHTS
 from app.intel.explain import explain_item
 
-RANKER_VERSION = "ranker-1.0"
+RANKER_VERSION = "ranker-1.1"
 
 SITE_WEIGHT = {"hospital": 1.0, "clinic": 0.8, "school": 0.6, "other": 0.3}
+# given sites count fully. OSM sites are only placed near the DMA centroid,
+# so they count less, and many of them cannot fill the factor alone.
+GIVEN_ASSIGNMENTS = ["given"]
+APPROX_SITE_SHARE = 0.5
+EXTRA_GIVEN_SITE = 0.1
+EXTRA_APPROX_SITE = 0.01
+MAX_APPROX_EXTRA = 0.15
 CONSEQUENCE_WEIGHTS = {"critical_sites": 0.4, "loss_volume": 0.4, "population": 0.2}
 FULL_LOSS_SHARE = 0.20     # extra loss of 20% of normal inflow = full loss_volume
 SLA_WINDOW_HOURS = 120.0
@@ -34,11 +41,26 @@ def clip(x, low=0.0, high=1.0):
     return max(low, min(high, x))
 
 
+def site_is_given(site):
+    return site.get("dma_assignment", "given") in GIVEN_ASSIGNMENTS
+
+
 def site_factor(dma_id, sites):
-    weights = sorted([SITE_WEIGHT.get(s["site_type"], 0.3) for s in sites if s["dma_id"] == dma_id], reverse=True)
+    weights = []
+    for s in sites:
+        if s["dma_id"] != dma_id:
+            continue
+        w = SITE_WEIGHT.get(s["site_type"], 0.3)
+        if site_is_given(s):
+            weights.append((w, EXTRA_GIVEN_SITE))
+        else:
+            weights.append((w * APPROX_SITE_SHARE, EXTRA_APPROX_SITE))
     if not weights:
         return 0.0
-    return clip(weights[0] + 0.1 * (len(weights) - 1))
+    weights.sort(reverse=True)
+    given_extra = sum(extra for w, extra in weights[1:] if extra == EXTRA_GIVEN_SITE)
+    approx_extra = sum(extra for w, extra in weights[1:] if extra == EXTRA_APPROX_SITE)
+    return clip(weights[0][0] + given_extra + min(approx_extra, MAX_APPROX_EXTRA))
 
 
 def loss_volume_factor(temporal):

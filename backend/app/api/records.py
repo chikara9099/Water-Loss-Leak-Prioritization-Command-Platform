@@ -112,7 +112,7 @@ def build_state(conn):
         "pressure_events": table_rows(conn, db.pressure_events, ("event_id", "dma_id", "ts_start", "ts_end",
                                                                   "severity", "pressure_kpa", "sensor_id",
                                                                   "feed_status")),
-        "work_orders": table_rows(conn, db.work_orders, WO_OUT),
+        "work_orders": table_rows(conn, db.work_orders, WO_OUT + ("source",)),
         "feed": feed,
         "master": table_rows(conn, db.dma_master, ("dma_id", "name", "zone_code", "lat", "lon",
                                                    "population_est", "pipe_km_est")),

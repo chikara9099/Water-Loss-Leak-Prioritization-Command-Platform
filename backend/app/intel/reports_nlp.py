@@ -6,7 +6,7 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 
-ROLE_VERSION = "reports-1.0"
+ROLE_VERSION = "reports-1.1"
 
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 # Bangla endings that can stick to a place name: বেড়িবাধে, ২৭-এ, ১২তে
@@ -29,6 +29,8 @@ CHANNEL_WEIGHT = {"social": 0.5, "app": 1.0, "call_center": 1.0, "ward_booth": 1
 COPY_SIMILARITY = 0.8      # cosine on char 3-grams to call two texts the same message
 INCIDENT_MINUTES = 30      # same DMA + same symptom inside this window = one incident
 HALF_LIFE_HOURS = 12.0     # report weight halves every 12 hours
+LIST_WINDOW_HOURS = 168.0  # reports of the last 7 days are read, located and listed
+SCORE_WINDOW_HOURS = 72.0  # only the last 3 days count in the score; older ones are history
 SCORE_SCALE = 2.5
 NEAREST_KM = 1.5
 
@@ -310,7 +312,8 @@ def analyse_reports(reports, gazetteer, master, now_ts):
 
     enriched = []
     for r in reports:
-        if parse_ts(r["ts"]) > now:
+        age_h = (now - parse_ts(r["ts"])).total_seconds() / 3600
+        if age_h < 0 or age_h > LIST_WINDOW_HOURS:
             continue
         loc = locate(r, aliases, master)
         detected = detect_language(r["text"])
@@ -320,13 +323,15 @@ def analyse_reports(reports, gazetteer, master, now_ts):
         item["symptom"] = symptom_of(r["text"])
         item["language_detected"] = detected
         item["language_label_wrong"] = label_is_wrong(r["language"], detected)
+        item["age_hours"] = round(age_h, 1)
         enriched.append(item)
 
-    review = [x for x in enriched if x["dma_id"] is None or x["location"]["needs_review"]]
+    review = [x for x in enriched if x["age_hours"] <= SCORE_WINDOW_HOURS
+              and (x["dma_id"] is None or x["location"]["needs_review"])]
 
     by_dma = {}
     for x in enriched:
-        if x["dma_id"] is not None:
+        if x["dma_id"] is not None and x["age_hours"] <= SCORE_WINDOW_HOURS:
             by_dma.setdefault(x["dma_id"], []).append(x)
 
     results = {}

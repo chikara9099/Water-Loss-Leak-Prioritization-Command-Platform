@@ -13,7 +13,7 @@ curl "localhost:8001/queue?scenarios=b,c"
 | Method | Path | Use |
 |---|---|---|
 | GET | `/health` | status, versions, disabled roles |
-| GET | `/queue?scenarios=b,c&now=...` | queue built from the Data_Pack files. `scenarios` is any of `a,b,c,d,e`. `now` is optional; by default the clock moves to the newest real timestamp |
+| GET | `/queue?scenarios=b,c&now=...` | queue built from the files: generated extended data (`data/generated/*_extended.csv`, falls back to the Data_Pack samples) plus the Data_Pack scenario files. `scenarios` is any of `a,b,c,d,e`, and `h` adds the completed holdout rows. `now` is optional; by default the clock moves to the newest real timestamp (generated rows are ignored for this) |
 | POST | `/score` | queue built from a state you send (backend → intel). See below |
 | GET | `/roles` | which roles are up |
 | POST | `/roles/{temporal\|hydraulic\|reports}/disable` | switch a role off (role-down demo). `/enable` switches it back |
@@ -48,13 +48,17 @@ Rules:
 - `master` can be a list or an object keyed by `dma_id`.
 - **Never send `ground_truth_tag`.**
 - Generated history rows must be in `metrics` with `is_generated: true`. The temporal role needs 28 days before the latest day.
+- Work orders may carry `source`; generated ones never move the clock.
+- Critical sites may carry `dma_assignment`. Only `given` sites count fully; OSM (`approximate`) sites count half and add at most 0.15 together.
+- Reports: the last 7 days are listed, only the last 3 days are scored and sent to review.
+- A pressure event with no end counts fully for 48h, then fades with a 24h half-life.
 - A missing key gives a 400 error naming the key.
 
 When intel is down, the backend uses its own fallback ranker and marks every item `review_required`.
 
 ## For the UI: queue item fields
 
-Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c, b_c, d, e).
+Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c, b_c, d, e, h).
 
 | Field | Show it as |
 |---|---|

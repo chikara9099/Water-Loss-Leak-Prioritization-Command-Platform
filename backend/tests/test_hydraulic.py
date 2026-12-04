@@ -45,7 +45,8 @@ def test_no_data_scores_zero():
 
 
 def test_future_event_ignored():
-    r = run("2025-12-01T13:00:00Z")["by_dma"]["DMA-GUL-014"]
+    # Data_Pack events only: the generated history has older GUL events of its own
+    r = run("2025-12-01T13:00:00Z", pressure=loader.load_sample_pressure_events())["by_dma"]["DMA-GUL-014"]
     assert r["pressure_event"] is None
     assert r["pressure_score"] == 0.0
 

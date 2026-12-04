@@ -143,7 +143,14 @@ def test_gul_three_reports_two_distinct():
 def test_future_reports_are_ignored():
     reports = loader.load_base_reports() + loader.load_burst_reports()
     before = run(reports, "2025-12-01T16:30:00Z")["by_dma"]["DMA-DHN-003"]
-    assert before["raw_count"] == 1
+    ids = [rid for m in before["messages"] for rid in m["report_ids"]]
+    assert not [rid for rid in ids if rid.startswith("RPT-B-")]
+
+
+def test_reports_older_than_3_days_not_scored():
+    reports = loader.load_base_reports()
+    dhn = run(reports, "2025-12-01T18:00:00Z")["by_dma"]["DMA-DHN-003"]
+    assert dhn["raw_count"] == 0     # RPT-1020 is 78h old
 
 
 def test_old_reports_fade():

@@ -6,12 +6,14 @@ from datetime import datetime, timezone
 
 from app.common.clock import DEFAULT_SIM_NOW
 
-ROLE_VERSION = "hydraulic-1.1"
+ROLE_VERSION = "hydraulic-1.2"
 
 SEVERITY = {"low": 0.3, "medium": 0.6, "high": 1.0}
 WO_TYPE = {"suspected_leak": 1.0, "pressure_survey": 0.6, "meter_audit": 0.3, "illegal_connection_review": 0.3}
 WO_FULL_AGE_DAYS = 14.0
 ENDED_HALF_LIFE_HOURS = 24.0
+# an event with no end time counts fully for 48h, then fades like an ended one
+OPEN_FULL_HOURS = 48.0
 PRESSURE_WEIGHT = 0.6
 WO_WEIGHT = 0.4
 FRESHNESS = {"live": 1.0, "stale": 0.4, "offline": 0.0}
@@ -66,7 +68,12 @@ def pressure_part(events, as_of, repair):
             lines.append("%s treated as solved at %s (%s repaired)"
                          % (e["event_id"], repair[0].strftime("%Y-%m-%dT%H:%M:%SZ"), repair[1]))
             continue
-        if e["ts_end"] is None or parse_ts(e["ts_end"]) > as_of:
+        if e["ts_end"] is None and (as_of - start).total_seconds() / 3600 > OPEN_FULL_HOURS:
+            hours_open = (as_of - start).total_seconds() / 3600
+            value = sev * 0.5 ** ((hours_open - OPEN_FULL_HOURS) / ENDED_HALF_LIFE_HOURS)
+            lines.append("%s %s pressure event with no end reported, started %.0fh ago (%s kPa)"
+                         % (e["event_id"], e["severity"], hours_open, fmt_kpa(e)))
+        elif e["ts_end"] is None or parse_ts(e["ts_end"]) > as_of:
             value = sev
             hours_open = (as_of - start).total_seconds() / 3600
             lines.append("%s %s pressure event open %.1fh at %s kPa" % (e["event_id"], e["severity"], hours_open, fmt_kpa(e)))

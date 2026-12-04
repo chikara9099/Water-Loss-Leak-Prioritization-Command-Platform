@@ -1,15 +1,27 @@
-# Temporary CSV reader for intel work.
+# CSV reader for intel work (GET /queue and the tests).
 # Gives rows in the format of app/common/schema.py.
-# Later the intel service gets the same rows from the database instead.
+# Uses the generated extended files when they exist, else the Data_Pack samples.
+# The backend sends the same rows from the database to POST /score.
 import csv
 import json
 import os
 from pathlib import Path
 
 from app.common.schema import DAILY, INTRADAY_CHECK, FLAGS_ONLY
+from datagen.paths import DATA_PACK, DEFAULT_OUT
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA_PACK_DIR = Path(os.getenv("DATA_PACK_DIR", ROOT / "Data_Pack" / "Data_Pack"))
+DATA_PACK_DIR = DATA_PACK
+GENERATED_DIR = Path(os.getenv("GENERATED_DIR", DEFAULT_OUT / "generated"))
+
+# rows from these sources are real data; everything else is generated
+REAL_SOURCES = ["original", "holdout_completed", "data_pack"]
+
+
+def generated_file(name, sample_path):
+    path = GENERATED_DIR / name
+    if path.exists():
+        return path
+    return sample_path
 
 
 def to_float(text):
@@ -33,6 +45,7 @@ def read_metrics_csv(path):
                 obs_type = DAILY
             else:
                 obs_type = INTRADAY_CHECK
+            source = r.get("source") or "data_pack"
             rows.append({
                 "dma_id": r["dma_id"],
                 "ts": ts,
@@ -41,8 +54,8 @@ def read_metrics_csv(path):
                 "night_flow_kl_h": to_float(r["night_flow_kl_h"]),
                 "inflow_kl": to_float(r.get("inflow_kl")),
                 "flags": split_flags(r["data_quality_flags"]),
-                "is_generated": False,
-                "source": "data_pack",
+                "is_generated": source not in REAL_SOURCES,
+                "source": source,
             })
     return rows
 
@@ -103,7 +116,20 @@ def read_holdout(path, rows):
 
 
 def load_base_metrics():
+    return read_metrics_csv(generated_file("dma_metrics_extended.csv", DATA_PACK_DIR / "samples" / "dma_metrics.csv"))
+
+
+def load_sample_metrics():
     return read_metrics_csv(DATA_PACK_DIR / "samples" / "dma_metrics.csv")
+
+
+def load_holdout(rows):
+    # the teammate's completed holdout rows (real inflow and consumption) when present,
+    # else the blind fill from night flow only
+    path = GENERATED_DIR / "holdout_injection_completed.csv"
+    if path.exists():
+        return read_metrics_csv(path)
+    return read_holdout(DATA_PACK_DIR / "samples" / "holdout_injection.csv", rows)
 
 
 def scenario_path(name):
@@ -184,6 +210,10 @@ def read_dma_master(path):
 
 
 def load_base_reports():
+    return read_reports_csv(generated_file("citizen_reports_extended.csv", DATA_PACK_DIR / "samples" / "citizen_reports.csv"))
+
+
+def load_sample_reports():
     return read_reports_csv(DATA_PACK_DIR / "samples" / "citizen_reports.csv")
 
 
@@ -232,6 +262,7 @@ def read_work_orders_csv(path):
                 "closed_at": empty_to_none(r.get("closed_at")),
                 "resolution_code": empty_to_none(r.get("resolution_code")),
                 "notes": empty_to_none(r.get("notes")),
+                "source": r.get("source") or "data_pack",
             })
     return rows
 
@@ -257,10 +288,18 @@ def merge_work_order_update(work_orders, update):
 
 
 def load_pressure_events():
-    return read_pressure_csv(DATA_PACK_DIR / "samples" / "pressure_events.csv")
+    return read_pressure_csv(generated_file("pressure_events_extended.csv", DATA_PACK_DIR / "samples" / "pressure_events.csv"))
 
 
 def load_work_orders():
+    return read_work_orders_csv(generated_file("work_orders_extended.csv", DATA_PACK_DIR / "samples" / "work_orders.csv"))
+
+
+def load_sample_pressure_events():
+    return read_pressure_csv(DATA_PACK_DIR / "samples" / "pressure_events.csv")
+
+
+def load_sample_work_orders():
     return read_work_orders_csv(DATA_PACK_DIR / "samples" / "work_orders.csv")
 
 
@@ -284,6 +323,8 @@ def read_critical_sites(path):
                 "dma_id": r["dma_id"],
                 "lat": float(r["lat"]),
                 "lon": float(r["lon"]),
+                "source": r.get("source") or "original",
+                "dma_assignment": r.get("dma_assignment") or "given",
             })
     return rows
 
@@ -308,8 +349,8 @@ def read_crews(path):
 
 
 def load_critical_sites():
-    return read_critical_sites(DATA_PACK_DIR / "samples" / "critical_sites.csv")
+    return read_critical_sites(generated_file("critical_sites_extended.csv", DATA_PACK_DIR / "samples" / "critical_sites.csv"))
 
 
 def load_crews():
-    return read_crews(DATA_PACK_DIR / "samples" / "crews.csv")
+    return read_crews(generated_file("crews_extended.csv", DATA_PACK_DIR / "samples" / "crews.csv"))

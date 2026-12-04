@@ -1,8 +1,7 @@
 # Runs all roles and fusion for one state.
-# A state is everything the roles need. For now it is built from the CSVs;
-# later the API sends the same state from the database.
+# A state is everything the roles need. GET /queue builds it from the CSV files
+# (extended data + scenario files); the backend sends the same state from the database.
 from app.intel import loader
-from app.intel.baseline import make_history
 from app.intel import temporal
 from app.intel import hydraulic
 from app.intel import reports_nlp
@@ -10,7 +9,7 @@ from app.intel import fusion
 
 
 def build_state(scenarios=()):
-    # temporary: Data_Pack samples plus the chosen scenario files
+    # extended data plus the chosen scenario files; "h" adds the holdout rows
     metrics = loader.load_base_metrics()
     reports = loader.load_base_reports()
     work_orders = loader.load_work_orders()
@@ -24,7 +23,8 @@ def build_state(scenarios=()):
             feed = loader.load_feed_status()
         if name == "e":
             work_orders = loader.merge_work_order_update(work_orders, loader.load_work_order_update())
-    metrics = metrics + make_history(metrics)
+        if name == "h":
+            metrics = metrics + loader.load_holdout(metrics)
     return {
         "metrics": metrics,
         "reports": reports,

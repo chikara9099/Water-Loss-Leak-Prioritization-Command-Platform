@@ -12,6 +12,7 @@ from fastapi.responses import PlainTextResponse
 
 from app.common.clock import DEFAULT_SIM_NOW
 from app.intel import pipeline
+from app.intel import loader
 from app.intel.ranker import build_queue, RANKER_VERSION
 from app.intel.fusion import POLICY_VERSION
 from app.intel.temporal import ROLE_VERSION as TEMPORAL_VERSION
@@ -25,7 +26,7 @@ logger = logging.getLogger("intel")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 ROLES = ["temporal", "hydraulic", "reports"]
-SCENARIOS = ["a", "b", "c", "d", "e"]
+SCENARIOS = ["a", "b", "c", "d", "e", "h"]
 STATE_KEYS = ["metrics", "reports", "pressure_events", "work_orders", "master",
               "gazetteer", "critical_sites", "crews"]
 
@@ -65,6 +66,8 @@ def auto_now(state):
         if not r["is_generated"] and r["ts"] > now:
             now = r["ts"]
     for wo in state["work_orders"]:
+        if wo.get("source", "data_pack") not in loader.REAL_SOURCES:
+            continue
         if wo.get("closed_at") and wo["closed_at"] > now:
             now = wo["closed_at"]
     return now
@@ -76,7 +79,7 @@ def parse_scenarios(text):
     names = [x.strip().lower() for x in text.split(",") if x.strip()]
     for n in names:
         if n not in SCENARIOS:
-            raise HTTPException(status_code=400, detail="unknown scenario '%s', use a-e" % n)
+            raise HTTPException(status_code=400, detail="unknown scenario '%s', use a-e or h" % n)
     return names
 
 
