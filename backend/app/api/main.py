@@ -17,7 +17,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 
@@ -251,7 +251,8 @@ def dma(dma_id: str, days: int = 60):
 
 @app.get("/api/v1/context")
 def ui_context(days: int = 60):
-    return context.get_context(days)
+    # pre-serialised and cached per data version (context.py)
+    return Response(context.get_context_json(days), media_type="application/json")
 
 
 @app.get("/api/v1/roles")

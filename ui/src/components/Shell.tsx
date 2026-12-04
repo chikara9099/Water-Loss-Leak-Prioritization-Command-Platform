@@ -1,4 +1,4 @@
-import { Activity, Bell, ClipboardCheck, ScanSearch, CalendarClock, ChevronDown, Download, Droplets, FolderKanban, History, LayoutList, ListTree, Map as MapIcon, Moon, RotateCcw, Sun } from "lucide-react";
+import { Activity, Bell, ClipboardCheck, ScanSearch, CalendarClock, ChevronDown, FastForward, Download, Droplets, FolderKanban, History, LayoutList, ListTree, Map as MapIcon, Moon, RotateCcw, Sun } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CasesApi } from "../cases";
 import { dayLabel, hhmm, ROLES } from "../data";
@@ -49,7 +49,7 @@ export function Sidebar(props: { view: View; onView: (v: View) => void; counts: 
 
 export function TopBar(props: {
   title: string; q: Queue; scenario: string; onScenario: (s: string) => void; chips: FeedChip[]; onFeeds: () => void; alerts: number; onAlerts: () => void;
-  mode: DataMode; lost: boolean; syncedAt: number; busy: boolean; theme: Theme; onTheme: () => void; onReconnect: () => void;
+  mode: DataMode; lost: boolean; syncedAt: number; busy: boolean; theme: Theme; onTheme: () => void; onReconnect: () => void; onAdvance?: (hours: number) => void;
 }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLSpanElement>(null);
@@ -85,8 +85,15 @@ export function TopBar(props: {
           </div>
         )}
       </span>
-      <span className="pill" title={`${dayLabel(props.q.now)} UTC · ${dayLabel(props.q.now, 6)} Dhaka`}>
-        <CalendarClock className="ico sm" /><b>{hhmm(props.q.now)}</b> UTC · <b>{hhmm(props.q.now, 6)}</b> Dhaka
+      <span className="pill clock" title={"Simulated time, not the wall clock. The data pack is a fixed recording, so “now” is set to its end and every age (feed staleness, SLA, evidence decay) is measured from it. Replaying a scenario sets it back."}>
+        <CalendarClock className="ico sm" /><span className="sim">Sim</span>
+        <b>{dayLabel(props.q.now)} {hhmm(props.q.now)}</b> UTC · <b>{hhmm(props.q.now, 6)}</b> Dhaka
+        {live && props.onAdvance && (
+          <button className="pill-btn" onClick={() => props.onAdvance!(1)} disabled={props.busy}
+            title="Advance sim time by 1 hour: stale feeds age, old evidence fades, the queue re-ranks" aria-label="Advance simulated time by 1 hour">
+            <FastForward className="ico xs" />1h
+          </button>
+        )}
       </span>
       <button className="pill" onClick={props.onFeeds} title="Feed health">
         <span className={`dot ${worst}`} />{down ? <b>{down} feed{down > 1 ? "s" : ""} degraded</b> : "All feeds live"}

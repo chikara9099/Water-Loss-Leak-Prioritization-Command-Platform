@@ -1,5 +1,6 @@
 # Ranked queue for the backend: state from the database -> intel /score (or fallback).
 # The result is cached until new data arrives, the clock moves, or a role is switched.
+import threading
 import time
 from datetime import datetime, timezone
 from statistics import median
@@ -19,6 +20,9 @@ FALLBACK_RETRY_SECONDS = 10
 
 cache = {"key": None, "queue": None, "built_at": 0.0, "state": None, "now": None}
 previous_ranks = {}
+# one rebuild at a time. Without it, when the fallback queue expires every concurrent request
+# retries intel at once, and with intel stopped each of them waits ~6 s for the failed lookup.
+rebuild_lock = threading.Lock()
 
 
 def data_version(conn):
@@ -28,6 +32,8 @@ def data_version(conn):
 
 
 def clear():
+    # other caches keyed on the data (the UI context) include this, so they drop too
+    cache["generation"] = cache.get("generation", 0) + 1
     cache["key"] = None
     cache["queue"] = None
     cache["built_at"] = 0.0
@@ -42,15 +48,44 @@ def priority_level(score):
     return "P4"
 
 
+def cached(key):
+    # the cached queue if it is still good for this data version, else None.
+    # A fallback queue is kept only a few seconds, then intel is tried again.
+    if cache["key"] == key and cache["queue"] is not None:
+        if cache["queue"].get("source") == "intel" or time.time() - cache["built_at"] < FALLBACK_RETRY_SECONDS:
+            return cache["queue"]
+    return None
+
+
 def get_queue():
     with db.get_engine().connect() as conn:
         key = data_version(conn)
-        if cache["key"] == key and cache["queue"] is not None:
-            # a fallback queue is kept only a few seconds, then intel is tried again
-            if cache["queue"].get("source") == "intel" or time.time() - cache["built_at"] < FALLBACK_RETRY_SECONDS:
-                observe.QUEUE_CACHE.inc(result="hit")
-                return cache["queue"]
+    queue = cached(key)
+    if queue is not None:
+        observe.QUEUE_CACHE.inc(result="hit")
+        return queue
+    if cache["key"] == key and cache["queue"] is not None:
+        # same data, only the intel retry is due: one request retries, the others keep the
+        # fallback queue meanwhile instead of all waiting on intel
+        if not rebuild_lock.acquire(blocking=False):
+            observe.QUEUE_CACHE.inc(result="hit")
+            return cache["queue"]
+    else:
+        # new data: wait for the one rebuild, then use its result
+        rebuild_lock.acquire()
+    try:
+        queue = cached(key)
+        if queue is not None:
+            observe.QUEUE_CACHE.inc(result="hit")
+            return queue
         observe.QUEUE_CACHE.inc(result="miss")
+        return build(key)
+    finally:
+        rebuild_lock.release()
+
+
+def build(key):
+    with db.get_engine().connect() as conn:
         state = records.build_state(conn)
         now = get_sim_now(conn)
         open_cases = records.open_cases_by_dma(conn)

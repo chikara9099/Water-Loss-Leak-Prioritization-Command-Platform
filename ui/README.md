@@ -25,7 +25,8 @@ API_URL=http://otherhost:8000 npm run dev   # backend somewhere else
   every 10 s. The Replay menu calls `POST /replay` (fresh baseline + the scenario; cases start over, about
   20 s in Docker). Case actions are server transitions: the review gate and crew checks are enforced there,
   and refusals show as a toast. Feeds and roles switches a role off in the intel service for real; for the
-  intel-down demo run `docker compose stop intel` and the queue shows the fallback ranker banner.
+  intel-down demo run `docker compose stop intel` and then replay a scenario: the queue shows the
+  fallback ranker banner. (Stopping intel alone keeps the last intel queue on screen until the data changes.)
 * **Snapshot** (pill "Snapshot"): when the API cannot be reached, the screens use the bundled files in
   `ui/mock/` and cases stay in `localStorage`, so the demo still runs offline. Click the pill to reconnect.
   Force it with `VITE_DATA=snapshot npm run dev`.
@@ -36,6 +37,11 @@ case actions), `src/data.ts` (pure helpers + snapshot loader).
 
 **Theme**: dark ("midnight") or light ("daylight"), toggled with the sun/moon button, remembered per browser,
 defaulting to the OS setting. Both palettes are CSS variables in `src/styles.css`; the map repaints from them.
+
+**Sim time**: the top-bar clock ("SIM 1 Dec 18:00 UTC · 00:00 Dhaka") is the backend's simulated `sim_now`, not
+the wall clock. The data pack is a fixed recording, so "now" sits at its end and every age (feed staleness, SLA,
+evidence decay) is measured from it. In live mode the **1h** button calls `POST /clock` to move it forward an
+hour (feeds age, the queue re-ranks); replaying a scenario sets it back.
 
 **Basemap**: OpenStreetMap standard raster tiles (`tile.openstreetmap.org`, no API key, attribution shown
 bottom-right), greyed in light mode and inverted in dark mode so the DMA markers stay the focus. If tiles

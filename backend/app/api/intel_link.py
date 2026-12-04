@@ -2,6 +2,7 @@
 # POST /score on the intel service with the state from the database; when intel is down,
 # too slow or answers with an error, the fallback ranker is used instead.
 import os
+import threading
 import time
 
 import httpx
@@ -22,6 +23,7 @@ status = {"last_ok": None, "last_error": None, "last_ms": None, "fallbacks": 0}
 DOWN_SECONDS = 10
 HEALTH_CACHE_SECONDS = 3
 link = {"down_until": 0.0, "health": None, "health_at": 0.0}
+health_lock = threading.Lock()
 
 
 def reset():
@@ -98,6 +100,23 @@ def health():
     # {"intel": up / down / error, "versions", "roles"}, kept for a few seconds
     if link["health"] is not None and time.time() - link["health_at"] < HEALTH_CACHE_SECONDS:
         return link["health"]
+    # one probe at a time: with intel stopped a probe waits ~6 s for the failed name lookup, and
+    # without this every /system request in that window waited too (load test). The others get
+    # the last known health; with none yet, they wait for the probe.
+    if link["health"] is not None:
+        if not health_lock.acquire(blocking=False):
+            return link["health"]
+    else:
+        health_lock.acquire()
+    try:
+        if link["health"] is not None and time.time() - link["health_at"] < HEALTH_CACHE_SECONDS:
+            return link["health"]
+        return probe_health()
+    finally:
+        health_lock.release()
+
+
+def probe_health():
     out = {"intel": "down", "versions": None, "roles": None}
     if not is_down():
         try:

@@ -41,6 +41,19 @@ services:
     ports:
       - "8001:8001"
 
+  # operator UI: React build served by Caddy, /api and /health proxied to the api service
+  # open http://localhost:8080
+  web:
+    build:
+      context: .
+      dockerfile: ops/web/Dockerfile
+    environment:
+      LISTEN: ":80"
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+
   prometheus:
     image: prom/prometheus:v2.54.1
     command:
@@ -80,7 +93,7 @@ services:
     environment:
       BASE_URL: http://api:8000
       PROFILE: ${K6_PROFILE:-load}
-      SUMMARY_PATH: /results/k6-summary.json
+      RESULTS_DIR: /results
     volumes:
       - ./ops/k6:/scripts:ro
       - ./ops/results:/results

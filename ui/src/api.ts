@@ -73,6 +73,8 @@ export async function fetchQueue(ingest?: string): Promise<Queue> {
 export const replay = (scenarios: string[]) => post<{ applied: string[]; sim_now: string }>("/replay", { scenarios }, 60000);
 export const setRole = (role: string, up: boolean) => post(`/roles/${role}/${up ? "enable" : "disable"}`);
 /** scenario C recovery: every pressure sensor reports live again (metric rows keep their stale flags) */
+/** move the simulated clock to `to` (forward only; a replay sets it back) */
+export const advanceClock = (to: string) => post<{ sim_now: string }>("/clock", { to });
 export const recoverFeeds = () => post<{ accepted: number; recovered: string[] }>("/feeds/recover");
 
 // ---------------------------------------------------------------- cases

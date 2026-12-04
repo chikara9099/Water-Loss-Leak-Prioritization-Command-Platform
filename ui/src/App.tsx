@@ -219,7 +219,8 @@ function Workspace({ platform, q0, ctx, theme, onTheme }: { platform: Platform; 
       <Sidebar view={view} onView={setView} user={user} onUser={switchUser} api={api} counts={{ queue: needDecision, jobs: myJobs.filter((c) => c.status !== "closed").length, review: q.items.filter(needsReview).length, cases: openCases.length, alerts: events.length }} />
       <div className="main">
         <TopBar title={crumb} q={q} scenario={scenario} onScenario={platform.setScenario} chips={chips} onFeeds={() => setView("system")} alerts={events.length} onAlerts={() => setView("alerts")}
-          mode={platform.mode} lost={platform.lost} syncedAt={platform.syncedAt} busy={!!platform.busy} theme={theme} onTheme={onTheme} onReconnect={() => void platform.reconnect()} />
+          mode={platform.mode} lost={platform.lost} syncedAt={platform.syncedAt} busy={!!platform.busy} theme={theme} onTheme={onTheme} onReconnect={() => void platform.reconnect()}
+          onAdvance={(h) => void platform.advanceClock(h)} />
         <div className="page" aria-busy={!!platform.busy}>
           <PageTitle a={ta} b={tb} sub={view === "queue" ? (
             <><b>{needDecision} of {q.items.length} DMAs</b> need a decision · <b>{crewsFree} of {crews.length}</b> crews free now{nrw ? <> · estimated <b>{nrw}</b> suspected loss</> : null}</>

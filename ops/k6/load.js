@@ -3,17 +3,20 @@
 //   docker compose --profile load run --rm k6                  (inside compose, hits http://api:8000)
 //   k6 run -e BASE_URL=http://localhost:8000 ops/k6/load.js     (k6 installed locally)
 //   k6 run -e PROFILE=smoke ops/k6/load.js                      (quick 20 s check)
+//   make load-compose                                           (steady 20 users, then the 20 -> 50 ramp)
+//   make load-fallback                                          (intel stopped: fallback ranker under load)
 //
 // Read-heavy operator traffic: most requests read the queue, some open a DMA detail,
 // the context, the system page and the case list. Writes (replay) are not load-tested on
 // purpose: replay resets state and would make the numbers meaningless.
-// The summary is written to ops/results/k6-summary.json (and printed).
+// The summary is written to <RESULTS_DIR>/k6-<RUN>-summary.json (RUN defaults to the profile) and printed.
 import http from "k6/http";
 import { check, group, sleep } from "k6";
 import { Trend, Rate, Counter } from "k6/metrics";
 
 const BASE = (__ENV.BASE_URL || "http://localhost:8000") + "/api/v1";
 const PROFILE = __ENV.PROFILE || "load";
+const RUN = __ENV.RUN || PROFILE;
 
 const queueLatency = new Trend("queue_latency", true);
 const dmaLatency = new Trend("dma_latency", true);
@@ -22,6 +25,14 @@ const queueItems = new Counter("queue_items_seen");
 
 const profiles = {
   smoke: { stages: [{ duration: "20s", target: 5 }] },
+  // a normal shift: 20 operators, held. Also used for the intel-down run (make load-fallback)
+  steady: {
+    stages: [
+      { duration: "15s", target: 20 },
+      { duration: "1m", target: 20 },
+      { duration: "10s", target: 0 },
+    ],
+  },
   load: {
     stages: [
       { duration: "30s", target: 20 },  // ramp to 20 operators
@@ -33,14 +44,18 @@ const profiles = {
   },
 };
 
+const thresholds = {
+  http_req_failed: ["rate<0.01"],                 // < 1 % errors
+  "http_req_duration{name:queue}": ["p(95)<800"], // queue p95 under 800 ms
+  "http_req_duration{name:dma}": ["p(95)<800"],
+  checks: ["rate>0.99"],
+};
+// EXPECT_FALLBACK=1 (intel stopped): almost every queue answer must come from the fallback ranker
+if (__ENV.EXPECT_FALLBACK === "1") thresholds.queue_from_fallback = ["rate>0.95"];
+
 export const options = {
   stages: profiles[PROFILE].stages,
-  thresholds: {
-    http_req_failed: ["rate<0.01"],                 // < 1 % errors
-    "http_req_duration{name:queue}": ["p(95)<800"], // queue p95 under 800 ms
-    "http_req_duration{name:dma}": ["p(95)<800"],
-    checks: ["rate>0.99"],
-  },
+  thresholds,
   summaryTrendStats: ["avg", "min", "med", "p(90)", "p(95)", "p(99)", "max"],
 };
 
@@ -90,11 +105,11 @@ export default function (data) {
 }
 
 export function handleSummary(data) {
-  const out = __ENV.SUMMARY_PATH || "ops/results/k6-summary.json";
+  const out = __ENV.SUMMARY_PATH || `${__ENV.RESULTS_DIR || "ops/results"}/k6-${RUN}-summary.json`;
   const m = data.metrics;
   const pick = (name, stat) => (m[name] && m[name].values[stat] !== undefined ? m[name].values[stat] : null);
   const lines = [
-    `k6 ${PROFILE} run against ${BASE}`,
+    `k6 ${RUN} run (profile ${PROFILE}) against ${BASE}`,
     `requests:        ${pick("http_reqs", "count")} (${(pick("http_reqs", "rate") || 0).toFixed(1)}/s)`,
     `failed:          ${((pick("http_req_failed", "rate") || 0) * 100).toFixed(2)} %`,
     `latency p50/p95: ${(pick("http_req_duration", "med") || 0).toFixed(1)} / ${(pick("http_req_duration", "p(95)") || 0).toFixed(1)} ms`,

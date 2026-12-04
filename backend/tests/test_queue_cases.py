@@ -328,3 +328,141 @@ def test_intel_marked_down_is_not_called_again(monkeypatch):
     q = client.get("/api/v1/queue").json()
     assert q["source"] == "fallback" and tries["n"] == 1
     assert "next try" in q["items"][0]["caveats"][0]
+
+
+def one_connection_at_a_time(monkeypatch):
+    # The tests share one in-memory SQLite connection (StaticPool). Threads that query it at the
+    # same time can read wrong values (seen: max(case_audit.id) read as 0), which Postgres with a
+    # pool, or a SQLite file, never does. Taking turns on the connection gives the concurrency
+    # tests the one-connection-per-thread behaviour of production.
+    import threading
+    engine = db.get_engine()
+    lock = threading.RLock()
+
+    class Turn:
+        def __init__(self, open_cm):
+            self.open_cm = open_cm
+
+        def __enter__(self):
+            lock.acquire()
+            try:
+                self.cm = self.open_cm()
+                return self.cm.__enter__()
+            except BaseException:
+                lock.release()
+                raise
+
+        def __exit__(self, *exc):
+            try:
+                return self.cm.__exit__(*exc)
+            finally:
+                lock.release()
+
+    class TurnEngine:
+        def connect(self):
+            return Turn(engine.connect)
+
+        def begin(self):
+            return Turn(engine.begin)
+
+        def __getattr__(self, name):
+            return getattr(engine, name)
+
+    monkeypatch.setattr(db, "get_engine", lambda: TurnEngine())
+
+
+def test_expired_fallback_retries_intel_once_under_concurrency(monkeypatch):
+    # load-test finding: with intel stopped, every request that found the fallback queue expired
+    # called intel at the same time and each waited ~6 s for the failed lookup
+    import threading
+    import time
+
+    monkeypatch.setattr(intel_link.httpx, "post", intel_down)
+    assert client.get("/api/v1/queue").json()["source"] == "fallback"
+    ranked.cache["built_at"] -= ranked.FALLBACK_RETRY_SECONDS + 1
+    intel_link.link["down_until"] = 0.0
+
+    tries = {"n": 0}
+    started = threading.Event()
+
+    def slow_lookup(url, json, timeout):
+        tries["n"] += 1
+        started.set()
+        time.sleep(1.0)
+        raise httpx.ConnectError("name lookup failed")
+
+    monkeypatch.setattr(intel_link.httpx, "post", slow_lookup)
+    one_connection_at_a_time(monkeypatch)
+    results = {}
+
+    def call(i):
+        t0 = time.time()
+        results[i] = (client.get("/api/v1/queue").json()["source"], time.time() - t0)
+
+    first = threading.Thread(target=call, args=(0,))
+    first.start()
+    assert started.wait(5)
+    others = [threading.Thread(target=call, args=(i,)) for i in range(1, 8)]
+    for t in others:
+        t.start()
+    for t in [first] + others:
+        t.join()
+
+    assert tries["n"] == 1
+    assert all(src == "fallback" for src, _ in results.values())
+    assert all(secs < 0.9 for i, (_, secs) in results.items() if i > 0)
+
+
+def test_context_is_cached_until_data_changes(monkeypatch):
+    from app.api import context
+    builds = {"n": 0}
+    real = context.build_context
+
+    def counted(days):
+        builds["n"] += 1
+        return real(days)
+
+    monkeypatch.setattr(context, "build_context", counted)
+    first = client.get("/api/v1/context").json()
+    client.get("/api/v1/context")
+    assert builds["n"] == 1
+    client.post("/api/v1/clock", json={"to": "2025-12-01T19:00:00Z"})
+    assert client.get("/api/v1/context").json()["now"] != first["now"]
+    assert builds["n"] == 2
+    client.post("/api/v1/replay", json={"scenarios": ["c"]})
+    assert client.get("/api/v1/context").json()["scenarios_applied"] == ["c"]
+    assert builds["n"] == 3
+
+
+def test_slow_intel_health_probe_does_not_block_other_requests(monkeypatch):
+    import threading
+    import time
+
+    assert client.get("/api/v1/system").status_code == 200   # a known health exists
+    intel_link.link["health_at"] = 0.0                         # and it is due again
+    started = threading.Event()
+
+    def slow_get(url, timeout):
+        started.set()
+        time.sleep(1.0)
+        raise httpx.ConnectError("name lookup failed")
+
+    monkeypatch.setattr(intel_link.httpx, "get", slow_get)
+    one_connection_at_a_time(monkeypatch)
+    times = {}
+
+    def call(i):
+        t0 = time.time()
+        assert client.get("/api/v1/system").status_code == 200
+        times[i] = time.time() - t0
+
+    first = threading.Thread(target=call, args=(0,))
+    first.start()
+    assert started.wait(5)
+    others = [threading.Thread(target=call, args=(i,)) for i in range(1, 6)]
+    for t in others:
+        t.start()
+    for t in [first] + others:
+        t.join()
+    assert all(times[i] < 0.9 for i in range(1, 6))
+    assert client.get("/api/v1/system").json()["intel"] == "down"

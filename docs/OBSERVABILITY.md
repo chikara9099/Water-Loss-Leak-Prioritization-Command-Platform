@@ -18,9 +18,13 @@ Everything lives in `ops/`:
 ```
 docker compose up --build -d          # db, api, intel, prometheus, grafana
 make monitor                          # (or just the two monitoring containers)
-make load                             # k6 full profile (~3.5 min) -> ops/results/k6-summary.json
+make load-compose                     # k6: steady 20 users, then the 20 -> 50 ramp (~5 min)
+make load-fallback                    # k6 with intel stopped: the fallback ranker under load (~1.5 min)
+make load                             # k6 full profile alone (~3.5 min)
 make load-smoke                       # k6 20 s smoke check
 ```
+
+Each run writes `ops/results/k6-<run>-summary.json` and prints a short summary with PASS/FAIL per threshold.
 
 * Prometheus: http://localhost:9090 (Alerts tab shows the rules above)
 * Grafana: http://localhost:3000, anonymous view enabled, admin/admin to edit
@@ -72,9 +76,69 @@ Row 3, intelligence: queue source (intel vs fallback), scoring rate and mean tim
 
 ## Load test results (measured)
 
+The standalone report for reviewers is [LOAD_TEST_REPORT.md](LOAD_TEST_REPORT.md). The numbers below are the same.
+
+### Compose stack (Postgres): the numbers to quote
+
+Measured on 2026-12-04 with `make load-compose` and `make load-fallback`. The whole stack (Postgres,
+API, intel, Prometheus, Grafana, k6) ran on one laptop: Intel i5-1135G7 (4 cores, 8 threads), 8 GB
+RAM, Linux, one uvicorn worker per service. k6 shares the CPU with the services, so these numbers
+are a floor. State: scenarios B + C replayed first, so the queue has the report flood, stale and
+offline feeds, and degraded confidence: the busiest state in the pack.
+
+Traffic per virtual user: `/queue` every iteration, then `/dma/{id}` 50 %, `/cases` 20 %,
+`/context` 15 % or `/system` 15 %, with 1–2 s think time. Thresholds: errors < 1 %,
+`/queue` and `/dma` p95 < 800 ms, checks > 99 %. The intel-down run also requires > 95 % of queue
+answers to come from the fallback ranker.
+
+| Run | Load | Requests | Throughput | Errors | All p50 / p95 / p99 | `/queue` p50 / p95 / p99 | `/dma` p95 | Queue from fallback | Thresholds |
+|---|---|---|---|---|---|---|---|---|---|
+| Steady | 20 users, 1m 25s | 1,923 | 22.4 req/s | **0 %** | 9 / 20 / 36 ms | 9 / **15** / 24 ms | 24 ms | 0 % | all pass |
+| Peak | ramp 20 → 50 users, 3m 20s | 6,971 | 34.7 req/s | **0 %** | 12 / 624 / 2306 ms | 10 / **621** / 2581 ms | 652 ms | 0 % | all pass |
+| **Intel stopped** | 20 users, 1m 25s | 1,839 | 19.1 req/s | **0 %** | 7 / 33 / 105 ms | 6 / **20** / 66 ms | 43 ms | **100 %** | all pass |
+
+Files: `ops/results/k6-compose-steady20-summary.json`, `k6-compose-peak50-summary.json`,
+`k6-compose-fallback20-summary.json`.
+
+**What the numbers say:**
+* **A normal shift is fast.** At 20 operators every request is answered in 20 ms at p95.
+* **The 50-user peak holds** with no errors; p95 rises to about 0.6 s because one API worker is
+  close to saturated at ~35 req/s. The p99 (2.3–2.6 s) is the queueing tail at the top of the ramp.
+* **Intel down: the fallback ranker answers every queue request,** as fast as intel does, and nothing
+  fails. Every item it returns is `review_required`. On the dashboard, "Queue responses by source"
+  switches to `fallback`; the `IntelDown` (after 15 s) and `QueueServedByFallback` rules cover this case.
+
+**What we fixed to get here** (first compose run, same scripts and machine, before the fixes):
+
+| Run | Before: `/queue` p95, throughput | After |
+|---|---|---|
+| Steady, 20 users | 184 ms, 20.2 req/s | 15 ms, 22.4 req/s |
+| Peak, 20 → 50 users | 14.0 s, 7.5 req/s (thresholds FAIL) | 621 ms, 34.7 req/s (pass) |
+| Intel stopped, 20 users | 3.2 s, 8.2 req/s (thresholds FAIL) | 20 ms, 19.1 req/s (pass) |
+
+1. **`/context` was rebuilt and re-encoded on every request** (~1 s each: 5 s to build cold, 0.9 s in
+   FastAPI's JSON encoder for 245 kB). At 50 users it used more CPU than one worker has, so
+   throughput *fell* as load rose. It is now cached per data version and served as pre-encoded JSON
+   (12–18 ms, byte-for-byte the same content).
+2. **Intel-down retries stampeded.** With intel stopped, Docker takes ~6 s to fail the name lookup.
+   When the fallback queue (kept 10 s) or the intel health check (kept 3 s) expired, every request
+   arriving in those 6 s called intel too and waited, which tied up all the server's threads
+   (80 failed intel calls in 94 s instead of ~10). Now one request retries, and the others keep the
+   fallback queue or the last known health meanwhile. Tests:
+   `test_expired_fallback_retries_intel_once_under_concurrency`,
+   `test_slow_intel_health_probe_does_not_block_other_requests`.
+3. **Why stopping intel alone showed 0 % fallback earlier:** the API keeps serving the last intel
+   queue while the data hasn't changed (it is still correct). `make load-fallback` stops intel *and*
+   replays B + C, so the queue must be rebuilt without intel.
+
+**Next steps, not done:** more uvicorn workers would raise the peak ceiling, but the metrics are kept
+in-process, so `/metrics` would then show only one worker. That needs a multiprocess metrics
+collector first.
+
+### Earlier: team laptop, no Docker (SQLite)
+
 Measured on 2026-12-04 on the team laptop (Windows 11, Python 3.14), **no Docker**: one uvicorn
-worker per service and the SQLite fallback database. These numbers are not from Postgres or the
-compose stack. Re-run `make load` there and add the result here.
+worker per service and the SQLite fallback database, **before the fixes above**. Kept for the record.
 Traffic mix per virtual user: `/queue` every iteration, then `/dma/{id}` 50 %, `/cases` 20 %,
 `/context` 15 % or `/system` 15 %, with 1–2 s think time.
 
@@ -100,7 +164,7 @@ on purpose rather than loosening them to pass.
 * Throughput levels off at about 15 req/s on this setup. At 50 users requests queue up (latency
   rises), but nothing fails. The limit is a single worker plus SQLite: `/dma` and `/context`
   build 60-day series per request, and `/system` counts every table and calls intel twice.
-* Next steps, not done: run `--workers 4` on Postgres (compose), cache `/context` (it changes
-  only on replay or ingest), and cache the intel `/roles` and `/health` lookups in `/system`.
+* Since then `/context` is cached and the intel health lookup no longer stampedes (see the compose
+  section above).
 * With intel down, the first `/queue` waits for the 3 s `INTEL_TIMEOUT` before the fallback ranker
   answers (measured 4.3 s in a TestClient run). Lower `INTEL_TIMEOUT` if the fallback must answer faster.

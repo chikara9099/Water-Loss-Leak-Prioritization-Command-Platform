@@ -1,10 +1,12 @@
 # Map and history context for the operator UI, in the same shape as ui/mock/static/*.json,
 # but read from the database, so applied scenarios and closed orders show up.
 import json
+import threading
 
 from sqlalchemy import select
 
 from app.api import db
+from app.api import queue as ranked
 from app.api.ingest import get_sim_now, get_state
 from app.api.records import table_rows, WO_OUT
 from app.common.schema import DAILY, FLAGS_ONLY
@@ -12,6 +14,9 @@ from app.intel import loader
 
 HISTORY_DAYS = 60
 UI_SITE_TYPES = ["clinic", "hospital", "school"]
+
+context_cache = {"key": None, "value": None, "json": None}
+context_lock = threading.Lock()   # one build at a time; the others wait and reuse it
 
 
 def boundaries():
@@ -64,6 +69,31 @@ def point_checks(conn, now):
 
 
 def get_context(days=HISTORY_DAYS):
+    # ~1 s of work and ~250 kB per call, and it only changes with the data: kept per data version
+    # (ingest run, case change, sim clock) and the applied scenarios. Under load an uncached
+    # /context was the bottleneck (load test, docs/OBSERVABILITY.md).
+    with db.get_engine().connect() as conn:
+        key = (ranked.data_version(conn), ranked.cache.get("generation", 0), applied_scenarios(conn), days)
+    with context_lock:
+        if context_cache["key"] != key:
+            value = build_context(days)
+            context_cache["value"] = value
+            # serialised once too: FastAPI's encoder takes ~0.9 s on this payload, json.dumps ~0.1 s
+            context_cache["json"] = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
+            context_cache["key"] = key
+        return context_cache["value"]
+
+
+def get_context_json(days=HISTORY_DAYS):
+    get_context(days)
+    return context_cache["json"]
+
+
+def applied_scenarios(conn):
+    return tuple(r.scenario for r in conn.execute(select(db.scenario_log).order_by(db.scenario_log.c.id)))
+
+
+def build_context(days):
     with db.get_engine().connect() as conn:
         now = get_sim_now(conn)
         sites = [s for s in table_rows(conn, db.critical_sites, ("site_id", "name", "site_type", "dma_id",

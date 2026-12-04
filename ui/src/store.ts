@@ -107,6 +107,14 @@ export function usePlatform(notify: Notify) {
   const recoverFeeds = useCallback(() =>
     run("Recovering feeds", () => api.recoverFeeds(), { full: true, ok: "Pressure feeds live again: confidence partly restored until fresh readings arrive" }), [run]);
 
+  /** move simulated time forward: feeds age, old evidence fades, the queue re-ranks */
+  const advanceClock = useCallback((hours: number) => {
+    const from = live?.q.now;
+    if (!from) return;
+    const to = new Date(new Date(from).getTime() + hours * 3600e3).toISOString().replace(/\.\d{3}Z$/, "Z");
+    return run(null, () => api.advanceClock(to), { full: true, ok: `Sim time moved forward ${hours} h: queue re-ranked` });
+  }, [live, run]);
+
   const liveCases: CasesApi = useMemo(() => {
     const cs = live?.cases ?? [];
     const act = (fn: () => Promise<unknown>, ok?: string) => run(null, fn, { ok });
@@ -129,7 +137,7 @@ export function usePlatform(notify: Notify) {
     };
   }, [live, run, notify]);
 
-  return { mode, q, ctx, scenario, setScenario, busy, lost, syncedAt, liveCases, setRoleUp, recoverFeeds, reconnect: connect };
+  return { mode, q, ctx, scenario, setScenario, busy, lost, syncedAt, liveCases, setRoleUp, recoverFeeds, advanceClock, reconnect: connect };
 }
 
 export type Platform = ReturnType<typeof usePlatform>;
