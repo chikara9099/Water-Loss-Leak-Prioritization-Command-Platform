@@ -61,13 +61,18 @@ export const STATUS_LABEL: Record<string, string> = {
   review: "Review required",
 };
 
+// same codes the backend accepts (backend/app/api/cases.py RESOLUTION_CODES)
 export const RESOLUTIONS = [
   ["leak_repaired", "Leak repaired (crew confirmed)"],
   ["no_leak_found", "No leak found"],
-  ["billing_batch_confirmed", "Billing batch confirmed"],
-  ["false_positive_documented", "False positive documented"],
-  ["referred_to_dma_review", "Referred to DMA review"],
+  ["billing_corrected", "Billing batch corrected"],
+  ["false_alarm", "False alarm documented"],
+  ["duplicate", "Duplicate of another case"],
+  ["monitoring_only", "Monitoring only"],
+  ["other", "Other (explain in the note)"],
 ] as const;
+/** analysts close with a data finding, not a field result */
+export const ANALYST_RESOLUTIONS = ["billing_corrected", "false_alarm", "duplicate", "monitoring_only", "other"];
 
 export const USER_ROLE: Record<string, { label: string; actor: string }> = {
   coordinator: { label: "Control-room coordinator", actor: "coordinator" },

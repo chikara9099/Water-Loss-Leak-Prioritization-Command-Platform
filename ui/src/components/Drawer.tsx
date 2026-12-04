@@ -1,8 +1,9 @@
 import { Download, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { CasesApi } from "../cases";
-import { crews, hhmm, sensorFor, tierOf } from "../data";
-import { RESOLUTIONS, STATUS_LABEL, USER_ROLE } from "../labels";
+import { freeCrews, hhmm, sensorFor, tierOf } from "../data";
+import { ANALYST_RESOLUTIONS, RESOLUTIONS, STATUS_LABEL, USER_ROLE } from "../labels";
+import { useCtx } from "../store";
 import type { Case, Queue, QueueItem, UserRole } from "../types";
 import { AsOf, ConfidenceMeter, StatusPill, TierTag } from "./bits";
 import { AlertText, Evidence, Why } from "./Detail";
@@ -14,7 +15,8 @@ export function Drawer(props: {
   onTab: (t: DrawerTab) => void; onOpenCase: () => void; onClose: () => void;
 }) {
   const { it, q, c, tab } = props;
-  const sensor = sensorFor(q, it.dma_id);
+  const ctx = useCtx();
+  const sensor = sensorFor(ctx, it.dma_id);
   const stale = it.patterns.includes("stale_data") || !!sensor;
   return (
     <>
@@ -44,7 +46,8 @@ export function Drawer(props: {
           {tab === "why" && <Why it={it} />}
           {tab === "evidence" && <Evidence it={it} q={q} />}
           {tab === "alert" && <AlertText it={it} />}
-          {tab === "case" && c && <CasePanel c={c} it={it} api={props.api} user={props.user} focus={props.focus} />}
+          {tab === "case" && c && <CasePanel key={c.id} c={c} it={it} now={q.now} api={props.api} user={props.user} focus={props.focus} />}
+          {tab === "case" && !c && <div className="empty"><span className="spinner" aria-hidden /> Opening a case…</div>}
           <div className="versions"><span>{it.policy_version}</span><span>{it.ranker_version}</span><span>{it.model_version}</span><span>{it.explain_version}</span>
             {it.simulated?.length ? <span style={{ color: "var(--feed-offline)" }}>simulated: {it.simulated.join(", ")} down</span> : null}</div>
         </div>
@@ -53,18 +56,21 @@ export function Drawer(props: {
   );
 }
 
-function CasePanel({ c, it, api, user, focus }: { c: Case; it: QueueItem; api: CasesApi; user: UserRole; focus?: "assign" | "escalate" }) {
+function CasePanel({ c, it, now, api, user, focus }: { c: Case; it: QueueItem; now: string; api: CasesApi; user: UserRole; focus?: "assign" | "escalate" }) {
+  const { crews } = useCtx();
   const actor = USER_ROLE[user].actor;
   const busy = new Map<string, number>();
-  for (const x of api.cases) if (x.crew_id && x.status !== "closed") busy.set(x.crew_id, (busy.get(x.crew_id) ?? 0) + 1);
-  const free = crews.filter((cr) => cr.status === "available" && (busy.get(cr.crew_id) ?? 0) < +cr.max_jobs_per_shift);
+  for (const x of api.cases) if (x.crew_id && x.status !== "closed" && x.id !== c.id) busy.set(x.crew_id, (busy.get(x.crew_id) ?? 0) + 1);
+  const free = freeCrews(crews, now, busy);
   const [crew, setCrew] = useState(it.suggested_crew && free.some((f) => f.crew_id === it.suggested_crew) ? it.suggested_crew : free[0]?.crew_id ?? "");
   const [code, setCode] = useState("");
   const [note, setNote] = useState("");
   const assignRef = useRef<HTMLSelectElement>(null);
   const noteRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { if (focus === "assign") assignRef.current?.focus(); if (focus === "escalate") noteRef.current?.focus(); }, [focus]);
-  const needsReview = it.review_required && !c.review_acknowledged;
+  const needsReview = (c.review_required ?? it.review_required) && !c.review_acknowledged;
+  // keep the crew choice valid when the list of free crews changes (another assignment, a poll)
+  useEffect(() => { if (crew && !free.some((f) => f.crew_id === crew)) setCrew(free[0]?.crew_id ?? ""); }, [free.map((f) => f.crew_id).join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const open = c.status !== "closed";
   const isCoord = user === "coordinator";
   const isCrew = user === "crew_lead";
@@ -84,7 +90,7 @@ function CasePanel({ c, it, api, user, focus }: { c: Case; it: QueueItem; api: C
           <h4>Actions</h4>
           {needsReview && (
             <label className="check">
-              <input type="checkbox" onChange={(e) => e.target.checked && api.ackReview(c.id, actor)} />
+              <input type="checkbox" onChange={(e) => { if (e.target.checked) void api.ackReview(c.id, actor); }} />
               <span><span className="hi">Review required.</span> Confidence is {it.confidence_band} and the evidence has caveats. I have checked both before a crew is sent</span>
             </label>
           )}
@@ -96,7 +102,7 @@ function CasePanel({ c, it, api, user, focus }: { c: Case; it: QueueItem; api: C
                   {free.map((f) => <option key={f.crew_id} value={f.crew_id}>{f.crew_name}{f.crew_id === it.suggested_crew ? " · suggested" : ""}</option>)}
                 </select>
               </label>
-              <button className="btn-glow" disabled={needsReview || !crew} onClick={() => crewObj && api.assign(c.id, actor, crew, crewObj.assignee_role)}>Assign</button>
+              <button className="btn-glow" disabled={needsReview || !crew} title={needsReview ? "Tick the review box first" : undefined} onClick={() => { if (crewObj) void api.assign(c.id, actor, crew, crewObj.assignee_role); }}>Assign</button>
             </div>
           )}
           <div className="row" style={{ flexWrap: "wrap" }}>
@@ -117,7 +123,7 @@ function CasePanel({ c, it, api, user, focus }: { c: Case; it: QueueItem; api: C
             <label className="field grow">Close with resolution
               <select value={code} onChange={(e) => setCode(e.target.value)}>
                 <option value="">Choose a resolution</option>
-                {RESOLUTIONS.filter(([k]) => (user === "analyst" ? ["false_positive_documented", "billing_batch_confirmed", "referred_to_dma_review"].includes(k) : true)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                {RESOLUTIONS.filter(([k]) => (user === "analyst" ? ANALYST_RESOLUTIONS.includes(k) : true)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select>
             </label>
             <button className="btn" disabled={!code} onClick={() => { api.close(c.id, actor, code, note); setNote(""); setCode(""); }}>Close case</button>
@@ -125,7 +131,7 @@ function CasePanel({ c, it, api, user, focus }: { c: Case; it: QueueItem; api: C
         </section>
       )}
       <section className="sec">
-        <h4><span className="grow">Audit timeline</span><button className="btn sm" onClick={api.exportCsv}><Download className="ico sm" />Export</button></h4>
+        <h4><span className="grow">Audit timeline</span><button className="btn sm" onClick={() => void api.exportCsv()}><Download className="ico sm" />Export</button></h4>
         <ol className="timeline">
           {[...c.timeline].reverse().map((e, k) => (
             <li key={k}>

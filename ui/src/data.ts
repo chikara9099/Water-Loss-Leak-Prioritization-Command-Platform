@@ -12,18 +12,78 @@ import overlays from "../mock/static/metrics_overlays.json";
 import crewsRaw from "../mock/static/crews.json";
 import workOrders from "../mock/static/work_orders.json";
 import woUpdateE from "../mock/static/work_order_update_e.json";
-import type { Band, Crew, FeedChip, MetricPoint, Queue, QueueItem, Role } from "./types";
+import boundaries from "../mock/static/dma_boundaries.geojson.json";
+import master from "../mock/static/dma_master.json";
+import sitesRaw from "../mock/static/critical_sites.json";
+import type { Band, Crew, Ctx, DmaRow, FeedChip, MetricPoint, Queue, QueueItem, Role, Sensor, Site } from "./types";
 
-// Mock API: one queue snapshot per scenario, as returned by GET /queue?scenario=…
+// ---------------------------------------------------------------- bundled snapshot
+// Used when the backend cannot be reached: one queue per scenario, exported from the intel service.
 const QUEUES: Record<string, Queue> = {
   baseline: qBaseline as unknown as Queue, a: qA as unknown as Queue, b: qB as unknown as Queue, c: qC as unknown as Queue,
   b_c: qBC as unknown as Queue, d: qD as unknown as Queue, e: qE as unknown as Queue, h: qH as unknown as Queue,
 };
-export const getQueue = (scenario: string): Queue => structuredClone(QUEUES[scenario]);
-export const crews = (crewsRaw as Crew[]).filter((c) => c.source === "original");
+export const getSnapshotQueue = (scenario: string): Queue => normalizeQueue(structuredClone(QUEUES[scenario] ?? QUEUES.baseline));
 export const originalWorkOrders = workOrders as Array<Record<string, string | number>>;
 export const workOrderUpdateE = woUpdateE as Record<string, string>;
 export const ROLES: Role[] = ["temporal", "hydraulic", "reports"];
+
+/** Only the Data_Pack crews are offered for assignment; generated crews are history filler */
+export const originalCrews = (all: Crew[]) => all.filter((c) => !c.source || c.source === "original");
+
+/** context for a snapshot queue: scenario overlays merged into the history, scenario C feed status */
+export function snapshotCtx(q: Queue): Ctx {
+  const byKey = new Map<string, MetricPoint>();
+  for (const p of history as MetricPoint[]) byKey.set(`${p.dma_id}|${p.day}`, p);
+  for (const p of overlays as MetricPoint[]) if (q.scenarios.includes(p.scenario ?? "")) byKey.set(`${p.dma_id}|${p.day}`, p);
+  return {
+    dma_master: master as unknown as DmaRow[],
+    dma_boundaries: boundaries as GeoJSON.FeatureCollection,
+    critical_sites: sitesRaw as Site[],
+    crews: originalCrews(crewsRaw as Crew[]),
+    metrics_history: [...byKey.values()],
+    sensors: q.scenarios.includes("c") ? (feedC.sensors as Sensor[]) : [],
+  };
+}
+
+// ---------------------------------------------------------------- scenario keys
+/** UI scenario id <-> the list the backend replays */
+export const scenarioList = (id: string): string[] => (id === "baseline" ? [] : id === "b_c" ? ["b", "c"] : [id]);
+export const scenarioId = (applied: string[]): string => (!applied.length ? "baseline" : applied.join("_"));
+
+// ---------------------------------------------------------------- defaults
+// The backend's fallback ranker (intel down) sends a slimmer item. Fill the gaps so every screen renders,
+// and say plainly that the breakdown is missing.
+export function normalizeItem(i: Partial<QueueItem> & { dma_id: string }): QueueItem {
+  const caveats = i.caveats ?? [];
+  return {
+    name: i.dma_id, rank: 0, rank_score: 0, priority: 0, likelihood: 0, consequence: 0, urgency: 0, confidence: 0,
+    confidence_band: "low", review_required: true, factors: {}, role_contributions: {}, role_confidence: {},
+    patterns: [], hypotheses: [], nrw_band_kl_day: null, evidence: [], conflicts: [], rules_fired: [],
+    next_step: "monitor", alternatives: [],
+    humans_decide: ["A person decides whether and where to send a crew"],
+    roles_used: [], roles_missing: [], as_of: null, suggested_crew: null, crew_note: null,
+    policy_version: "", model_version: "", ranker_version: "", cited_fields: {}, explain_version: "",
+    alert_en: caveats.join("\n"), alert_bn: caveats.join("\n"),
+    ...i,
+    caveats,
+  } as QueueItem;
+}
+
+export function normalizeQueue(q: Partial<Queue> & { items: QueueItem[] }, ingestStatus = "ok"): Queue {
+  return {
+    now: q.now ?? new Date().toISOString().replace(/\.\d+Z$/, "Z"),
+    global_ingest_status: q.global_ingest_status ?? ingestStatus,
+    reports_needing_review: q.reports_needing_review ?? [],
+    ranker_version: q.ranker_version ?? "",
+    versions: q.versions ?? {},
+    disabled_roles: q.disabled_roles ?? [],
+    scenarios: q.scenarios ?? [],
+    source: q.source ?? "intel",
+    fallback_reason: q.fallback_reason,
+    items: q.items.map(normalizeItem),
+  };
+}
 
 // ---------------------------------------------------------------- priority tiers
 // UI bands over rank_score (natural breaks in the ranker output)
@@ -54,7 +114,9 @@ export const prettyTimes = (s: string) =>
 export const isoFind = (s: string) => s.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z/)?.[0] ?? null;
 
 // ---------------------------------------------------------------- feed health
-export function feedChips(q: Queue, simulatedDown: string[]): FeedChip[] {
+export const rankerDown = (q: Queue, simulatedDown: string[]) => q.source === "fallback" || simulatedDown.includes("ranker");
+
+export function feedChips(q: Queue, ctx: Ctx, simulatedDown: string[]): FeedChip[] {
   const staleMetrics = q.items.filter((i) => i.patterns.includes("stale_data") && i.caveats.some((c) => c.startsWith("Metric")));
   const chips: FeedChip[] = [
     {
@@ -64,10 +126,10 @@ export function feedChips(q: Queue, simulatedDown: string[]): FeedChip[] {
       dmas: staleMetrics.map((i) => i.dma_id),
     },
   ];
-  if (q.scenarios.includes("c")) {
-    const sensors = feedC.sensors.filter((s) => s.feed_status !== "live");
+  const sensors = ctx.sensors.filter((s) => s.feed_status !== "live");
+  if (sensors.length) {
     const worst = sensors.some((s) => s.feed_status === "offline") ? "offline" : "stale";
-    const oldest = sensors.reduce((a, s) => (s.last_live_at < a ? s.last_live_at : a), q.now);
+    const oldest = sensors.reduce((a, s) => (s.last_live_at && s.last_live_at < a ? s.last_live_at : a), q.now);
     chips.push({
       key: "pressure", label: "Pressure", state: worst,
       detail: `${sensors.filter((s) => s.feed_status === "stale").length} stale · ${sensors.filter((s) => s.feed_status === "offline").length} offline · ${ago(oldest, q.now)}`,
@@ -80,23 +142,23 @@ export function feedChips(q: Queue, simulatedDown: string[]): FeedChip[] {
   chips.push({ key: "reports", label: "Reports", state: "live", detail: review ? `${review} need review` : "live", dmas: [] });
   const down = new Set([...q.disabled_roles, ...simulatedDown.filter((r) => r !== "ranker")]);
   const modelsUp = ROLES.length - down.size;
+  const fallback = rankerDown(q, simulatedDown);
   chips.push({
     key: "models", label: "Roles",
-    state: simulatedDown.includes("ranker") ? "offline" : down.size ? "stale" : "live",
-    detail: simulatedDown.includes("ranker") ? "fallback ranker" : `${modelsUp} of ${ROLES.length} up`,
+    state: fallback ? "offline" : down.size ? "stale" : "live",
+    detail: fallback ? "fallback ranker" : `${modelsUp} of ${ROLES.length} up`,
     dmas: [],
   });
   return chips;
 }
 
-export function sensorFor(q: Queue, dma: string) {
-  if (!q.scenarios.includes("c")) return null;
-  return feedC.sensors.find((s) => s.dma_id === dma && s.feed_status !== "live") ?? null;
+export function sensorFor(ctx: Ctx, dma: string) {
+  return ctx.sensors.find((s) => s.dma_id === dma && s.feed_status !== "live") ?? null;
 }
 
-// ---------------------------------------------------------------- resilience simulation (UI only)
-// The real platform re-runs fusion without the role. Here the snapshot is marked so the
-// operator sees the gap, the lowered confidence and the review gate.
+// ---------------------------------------------------------------- resilience simulation (snapshot only)
+// Live mode switches roles off in the intel service. Offline, the snapshot is marked so the
+// operator still sees the gap, the lowered confidence and the review gate.
 export function applySimulation(q: Queue, down: string[]): Queue {
   if (!down.length) return q;
   const items = q.items.map((it) => {
@@ -127,13 +189,9 @@ export function applySimulation(q: Queue, down: string[]): Queue {
 }
 
 // ---------------------------------------------------------------- metrics for the sparkline
-export function seriesFor(dma: string, q: Queue): MetricPoint[] {
-  const day = q.now.slice(0, 10);
-  const pts = (history as MetricPoint[]).filter((p) => p.dma_id === dma && p.day <= day);
-  const extra = (overlays as MetricPoint[]).filter((p) => p.dma_id === dma && q.scenarios.includes(p.scenario ?? "") && p.day <= day);
-  const byDay = new Map(pts.map((p) => [p.day, p]));
-  for (const p of extra) byDay.set(p.day, p);
-  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+export function seriesFor(ctx: Ctx, dma: string, now: string): MetricPoint[] {
+  const day = now.slice(0, 10);
+  return ctx.metrics_history.filter((p) => p.dma_id === dma && p.day <= day).sort((a, b) => a.day.localeCompare(b.day));
 }
 
 /** trailing 28-day median ± 1.4826·MAD, skipping flagged days (same rule as the temporal role) */
@@ -168,3 +226,8 @@ export function reportCounts(it: QueueItem) {
 }
 
 export const fmtBand = (b: number[] | null) => (b && b.length === 2 ? `${Math.round(b[0])}–${Math.round(b[1])} kL/day` : "—");
+
+/** crews that can take a job right now: available, on shift at the sim time, below their job limit */
+export function freeCrews(crews: Crew[], now: string, busy: Map<string, number>) {
+  return crews.filter((c) => c.status === "available" && c.shift_start <= now && now < c.shift_end && (busy.get(c.crew_id) ?? 0) < +c.max_jobs_per_shift);
+}

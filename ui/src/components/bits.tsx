@@ -1,4 +1,4 @@
-import { CircleCheck, CircleDashed, CircleDot, Clock, Eye, Lock, Siren, UserCheck, Wrench } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleDashed, CircleDot, Clock, Eye, Info, Lock, Siren, UserCheck, Wrench, X } from "lucide-react";
 import type { CSSProperties } from "react";
 import { utcDhaka, type Tier } from "../data";
 import { STATUS_LABEL } from "../labels";
@@ -56,6 +56,27 @@ export function Bar({ label, value, dim }: { label: string; value: number; dim?:
       <span className="ellipsis">{label}</span>
       <span className={`track ${dim ? "dim" : ""}`}><span style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} /></span>
       <span className="val">{value.toFixed(2)}</span>
+    </div>
+  );
+}
+
+export interface Toast { id: number; text: string; kind: "error" | "ok" | "info" }
+
+/** short-lived messages: server refusals (review gate, crew off shift), replays, connection changes */
+export function Toasts({ items, onClose }: { items: Toast[]; onClose: (id: number) => void }) {
+  if (!items.length) return null;
+  return (
+    <div className="toasts" role="status" aria-live="polite">
+      {items.map((t) => {
+        const Icon = t.kind === "error" ? CircleAlert : t.kind === "ok" ? CircleCheck : Info;
+        return (
+          <div key={t.id} className={`toast ${t.kind}`}>
+            <Icon className="ico sm" aria-hidden />
+            <span className="grow">{t.text}</span>
+            <button className="icobtn xs" onClick={() => onClose(t.id)} aria-label="Dismiss"><X className="ico sm" /></button>
+          </div>
+        );
+      })}
     </div>
   );
 }

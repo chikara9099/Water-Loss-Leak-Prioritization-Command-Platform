@@ -3,22 +3,20 @@ import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Crosshair, Hospital, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import boundaries from "../../mock/static/dma_boundaries.geojson.json";
-import master from "../../mock/static/dma_master.json";
-import sitesRaw from "../../mock/static/critical_sites.json";
 import { reportCounts, sensorFor, tierOf } from "../data";
+import { useCtx } from "../store";
+import { cssVar, type Theme } from "../theme";
 import type { Queue, QueueItem } from "../types";
 
-const TIER_HEX = ["", "#FF5470", "#F5B544", "#38BDF8", "#5B648A"];
 const CENTER: [number, number] = [90.395, 23.79];
-// Offline style: no tiles, no glyphs. Labels are HTML markers.
-const STYLE: maplibregl.StyleSpecification = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#0B1130" } }] };
+// Offline style: no tiles, no glyphs. Labels are HTML markers. Colours come from the theme's CSS variables.
+const style = (): maplibregl.StyleSpecification => ({ version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": cssVar("--map-bg") } }] });
+const tierColor = (): maplibregl.ExpressionSpecification =>
+  ["match", ["get", "tier"], 1, cssVar("--p1"), 2, cssVar("--p2"), 3, cssVar("--p3"), cssVar("--p4")];
 
-type Sites = { site_id: string; name: string; site_type: string; dma_id: string; lat: number; lon: number }[];
-type Master = { dma_id: string; name: string; centroid_lat: number; centroid_lon: number }[];
-
-export function MapCanvas(props: { q: Queue; selected: string | null; hovered: string | null; onSelect: (d: string) => void; onHover: (d: string | null) => void; big?: boolean }) {
-  const { q, selected, hovered, big } = props;
+export function MapCanvas(props: { q: Queue; theme: Theme; selected: string | null; hovered: string | null; onSelect: (d: string) => void; onHover: (d: string | null) => void; big?: boolean }) {
+  const { q, theme, selected, hovered, big } = props;
+  const ctx = useCtx();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const markers = useRef<maplibregl.Marker[]>([]);
@@ -31,26 +29,26 @@ export function MapCanvas(props: { q: Queue; selected: string | null; hovered: s
 
   const fc = useMemo(() => ({
     type: "FeatureCollection" as const,
-    features: (boundaries as GeoJSON.FeatureCollection).features.map((f) => {
+    features: ctx.dma_boundaries.features.map((f) => {
       const id = String(f.properties?.dma_id);
       const it = byDma.get(id);
-      const stale = !!it && (it.patterns.includes("stale_data") || it.roles_missing.length > 0 || !!sensorFor(q, id));
+      const stale = !!it && (it.patterns.includes("stale_data") || it.roles_missing.length > 0 || !!sensorFor(ctx, id));
       return { ...f, properties: { ...f.properties, tier: it ? tierOf(it.rank_score) : 4, stale: stale ? 1 : 0, sel: id === selected ? 1 : 0, hov: id === hovered ? 1 : 0 } };
     }),
-  }), [byDma, selected, hovered, q]);
+  }), [byDma, selected, hovered, ctx]);
 
   useEffect(() => {
     if (!el.current) return;
-    const m = new maplibregl.Map({ container: el.current, style: STYLE, center: CENTER, zoom: big ? 11.9 : 10.6, attributionControl: false, dragRotate: false });
+    const m = new maplibregl.Map({ container: el.current, style: style(), center: CENTER, zoom: big ? 11.9 : 10.6, attributionControl: false, dragRotate: false });
     map.current = m;
     m.on("load", () => {
       m.addSource("dma", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      m.addSource("sites", { type: "geojson", data: { type: "FeatureCollection", features: (sitesRaw as Sites).map((s) => ({ type: "Feature", properties: { t: s.site_type, name: s.name, dma: s.dma_id }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } })) } });
-      const tc: maplibregl.ExpressionSpecification = ["match", ["get", "tier"], 1, TIER_HEX[1], 2, TIER_HEX[2], 3, TIER_HEX[3], TIER_HEX[4]];
+      m.addSource("sites", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      const tc = tierColor();
       m.addLayer({ id: "dma-fill", type: "fill", source: "dma", paint: { "fill-color": tc, "fill-opacity": ["case", ["==", ["get", "sel"], 1], 0.6, ["==", ["get", "hov"], 1], 0.5, 0.35] } });
       m.addLayer({ id: "dma-line", type: "line", source: "dma", filter: ["==", ["get", "stale"], 0], paint: { "line-color": tc, "line-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5] } });
-      m.addLayer({ id: "dma-stale", type: "line", source: "dma", filter: ["==", ["get", "stale"], 1], paint: { "line-color": "#F5B544", "line-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5], "line-dasharray": [2, 2] } });
-      m.addLayer({ id: "sites", type: "circle", source: "sites", layout: { visibility: "none" }, paint: { "circle-radius": 3, "circle-color": ["match", ["get", "t"], "school", "#0B1130", "#8D97B8"], "circle-stroke-color": "#8D97B8", "circle-stroke-width": 1 } });
+      m.addLayer({ id: "dma-stale", type: "line", source: "dma", filter: ["==", ["get", "stale"], 1], paint: { "line-color": cssVar("--feed-stale"), "line-width": ["case", ["==", ["get", "sel"], 1], 2.5, 1.5], "line-dasharray": [2, 2] } });
+      m.addLayer({ id: "sites", type: "circle", source: "sites", layout: { visibility: "none" }, paint: { "circle-radius": 3, "circle-color": ["match", ["get", "t"], "school", cssVar("--map-bg"), cssVar("--text-muted")], "circle-stroke-color": cssVar("--text-muted"), "circle-stroke-width": 1 } });
       m.on("click", "dma-fill", (e) => { const id = e.features?.[0]?.properties?.dma_id; if (id) cb.current.onSelect(String(id)); });
       m.on("mousemove", "dma-fill", (e) => { m.getCanvas().style.cursor = "pointer"; const id = e.features?.[0]?.properties?.dma_id; cb.current.onHover(id ? String(id) : null); });
       m.on("mouseleave", "dma-fill", () => { m.getCanvas().style.cursor = ""; cb.current.onHover(null); });
@@ -65,6 +63,25 @@ export function MapCanvas(props: { q: Queue; selected: string | null; hovered: s
   useEffect(() => { if (ready) (map.current!.getSource("dma") as GeoJSONSource).setData(fc as GeoJSON.FeatureCollection); }, [fc, ready]);
   useEffect(() => {
     if (!ready) return;
+    (map.current!.getSource("sites") as GeoJSONSource).setData({
+      type: "FeatureCollection",
+      features: ctx.critical_sites.map((s) => ({ type: "Feature", properties: { t: s.site_type, name: s.name, dma: s.dma_id }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } })),
+    });
+  }, [ctx.critical_sites, ready]);
+  // theme switch: canvas layers do not read CSS, so repaint them from the new variables
+  useEffect(() => {
+    if (!ready) return;
+    const m = map.current!;
+    const tc = tierColor();
+    m.setPaintProperty("bg", "background-color", cssVar("--map-bg"));
+    m.setPaintProperty("dma-fill", "fill-color", tc);
+    m.setPaintProperty("dma-line", "line-color", tc);
+    m.setPaintProperty("dma-stale", "line-color", cssVar("--feed-stale"));
+    m.setPaintProperty("sites", "circle-color", ["match", ["get", "t"], "school", cssVar("--map-bg"), cssVar("--text-muted")]);
+    m.setPaintProperty("sites", "circle-stroke-color", cssVar("--text-muted"));
+  }, [theme, ready]);
+  useEffect(() => {
+    if (!ready) return;
     map.current!.setLayoutProperty("sites", "visibility", sites ? "visible" : "none");
     map.current!.setFilter("sites", ["==", ["get", "dma"], selected ?? ""]);
   }, [sites, ready, selected]);
@@ -74,7 +91,7 @@ export function MapCanvas(props: { q: Queue; selected: string | null; hovered: s
     if (!ready) return;
     markers.current.forEach((mk) => mk.remove());
     markers.current = [];
-    for (const d of master as Master) {
+    for (const d of ctx.dma_master) {
       const it = byDma.get(d.dma_id);
       if (!it) continue;
       const n = document.createElement("div");
@@ -98,7 +115,7 @@ export function MapCanvas(props: { q: Queue; selected: string | null; hovered: s
       markers.current.push(new maplibregl.Marker({ element: n, anchor: "bottom", offset: [0, -12] }).setLngLat([d.centroid_lon, d.centroid_lat]).addTo(map.current!));
     }
     paint();
-  }, [byDma, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [byDma, ready, ctx.dma_master]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const paint = () => {
     for (const mk of markers.current) {
@@ -111,7 +128,7 @@ export function MapCanvas(props: { q: Queue; selected: string | null; hovered: s
   useEffect(paint, [selected, hovered]);
   useEffect(() => {
     if (!ready || !selected) return;
-    const d = (master as Master).find((x) => x.dma_id === selected);
+    const d = ctx.dma_master.find((x) => x.dma_id === selected);
     if (d) map.current!.easeTo({ center: [d.centroid_lon, d.centroid_lat], duration: 400 });
   }, [selected, ready]);
 
