@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+jsonschema
+sqlalchemy
+psycopg[binary]
+pandas
+numpy
+scikit-learn
+openpyxl
+httpx
+tenacity
+python-json-logger
+prometheus-client
+prometheus-fastapi-instrumentator
+python-multipart
+pytest
