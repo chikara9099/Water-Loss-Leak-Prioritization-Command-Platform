@@ -1,0 +1,79 @@
+{
+  "zscore": {
+    "W": 21,
+    "combine": "mean",
+    "k": 1.6487016323649772,
+    "min_eff": 0.006545349871317173,
+    "persist": 2
+  },
+  "cusum": {
+    "W": 56,
+    "gap": 0,
+    "combine": "min",
+    "k": 0.6097897127645615,
+    "h": 2.266754049079518,
+    "zclip": 6.863373468532936
+  },
+  "iforest": {
+    "W": 42,
+    "gap": 0,
+    "n_estimators": 100,
+    "max_samples": 512,
+    "max_features": 0.757006707466886,
+    "features": "leak",
+    "directional": true,
+    "q": 0.8940830443375472,
+    "persist": 2
+  },
+  "stl": {
+    "W": 56,
+    "combine": "min",
+    "k": 1.5900750916277544,
+    "persist": 2
+  },
+  "weighted_fusion": {
+    "w_zscore": 0.44297974467972756,
+    "w_cusum": 0.8927318609932808,
+    "w_iforest": 0.6717551781315326,
+    "w_stl": 0.0279403168568301,
+    "tau": 0.762758086229099,
+    "persist": 2
+  },
+  "vote": {
+    "members": [
+      "zscore",
+      "cusum"
+    ],
+    "kmin": 1,
+    "tune_F_all_variants": {
+      "vote_1of2[zscore+cusum]": 0.8752,
+      "vote_2of2[zscore+cusum]": 0.8278,
+      "vote_1of2[zscore+iforest]": 0.8448,
+      "vote_2of2[zscore+iforest]": 0.8506,
+      "vote_1of2[zscore+stl]": 0.6901,
+      "vote_2of2[zscore+stl]": 0.6731,
+      "vote_1of2[cusum+iforest]": 0.8668,
+      "vote_2of2[cusum+iforest]": 0.8388,
+      "vote_1of2[cusum+stl]": 0.76,
+      "vote_2of2[cusum+stl]": 0.5777,
+      "vote_1of2[iforest+stl]": 0.6871,
+      "vote_2of2[iforest+stl]": 0.6705,
+      "vote_1of3[zscore+cusum+iforest]": 0.8647,
+      "vote_2of3[zscore+cusum+iforest]": 0.8523,
+      "vote_3of3[zscore+cusum+iforest]": 0.8302,
+      "vote_1of3[zscore+cusum+stl]": 0.7647,
+      "vote_2of3[zscore+cusum+stl]": 0.7583,
+      "vote_3of3[zscore+cusum+stl]": 0.6495,
+      "vote_1of3[zscore+iforest+stl]": 0.6836,
+      "vote_2of3[zscore+iforest+stl]": 0.8548,
+      "vote_3of3[zscore+iforest+stl]": 0.6678,
+      "vote_1of3[cusum+iforest+stl]": 0.7557,
+      "vote_2of3[cusum+iforest+stl]": 0.7637,
+      "vote_3of3[cusum+iforest+stl]": 0.652,
+      "vote_1of4[zscore+cusum+iforest+stl]": 0.7525,
+      "vote_2of4[zscore+cusum+iforest+stl]": 0.7761,
+      "vote_3of4[zscore+cusum+iforest+stl]": 0.8362,
+      "vote_4of4[zscore+cusum+iforest+stl]": 0.6493
+    }
+  }
+}

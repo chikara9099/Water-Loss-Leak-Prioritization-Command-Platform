@@ -1,0 +1,21 @@
+building features ...
+  tune: 323 leaks / 43710 DMA-days; test: 308 leaks
+tuning rule (60 trials) ...
+  rule: best tune F=0.8554 params={'wp': 0.887213675240269, 'hl': 12, 'full_age': 3.33767178602437, 'w_survey': 0.4947866755691273, 'w_audit': 0.04121172106104094, 'w_icr': 0.033758178917730114, 'tau': 0.050572486674278105, 'persist': 3}
+tuning logreg (60 trials) ...
+  logreg: best tune F=0.8712 params={'C': 1.5927068733556446, 'balanced': False, 'tau': 0.8103002526056732, 'persist': 1}
+tuning gboost (60 trials) ...
+  gboost: best tune F=0.9178 params={'lr': 0.1864172068554089, 'depth': 6, 'iters': 350, 'leaf': 27, 'l2': 3.626276254687608, 'balanced': False, 'tau': 0.73039855234087, 'persist': 1}
+tuning lightgbm (60 trials) ...
+  lightgbm: best tune F=0.9315 params={'lr': 0.0859257828594075, 'leaves': 19, 'iters': 200, 'min_child': 125, 'subsample': 0.5694207992184959, 'colsample': 0.8565395108123944, 'l2': 0.0010655008850845578, 'balanced': False, 'tau': 0.8667533910043552, 'persist': 1}
+ensembles ...
+  vote: best on tune = vote_1of2[rule+lightgbm] F=0.9302
+  weighted_fusion: best tune F=0.9122 params={'w_rule': 0.4468522792466627, 'w_logreg': 0.08874582976965209, 'w_gboost': 0.3414005921515495, 'w_lightgbm': 0.9333719557713553, 'tau': 0.7380349830701813, 'persist': 2}
+                   model  objective_F  precision  recall  timely_recall  median_delay_d  false_alarms_per_dma_month
+vote_1of2[rule+lightgbm]       0.9274     0.9607  0.9968         0.8963             1.0                       0.009
+                lightgbm       0.9263     0.9879  0.9935         0.8720             1.0                       0.003
+                  gboost       0.9124     0.9434  0.9968         0.8833             1.0                       0.016
+         weighted_fusion       0.8945     0.9397  0.9968         0.8534             1.0                       0.013
+                  logreg       0.8643     0.9245  0.9805         0.8115             2.0                       0.022
+                    rule       0.8549     0.9705  0.9708         0.7639             3.0                       0.005
+done in 153.9 s -> C:\Users\MSI\Downloads\NSU NeuraHack Hackathon\Water-Loss-Leak-Prioritization-Command-Platform\experiments\hydraulic_stress\results

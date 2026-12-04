@@ -1,0 +1,19 @@
+{
+  "tune_seeds": [
+    1001,
+    1030
+  ],
+  "test_seeds": [
+    2001,
+    2030
+  ],
+  "days": 180,
+  "trials": 60,
+  "noise_sigma": 0.02,
+  "tune_leaks": 323,
+  "test_leaks": 308,
+  "tune_dma_days": 43710,
+  "test_dma_days": 43710,
+  "runtime_s": 100.9,
+  "optuna": "5.1.0"
+}
