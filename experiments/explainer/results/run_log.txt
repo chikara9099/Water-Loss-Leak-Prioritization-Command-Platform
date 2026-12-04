@@ -1,0 +1,36 @@
+replay: tune 42480 DMA-days, test 42480, noisy 42480 (1070s)
+  tune positives: leak=5906, billing=2031, heat=3630, viral=267, leak+heat=544
+  test positives: leak=5742, billing=1999, heat=3630, viral=268, leak+heat=497
+features (46): ['t_score', 'nf_pct', 'cons_pct', 'cons_jump_pct', 'z_nf', 'z_cons', 'z_loss', 'loss_missing', 'excess_loss_share', 'inflow_pct', 'loss_negative', 'dc_demand_share', 'dc_loss_share', 'det_z_alarm', 'det_cusum_alarm', 'det_z_mean', 'det_cusum', 'det_effect', 'small_effect', 'flag_billing', 'flag_stale', 'flag_est_interp', 'h_score', 'pressure_score', 'wo_score', 'n_wo_open', 'wo_leak_age', 'r_score', 'r_raw', 'r_distinct', 'r_incidents', 'r_weight', 'r_social', 'likelihood', 'confidence', 'pat_none', 'pat_leak', 'pat_leak+demand', 'pat_demand_surge', 'pat_night_flow_uplift', 'pat_loss_widening', 'pat_billing_artifact', 'pat_unknown', 'city_cons_up_share', 'city_cons_pct_med', 'city_nf_pct_med']
+  dtree   leak     tune OOF F1=0.920 thr=0.552 {'cw': None, 'max_depth': 5, 'min_leaf': 8}
+  dtree   billing  tune OOF F1=0.970 thr=0.662 {'cw': None, 'max_depth': 5, 'min_leaf': 51}
+  dtree   heat     tune OOF F1=0.803 thr=0.344 {'cw': None, 'max_depth': 5, 'min_leaf': 45}
+  dtree   viral    tune OOF F1=0.921 thr=0.999 {'cw': 'balanced', 'max_depth': 5, 'min_leaf': 8}
+dtree: test macro F1 0.887 (1129s)
+  logreg  leak     tune OOF F1=0.916 thr=0.408 {'cw': None, 'C': 6.2269681983499074}
+  logreg  billing  tune OOF F1=0.982 thr=0.892 {'cw': 'balanced', 'C': 0.9759597933153159}
+  logreg  heat     tune OOF F1=0.797 thr=0.372 {'cw': None, 'C': 0.12761561373147967}
+  logreg  viral    tune OOF F1=0.721 thr=0.436 {'cw': None, 'C': 0.4767536871552158}
+logreg: test macro F1 0.840 (1183s)
+  lgbm    leak     tune OOF F1=0.944 thr=0.474 {'cw': None, 'n': 174, 'lr': 0.26210119200545157, 'leaves': 6, 'mcs': 36, 'sub': 0.9636513499546925, 'col': 0.566584722879625, 'l2': 0.12406529790124662}
+  lgbm    billing  tune OOF F1=0.988 thr=0.277 {'cw': None, 'n': 164, 'lr': 0.04223659200317333, 'leaves': 12, 'mcs': 17, 'sub': 0.8629597851119033, 'col': 0.6851755414940176, 'l2': 0.06860755012207442}
+  lgbm    heat     tune OOF F1=0.831 thr=0.394 {'cw': None, 'n': 203, 'lr': 0.037534233590092, 'leaves': 12, 'mcs': 9, 'sub': 0.7989167446423091, 'col': 0.5476838237935439, 'l2': 0.5192857197316996}
+  lgbm    viral    tune OOF F1=0.881 thr=0.961 {'cw': None, 'n': 329, 'lr': 0.032603000278641256, 'leaves': 25, 'mcs': 22, 'sub': 0.770581429073977, 'col': 0.8171899343169193, 'l2': 0.12348801342720354}
+lgbm: test macro F1 0.909 (1367s)
+weather ablation (time split):
+              features cause       F1        P        R  test_positives
+                  rule  heat 0.250883 0.274662 0.230894            1230
+          role outputs  heat 0.746407 0.868393 0.654472            1230
+role outputs + weather  heat 0.450693 0.439382 0.462602            1230
+faithfulness (deletion test, test set):
+k                             1      2      3
+model  method                                
+lgbm   TreeSHAP           0.581  0.820  0.867
+       global importance  0.484  0.492  0.741
+       random             0.039  0.079  0.114
+logreg LR coef x value    0.633  0.878  0.944
+       global importance  0.480  0.511  0.465
+       random             0.038  0.068  0.093
+Part C: 1280 alerts from committed data/ + Data_Pack scenarios (8s)
+Part C done (40s)
+done in 1415s -> C:\Users\MSI\Downloads\NSU NeuraHack Hackathon\Water-Loss-Leak-Prioritization-Command-Platform\experiments\explainer\results

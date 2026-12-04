@@ -143,6 +143,10 @@ def score_item(dma_id, roles, master, sites, max_pop):
         "urgency": round(urgency, 3),
         "confidence": f["confidence"],
         "confidence_band": f["confidence_band"],
+        # fusion-1.2: the two parts of the confidence (data vs evidence) and the calibrated P(leak)
+        "data_quality": f.get("data_quality"),
+        "evidence_certainty": f.get("evidence_certainty"),
+        "p_leak": f.get("p_leak"),
         "review_required": f["review_required"],
         "factors": {
             "temporal": f["role_scores"]["temporal"],

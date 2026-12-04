@@ -149,3 +149,48 @@ def test_two_causes_in_active_patterns():
     st = pipeline.build_state(["d"])
     out = pipeline.run(st, "2025-12-03T06:00:00Z")
     assert {"physical_leak", "heat_demand_surge"} <= set(out["dmas"]["DMA-MDP-007"]["fusion"]["active_patterns"])
+
+
+# ---- fusion-1.2 (docs/EXPERIMENT_EXPLAINER.md section 8)
+from app.intel.fusion import ACOUSTIC_MIN_LIKELIHOOD, choose_action, fuse_dma, p_leak  # noqa: E402
+
+
+def test_p_leak_is_monotone_and_bounded():
+    xs = [i / 100 for i in range(101)]
+    ps = [p_leak(x) for x in xs]
+    assert all(0.0 <= p <= 1.0 for p in ps)
+    assert all(b >= a for a, b in zip(ps, ps[1:]))
+    assert p_leak(0.0) < 0.05 and p_leak(0.9) > 0.99
+
+
+def test_confidence_is_min_of_data_quality_and_certainty():
+    for scen, now in [((), NOW), (("a",), "2025-12-02T06:00:00Z"), (("b", "c"), NOW), (("d",), "2025-12-03T06:00:00Z")]:
+        for f in fused(scen, now).values():
+            assert abs(f["confidence"] - min(f["data_quality"], f["evidence_certainty"])) < 0.002
+            assert f["evidence_certainty"] >= 0.5
+
+
+def test_ambiguous_evidence_is_not_high_confidence():
+    # likelihood where the calibrated P(leak) is near a coin flip: never "high", whatever the data
+    assert max(p_leak(0.15), 1 - p_leak(0.15)) < 0.70
+
+
+def test_acoustic_from_lower_likelihood_when_r1_says_leak():
+    scores = {"temporal": 0.4, "hydraulic": 0.0, "reports": 0.0}
+    assert choose_action(ACOUSTIC_MIN_LIKELIHOOD + 0.01, scores, "leak", False, False, 0.0)[0] == "acoustic_survey_verify"
+    assert choose_action(ACOUSTIC_MIN_LIKELIHOOD - 0.01, scores, "leak", False, False, 0.0)[0] == "pressure_survey"
+    # no leak pattern: likelihood alone never sends an acoustic crew
+    assert choose_action(0.45, scores, "none", False, False, 0.0)[0] == "pressure_survey"
+
+
+def test_f8_billing_day_with_night_flow_rise_gets_a_field_check():
+    out = pipeline.run(pipeline.build_state(["a"]), "2025-12-02T06:00:00Z")
+    v = out["dmas"]["DMA-JTR-002"]
+    assert v["fusion"]["next_step"] == "data_billing_review"      # scenario A as shipped: no night-flow rise
+    t = dict(v["temporal"], z=dict(v["temporal"]["z"], night_flow=4.0), night_flow_pct=12.0)
+    f = fuse_dma("DMA-JTR-002", t, v["hydraulic"], v["reports"])
+    assert "F2" in f["rules_fired"] and "F8" in f["rules_fired"]
+    assert f["next_step"] == "pressure_survey" and "data_billing_review" in f["alternatives"]
+    assert {"physical_leak", "billing_batch_artifact"} <= set(f["active_patterns"])
+    assert f["review_required"] is True and f["auto_dispatch"] is False
+    assert any("billing cannot cause" in c for c in f["conflicts"])

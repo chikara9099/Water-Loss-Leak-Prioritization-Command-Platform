@@ -66,6 +66,7 @@ Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c
 | `rank`, `dma_id`, `name` | queue row |
 | `rank_score`, `priority`, `likelihood`, `consequence`, `urgency` | score bars |
 | `confidence`, `confidence_band` (high / medium / low) | badge |
+| `data_quality`, `evidence_certainty`, `p_leak` (fusion output, fusion-1.2) | the two parts of the confidence: "data is fresh and complete" vs "evidence is clear-cut" |
 | `review_required` | "Review required" tag. The assign button needs a review tick |
 | `factors` | factor bars: temporal, hydraulic, reports, critical_sites, loss_volume, population, urgency |
 | `role_contributions` | share of the likelihood from each role (adds up to 1) |
@@ -102,6 +103,10 @@ Top level: `now` (sim clock for the header), `global_ingest_status` (show a bann
   the snapshot 2025-12-01T12:00Z. A work order is closed only from its `closed_at`.
   hydraulic-1.4: a feed snapshot (and `global_ingest_status`) from after `now` is ignored, so
   replaying or validating an earlier day never sees scenario C's 12-01 feed.
+  hydraulic-1.5: with no feed file, the feed status comes from the **latest** pressure event (it
+  was the first one), and a stale / offline status on an event counts for 24 h only. Before this,
+  a DMA whose first known event said `stale` crashed fusion (`stale_minutes` was `None`), which
+  `POST /score` would have returned as a 500. Found by the explainer experiment's day-by-day replay.
 - **R4 ranker:** no change. Queue ranking with all scenarios loaded: Hit@1 0.95, Hit@3 1.00, against
   0.30 / 0.61 for a random order (`docs/VALIDATION.md`, method from `experiments/impact_ranker`).
 - **R3 reports-1.2:**
@@ -136,4 +141,15 @@ Top level: `now` (sim clock for the header), `global_ingest_status` (show a bann
     grouping stays on char TF-IDF, which the benchmark found as good as embeddings.
 - **Fusion-1.1:** rule F7 (contract C09) caps confidence at 0.40 and sets `verify_first` for a
   suspected-leak WO without metric or pressure support.
+- **Fusion-1.2** (`docs/EXPERIMENT_EXPLAINER.md` section 8, `experiments/fusion_policy/`):
+  - `confidence = min(data_quality, evidence_certainty)`. `data_quality` is the old confidence
+    (history, stale, estimated, conflicts, missing roles, F7). `evidence_certainty = max(p, 1 − p)`
+    with `p_leak` = calibrated P(leak | likelihood), an isotonic fit on seeds 1001–1030
+    (`calibration_version`). The old number did not separate right from wrong field calls
+    (ROC-AUC 0.47 on unseen seeds). All three numbers are on the fusion output.
+  - Acoustic crew from likelihood **0.30** when R1 says leak (was 0.50).
+  - **F8:** billing batch (F2) but night flow up by R1's own test (z ≥ 3 and ≥ +5%): next step
+    `pressure_survey` (alternatives `data_billing_review`, `monitor`), `physical_leak` is added to
+    `active_patterns`, and a "Signals disagree" line says billing cannot move night flow.
+  - F1 now says the meters "do not show it yet": on unseen seeds most F1 days were early real leaks.
 - Validation: `docs/VALIDATION.md` (`python scripts/validate.py --write`).

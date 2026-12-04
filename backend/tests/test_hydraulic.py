@@ -152,3 +152,32 @@ def test_future_feed_snapshot_is_not_used():
     later = analyse_hydraulic(events, [], feed, ["DMA-GUL-014"], "2025-12-01T18:00:00Z")
     assert later["by_dma"]["DMA-GUL-014"]["feed_status"] == "stale"
     assert later["global_ingest_status"] == "degraded"
+
+
+def _event(eid, ts, status):
+    return {"event_id": eid, "dma_id": "DMA-UTT-011", "ts_start": ts, "ts_end": "2025-12-01T00:00:00Z",
+            "severity": "low", "pressure_kpa": 160.0, "sensor_id": "SNS-UTT-11A", "feed_status": status}
+
+
+def test_feed_status_from_latest_recent_event_not_first():
+    # no feed file: the latest event describes the feed; an old stale flag no longer does
+    old_stale = [_event("PE-1", "2025-11-01T10:00:00Z", "stale"), _event("PE-2", "2025-11-20T10:00:00Z", "live")]
+    r = score_dma("DMA-UTT-011", old_stale, [], None, NOW)
+    assert r["feed_status"] == "live"
+    fresh_stale = [_event("PE-1", "2025-11-01T10:00:00Z", "live"), _event("PE-2", "2025-12-01T10:00:00Z", "stale")]
+    r = score_dma("DMA-UTT-011", fresh_stale, [], None, NOW)
+    assert r["feed_status"] == "stale"
+    assert r["stale_minutes"] is None      # an event carries no last-live time
+
+
+def test_stale_event_without_last_live_time_does_not_crash_fusion():
+    # regression: fusion used to compute None // 60 here (first-known event stale, no feed file)
+    from app.intel.fusion import fuse_dma
+    from app.intel.temporal import score_dma as temporal_score
+    events = [_event("PE-1", "2025-12-01T10:00:00Z", "stale")]
+    h = score_dma("DMA-UTT-011", events, [], None, NOW)
+    t = temporal_score(loader.load_base_metrics(), "DMA-UTT-011", NOW)
+    f = fuse_dma("DMA-UTT-011", t, h, {"score": 0.0, "social_share": 0.0, "distinct_count": 0})
+    assert "F4" in f["rules_fired"]
+    assert any("last live time unknown" in c for c in f["caveats"])
+    assert f["confidence"] <= 0.60
