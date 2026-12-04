@@ -12,7 +12,7 @@
 | `data/` | backend | generated rows (`data/generated`), eval labels (`data/labels`), public-data calibration (`data/external/derived`) |
 | `datagen/` | data | reproducible data generator + Data_Pack audit (`python -m datagen ...`) |
 | `tests/datagen/`, `tests/contract/` | data / backend | generator tests; **platform ingest contract** the backend must pass |
-| `ops/` | backend | prometheus, grafana, k6 |
+| `ops/` | backend | Prometheus (+ alert rules), Grafana dashboard, k6 + Python load test, measured results (see `docs/OBSERVABILITY.md`) |
 | `experiments/` | intelligence | model-selection experiments (`temporal_anomaly/`, `hydraulic_stress/`) |
 | `docs/` | all | roadmap, plan, data note |
 
@@ -23,6 +23,10 @@ cp .env.example .env
 docker compose up --build
 make health
 ```
+
+Monitoring and load test: Prometheus http://localhost:9090, Grafana http://localhost:3000
+(dashboard "NRW Command Platform"), `make load` for k6. Details and measured results are in
+[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
 
 ## Data (extended dataset)
 

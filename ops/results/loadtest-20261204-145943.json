@@ -1,0 +1,52 @@
+{
+  "tool": "ops/loadtest.py",
+  "at": "2026-12-04T08:59:43+00:00",
+  "base": "http://localhost:8000",
+  "users": 50,
+  "duration_s": 50.0,
+  "think_time": true,
+  "requests": 774,
+  "rps": 15.5,
+  "error_rate_pct": 0.0,
+  "latency_ms": {
+    "p50": 1629.1,
+    "p95": 5023.6,
+    "p99": 5804.5,
+    "max": 7020.9
+  },
+  "per_endpoint": {
+    "cases": {
+      "n": 77,
+      "p50": 1069.0,
+      "p95": 2866.2,
+      "errors": 0
+    },
+    "context": {
+      "n": 68,
+      "p50": 3694.1,
+      "p95": 5008.3,
+      "errors": 0
+    },
+    "dma": {
+      "n": 185,
+      "p50": 3983.5,
+      "p95": 5797.9,
+      "errors": 0
+    },
+    "queue": {
+      "n": 387,
+      "p50": 1047.0,
+      "p95": 2724.7,
+      "errors": 0
+    },
+    "system": {
+      "n": 57,
+      "p50": 4490.0,
+      "p95": 5364.9,
+      "errors": 0
+    }
+  },
+  "queue_sources": {
+    "intel": 387
+  }
+}

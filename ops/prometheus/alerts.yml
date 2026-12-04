@@ -1,0 +1,54 @@
+# Alert rules. They show on the Prometheus "Alerts" page (http://localhost:9090/alerts)
+# and drive the red/green stat panels on the Grafana dashboard.
+groups:
+  - name: nrw-platform
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: "API is not answering /metrics"
+
+      - alert: IntelDown
+        expr: up{job="intel"} == 0
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: "Intel service down: queue is served by the fallback ranker (verify-first mode)"
+
+      - alert: QueueServedByFallback
+        expr: increase(api_queue_responses_total{source="fallback"}[1m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "At least one /queue response in the last minute came from the fallback ranker"
+
+      - alert: IntelRoleDisabled
+        expr: min(intel_role_up) == 0
+        labels: {severity: warning}
+        annotations:
+          summary: "An intelligence role is disabled: confidence is lowered and items need review"
+
+      - alert: IntentModelUnloaded
+        expr: intel_intent_model_loaded == 0
+        labels: {severity: info}
+        annotations:
+          summary: "Reports intent model unloaded: keyword rules in use"
+
+      - alert: ApiHighErrorRate
+        expr: |
+          sum(rate(api_http_requests_total{status="5xx"}[1m]))
+            / clamp_min(sum(rate(api_http_requests_total[1m])), 1e-9) > 0.01
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 1% of API requests are failing with 5xx"
+
+      - alert: QueueLatencyHigh
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(api_request_duration_seconds_bucket{route="/api/v1/queue"}[1m]))) > 1
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 latency of /api/v1/queue is above 1 s"
