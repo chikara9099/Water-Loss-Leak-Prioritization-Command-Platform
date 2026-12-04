@@ -1,0 +1,42 @@
+# Runs the tests on every push and pull request.
+# backend: API + intel tests (SQLite in memory, no Docker needed)
+# data: datagen audit tests and the ingest contract against the real backend
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install
+        run: |
+          sudo apt-get install -y --no-install-recommends libgomp1
+          pip install -r backend/requirements.txt
+      - name: Backend tests
+        working-directory: backend
+        run: python -m pytest -q
+
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-datagen.txt -r backend/requirements.txt
+      - name: Datagen tests
+        run: python -m pytest -q tests/datagen
+      - name: Ingest contract (real backend)
+        working-directory: backend
+        run: PLATFORM_ADAPTER=contract_adapter:Adapter python -m pytest -q ../tests/contract

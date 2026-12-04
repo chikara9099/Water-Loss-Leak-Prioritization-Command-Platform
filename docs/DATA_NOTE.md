@@ -218,6 +218,34 @@ The extended set:
 The rules the platform must follow for the remaining issues are in
 `datagen/resources/ingest_contract.json` and are tested by `tests/contract/`.
 
+### 2.10 Labels used to train the shipped models (offline only)
+
+"Evaluation-only" means the **running platform** never sees a label: the API strips
+`ground_truth_tag` on ingest into a separate `validation_labels` table, intel never receives it, and no
+service code reads `data/labels/`. Three offline scripts do use labels as training targets, and their
+output is a fixed file in the repository:
+
+| Shipped artifact | Trained by | Training data | Kept out of training |
+|---|---|---|---|
+| R3 intent model `backend/app/intel/models/intent-tfidf-1.0.json` | `scripts/train_intent.py` | 272 labelled reports from `citizen_reports_extended.csv` + `report_labels.csv` (`intent`) | the 30 holdout report clusters in `splits.json` |
+| Advisory explainer `backend/app/intel/models/explainer-lgbm-1.0.json` | `scripts/train_explainer.py` | pipeline replay of datagen seeds 1001–1030, targets from their `events.csv` | the repository dataset itself; checked on seeds 2001–2030 |
+| Confidence calibration (17 knots in `fusion.py`) | `experiments/fusion_policy/run_eval.py` | 42,480 DMA-days from seeds 1001–1030 | the repository dataset itself |
+
+How the intent model sees the text:
+
+* Places are masked before training and before scoring: gazetteer aliases and the report's landmark
+  become a placeholder, so the model learns the complaint and not the neighbourhood. Location comes
+  only from the gazetteer matching in `reports_nlp.py`.
+* Features: TF-IDF of character 3–5-grams within words (works on Bangla, English and Banglish without a
+  tokenizer). Classifier: logistic regression, C = 100, balanced classes.
+* Grouped 5-fold cross-validation (copies of one report stay in one fold): macro-F1 0.82, accuracy 0.87.
+  On the holdout clusters the numbers are in `docs/VALIDATION.md`.
+* It is trained in the backend Docker image (scikit-learn) and exported as plain JSON; the service scores
+  it in pure Python, matching scikit-learn within 0.0005. If the file is missing, R3 uses its keyword
+  rules.
+* All report texts are template- or LLM-generated (2.5). On a writing style the model has not seen,
+  macro-F1 drops to about 0.60 (`docs/VALIDATION.md`), so a real deployment must retrain on real complaints.
+
 ## 3. Assumptions
 
 * Demand sensitivity to temperature is 1.2% per °C offline, or 0.64% per °C measured on
