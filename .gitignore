@@ -25,3 +25,5 @@ backend/local.db
 # --- experiments --------------------------------------------------------
 # per-seed datagen builds used for tuning/testing; re-created by run_experiment.py
 experiments/**/.cache/
+ui/node_modules/
+ui/dist/

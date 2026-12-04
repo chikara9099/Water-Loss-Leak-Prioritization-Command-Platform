@@ -8,7 +8,7 @@
 | `backend/app/intel/` | intelligence | temporal, hydraulic, reports, fusion, ranker, explain |
 | `backend/app/common/` | shared | row format (`schema.py`), sim clock (`clock.py`) |
 | `backend/tests/` | all | pytest |
-| `ui/` | frontend | React app |
+| `ui/` | frontend | React operator app on mock data (`cd ui && npm install && npm run dev`, see `ui/README.md`) |
 | `data/` | backend | generated rows (`data/generated`), eval labels (`data/labels`), public-data calibration (`data/external/derived`) |
 | `datagen/` | data | reproducible data generator + Data_Pack audit (`python -m datagen ...`) |
 | `tests/datagen/`, `tests/contract/` | data / backend | generator tests; **platform ingest contract** the backend must pass |
