@@ -60,4 +60,5 @@ Raw public downloads (~330 MB) are not committed. Re-create them with
 * `docs/schema_extensions.md`: columns and conventions.
 * `docs/EXPERIMENT_TEMPORAL.md`: R1 model selection (Z-score, CUSUM, Isolation Forest, STL, ensembles; Optuna).
 * `docs/EXPERIMENT_HYDRAULIC.md`: R2 model selection (tuned rule, logistic regression, gradient boosting, LightGBM, ensembles; Optuna).
+* `docs/FUSION_POLICY.md`: how fusion-1.2 combines the roles: likelihood, rules F1–F8, confidence (data quality × calibrated evidence), next step and human review.
 * `docs/EXPERIMENT_EXPLAINER.md`: Explanation role (cause attribution: rule vs decision tree / logistic regression / LightGBM; faithfulness of per-item evidence; grounding audit and hallucination guard) and the fusion-1.2 policy evaluation, on a day-by-day replay of the real pipeline.
