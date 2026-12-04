@@ -136,3 +136,19 @@ def test_sla_counts_down():
     assert later["open_work_orders"][0]["sla_hours_remaining"] == 6
     overdue = run("2025-12-03T18:00:00Z")["by_dma"]["DMA-GUL-014"]
     assert "SLA overdue" in " ".join(overdue["evidence"])
+
+
+def test_future_feed_snapshot_is_not_used():
+    # scenario C's 12-01 feed must not freeze or degrade an earlier day
+    feed = {"global_ingest_status": "degraded",
+            "sensors": [{"sensor_id": "SNS-GUL-14A", "dma_id": "DMA-GUL-014", "feed_status": "stale",
+                         "last_live_at": "2025-12-01T14:32:00Z"}]}
+    events = [{"event_id": "PE-X", "dma_id": "DMA-GUL-014", "ts_start": "2025-12-01T17:30:00Z", "ts_end": None,
+               "severity": "medium", "pressure_kpa": 142, "sensor_id": "SNS-GUL-14A", "feed_status": "stale"}]
+    out = analyse_hydraulic(events, [], feed, ["DMA-GUL-014"], "2025-09-10T06:00:00Z")
+    gul = out["by_dma"]["DMA-GUL-014"]
+    assert gul["feed_status"] == "live" and gul["pressure_score"] == 0.0
+    assert out["global_ingest_status"] == "ok"
+    later = analyse_hydraulic(events, [], feed, ["DMA-GUL-014"], "2025-12-01T18:00:00Z")
+    assert later["by_dma"]["DMA-GUL-014"]["feed_status"] == "stale"
+    assert later["global_ingest_status"] == "degraded"

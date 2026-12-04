@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from app.common.clock import DEFAULT_SIM_NOW
 
-ROLE_VERSION = "hydraulic-1.3"
+ROLE_VERSION = "hydraulic-1.4"
 
 # weights re-tuned in the teammate's experiment (docs/EXPERIMENT_HYDRAULIC.md section 8):
 # pressure counts far more than work orders, events fade faster, audits barely count
@@ -33,14 +33,19 @@ def clip(x, low=0.0, high=1.0):
     return max(low, min(high, x))
 
 
-def feed_for_dma(dma_id, feed, pressure_events):
-    # scenario C sensor status wins, else the status written on the pressure events, else live
+def feed_for_dma(dma_id, feed, pressure_events, now):
+    # scenario C sensor status wins, else the status written on the pressure events, else live.
+    # A feed snapshot from after `now` is not known yet, so it is skipped (replays and validation
+    # score past days with the whole dataset loaded).
     if feed:
         for s in feed["sensors"]:
-            if s["dma_id"] == dma_id:
-                return {"status": s["feed_status"], "last_live_at": s["last_live_at"], "sensor_id": s["sensor_id"]}
+            if s["dma_id"] != dma_id:
+                continue
+            if s["last_live_at"] and parse_ts(s["last_live_at"]) > now:
+                continue
+            return {"status": s["feed_status"], "last_live_at": s["last_live_at"], "sensor_id": s["sensor_id"]}
     for e in pressure_events:
-        if e["dma_id"] == dma_id and e.get("feed_status"):
+        if e["dma_id"] == dma_id and e.get("feed_status") and parse_ts(e["ts_start"]) <= now:
             return {"status": e["feed_status"], "last_live_at": None, "sensor_id": e.get("sensor_id")}
     return {"status": "live", "last_live_at": None, "sensor_id": None}
 
@@ -145,7 +150,7 @@ def score_dma(dma_id, pressure_events, work_orders, feed, now_ts):
     now = parse_ts(now_ts)
     events = [e for e in pressure_events if e["dma_id"] == dma_id]
     orders = [w for w in work_orders if w["dma_id"] == dma_id]
-    fs = feed_for_dma(dma_id, feed, pressure_events)
+    fs = feed_for_dma(dma_id, feed, pressure_events, now)
     status = fs["status"]
 
     evidence = []
@@ -199,5 +204,11 @@ def analyse_hydraulic(pressure_events, work_orders, feed, dma_ids, now_ts):
     by_dma = {}
     for dma_id in dma_ids:
         by_dma[dma_id] = score_dma(dma_id, pressure_events, work_orders, feed, now_ts)
-    global_status = feed["global_ingest_status"] if feed else "ok"
+    # same rule as the sensors: a feed snapshot from after now is not known yet
+    global_status = "ok"
+    if feed:
+        now = parse_ts(now_ts)
+        known = [x for x in feed["sensors"] if not x["last_live_at"] or parse_ts(x["last_live_at"]) <= now]
+        if known or not feed["sensors"]:
+            global_status = feed["global_ingest_status"]
     return {"by_dma": by_dma, "global_ingest_status": global_status}

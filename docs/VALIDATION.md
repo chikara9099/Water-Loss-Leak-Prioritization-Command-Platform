@@ -50,6 +50,17 @@ only by this script; the pipeline never sees them.
 | demand | 0.50 | 0.22 | 18 | 18 | 63 |
 | billing | 1.00 | 1.00 | 20 | 0 | 0 |
 
+## Queue ranking (R4)
+
+Every day at 06:00 from 2025-09-10 to 2025-12-03 with all scenarios loaded; 83 days have at least one active leak (counted from 1 day after onset). Same method as `experiments/impact_ranker/quick_eval.py`.
+
+| Order | Hit@1 | Hit@3 | MRR | Nuisance DMA in top 3 |
+|---|---|---|---|---|
+| Ranker (rank_score) | 0.95 | 1.00 | 0.98 | 0.14 |
+| Random order | 0.30 | 0.61 | 0.52 | 0.51 |
+
+Nuisance DMA = billing, heat, feed or viral-report noise and no leak. The teammate's first run showed Hit@1 0.51, mostly GUL-014 staying on top after its repair. Two causes, both fixed: the old R2 weights, and the hydraulic role reading scenario C's 12-01 feed snapshot on earlier days (a feed status from after `now` is now ignored). Mixing loss volume into the likelihood, or damping DMAs with no temporal signal, gave no further gain, so the ranker weights stay as they are.
+
 ## Citizen reports (R3)
 
 Intent model `intent-tfidf-1.0`: TF-IDF char_wb(3,5) on place-masked text + logistic regression, trained on 272 labelled reports (holdout clusters left out). Grouped 5-fold CV on the train part: macro-F1 0.82, accuracy 0.87.

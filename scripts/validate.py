@@ -295,6 +295,46 @@ def r3_metrics():
     return out
 
 
+def ranking_metrics():
+    # the teammate's impact-ranker check (experiments/impact_ranker/quick_eval.py): score every day at
+    # 06:00 with all scenarios loaded, and see where the DMAs with an active leak land in the queue
+    import random
+    from datetime import datetime, timedelta, timezone
+    from app.intel import pipeline
+    from app.intel.ranker import build_queue
+
+    def p(text):
+        return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+    rows = list(csv.DictReader(open(LABELS / "events.csv", encoding="utf-8")))
+    leaks = [(e["dma_id"], p(e["start_ts"]), p(e["end_ts"])) for e in rows if e["type"] == "physical_leak_onset"]
+    noise = [(e["dma_id"], p(e["start_ts"]), p(e["end_ts"])) for e in rows if e["type"] != "physical_leak_onset"]
+    state = pipeline.build_state(["a", "b", "c", "d", "e", "h"])
+    rng = random.Random(0)
+    stats = {"Ranker (rank_score)": [0, 0, 0, 0.0, 0], "Random order": [0, 0, 0, 0.0, 0]}
+    day = datetime(2025, 9, 10, 6, tzinfo=timezone.utc)
+    end = datetime(2025, 12, 3, 6, tzinfo=timezone.utc)
+    while day <= end:
+        # a leak gets 1 day to show up in the daily data
+        active = {d for d, a, b in leaks if a + timedelta(days=1) <= day <= b}
+        nuisance = {d for d, a, b in noise if a <= day <= b + timedelta(days=1)} - active
+        if active:
+            items = build_queue(pipeline.run(state, day.strftime("%Y-%m-%dT%H:%M:%SZ")), state)["items"]
+            ranked = [i["dma_id"] for i in items]
+            shuffled = list(ranked)
+            rng.shuffle(shuffled)
+            for name, order in (("Ranker (rank_score)", ranked), ("Random order", shuffled)):
+                st = stats[name]
+                st[0] += 1
+                st[1] += order[0] in active
+                st[2] += any(d in active for d in order[:3])
+                st[3] += 1 / (1 + min(order.index(d) for d in active))
+                st[4] += any(d in nuisance for d in order[:3])
+        day += timedelta(days=1)
+    return {k: {"days": v[0], "hit1": v[1] / v[0], "hit3": v[2] / v[0], "mrr": v[3] / v[0], "nuisance": v[4] / v[0]}
+            for k, v in stats.items()}
+
+
 def scenario_checks():
     from app.intel import pipeline
     from app.intel.ranker import build_queue
@@ -375,8 +415,9 @@ def main():
     patterns = pattern_metrics(base_scores, days, events)
     checks = scenario_checks()
     r3 = r3_metrics()
+    ranking = ranking_metrics()
 
-    lines = format_report(results, patterns, checks, days, r3)
+    lines = format_report(results, patterns, checks, days, r3, ranking)
     print("\n".join(lines))
     if write:
         (ROOT / "docs" / "VALIDATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -472,7 +513,28 @@ def format_r3(r3):
     return out
 
 
-def format_report(results, patterns, checks, days, r3=None):
+def format_ranking(ranking):
+    n = list(ranking.values())[0]["days"]
+    out = ["## Queue ranking (R4)", ""]
+    out.append("Every day at 06:00 from 2025-09-10 to 2025-12-03 with all scenarios loaded; %d days have at least "
+               "one active leak (counted from 1 day after onset). Same method as "
+               "`experiments/impact_ranker/quick_eval.py`." % n)
+    out.append("")
+    out.append("| Order | Hit@1 | Hit@3 | MRR | Nuisance DMA in top 3 |")
+    out.append("|---|---|---|---|---|")
+    for name, m in ranking.items():
+        out.append("| %s | %.2f | %.2f | %.2f | %.2f |" % (name, m["hit1"], m["hit3"], m["mrr"], m["nuisance"]))
+    out.append("")
+    out.append("Nuisance DMA = billing, heat, feed or viral-report noise and no leak. The teammate's first run showed "
+               "Hit@1 0.51, mostly GUL-014 staying on top after its repair. Two causes, both fixed: the old R2 "
+               "weights, and the hydraulic role reading scenario C's 12-01 feed snapshot on earlier days (a feed "
+               "status from after `now` is now ignored). Mixing loss volume into the likelihood, or damping DMAs "
+               "with no temporal signal, gave no further gain, so the ranker weights stay as they are.")
+    out.append("")
+    return out
+
+
+def format_report(results, patterns, checks, days, r3=None, ranking=None):
     out = [HEADER.rstrip(), ""]
     out.append("## Leak detection (event level, %s to %s, 8 DMAs)" % (days[0], days[-1]))
     out.append("")
@@ -500,6 +562,8 @@ def format_report(results, patterns, checks, days, r3=None):
     for name, m in patterns.items():
         out.append("| %s | %.2f | %.2f | %d | %d | %d |" % (name, m["precision"], m["recall"], m["tp"], m["fp"], m["fn"]))
     out.append("")
+    if ranking:
+        out.extend(format_ranking(ranking))
     if r3:
         out.extend(format_r3(r3))
     out.append("## Scenario checks")

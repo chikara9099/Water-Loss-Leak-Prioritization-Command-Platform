@@ -100,6 +100,10 @@ Top level: `now` (sim clock for the header), `global_ingest_status` (show a bann
 - **R2 hydraulic-1.3:** re-tuned weights from `docs/EXPERIMENT_HYDRAULIC.md`: pressure 0.89, work
   orders 0.11, 12 h fade, full work-order weight at 3.3 days, audits ≈ 0.04. SLA counted down from
   the snapshot 2025-12-01T12:00Z. A work order is closed only from its `closed_at`.
+  hydraulic-1.4: a feed snapshot (and `global_ingest_status`) from after `now` is ignored, so
+  replaying or validating an earlier day never sees scenario C's 12-01 feed.
+- **R4 ranker:** no change. Queue ranking with all scenarios loaded: Hit@1 0.95, Hit@3 1.00, against
+  0.30 / 0.61 for a random order (`docs/VALIDATION.md`, method from `experiments/impact_ranker`).
 - **R3 reports-1.2:**
   - **Intent:** `intent-tfidf-1.0` = TF-IDF char_wb(3,5) on text with place names and numbers
     removed, plus a logistic regression (C 100, balanced classes). This was the best no-download model
