@@ -1,7 +1,7 @@
 import { Check, Copy, EqualNot, Info, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { baselineBand, evidenceSource, fmtBand, isoFind, prettyTimes, seriesFor } from "../data";
-import { FACTOR_LABEL, HYPOTHESIS, NEXT_STEP, ROLE_LABEL, RULE } from "../labels";
+import { FACTOR_LABEL, HYPOTHESIS, MODEL_CAUSE, NEXT_STEP, ROLE_LABEL, RULE } from "../labels";
 import type { Queue, QueueItem } from "../types";
 import { useCtx } from "../store";
 import { Bar } from "./bits";
@@ -130,7 +130,36 @@ export function Why({ it }: { it: QueueItem }) {
         <h4>Competing explanations</h4>
         <div className="bars">{hyps.slice(0, 3).map((h, k) => <Bar key={h.cause} label={HYPOTHESIS[h.cause] ?? h.cause} value={h.score} dim={k > 0} />)}</div>
       </section>
+      <ModelCheckSection it={it} />
     </>
+  );
+}
+
+/** Explainer role, learned part: advisory LightGBM probability per cause + the fields that drove it (TreeSHAP).
+ *  It never sets the next step; a clear disagreement with the rules shows up as rule F9 above. */
+export function ModelCheckSection({ it }: { it: QueueItem }) {
+  const mc = it.model_check;
+  if (!mc) return null;
+  const causes = Object.entries(mc.causes ?? {}).sort((a, b) => b[1].p - a[1].p);
+  return (
+    <section className="sec">
+      <h4><span className="grow">Model check</span><span className="faint">advisory{mc.version ? ` · ${mc.version}` : ""}</span></h4>
+      {!mc.available ? (
+        <div className="muted" style={{ fontSize: 13 }}>Unavailable, rules only{mc.reason ? ` (${mc.reason})` : ""}.</div>
+      ) : (
+        <>
+          <div className="bars">{causes.map(([c, v]) => <Bar key={c} label={MODEL_CAUSE[c] ?? c} value={v.p} dim={!v.flagged} />)}</div>
+          {causes.filter(([, v]) => v.flagged).map(([c]) => (
+            <div key={c} className="footnote" style={{ marginTop: 8 }}>
+              <span className="hi">{MODEL_CAUSE[c] ?? c}</span> driven by:{" "}
+              {(mc.evidence?.[c] ?? []).map((e) => `${e.label}${e.value === null ? "" : ` (${e.value})`}`).join(" · ") || "no single field"}
+            </div>
+          ))}
+          {(it.model_notes ?? []).map((n) => <div key={n} className="note">{n}</div>)}
+        </>
+      )}
+      <div className="footnote" style={{ marginTop: 8 }}>LightGBM per cause on the stored role outputs; never changes the next step or rank.</div>
+    </section>
   );
 }
 

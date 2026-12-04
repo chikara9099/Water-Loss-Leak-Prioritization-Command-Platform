@@ -32,6 +32,15 @@ export const RULE: Record<string, string> = {
   F5: "Feed offline or role down: fused from remaining roles",
   F6: "All roles agree",
   F7: "Suspected-leak work order without metric or pressure support: verification first",
+  F8: "Billing batch, but night flow is up: a leak may hide behind it",
+  F9: "Advisory model check clearly disagrees with the rules: review",
+};
+
+export const MODEL_CAUSE: Record<string, string> = {
+  physical_leak: "Physical leak",
+  billing_batch_artifact: "Billing data issue",
+  heat_demand_surge: "Demand surge",
+  unverified_complaints: "Unconfirmed complaints",
 };
 
 export const ROLE_LABEL: Record<string, string> = {

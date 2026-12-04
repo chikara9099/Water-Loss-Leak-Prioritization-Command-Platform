@@ -2,6 +2,14 @@ export type Band = "high" | "medium" | "low";
 export type Role = "temporal" | "hydraulic" | "reports";
 export type UserRole = "coordinator" | "crew_lead" | "analyst";
 
+export interface ModelCheck {
+  available: boolean;
+  version: string | null;
+  reason?: string;
+  causes?: Record<string, { p: number; threshold: number; flagged: boolean; gated?: string }>;
+  evidence?: Record<string, { field: string; label: string; value: number | null; contribution: number }[]>;
+}
+
 export interface QueueItem {
   dma_id: string;
   name: string;
@@ -39,6 +47,9 @@ export interface QueueItem {
   alert_bn: string;
   cited_fields: Record<string, string>;
   explain_version: string;
+  /** fusion-1.2: advisory LightGBM check per cause with TreeSHAP evidence (absent on older data / fallback) */
+  model_check?: ModelCheck | null;
+  model_notes?: string[];
   narrative?: string | null;
   mode?: string;
   /** UI-only: set when a role or the ranker is simulated as down */
