@@ -1,5 +1,3 @@
-import pytest
-
 from app.intel import pipeline
 from app.intel import loader
 from app.intel.ranker import build_queue
@@ -137,7 +135,6 @@ def test_scenario_e_gul_drops():
     assert after["rank_score"] < before["rank_score"] / 2
 
 
-@pytest.mark.xfail(reason="known miss on the generated history (weekday dip + noise): fixed in the R1 weekday step", strict=True)
 def test_scenario_d_narrative_in_queue():
     mdp = item(queue(["d"], "2025-12-03T06:00:00Z"), "DMA-MDP-007")
     assert mdp["rank"] == 1

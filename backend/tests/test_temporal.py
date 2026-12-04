@@ -1,5 +1,3 @@
-import pytest
-
 from app.intel import loader
 from app.intel.temporal import score_dma
 
@@ -47,7 +45,6 @@ def test_scenario_a_jtr_billing():
     assert r["score"] == 0.0
 
 
-@pytest.mark.xfail(reason="known miss on the generated history (weekday dip + noise): fixed in the R1 weekday step", strict=True)
 def test_mdp_heat_day_is_not_a_leak():
     r = score_dma(base_rows(), "DMA-MDP-007", "2025-11-29T18:00:00Z")
     assert r["pattern"] == "demand_surge"
@@ -61,7 +58,6 @@ def test_mdp_big_leak():
     assert r["score"] > 0.9
 
 
-@pytest.mark.xfail(reason="known miss on the generated history (weekday dip + noise): fixed in the R1 weekday step", strict=True)
 def test_scenario_d_two_causes():
     rows = with_scenario("d")
     r = score_dma(rows, "DMA-MDP-007", "2025-12-03T06:00:00Z")
@@ -117,7 +113,6 @@ def test_quiet_dmas():
         assert r["score"] == 0.0, dma
 
 
-@pytest.mark.xfail(reason="known miss on the generated history (weekday dip + noise): fixed in the R1 weekday step", strict=True)
 def test_matches_ground_truth_labels():
     # labels are read here only, never inside score_dma
     rows = base_rows()
@@ -138,3 +133,31 @@ def test_evidence_names_fields():
     assert "night_flow_kl_h" in text
     assert "inflow_kl" in text
     assert "generated" in text
+
+
+def test_weekday_baseline_used_on_generated_history():
+    r = score_dma(base_rows(), "DMA-MDP-007", "2025-11-29T18:00:00Z")
+    assert r["weekday_adjusted"] is True
+    assert r["pattern"] == "demand_surge"
+    assert r["consumption_jump_pct"] >= 3.0
+    assert any("weekday" in line for line in r["evidence"])
+
+
+def test_no_weekday_profile_on_flat_history():
+    # history with no weekday pattern (like the Data_Pack rows): plain 28-day baseline
+    rows = []
+    for i in range(40):
+        day = "2025-10-%02d" % (i + 1) if i < 31 else "2025-11-%02d" % (i - 30)
+        rows.append({"dma_id": "DMA-X", "ts": day + "T00:00:00Z", "obs_type": "daily",
+                     "metered_consumption_kl": 500.0 + (i % 3), "night_flow_kl_h": 10.0,
+                     "inflow_kl": 520.0 + (i % 3), "flags": ["ok"], "is_generated": True, "source": "test"})
+    r = score_dma(rows, "DMA-X", "2025-11-09T18:00:00Z")
+    assert r["weekday_adjusted"] is False
+    assert r["pattern"] == "none"
+
+
+def test_steady_level_is_not_a_demand_surge():
+    # DHN real rows sit above the generated history for days: a seam, not a surge
+    r = score_dma(base_rows(), "DMA-DHN-003", NOW)
+    assert r["pattern"] == "none"
+    assert any("steady level" in line for line in r["evidence"])

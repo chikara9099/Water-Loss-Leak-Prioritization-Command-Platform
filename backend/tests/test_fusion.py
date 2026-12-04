@@ -1,5 +1,3 @@
-import pytest
-
 from app.intel import pipeline
 
 NOW = "2025-12-01T18:00:00Z"
@@ -93,7 +91,6 @@ def test_b_and_c_together():
     assert out["DMA-MDP-007"]["confidence_band"] == "low"
 
 
-@pytest.mark.xfail(reason="known miss on the generated history (weekday dip + noise): fixed in the R1 weekday step", strict=True)
 def test_scenario_d_two_cause_narrative():
     f = fused(["d"], "2025-12-03T06:00:00Z")["DMA-MDP-007"]
     assert "F3" in f["rules_fired"]

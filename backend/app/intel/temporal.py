@@ -2,14 +2,30 @@
 # Looks at one DMA's daily metrics against its own 28-day baseline and says
 # whether the latest day looks like a leak, a billing artifact, a demand surge,
 # or nothing unusual.
+from datetime import date
 from statistics import median
 
 from app.common.schema import DAILY, FLAGS_ONLY
 
-ROLE_VERSION = "temporal-1.0"
+ROLE_VERSION = "temporal-1.1"
 
 BASELINE_DAYS = 28
 Z_LIMIT = 3.0
+
+# weekday profile: learnt from the last 8 weeks, used only when some weekday
+# is at least 3% away from the normal level (the Data_Pack rows have no weekday pattern)
+PROFILE_DAYS = 56
+MIN_WEEKDAY_SAMPLES = 3
+MIN_WEEKDAY_EFFECT = 0.03
+
+# demand rule: consumption up by a clear amount, and inflow went up with it
+# (more water really went out, so it is not a billing artifact)
+DEMAND_Z = 1.5
+DEMAND_INFLOW_SHARE = 0.6
+# a demand surge is a fresh jump: consumption up at least 3% on the last clean day.
+# A level that has stayed the same for days is not a surge (it can be a seam
+# between generated history and real rows, or a new normal).
+MIN_DEMAND_JUMP_PCT = 3.0
 
 # minimum change before we call it real (the pack noise is very small)
 MIN_NIGHT_FLOW_PCT = 5.0     # night flow up at least 5%
@@ -45,6 +61,44 @@ def stats(values, floor):
     return m, sigma
 
 
+def weekday_of(day):
+    y, m, d = day.split("-")
+    return date(int(y), int(m), int(d)).weekday()
+
+
+def weekday_factors(days, series, key):
+    # median of each weekday / median of all days; None when there is no clear weekday effect
+    values = [(weekday_of(d), series[d][key]) for d in days if series[d][key] is not None]
+    if not values:
+        return None
+    overall = median(v for w, v in values)
+    if overall <= 0:
+        return None
+    factors = {}
+    for w in range(7):
+        same = [v for wd, v in values if wd == w]
+        if len(same) < MIN_WEEKDAY_SAMPLES:
+            return None
+        factors[w] = median(same) / overall
+    if max(abs(f - 1) for f in factors.values()) < MIN_WEEKDAY_EFFECT:
+        return None
+    return factors
+
+
+def baseline_of(history_days, series, key, factors, today, floor_share):
+    # centre and spread of the history, adjusted to today's weekday when there is a profile
+    if factors is None:
+        values = [series[d][key] for d in history_days if series[d][key] is not None]
+        if not values:
+            return None, None
+        return stats(values, floor_share * median(values))
+    values = [series[d][key] / factors[weekday_of(d)] for d in history_days if series[d][key] is not None]
+    if not values:
+        return None, None
+    m, sigma = stats(values, floor_share * median(values))
+    return m * factors[weekday_of(today)], sigma * factors[weekday_of(today)]
+
+
 def daily_series(rows, dma_id):
     series = {}
     for r in rows:
@@ -73,22 +127,23 @@ def score_dma(rows, dma_id, now_ts):
     cur = series[day]
 
     # baseline: previous 28 days, skipping billing artifacts so they do not bend it
-    history = []
-    for d in days[:-1]:
-        if "billing_batch" not in series[d]["flags"]:
-            history.append(series[d])
-    history = history[-BASELINE_DAYS:]
+    clean_days = [d for d in days[:-1] if "billing_batch" not in series[d]["flags"]]
+    history_days = clean_days[-BASELINE_DAYS:]
+    history = [series[d] for d in history_days]
     if len(history) < 7:
         return empty_result(dma_id, "baseline shorter than 7 days")
 
     nf_values = [h["night_flow_kl_h"] for h in history]
-    cons_values = [h["metered_consumption_kl"] for h in history]
-    inflow_values = [h["inflow_kl"] for h in history if h["inflow_kl"] is not None]
     loss_values = [loss_of(h) for h in history if loss_of(h) is not None]
 
+    # consumption and inflow follow the week (offices, markets); night flow does not
+    profile_days = clean_days[-PROFILE_DAYS:]
+    cons_factors = weekday_factors(profile_days, series, "metered_consumption_kl")
+    inflow_factors = cons_factors and weekday_factors(profile_days, series, "inflow_kl")
+
     nf_base, nf_sigma = stats(nf_values, 0.01 * median(nf_values))
-    cons_base, cons_sigma = stats(cons_values, 0.01 * median(cons_values))
-    inflow_base = median(inflow_values) if inflow_values else None
+    cons_base, cons_sigma = baseline_of(history_days, series, "metered_consumption_kl", cons_factors, day, 0.01)
+    inflow_base, inflow_sigma = baseline_of(history_days, series, "inflow_kl", inflow_factors, day, 0.01)
     if loss_values and inflow_base:
         loss_base, loss_sigma = stats(loss_values, 0.005 * inflow_base)
     else:
@@ -106,6 +161,16 @@ def score_dma(rows, dma_id, now_ts):
     cons_pct = 100.0 * (cons / cons_base - 1) if cons is not None else 0.0
     cons_z = (cons - cons_base) / cons_sigma if cons is not None else 0.0
     cons_up = cons_z >= Z_LIMIT and cons_pct >= MIN_CONSUMPTION_PCT
+    # a smaller rise still counts as demand when inflow rose with it
+    inflow = cur["inflow_kl"]
+    if not cons_up and cons is not None and inflow is not None and inflow_base:
+        followed = (inflow - inflow_base) >= DEMAND_INFLOW_SHARE * (cons - cons_base)
+        cons_up = cons_z >= DEMAND_Z and cons_pct >= MIN_CONSUMPTION_PCT and followed
+
+    prev_cons = series[clean_days[-1]]["metered_consumption_kl"]
+    jump_pct = 100.0 * (cons / prev_cons - 1) if cons is not None and prev_cons else 0.0
+    demand_up = cons_up and jump_pct >= MIN_DEMAND_JUMP_PCT
+    steady_level = cons_up and not demand_up
 
     if night_flow_only:
         excess_loss = None
@@ -152,11 +217,11 @@ def score_dma(rows, dma_id, now_ts):
             score = 0.0
     else:
         leak = nf_up and loss_up
-        if leak and cons_up:
+        if leak and demand_up:
             pattern = "leak+demand"
         elif leak:
             pattern = "leak"
-        elif cons_up:
+        elif demand_up:
             pattern = "demand_surge"
         elif nf_up:
             pattern = "night_flow_uplift"
@@ -189,6 +254,12 @@ def score_dma(rows, dma_id, now_ts):
 
     evidence = make_evidence(cur, nf_base, nf_pct, loss_base, excess_loss, cons_base, cons_pct,
                              pattern, len(history), generated, night_flow_only)
+    if steady_level:
+        evidence.append("metered_consumption_kl above baseline but level with %s (%+.1f%%): steady level, not a new demand surge"
+                        % (clean_days[-1], jump_pct))
+    if cons_factors:
+        evidence.append("consumption baseline adjusted for weekday (%s x%.2f)"
+                        % (date.fromisoformat(day).strftime("%a"), cons_factors[weekday_of(day)]))
 
     return {
         "role": "temporal",
@@ -220,11 +291,13 @@ def score_dma(rows, dma_id, now_ts):
         },
         "night_flow_pct": round(nf_pct, 1),
         "consumption_pct": round(cons_pct, 1),
+        "consumption_jump_pct": round(jump_pct, 1),
         "excess_loss_kl_day": round(excess_loss, 1) if excess_loss is not None else None,
         "demand_part_kl_day": round(demand_part, 1) if demand_part is not None else None,
         "day_change": day_change,
         "nrw_band_kl_day": nrw_band,
         "history_days": len(history),
+        "weekday_adjusted": cons_factors is not None,
         "generated_share": round(generated / len(history), 2),
         "evidence": evidence,
     }
