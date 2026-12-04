@@ -17,7 +17,7 @@ def order(q):
 def test_health_has_versions():
     r = client.get("/health").json()
     assert r["status"] == "ok"
-    assert r["versions"]["fusion"] == "fusion-1.1"
+    assert r["versions"]["fusion"] == "fusion-1.2"
 
 
 def test_queue_baseline():

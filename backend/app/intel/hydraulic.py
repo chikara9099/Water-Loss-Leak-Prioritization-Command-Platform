@@ -6,7 +6,10 @@ from datetime import datetime, timezone
 
 from app.common.clock import DEFAULT_SIM_NOW
 
-ROLE_VERSION = "hydraulic-1.4"
+ROLE_VERSION = "hydraulic-1.5"
+
+# a stale / offline status written on a pressure event describes the feed for this long
+EVENT_FEED_STATUS_HOURS = 24.0
 
 # weights re-tuned in the teammate's experiment (docs/EXPERIMENT_HYDRAULIC.md section 8):
 # pressure counts far more than work orders, events fade faster, audits barely count
@@ -44,10 +47,19 @@ def feed_for_dma(dma_id, feed, pressure_events, now):
             if s["last_live_at"] and parse_ts(s["last_live_at"]) > now:
                 continue
             return {"status": s["feed_status"], "last_live_at": s["last_live_at"], "sensor_id": s["sensor_id"]}
+    # Without a feed file, the LATEST known event says how the feed is now (the first one is
+    # months old). A non-live status only counts while it is recent: an old stale flag does not
+    # describe the feed today. No last_live_at is known from an event, so nothing is frozen.
+    latest = None
     for e in pressure_events:
         if e["dma_id"] == dma_id and e.get("feed_status") and parse_ts(e["ts_start"]) <= now:
-            return {"status": e["feed_status"], "last_live_at": None, "sensor_id": e.get("sensor_id")}
-    return {"status": "live", "last_live_at": None, "sensor_id": None}
+            if latest is None or e["ts_start"] > latest["ts_start"]:
+                latest = e
+    if latest and latest["feed_status"] != "live":
+        if (now - parse_ts(latest["ts_start"])).total_seconds() <= EVENT_FEED_STATUS_HOURS * 3600:
+            return {"status": latest["feed_status"], "last_live_at": None, "sensor_id": latest.get("sensor_id")}
+    sensor = latest.get("sensor_id") if latest else None
+    return {"status": "live", "last_live_at": None, "sensor_id": sensor}
 
 
 def repair_time(orders, as_of):
