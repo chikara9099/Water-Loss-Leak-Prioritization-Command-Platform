@@ -47,6 +47,10 @@ def test_scenario_b_alert_is_verify_first():
     assert "Signals disagree" in it["alert_en"]
     assert "Call back reporters" in it["alert_en"]
     assert "আগে অভিযোগগুলো যাচাই" in it["alert_bn"]
+    # 8 of the 10 burst reports are social: shown in the alert, both languages, and the evidence
+    assert "80% of reports from social media" in it["alert_en"]
+    assert "৮০% অভিযোগ সামাজিক মাধ্যম" in it["alert_bn"]
+    assert "80% of reports from social media (8 of 10)" in it["evidence"]
 
 
 def test_scenario_a_alert_says_data_issue():

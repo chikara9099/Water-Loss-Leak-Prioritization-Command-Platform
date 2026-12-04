@@ -119,6 +119,10 @@ def score_item(dma_id, roles, master, sites, max_pop):
     evidence += h.get("evidence", [])
     if r.get("raw_count"):
         evidence.append(r["evidence"][0])
+        # source mix matters for trust: mostly social media means verify before acting
+        evidence.append("%.0f%% of reports from social media (%d of %d)"
+                        % (100 * r.get("social_share", 0), round(r.get("social_share", 0) * r["raw_count"]),
+                           r["raw_count"]))
 
     given = [s["name"] + " (" + s["site_type"] + ")" for s in sites if s["dma_id"] == dma_id and site_is_given(s)]
     nearby = [s for s in sites if s["dma_id"] == dma_id and not site_is_given(s)]

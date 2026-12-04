@@ -129,6 +129,9 @@ def explain_item(item, roles, gazetteer, now_ts):
                                                      rec["hours"], SYMPTOM_EN.get(rec["symptom"], "water")))
         cited["distinct_reports"] = "reports.messages[first_ts within %dh]" % RECENT_HOURS
         cited["raw_reports"] = "reports.messages[].copies"
+        if r.get("social_share", 0) >= 0.5:
+            ev.append("%.0f%% of reports from social media" % (100 * r["social_share"]))
+            cited["social_share"] = "reports.social_share"
     for wo in h.get("open_work_orders", []):
         ev.append("%s open %.0fd" % (wo["wo_id"], wo["age_days"]))
         cited[wo["wo_id"]] = "hydraulic.open_work_orders.age_days"
@@ -163,6 +166,8 @@ def explain_item(item, roles, gazetteer, now_ts):
         bn.append("%s এলাকায় গত %s ঘণ্টায় %s %sটি আলাদা অভিযোগ এসেছে (মোট %sটি)।"
                   % (landmark, bn_num(rec["hours"]), SYMPTOM_BN.get(rec["symptom"], "পানি সংক্রান্ত"),
                      bn_num(rec["distinct"]), bn_num(rec["raw"])))
+        if r.get("social_share", 0) >= 0.5:
+            bn.append("এর মধ্যে %s%% অভিযোগ সামাজিক মাধ্যম থেকে এসেছে।" % bn_num(round(100 * r["social_share"])))
     if t.get("pattern") in ("leak", "leak+demand", "night_flow_uplift"):
         bn.append("%s এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে %s%% বেশি।"
                   % (item["dma_id"], bn_num(round(t["night_flow_pct"]))))

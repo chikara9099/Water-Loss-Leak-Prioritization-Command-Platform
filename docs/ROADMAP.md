@@ -168,13 +168,13 @@ Numbers in the last column are from `prototype/proto_rank.py`. The real build mu
 |---|---|---|
 | Baseline | #1 MDP-007 (150 kL/day loss, biggest volume), #2 GUL-014 (slow leak, most corroboration: 3 reports, open pressure event, 13-day WO, clinic + school). Everything else far below. CREW-N1's 2 slots suggested for these two, waiting for a human | MDP 0.83, GUL 0.76, next is 0.03 |
 | **A** | JTR-002: "billing artifact, suspected data issue". Leak evidence not raised. Next step = meter/billing data review. JTR does not move up. `review_required` | JTR stays #3 at 0.03, confidence medium |
-| **B** | DHN-003 moves up to #3 but stays far below GUL and MDP. "10 reports → 6 distinct, 80% social". Rule F1 fires: reports high, metrics flat, no pressure event → **verify first**. Confidence medium at most, `review_required`. Next step is a call-back / pressure check, not an acoustic crew | DHN #3 at 0.18, confidence 0.55 |
+| **B** | DHN-003 moves up to #3 but stays far below GUL and MDP. "10 reports → 6 distinct, 80% social". Rule F1 fires: reports high, metrics flat, no pressure event → **verify first**. Confidence medium at most, `review_required`. Next step is a call-back / pressure check, not an acoustic crew | DHN #3 at 0.18, confidence 0.55. **Live build:** DHN #3 at 0.23 (baseline 0.03), confidence 0.53 medium, F1, verify_first, call_back_reporters, 80% social shown |
 | **C** | Banner "Ingest degraded". GUL: "stale since 14:32Z (3h28m)", hydraulic factor frozen at 14:32, confidence medium. MDP-007: "offline since 10:05Z", hydraulic role missing, confidence **low**, `review_required`. Both keep their place, with lower scores. Readings shown with their original timestamps. DHN unchanged | MDP 0.62 (conf 0.44 low), GUL 0.61 (conf 0.49 medium) |
 | **B + C** | Both effects at once, on the same baseline | same numbers as above, combined |
 | **D** | MDP-007 split: suspected loss about +150 kL/day since 11-30, steady. On 12-03 demand jumps while loss and night flow stay flat → "the new rise is demand, the leak is unchanged" | loss part +153 → +157, demand part +53 → +89 |
 | **E** | WO-8831 merged, owner `crew_lead_night` kept, audit rows for status, `closed_at`, `resolution_code`, notes. GUL pattern cleared and score drops by more than half. Case closed, "monitor 48h" | GUL 0.76 → 0.31 |
 | Holdout | BRD-005 flagged, UTT-011 not | z = 45 vs −0.3 |
-| Ablation | Each role, when switched off, changes the order somewhere | no temporal: GUL and MDP swap. No reports in B: DHN falls to #4. No hydraulic: #4 changes |
+| Ablation | Each role, when switched off, changes the order somewhere | no temporal: GUL and MDP swap. No reports in B: DHN falls to #4. No hydraulic: #4 changes. **Live build:** no reports in B drops DHN from 0.23 to 0.03 but it stays #3, just above JTR-002 (0.029) |
 
 Write these as pytest tests first.
 
@@ -547,11 +547,11 @@ Phases in order. Each has a check that says it is done. Times assume 4 people wo
 
 **Scenario B**
 1. Click "Apply B". Report counter +10.
-2. DHN-003 moves to #3: "10 reports → 6 distinct, 80% social".
-3. "Signals disagree" panel: reports high, night flow 12.4 = baseline, no pressure event → rule F1 → **verify first**, `review_required`, confidence medium.
-4. DHN is far below GUL and MDP, and its next step is a call-back / pressure check, not the acoustic crew.
-5. Switch the reports role off → DHN falls back to #4. Switch it on again. (Shows the role really drives the rank.)
-6. Create a case for DHN → assign to verification → audit row. Show the F1 counter in Grafana.
+2. DHN-003 jumps from score 0.03 to 0.23 and from P3 to P2. It already sat at #3 in the baseline (barely above JTR-002), so point at the score, not the rank. Evidence: "10 reports -> 6 distinct messages -> 4 incidents" and "80% of reports from social media (8 of 10)".
+3. "Signals disagree" panel: reports high, night flow 12.4 = baseline, no pressure event → rule F1 → **verify first**, `review_required`, confidence medium (0.53).
+4. DHN is far below GUL (0.62) and MDP (0.81), and its next step is "Call back reporters", with no field crew suggested. CREW-N1 stays on GUL and MDP.
+5. Switch the reports role off (System screen, or `POST /api/v1/roles/reports/disable`) → DHN's score collapses from 0.23 to 0.03. Switch it on again. (Shows the reports role is what raised DHN.)
+6. Open DHN's case (CASE-0003): try to assign → refused until the review is ticked → tick review → assign to `call_centre` → the audit shows open, review, assign. If Grafana is running, show the F1 counter (`intel_fusion_rules_fired_total{rule="F1"}`).
 
 **Scenario C**
 1. Click "Apply C". Banner "Ingest degraded".
