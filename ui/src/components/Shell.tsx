@@ -187,9 +187,9 @@ export function SystemView({ q, chips, down, live, onToggle, onRecover }: { q: Q
               <div key={r} className="rolerow">
                 <span><span className="hi">{ranker ? "Ranking model (intel service)" : ROLE_LABEL[r]}</span><br /><span className="mono faint">{q.versions[r] ?? q.ranker_version}</span></span>
                 <span style={{ color: isDown ? "var(--feed-offline)" : "var(--feed-live)", fontSize: 12 }}>{isDown ? (ranker ? "down · fallback" : "down") : "up"}</span>
-                {live && ranker
-                  ? <span className="mono faint" style={{ fontSize: 11 }} title="The whole intel service goes down, not one role">docker compose stop intel</span>
-                  : <button className={`switch ${isDown ? "on" : ""}`} onClick={() => onToggle(r)} aria-pressed={isDown} aria-label={`${live ? "Switch" : "Simulate"} ${r} ${isDown ? "up" : "down"}`} />}
+                <button className={`switch ${isDown ? "on" : ""}`} onClick={() => onToggle(r)} aria-pressed={isDown}
+                  title={ranker ? "The whole intel service, not one role: the backend stops calling it and serves the fallback rule ranker" : undefined}
+                  aria-label={`${live ? "Switch" : "Simulate"} ${ranker ? "ranking model" : r} ${isDown ? "up" : "down"}`} />
               </div>
             );
           })}

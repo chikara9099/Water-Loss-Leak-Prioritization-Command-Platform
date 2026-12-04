@@ -23,6 +23,18 @@ DOWN_SECONDS = 10
 HEALTH_CACHE_SECONDS = 3
 link = {"down_until": 0.0, "health": None, "health_at": 0.0}
 
+# Operator switch for the resilience demo (Feeds and roles > Ranking model). While it is on the
+# backend does not call intel at all and serves the fallback ranker, as if intel were stopped.
+SWITCHED_OFF_REASON = "intel switched off by the operator"
+switch = {"off": False}
+
+
+def set_intel_off(off):
+    switch["off"] = bool(off)
+    link["health"] = None
+    link["health_at"] = 0.0
+    return {"ranker": "disabled" if switch["off"] else "up"}
+
 
 def reset():
     link["down_until"] = 0.0
@@ -42,6 +54,9 @@ def mark_down(reason):
 
 def score(state, now):
     start = time.time()
+    if switch["off"]:
+        status["fallbacks"] += 1
+        return fallback_queue(state, now, SWITCHED_OFF_REASON)
     if is_down():
         status["fallbacks"] += 1
         left = link["down_until"] - time.time()
@@ -99,7 +114,9 @@ def health():
     if link["health"] is not None and time.time() - link["health_at"] < HEALTH_CACHE_SECONDS:
         return link["health"]
     out = {"intel": "down", "versions": None, "roles": None}
-    if not is_down():
+    if switch["off"]:
+        out["intel"] = "switched_off"
+    elif not is_down():
         try:
             r = httpx.get(INTEL_URL + "/health", timeout=0.5)
             if r.status_code == 200:

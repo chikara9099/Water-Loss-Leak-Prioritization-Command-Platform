@@ -30,6 +30,7 @@ def fresh(monkeypatch):
     ranked.previous_ranks.clear()
     intel_main.disabled_roles.clear()
     intel_link.reset()
+    intel_link.set_intel_off(False)
     calls["n"] = 0
     monkeypatch.setattr(intel_link.httpx, "post", intel_post)
     client.post("/api/v1/seed")
@@ -328,3 +329,17 @@ def test_intel_marked_down_is_not_called_again(monkeypatch):
     q = client.get("/api/v1/queue").json()
     assert q["source"] == "fallback" and tries["n"] == 1
     assert "next try" in q["items"][0]["caveats"][0]
+
+
+def test_operator_can_switch_ranking_model_off_and_on():
+    assert client.get("/api/v1/queue").json()["source"] == "intel"
+    assert client.post("/api/v1/roles/ranker/disable").json() == {"ranker": "disabled"}
+    n = calls["n"]
+    q = client.get("/api/v1/queue").json()
+    assert q["source"] == "fallback"
+    assert q["fallback_reason"] == intel_link.SWITCHED_OFF_REASON
+    assert all(i["review_required"] for i in q["items"])
+    assert calls["n"] == n  # intel is not called while switched off
+    assert client.get("/api/v1/system").json()["intel"] == "switched_off"
+    assert client.post("/api/v1/roles/ranker/enable").json() == {"ranker": "up"}
+    assert client.get("/api/v1/queue").json()["source"] == "intel"
