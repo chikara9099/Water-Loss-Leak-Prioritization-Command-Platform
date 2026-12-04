@@ -27,3 +27,4 @@ backend/local.db
 experiments/**/.cache/
 ui/node_modules/
 ui/dist/
+ops/k6/results/

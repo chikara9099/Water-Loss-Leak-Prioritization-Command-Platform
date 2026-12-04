@@ -141,4 +141,5 @@ def test_state_is_accepted_by_intel_score():
 def test_ready_and_metrics():
     assert client.get("/ready").status_code == 200
     text = client.get("/metrics").text
-    assert "ingest_rows_accepted_total" in text
+    assert 'ingest_rows_total{entity="metrics",status="accepted"}' in text
+    assert 'http_request_duration_seconds_count{service="api",method="GET",path="/ready",status="200"}' in text

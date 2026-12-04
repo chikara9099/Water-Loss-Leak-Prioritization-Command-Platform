@@ -1,10 +1,13 @@
 # Ranked queue for the backend: state from the database -> intel /score (or fallback).
 # The result is cached until new data arrives, the clock moves, or a role is switched.
+import time
+from datetime import datetime, timezone
 from statistics import median
 
 from sqlalchemy import select, func
 
 from app.api import db
+from app.api import observe
 from app.api import intel_link
 from app.api import records
 from app.api.ingest import get_sim_now, log_event
@@ -14,7 +17,7 @@ from app.common.schema import DAILY
 PRIORITY_LEVELS = [(0.5, "P1"), (0.15, "P2"), (0.03, "P3"), (0.0, "P4")]
 FALLBACK_RETRY_SECONDS = 10
 
-cache = {"key": None, "queue": None}
+cache = {"key": None, "queue": None, "built_at": 0.0, "state": None, "now": None}
 previous_ranks = {}
 
 
@@ -27,6 +30,9 @@ def data_version(conn):
 def clear():
     cache["key"] = None
     cache["queue"] = None
+    cache["built_at"] = 0.0
+    cache["state"] = None
+    cache["now"] = None
 
 
 def priority_level(score):
@@ -40,7 +46,11 @@ def get_queue():
     with db.get_engine().connect() as conn:
         key = data_version(conn)
         if cache["key"] == key and cache["queue"] is not None:
-            return cache["queue"]
+            # a fallback queue is kept only a few seconds, then intel is tried again
+            if cache["queue"].get("source") == "intel" or time.time() - cache["built_at"] < FALLBACK_RETRY_SECONDS:
+                observe.QUEUE_CACHE.inc(result="hit")
+                return cache["queue"]
+        observe.QUEUE_CACHE.inc(result="miss")
         state = records.build_state(conn)
         now = get_sim_now(conn)
         open_cases = records.open_cases_by_dma(conn)
@@ -59,10 +69,33 @@ def get_queue():
     if queue.get("source") == "intel":
         for item in queue["items"]:
             previous_ranks[item["dma_id"]] = item["rank"]
-        cache["key"] = key
-        cache["queue"] = queue
+    cache["key"] = key
+    cache["queue"] = queue
+    cache["built_at"] = time.time()
+    # DMA detail reads the same state, so it is kept with the queue
+    cache["state"] = state
+    cache["now"] = now
+    note_queue(queue, state, now)
     log_event("queue_built", source=queue.get("source"), now=now, items=len(queue["items"]))
     return queue
+
+
+def note_queue(queue, state, now):
+    source = queue.get("source", "intel")
+    observe.QUEUE_BUILDS.inc(source=source)
+    observe.FALLBACK_ACTIVE.set(1 if source == "fallback" else 0)
+    observe.QUEUE_ITEMS.set(len(queue["items"]))
+    observe.QUEUE_REVIEW.set(sum(1 for i in queue["items"] if i["review_required"]))
+    observe.FEED_STALENESS.clear()
+    for s in (state.get("feed") or {}).get("sensors", []):
+        seconds = 0
+        if s["feed_status"] != "live" and s["last_live_at"] and s["last_live_at"] <= now:
+            seconds = (parse_ts(now) - parse_ts(s["last_live_at"])).total_seconds()
+        observe.FEED_STALENESS.set(seconds, dma_id=s["dma_id"], sensor_id=s["sensor_id"], status=s["feed_status"])
+
+
+def parse_ts(text):
+    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
 def baseline_band(rows, days=28):
@@ -88,8 +121,11 @@ def dma_detail(dma_id, days=60):
     queue = get_queue()
     items = [i for i in queue["items"] if i["dma_id"] == dma_id]
     with db.get_engine().connect() as conn:
-        state = records.build_state(conn)
-        now = get_sim_now(conn)
+        if cache["state"] is not None and cache["queue"] is queue:
+            state, now = cache["state"], cache["now"]
+        else:
+            state = records.build_state(conn)
+            now = get_sim_now(conn)
         audit = records.cases_for_dma(conn, dma_id)
     master = [m for m in state["master"] if m["dma_id"] == dma_id]
     if not master:

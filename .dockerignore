@@ -1,7 +1,9 @@
 .git
 Data_Pack
 data
-ui
+ui/dist
+ui/tsconfig.tsbuildinfo
+ops/k6/results
 docs
 prototype
 tests

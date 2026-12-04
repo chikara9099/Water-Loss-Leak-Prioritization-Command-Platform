@@ -15,6 +15,7 @@ from app.common.clock import DEFAULT_SIM_NOW
 from app.intel import pipeline
 from app.intel import loader
 from app.intel import intent_model
+from app.common import metrics
 from app.intel.ranker import build_queue, RANKER_VERSION
 from app.intel.fusion import POLICY_VERSION
 from app.intel.temporal import ROLE_VERSION as TEMPORAL_VERSION
@@ -23,6 +24,7 @@ from app.intel.reports_nlp import ROLE_VERSION as REPORTS_VERSION
 from app.intel.explain import EXPLAIN_VERSION
 
 app = FastAPI(title="NRW Intel Service")
+app.middleware("http")(metrics.http_middleware("intel"))
 
 logger = logging.getLogger("intel")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -45,19 +47,28 @@ disabled_roles = set()
 queue_cache = {}
 intent_model.load()
 
-# simple counters, printed in Prometheus text format at /metrics
-counters = {
-    "requests": 0,
-    "errors": 0,
-    "seconds_sum": 0.0,
-    "rules": {},
-    "review_required": 0,
-    "queue_items": 0,
-}
+# Prometheus metrics at /metrics
+SCORE_TIME = metrics.Histogram("intel_score_duration_seconds", "Time to run the roles, fusion and ranker",
+                               ("source",))
+SCORE_ERRORS = metrics.Counter("intel_score_errors_total", "Scoring runs that failed")
+RULES_FIRED = metrics.Counter("fusion_rules_fired_total", "Fusion rules fired on queue items", ("rule",))
+NEXT_STEPS = metrics.Counter("fusion_decisions_total", "Queue items by suggested next step", ("next_step",))
+ROLE_UP = metrics.Gauge("intel_role_up", "Role status (1 up, 0 disabled)", ("role",))
+MODEL_UP = metrics.Gauge("intel_intent_model_loaded", "1 when the reports intent model is loaded")
+REVIEW = metrics.Gauge("intel_queue_review_required", "Items in the last queue that need human review")
+ITEMS = metrics.Gauge("intel_queue_items", "Items in the last queue")
+# names the first dashboard uses
+OLD_REQUESTS = metrics.Counter("intel_score_requests_total", "Scoring runs")
+OLD_SECONDS = metrics.Counter("intel_score_seconds_sum", "Total seconds spent scoring")
+OLD_RULES = metrics.Counter("intel_fusion_rules_fired_total", "Fusion rules fired (same as fusion_rules_fired_total)",
+                            ("rule",))
+INTEL_METRICS = [OLD_REQUESTS, OLD_SECONDS, OLD_RULES, metrics.HTTP_DURATION, metrics.HTTP_REQUESTS, SCORE_TIME, SCORE_ERRORS, RULES_FIRED, NEXT_STEPS,
+                 ROLE_UP, MODEL_UP, REVIEW, ITEMS]
 
 
 def log_event(event, **fields):
-    # one JSON line per event. Report text is never logged.
+    # one JSON line per event. Report text is never logged, long digit runs are hidden
+    fields = metrics.mask_log_fields(fields)
     fields["event"] = event
     logger.info(json.dumps(fields, ensure_ascii=False))
 
@@ -88,22 +99,25 @@ def parse_scenarios(text):
 
 def score_state(state, now, source):
     start = time.time()
-    counters["requests"] += 1
     try:
         out = pipeline.run(state, now, disabled=tuple(sorted(disabled_roles)))
         queue = build_queue(out, state)
     except Exception as e:
-        counters["errors"] += 1
+        SCORE_ERRORS.inc()
         log_event("score_error", source=source, error=str(e))
         raise HTTPException(status_code=500, detail="scoring failed: %s" % e)
 
     seconds = time.time() - start
-    counters["seconds_sum"] += seconds
-    counters["review_required"] = sum(1 for i in queue["items"] if i["review_required"])
-    counters["queue_items"] = len(queue["items"])
+    SCORE_TIME.observe(seconds, source=source.split(":")[0])
+    OLD_REQUESTS.inc()
+    OLD_SECONDS.inc(seconds)
+    REVIEW.set(sum(1 for i in queue["items"] if i["review_required"]))
+    ITEMS.set(len(queue["items"]))
     for i in queue["items"]:
+        NEXT_STEPS.inc(next_step=i["next_step"])
         for rule in i["rules_fired"]:
-            counters["rules"][rule] = counters["rules"].get(rule, 0) + 1
+            RULES_FIRED.inc(rule=rule)
+            OLD_RULES.inc(rule=rule)
         if i["rules_fired"] or i["rank"] <= 3:
             log_event("fusion_decision", dma_id=i["dma_id"], rank=i["rank"], rank_score=i["rank_score"],
                       confidence=i["confidence"], band=i["confidence_band"], review_required=i["review_required"],
@@ -196,24 +210,8 @@ def load_intent_model():
 
 
 @app.get("/metrics", response_class=PlainTextResponse)
-def metrics():
-    lines = []
-    lines.append("# TYPE intel_score_requests_total counter")
-    lines.append("intel_score_requests_total %d" % counters["requests"])
-    lines.append("# TYPE intel_score_errors_total counter")
-    lines.append("intel_score_errors_total %d" % counters["errors"])
-    lines.append("# TYPE intel_score_seconds_sum counter")
-    lines.append("intel_score_seconds_sum %.4f" % counters["seconds_sum"])
-    lines.append("# TYPE intel_fusion_rules_fired_total counter")
-    for rule in sorted(counters["rules"]):
-        lines.append('intel_fusion_rules_fired_total{rule="%s"} %d' % (rule, counters["rules"][rule]))
-    lines.append("# TYPE intel_role_up gauge")
+def prometheus_metrics():
     for r in ROLES:
-        lines.append('intel_role_up{role="%s"} %d' % (r, 0 if r in disabled_roles else 1))
-    lines.append("# TYPE intel_intent_model_loaded gauge")
-    lines.append("intel_intent_model_loaded %d" % (1 if intent_model.get_model() else 0))
-    lines.append("# TYPE intel_queue_review_required gauge")
-    lines.append("intel_queue_review_required %d" % counters["review_required"])
-    lines.append("# TYPE intel_queue_items gauge")
-    lines.append("intel_queue_items %d" % counters["queue_items"])
-    return "\n".join(lines) + "\n"
+        ROLE_UP.set(0 if r in disabled_roles else 1, role=r)
+    MODEL_UP.set(1 if intent_model.get_model() else 0)
+    return metrics.render(INTEL_METRICS)

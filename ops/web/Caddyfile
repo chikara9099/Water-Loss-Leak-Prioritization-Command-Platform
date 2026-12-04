@@ -1,0 +1,33 @@
+# LISTEN = ":80" behind the host nginx on the shared VPS (nginx does TLS there).
+# Set LISTEN to a domain name instead and Caddy gets the Let's Encrypt certificate itself.
+{$LISTEN::80} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle /health {
+		reverse_proxy api:8000
+	}
+	handle /ready {
+		reverse_proxy api:8000
+	}
+	handle /grafana* {
+		reverse_proxy grafana:3000
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	log {
+		output stdout
+		format json
+	}
+}
