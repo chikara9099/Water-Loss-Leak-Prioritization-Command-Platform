@@ -6,6 +6,7 @@ import time
 
 import httpx
 
+from app.api import observe
 from app.common.fallback import fallback_queue
 from app.intel import pipeline
 from app.intel.ranker import build_queue
@@ -15,9 +16,36 @@ TIMEOUT_SECONDS = float(os.getenv("INTEL_TIMEOUT", "3"))
 
 status = {"last_ok": None, "last_error": None, "last_ms": None, "fallbacks": 0}
 
+# When intel fails, it is taken as down for DOWN_SECONDS and not called at all. Docker needs about
+# 7 s to fail the name lookup of a stopped container (the httpx timeout does not cover it), so
+# without this every request would wait that long.
+DOWN_SECONDS = 10
+HEALTH_CACHE_SECONDS = 3
+link = {"down_until": 0.0, "health": None, "health_at": 0.0}
+
+
+def reset():
+    link["down_until"] = 0.0
+    link["health"] = None
+    link["health_at"] = 0.0
+
+
+def is_down():
+    return time.time() < link["down_until"]
+
+
+def mark_down(reason):
+    link["down_until"] = time.time() + DOWN_SECONDS
+    link["health"] = None
+    status["last_error"] = reason
+
 
 def score(state, now):
     start = time.time()
+    if is_down():
+        status["fallbacks"] += 1
+        left = link["down_until"] - time.time()
+        return fallback_queue(state, now, "intel down, next try in %.0fs" % left)
     try:
         r = httpx.post(INTEL_URL + "/score", json={"state": state, "now": now}, timeout=TIMEOUT_SECONDS)
         r.raise_for_status()
@@ -25,11 +53,13 @@ def score(state, now):
         queue["source"] = "intel"
         status["last_ok"] = time.time()
         status["last_ms"] = round((time.time() - start) * 1000, 1)
+        observe.INTEL_CALL.observe(time.time() - start, result="ok")
         return queue
     except (httpx.HTTPError, ValueError) as e:
         reason = type(e).__name__
-        status["last_error"] = reason
+        mark_down(reason)
         status["fallbacks"] += 1
+        observe.INTEL_CALL.observe(time.time() - start, result="error")
         return fallback_queue(state, now, reason)
 
 
@@ -47,7 +77,14 @@ def set_role(role, enabled):
     action = "enable" if enabled else "disable"
     r = httpx.post(INTEL_URL + "/roles/" + role + "/" + action, timeout=TIMEOUT_SECONDS)
     r.raise_for_status()
+    note_roles(r.json())
+    link["health_at"] = 0.0
     return r.json()
+
+
+def note_roles(roles_now):
+    for role, state in roles_now.items():
+        observe.ROLE_UP.set(1 if state == "up" else 0, role=role)
 
 
 def set_intent_model(load):
@@ -57,10 +94,30 @@ def set_intent_model(load):
     return r.json()
 
 
+def health():
+    # {"intel": up / down / error, "versions", "roles"}, kept for a few seconds
+    if link["health"] is not None and time.time() - link["health_at"] < HEALTH_CACHE_SECONDS:
+        return link["health"]
+    out = {"intel": "down", "versions": None, "roles": None}
+    if not is_down():
+        try:
+            r = httpx.get(INTEL_URL + "/health", timeout=0.5)
+            if r.status_code == 200:
+                out["intel"] = "up"
+                out["versions"] = r.json().get("versions")
+                rr = httpx.get(INTEL_URL + "/roles", timeout=0.5)
+                rr.raise_for_status()
+                out["roles"] = rr.json()
+                note_roles(out["roles"])
+            else:
+                out["intel"] = "error"
+        except httpx.HTTPError as e:
+            mark_down(type(e).__name__)
+            out["intel"] = "down"
+    link["health"] = out
+    link["health_at"] = time.time()
+    return out
+
+
 def roles():
-    try:
-        r = httpx.get(INTEL_URL + "/roles", timeout=1.0)
-        r.raise_for_status()
-        return r.json()
-    except httpx.HTTPError:
-        return None
+    return health()["roles"]

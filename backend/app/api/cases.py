@@ -8,6 +8,7 @@ import io
 from sqlalchemy import select, func
 
 from app.api import db
+from app.api import observe
 from app.api.ingest import get_sim_now, log_event
 
 STATUSES = ["new", "acknowledged", "assigned", "in_progress", "escalated", "closed"]
@@ -47,7 +48,9 @@ def add_audit(conn, case_id, actor, action, from_status, to_status, note=None, d
     conn.execute(db.case_audit.insert().values(
         case_id=case_id, ts=get_sim_now(conn), actor=actor, action=action, from_status=from_status,
         to_status=to_status, note=note, details=details or {}))
-    log_event("case_" + action, case_id=case_id, actor=actor, from_status=from_status, to_status=to_status)
+    log_event("case_transition", action=action, case_id=case_id, actor=actor, from_status=from_status,
+              to_status=to_status)
+    observe.CASE_TRANSITIONS.inc(action=action, to=to_status)
 
 
 def case_row(conn, case_id):

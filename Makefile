@@ -36,3 +36,7 @@ load-py:
 
 metrics:
 	curl -s localhost:8000/metrics && curl -s localhost:8001/metrics
+
+# VPS deploy (docs/DEPLOY.md)
+deploy:
+	sh scripts/deploy.sh

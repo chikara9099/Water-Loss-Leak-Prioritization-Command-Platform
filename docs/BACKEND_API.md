@@ -41,7 +41,37 @@ Postgres is on host port 5440 (set `DB_PORT` to change it). CORS allows the Vite
 | POST | `/api/v1/cases/{id}/review` `{actor, note}` | review tick (needed before assigning when the queue said `review_required`) |
 | POST | `/api/v1/cases/{id}/transition` `{action, actor, note, owner_role, crew_id, resolution_code}` | actions: `acknowledge` (from new, or from assigned = crew lead accepts), `assign` (needs `owner_role`; `crew_id` must be on shift and available), `unassign`, `start` (needs an owner), `escalate`, `close` (needs `resolution_code`), `note` (text only, status stays). Wrong state → 409 |
 | GET | `/api/v1/audit.csv?case_id=` | audit export |
-| GET | `/metrics` | Prometheus text: requests, errors, ingest rows by entity |
+| GET | `/metrics` | Prometheus text, see "Monitoring" below |
+
+## Monitoring
+
+```
+make monitor     # Prometheus :9090, Grafana :3000 (dashboards "NRW Command Platform" and "NRW queue, cases and feeds")
+```
+
+Both services expose `/metrics` (scraped every 5 s):
+
+| Metric | Service | What |
+|---|---|---|
+| `http_request_duration_seconds` (histogram), `http_requests_total` | api, intel | by `service`, `method`, route template `path` (ids folded in), `status` |
+| `ingest_rows_total{entity,status}` | api | accepted / rejected / duplicate rows |
+| `case_transitions_total{action,to}` | api | every case action |
+| `queue_builds_total{source}`, `queue_cache_total{result}`, `queue_fallback_active` | api | intel vs fallback, cache hits |
+| `intel_call_duration_seconds{result}` | api | the API → intel `/score` call |
+| `queue_items`, `queue_review_required` | api | last queue |
+| `feed_staleness_seconds{dma_id,sensor_id,status}` | api | sim time since the sensor was last live |
+| `role_up{role}` | api | role status as last seen from intel |
+| `scenario_replays_total{scenario}` | api | replays |
+| `intel_score_duration_seconds{source}`, `intel_score_errors_total` | intel | one scoring run (roles + fusion + ranker) |
+| `fusion_rules_fired_total{rule}`, `fusion_decisions_total{next_step}` | intel | policy activity |
+| `intel_role_up{role}`, `intel_intent_model_loaded`, `intel_queue_review_required`, `intel_queue_items` | intel | role and model status |
+
+Logs are JSON lines (`ingest_run`, `ingest_reject`, `scenario_applied`, `queue_built`, `case_transition`,
+`fusion_decision`, `score_done`...). Report text, notes and row previews are written as `[hidden]`, and digit runs
+of 7 or more (phone numbers) are masked. Alert rules, load test and measured results: `docs/OBSERVABILITY.md`.
+
+The first dashboard and the alert rules use the `api_*`, `ingest_rows_*_total` and `intel_score_*` names; they are
+still exported next to the ones above.
 
 ## Ingest rules
 

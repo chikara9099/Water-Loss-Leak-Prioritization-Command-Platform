@@ -1,5 +1,17 @@
 # Water-Loss-Leak-Prioritization-Command-Platform
 
+**Live demo: https://sylvan.daftar-e.com**
+
+| Link | What |
+|---|---|
+| [sylvan.daftar-e.com](https://sylvan.daftar-e.com) | operator UI (priority queue, map, cases, feeds and roles) |
+| [sylvan.daftar-e.com/api/v1/queue](https://sylvan.daftar-e.com/api/v1/queue) | ranked queue from the API |
+| [sylvan.daftar-e.com/grafana/](https://sylvan.daftar-e.com/grafana/) | monitoring dashboards (read-only) |
+
+The demo is public: anyone can replay a scenario, so it may not be on the baseline when you open it.
+Reset with `curl -X POST https://sylvan.daftar-e.com/api/v1/replay -H 'Content-Type: application/json' -d '{"scenarios":[]}'`.
+How it is deployed: [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Folder layout
 
 | Folder | Owner | What |

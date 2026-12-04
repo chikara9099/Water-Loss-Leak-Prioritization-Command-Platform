@@ -81,8 +81,9 @@ def test_post_score_missing_keys():
 def test_metrics_text():
     client.get("/queue?scenarios=b")
     text = client.get("/metrics").text
-    assert "intel_score_requests_total" in text
-    assert 'intel_fusion_rules_fired_total{rule="F1"}' in text
+    assert "intel_score_duration_seconds_count" in text
+    assert 'fusion_rules_fired_total{rule="F1"}' in text
+    assert 'http_request_duration_seconds_bucket{service="intel",method="GET",path="/queue",status="200",le="+Inf"}' in text
 
 
 def test_intent_model_switch():

@@ -29,6 +29,7 @@ def fresh(monkeypatch):
     ranked.clear()
     ranked.previous_ranks.clear()
     intel_main.disabled_roles.clear()
+    intel_link.reset()
     calls["n"] = 0
     monkeypatch.setattr(intel_link.httpx, "post", intel_post)
     client.post("/api/v1/seed")
@@ -269,3 +270,61 @@ def test_feeds_recover_after_scenario_c():
     runs = client.get("/api/v1/ingest/runs").json()
     runs = runs.get("runs", runs) if isinstance(runs, dict) else runs
     assert any(x.get("kind") == "recover" for x in runs)
+
+
+# ---------- metrics (step 8b)
+
+def test_metrics_cover_queue_cases_and_routes():
+    client.get("/api/v1/queue")
+    client.get("/api/v1/queue")
+    client.get("/api/v1/dma/DMA-GUL-014")
+    gul = [c for c in client.get("/api/v1/cases").json() if c["wo_id"] == "WO-8831"][0]
+    client.post("/api/v1/cases/%s/review" % gul["case_id"], json={"actor": "coord"})
+    text = client.get("/metrics").text
+    assert 'queue_cache_total{result="hit"}' in text
+    assert 'queue_builds_total{source="intel"}' in text
+    assert 'case_transitions_total{action="review",to="new"}' in text
+    # ids are folded into the route template
+    assert 'path="/api/v1/dma/{dma_id}"' in text and "DMA-GUL-014" not in text.split("feed_staleness")[0]
+
+
+def test_fallback_is_cached_briefly(monkeypatch):
+    monkeypatch.setattr(intel_link.httpx, "post", intel_down)
+    client.get("/api/v1/queue")
+    client.get("/api/v1/queue")
+    text = client.get("/metrics").text
+    assert "queue_fallback_active 1" in text
+    assert ranked.cache["queue"]["source"] == "fallback"
+    ranked.cache["built_at"] -= ranked.FALLBACK_RETRY_SECONDS + 1
+    intel_link.link["down_until"] = 0.0
+    monkeypatch.setattr(intel_link.httpx, "post", intel_post)
+    assert client.get("/api/v1/queue").json()["source"] == "intel"
+
+
+def test_feed_staleness_after_scenario_c():
+    client.post("/api/v1/scenarios/c/apply")
+    client.get("/api/v1/queue")
+    text = client.get("/metrics").text
+    line = [x for x in text.splitlines() if x.startswith("feed_staleness_seconds{") and "GUL-014" in x][0]
+    assert float(line.split()[-1]) > 3600
+
+
+def test_logs_hide_text_and_phone_numbers():
+    from app.common.metrics import mask_log_fields
+    out = mask_log_fields({"text": "পানি নেই", "reason": "call 01712345678", "row": 3})
+    assert out["text"] == "[hidden]" and "12345678" not in out["reason"] and out["row"] == 3
+
+
+def test_intel_marked_down_is_not_called_again(monkeypatch):
+    tries = {"n": 0}
+
+    def slow_down(url, json, timeout):
+        tries["n"] += 1
+        raise httpx.ConnectError("name lookup failed")
+
+    monkeypatch.setattr(intel_link.httpx, "post", slow_down)
+    client.get("/api/v1/queue")
+    client.post("/api/v1/clock", json={"to": "2025-12-01T18:05:00Z"})
+    q = client.get("/api/v1/queue").json()
+    assert q["source"] == "fallback" and tries["n"] == 1
+    assert "next try" in q["items"][0]["caveats"][0]

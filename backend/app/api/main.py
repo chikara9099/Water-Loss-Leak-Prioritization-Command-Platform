@@ -30,32 +30,14 @@ from app.api import queue as ranked
 from app.api import cases
 from app.api import intel_link
 from app.api import context
+from app.api import observe
+from app.common import metrics
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 INTEL_URL = os.getenv("INTEL_URL", "http://localhost:8001")
 # the Vite dev server and preview; set CORS_ORIGINS="a,b" to change
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173").split(",")
-counters = {"requests": 0, "errors": 0}
-# Prometheus histogram of request latency per route template, plus counts per status class
-LATENCY_BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
-latency = {}        # (method, route) -> {"buckets": [..], "sum": float, "count": int}
-status_counts = {}  # (method, route, status class) -> int
-queue_sources = {}  # "intel" / "fallback" -> number of /queue responses
-
-
-def observe(method, route, status, seconds):
-    key = (method, route)
-    h = latency.get(key)
-    if h is None:
-        h = latency[key] = {"buckets": [0] * len(LATENCY_BUCKETS), "sum": 0.0, "count": 0}
-    for i, edge in enumerate(LATENCY_BUCKETS):
-        if seconds <= edge:
-            h["buckets"][i] += 1
-    h["sum"] += seconds
-    h["count"] += 1
-    skey = (method, route, str(status)[0] + "xx")
-    status_counts[skey] = status_counts.get(skey, 0) + 1
 
 
 class ClockBody(BaseModel):
@@ -99,26 +81,7 @@ app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in CORS_ORIGIN
                    allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
-@app.middleware("http")
-async def count_requests(request, call_next):
-    counters["requests"] += 1
-    start = time.perf_counter()
-    status = 500
-    try:
-        response = await call_next(request)
-        status = response.status_code
-    except Exception:
-        counters["errors"] += 1
-        raise
-    finally:
-        # route template (/api/v1/dma/{dma_id}) keeps label cardinality low
-        route = request.scope.get("route")
-        path = getattr(route, "path", None) or "unmatched"
-        if path != "/metrics":
-            observe(request.method, path, status, time.perf_counter() - start)
-    if status >= 500:
-        counters["errors"] += 1
-    return response
+app.middleware("http")(metrics.http_middleware("api"))
 
 
 @app.get("/health")
@@ -199,6 +162,7 @@ def scenario_list():
 def scenario_apply(key: str):
     if key.lower() not in scenarios.SCENARIOS:
         raise HTTPException(404, "unknown scenario " + key)
+    observe.SCENARIOS.inc(scenario=key.lower())
     return scenarios.apply(key)
 
 
@@ -209,11 +173,13 @@ def replay(body: ReplayBody):
     bad = [k for k in keys if k not in scenarios.SCENARIOS]
     if bad:
         raise HTTPException(404, "unknown scenario " + ", ".join(bad))
-    seeding.reset()
+    seeding.fresh_seed()
     ranked.clear()
     ranked.previous_ranks.clear()
-    seeding.seed()
-    applied = [scenarios.apply(k) for k in keys]
+    applied = []
+    for k in keys:
+        observe.SCENARIOS.inc(scenario=k)
+        applied.append(scenarios.apply(k))
     with db.get_engine().connect() as conn:
         now = ingest.get_sim_now(conn)
     ingest.log_event("replay", scenarios=keys, sim_now=now)
@@ -258,15 +224,12 @@ def work_order(wo_id: str):
 def system():
     with db.get_engine().connect() as conn:
         out = records.system_summary(conn)
-    try:
-        r = httpx.get(INTEL_URL + "/health", timeout=0.5)
-        out["intel"] = "up" if r.status_code == 200 else "error"
-        if r.status_code == 200:
-            out["intel_versions"] = r.json().get("versions")
-    except httpx.HTTPError:
-        out["intel"] = "down"
-    out["intel_link"] = intel_link.status
-    out["roles"] = intel_link.roles()
+    h = intel_link.health()
+    out["intel"] = h["intel"]
+    if h["versions"]:
+        out["intel_versions"] = h["versions"]
+    out["intel_link"] = dict(intel_link.status, down_for_seconds=max(0, round(intel_link.link["down_until"] - time.time())))
+    out["roles"] = h["roles"]
     out["database"] = "up"
     return out
 
@@ -274,8 +237,7 @@ def system():
 @app.get("/api/v1/queue")
 def queue():
     out = ranked.get_queue()
-    src = out.get("source") or "unknown"
-    queue_sources[src] = queue_sources.get(src, 0) + 1
+    observe.QUEUE_RESPONSES.inc(source=out.get("source") or "unknown")
     return out
 
 
@@ -396,34 +358,8 @@ def audit_export(case_id: str = None):
 
 
 @app.get("/metrics", response_class=PlainTextResponse)
-def metrics():
-    lines = [
-        "# TYPE api_requests_total counter",
-        "api_requests_total " + str(counters["requests"]),
-        "# TYPE api_errors_total counter",
-        "api_errors_total " + str(counters["errors"]),
-    ]
-    for kind in ("accepted", "rejected", "duplicates"):
-        lines.append("# TYPE ingest_rows_" + kind + "_total counter")
-        for entity, n in ingest.counters[kind].items():
-            lines.append('ingest_rows_' + kind + '_total{entity="' + entity + '"} ' + str(n))
-    lines.append("# TYPE api_http_requests_total counter")
-    for (method, route, cls), n in sorted(status_counts.items()):
-        lines.append('api_http_requests_total{method="%s",route="%s",status="%s"} %d' % (method, route, cls, n))
-    lines.append("# TYPE api_request_duration_seconds histogram")
-    for (method, route), h in sorted(latency.items()):
-        labels = 'method="%s",route="%s"' % (method, route)
-        for edge, n in zip(LATENCY_BUCKETS, h["buckets"]):
-            lines.append('api_request_duration_seconds_bucket{%s,le="%s"} %d' % (labels, edge, n))
-        lines.append('api_request_duration_seconds_bucket{%s,le="+Inf"} %d' % (labels, h["count"]))
-        lines.append('api_request_duration_seconds_sum{%s} %.6f' % (labels, h["sum"]))
-        lines.append('api_request_duration_seconds_count{%s} %d' % (labels, h["count"]))
-    lines.append("# TYPE api_queue_responses_total counter")
-    for src, n in sorted(queue_sources.items()):
-        lines.append('api_queue_responses_total{source="%s"} %d' % (src, n))
-    lines.append("# TYPE api_intel_fallbacks_total counter")
-    lines.append("api_intel_fallbacks_total %d" % intel_link.status["fallbacks"])
+def prometheus_metrics():
+    observe.INTEL_FALLBACKS.set(intel_link.status["fallbacks"])
     if intel_link.status["last_ms"] is not None:
-        lines.append("# TYPE api_intel_last_call_ms gauge")
-        lines.append("api_intel_last_call_ms %s" % intel_link.status["last_ms"])
-    return "\n".join(lines) + "\n"
+        observe.INTEL_LAST_MS.set(intel_link.status["last_ms"])
+    return observe.render()

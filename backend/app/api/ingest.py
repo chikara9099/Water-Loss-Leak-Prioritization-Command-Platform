@@ -14,6 +14,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 from sqlalchemy import select, func
 
 from app.api import db
+from app.api import observe
+from app.common import metrics
 from app.common.schema import QUALITY_FLAGS, DAILY, INTRADAY_CHECK, FLAGS_ONLY
 from app.common.clock import DEFAULT_SIM_NOW
 from datagen import schemas as ds
@@ -41,6 +43,7 @@ counters = {"accepted": {}, "rejected": {}, "duplicates": {}}
 
 
 def log_event(event, **fields):
+    fields = metrics.mask_log_fields(fields)
     fields["event"] = event
     log.info(json.dumps(fields, ensure_ascii=False))
 
@@ -302,6 +305,12 @@ def finish_run(conn, run_id, entity, accepted, rejects, duplicates, note=None):
     counters["accepted"][entity] = counters["accepted"].get(entity, 0) + accepted
     counters["rejected"][entity] = counters["rejected"].get(entity, 0) + len(rejects)
     counters["duplicates"][entity] = counters["duplicates"].get(entity, 0) + duplicates
+    observe.INGEST_ROWS.inc(accepted, entity=entity, status="accepted")
+    observe.INGEST_ROWS.inc(len(rejects), entity=entity, status="rejected")
+    observe.INGEST_ROWS.inc(duplicates, entity=entity, status="duplicate")
+    observe.INGEST_ACCEPTED.inc(accepted, entity=entity)
+    observe.INGEST_REJECTED.inc(len(rejects), entity=entity)
+    observe.INGEST_DUPLICATES.inc(duplicates, entity=entity)
 
 
 def ingest_csv(entity, source, kind="upload", source_name=None):
