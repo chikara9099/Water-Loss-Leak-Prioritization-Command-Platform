@@ -257,6 +257,9 @@ button.pill:hover { color: var(--text); border-color: var(--hairline-strong); }
 .popover h4 { margin: 0; font-size: 14px; font-weight: 500; }
 .funnel { display: grid; gap: 8px; margin: 12px 0; }
 .maplibregl-ctrl-attrib { display: none; }
+.attrib { position: absolute; right: 8px; bottom: 6px; z-index: 2; padding: 1px 8px; border-radius: var(--r-pill); background: var(--overlay-bg); color: var(--text-faint); font-size: 10px; pointer-events: none; }
+.mapbox.big .attrib { right: 12px; bottom: 12px; font-size: 11px; }
+.dma-label.sel, .dma-label.show { z-index: 2; }
 .maplibregl-popup-content { background: var(--card-2); color: var(--text); border-radius: 10px; font: 12px var(--font); padding: 6px 10px; }
 .maplibregl-popup-tip { display: none; }
 

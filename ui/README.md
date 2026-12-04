@@ -1,8 +1,8 @@
 # Operator UI
 
 Control-room app for the NRW / leak prioritization platform: ranked queue, DMA map,
-evidence and case workflow. It follows `skills/Water ops frontend-v1` and runs fully
-offline (bundled fonts, GeoJSON and a tile-free map style).
+evidence and case workflow. It follows `skills/Water ops frontend-v1`. Fonts and GeoJSON are
+bundled; only the street basemap comes from the network, and the app works without it.
 
 ```bash
 cd ui
@@ -36,6 +36,12 @@ case actions), `src/data.ts` (pure helpers + snapshot loader).
 
 **Theme**: dark ("midnight") or light ("daylight"), toggled with the sun/moon button, remembered per browser,
 defaulting to the OS setting. Both palettes are CSS variables in `src/styles.css`; the map repaints from them.
+
+**Basemap**: OpenStreetMap standard raster tiles (`tile.openstreetmap.org`, no API key, attribution shown
+bottom-right), greyed in light mode and inverted in dark mode so the DMA markers stay the focus. If tiles
+fail (3 errors or nothing within 8 s) the map falls back to the plain background and says "street map
+offline". `VITE_BASEMAP=off npm run dev` disables tiles entirely (fully offline demo). The DMA polygons are
+synthetic areas placed over real Dhaka coordinates. CARTO basemaps were tried but now require an API key.
 
 ## Design
 
