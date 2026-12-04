@@ -1,0 +1,83 @@
+# Intel Service API
+
+The intel service runs the three roles (temporal, hydraulic, reports), fusion and the ranker, and returns the ranked queue. It runs on port **8001**.
+
+```
+docker compose up --build intel
+curl localhost:8001/health
+curl "localhost:8001/queue?scenarios=b,c"
+```
+
+## Endpoints
+
+| Method | Path | Use |
+|---|---|---|
+| GET | `/health` | status, versions, disabled roles |
+| GET | `/queue?scenarios=b,c&now=...` | queue built from the Data_Pack files. `scenarios` is any of `a,b,c,d,e`. `now` is optional; by default the clock moves to the newest real timestamp |
+| POST | `/score` | queue built from a state you send (backend → intel). See below |
+| GET | `/roles` | which roles are up |
+| POST | `/roles/{temporal\|hydraulic\|reports}/disable` | switch a role off (role-down demo). `/enable` switches it back |
+| GET | `/metrics` | Prometheus text: requests, errors, rules fired, role up, review count |
+
+## For the backend: `POST /score`
+
+Send everything from the database in the row format of `backend/app/common/schema.py`:
+
+```json
+{
+  "now": "2025-12-01T18:00:00Z",
+  "state": {
+    "metrics":         [ {"dma_id", "ts", "obs_type", "metered_consumption_kl", "night_flow_kl_h", "inflow_kl", "flags": [], "is_generated", "source"} ],
+    "reports":         [ {"report_id", "ts", "channel", "text", "language", "landmark", "dma_id_hint", "lat", "lon", "duplicate_of"} ],
+    "pressure_events": [ {"event_id", "dma_id", "ts_start", "ts_end", "severity", "pressure_kpa", "sensor_id", "feed_status"} ],
+    "work_orders":     [ {"wo_id", "dma_id", "opened_at", "type", "status", "priority_hint", "sla_hours_remaining", "assignee_role", "closed_at", "resolution_code", "notes"} ],
+    "feed":            {"global_ingest_status": "degraded", "sensors": [ {"sensor_id", "dma_id", "feed_status", "last_live_at"} ]},
+    "master":          [ {"dma_id", "name", "zone_code", "lat", "lon", "population_est", "pipe_km_est"} ],
+    "gazetteer":       [ {"landmark_id", "landmark", "aliases": ["..."], "dma_id", "lat", "lon"} ],
+    "critical_sites":  [ {"site_id", "name", "site_type", "dma_id", "lat", "lon"} ],
+    "crews":           [ {"crew_id", "crew_name", "crew_type", "assignee_role", "shift", "shift_start", "shift_end", "status", "base_zone_code", "max_jobs_per_shift"} ]
+  }
+}
+```
+
+Rules:
+- `null` means a real null. Never send the string `"null"`.
+- `flags` is a list, for example `["stale", "estimated"]`.
+- `obs_type` is `daily`, `intraday_check` (scenario B's 18:00 row) or `flags_only` (scenario C overlay, no values).
+- `feed` can be `null` when there is no feed status file.
+- `master` can be a list or an object keyed by `dma_id`.
+- **Never send `ground_truth_tag`.**
+- Generated history rows must be in `metrics` with `is_generated: true`. The temporal role needs 28 days before the latest day.
+- A missing key gives a 400 error naming the key.
+
+When intel is down, the backend uses its own fallback ranker and marks every item `review_required`.
+
+## For the UI: queue item fields
+
+Real outputs for every scenario are in `ui/mock/queue_*.json` (baseline, a, b, c, b_c, d, e).
+
+| Field | Show it as |
+|---|---|
+| `rank`, `dma_id`, `name` | queue row |
+| `rank_score`, `priority`, `likelihood`, `consequence`, `urgency` | score bars |
+| `confidence`, `confidence_band` (high / medium / low) | badge |
+| `review_required` | "Review required" tag. The assign button needs a review tick |
+| `factors` | factor bars: temporal, hydraulic, reports, critical_sites, loss_volume, population, urgency |
+| `role_contributions` | share of the likelihood from each role (adds up to 1) |
+| `patterns` | chips (night_flow_uplift, loss_widening, billing_artifact, demand_surge, report_cluster, pressure_event, stale_data) |
+| `hypotheses` | "Alternatives considered" (physical_loss, demand_surge, data_artifact, unverified_complaints) |
+| `evidence` | evidence list, each line names its field |
+| `conflicts` | "Signals disagree" panel |
+| `caveats` | warning lines (stale feed, offline, generated baseline) |
+| `narrative` | two-cause text (scenario D) |
+| `next_step`, `alternatives` | recommended action + other options |
+| `humans_decide` | "Humans still decide" box |
+| `suggested_crew`, `crew_note` | crew suggestion (never automatic) |
+| `nrw_band_kl_day` | NRW band, kL/day |
+| `as_of` | "rank frozen at" time when the feed is stale |
+| `roles_used`, `roles_missing` | role status |
+| `alert_en`, `alert_bn` | alert text, with an EN / বাংলা toggle |
+| `cited_fields` | which stored field each number came from |
+| `policy_version`, `model_version`, `ranker_version` | footer |
+
+Top level: `now` (sim clock for the header), `global_ingest_status` (show a banner when it isn't `ok`), `reports_needing_review`, `disabled_roles`, `versions`.

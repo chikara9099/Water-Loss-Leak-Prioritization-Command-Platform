@@ -32,6 +32,9 @@ HALF_LIFE_HOURS = 12.0     # report weight halves every 12 hours
 SCORE_SCALE = 2.5
 NEAREST_KM = 1.5
 
+# big areas that the gazetteer maps to one small DMA. A match on these alone is only approximate.
+BROAD_PLACES = ["mohammadpur", "মোহাম্মদপুর", "dhanmondi", "ধানমন্ডি", "uttara"]
+
 
 def parse_ts(text):
     return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -106,7 +109,7 @@ def find_aliases(text, aliases):
             end = i + 1 + len(alias)
             if ends_cleanly(t[end:]):
                 next_word = t[end:].split()[0] if t[end:].split() else ""
-                approximate = next_word.isdigit()
+                approximate = next_word.isdigit() or alias in BROAD_PLACES
                 hits.append({"alias": alias, "dma_id": dma_id, "landmark": landmark, "approximate": approximate})
                 # blank it out so a shorter alias inside it is not matched again
                 t = t[:i + 1] + " " * len(alias) + t[end:]
@@ -137,7 +140,8 @@ def locate(report, aliases, master):
     notes = []
     text_hits = find_aliases(report["text"], aliases)
     text_dmas = sorted({h["dma_id"] for h in text_hits})
-    approximate = any(h["approximate"] for h in text_hits)
+    # approximate only if every place found is broad or partial
+    approximate = len(text_hits) > 0 and all(h["approximate"] for h in text_hits)
 
     hint = report.get("dma_id_hint")
     if hint and hint not in master:
@@ -357,6 +361,7 @@ def score_dma_reports(items, dma_id, now):
             "copies": len(rows),
             "channels": sorted({x["channel"] for x in rows}),
             "symptom": first["symptom"],
+            "all_symptoms": sorted({x["symptom"] for x in rows}),
             "text": first["text"],
             "first_ts": first["ts"],
             "weight": round(w, 3),

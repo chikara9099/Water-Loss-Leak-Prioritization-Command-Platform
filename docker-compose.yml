@@ -32,6 +32,7 @@ services:
     command: uvicorn app.intel.main:app --host 0.0.0.0 --port 8001
     env_file: .env
     volumes:
+      - ./Data_Pack/Data_Pack:/data_pack:ro
       - ./data:/data
     ports:
       - "8001:8001"

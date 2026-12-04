@@ -1,0 +1,753 @@
+{
+    "now": "2025-12-02T00:00:00Z",
+    "global_ingest_status": "ok",
+    "reports_needing_review": [],
+    "ranker_version": "ranker-1.0",
+    "items": [
+        {
+            "dma_id": "DMA-MDP-007",
+            "name": "Mirpur-10 Block A",
+            "rank_score": 0.782,
+            "priority": 0.832,
+            "likelihood": 0.882,
+            "consequence": 0.82,
+            "urgency": 0.45,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 1.0,
+                "hydraulic": 0.396,
+                "reports": 0.041,
+                "critical_sites": 0.6,
+                "loss_volume": 1.0,
+                "population": 0.902,
+                "urgency": 0.45
+            },
+            "role_contributions": {
+                "temporal": 0.889,
+                "hydraulic": 0.103,
+                "reports": 0.008
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [
+                "night_flow_uplift",
+                "loss_widening",
+                "demand_surge",
+                "pressure_event"
+            ],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 1.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.6
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": "Two causes: suspected physical loss of about 150 kL/day above baseline (night flow +57%), plus higher demand (consumption +9%).",
+            "nrw_band_kl_day": [
+                145,
+                155
+            ],
+            "evidence": [
+                "night_flow_kl_h 23.4 on 2025-12-01 vs 28-day baseline 14.9 (+57%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 160 kL vs baseline 10 (+150 kL/day)",
+                "metered_consumption_kl 555 vs baseline 509 (+9%)",
+                "PE-4402 high pressure event ended 26h ago (128 kPa)",
+                "WO-9012 pressure_survey, status assigned, 7 days old, owner zone_engineer_mirpur, SLA 66h left",
+                "1 reports -> 1 distinct messages -> 1 incidents",
+                "critical sites in DMA: Mirpur-10 High School (school)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (25 of 28 days)"
+            ],
+            "rules_fired": [
+                "F3"
+            ],
+            "next_step": "acoustic_survey_verify",
+            "alternatives": [
+                "pressure_survey",
+                "monitor"
+            ],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests",
+                "Excavation only after the acoustic survey confirms a leak"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": "CREW-N1",
+            "crew_note": "suggested CREW-N1 (Night Acoustic Crew 1), 1 slot(s) left after this",
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 1,
+            "alert_en": "PRIORITY CASE: DMA-MDP-007 | Rank #1\nPattern: night-flow uplift + loss widening + demand surge + pressure event\nEvidence: night flow +57% vs 28d baseline; WO-9012 open 7d\nImpact: NRW band 145-155 kL/day; critical site in DMA\nCauses: Two causes: suspected physical loss of about 150 kL/day above baseline (night flow +57%), plus higher demand (consumption +9%).\nNext step: Acoustic crew - verify before excavation\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (25 of 28 days)",
+            "alert_bn": "DMA-MDP-007 এলাকায় রাতে পানির প্রবাহ স্বাভাবিকের চেয়ে ৫৭% বেশি। একই সাথে পানির চাহিদাও বেড়েছে, তবে চাহিদা দিয়ে এই ক্ষতি ব্যাখ্যা হয় না। তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: শব্দ শনাক্তকারী যন্ত্র দিয়ে পাইপে লিক আছে কি না যাচাই করতে মাঠে দল পাঠানো।",
+            "cited_fields": {
+                "night_flow_pct": "temporal.night_flow_pct",
+                "history_days": "temporal.history_days",
+                "WO-9012": "hydraulic.open_work_orders.age_days",
+                "nrw_band_kl_day": "temporal.nrw_band_kl_day"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-GUL-014",
+            "name": "Mohammadpur Beribadh",
+            "rank_score": 0.085,
+            "priority": 0.093,
+            "likelihood": 0.133,
+            "consequence": 0.504,
+            "urgency": 0.0,
+            "confidence": 0.783,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.333,
+                "critical_sites": 0.9,
+                "loss_volume": 0.015,
+                "population": 0.689,
+                "urgency": 0.0
+            },
+            "role_contributions": {
+                "temporal": -0.0,
+                "hydraulic": -0.0,
+                "reports": 1.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 0.665
+            },
+            "patterns": [
+                "report_cluster"
+            ],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": [
+                0,
+                10
+            ],
+            "evidence": [
+                "night_flow_kl_h 18.9 on 2025-12-02 vs 28-day baseline 18.2 (+4%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 38 kL vs baseline 36 (+2 kL/day)",
+                "metered_consumption_kl 707 vs baseline 701 (+1%)",
+                "PE-4401 treated as solved at 2025-12-01T20:15:00Z (WO-8831 repaired)",
+                "WO-8831 closed (leak_repaired)",
+                "3 reports -> 2 distinct messages -> 1 incidents",
+                "critical sites in DMA: Mohammadpur Community Clinic (clinic), Beribadh Govt Primary School (school)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (24 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 2,
+            "alert_en": "PRIORITY CASE: DMA-GUL-014 | Rank #2\nPattern: report cluster\nEvidence: 2 distinct reports (3 raw) in 8h, mostly low pressure\nImpact: NRW band 0-10 kL/day; critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.78)\nCaveat: Baseline is mostly generated history (24 of 28 days)",
+            "alert_bn": "বেড়িবাঁধ এলাকায় গত ৮ ঘণ্টায় পানির চাপ কম থাকার ২টি আলাদা অভিযোগ এসেছে (মোট ৩টি)। তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "distinct_reports": "reports.messages[first_ts within 12h]",
+                "raw_reports": "reports.messages[].copies",
+                "nrw_band_kl_day": "temporal.nrw_band_kl_day"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-JTR-002",
+            "name": "Jatrabari Kadamtali",
+            "rank_score": 0.036,
+            "priority": 0.038,
+            "likelihood": 0.025,
+            "consequence": 0.554,
+            "urgency": 0.65,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.05,
+                "reports": 0.0,
+                "critical_sites": 1.0,
+                "loss_volume": 0.0,
+                "population": 0.77,
+                "urgency": 0.65
+            },
+            "role_contributions": {
+                "temporal": -0.0,
+                "hydraulic": 1.0,
+                "reports": -0.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": null,
+            "evidence": [
+                "night_flow_kl_h 14.1 on 2025-12-01 vs 28-day baseline 14.1 (+0%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 15 kL vs baseline 15 (-0 kL/day)",
+                "metered_consumption_kl 445 vs baseline 445 (+0%)",
+                "WO-9155 suspected_leak, status open, 2 days old, owner unassigned, SLA 42h left",
+                "critical sites in DMA: Jatrabari General Hospital (hospital)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (28 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 3,
+            "alert_en": "PRIORITY CASE: DMA-JTR-002 | Rank #3\nPattern: no unusual pattern\nEvidence: WO-9155 open 2d\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "WO-9155": "hydraulic.open_work_orders.age_days"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-DHN-003",
+            "name": "Dhanmondi Rd 27 West",
+            "rank_score": 0.027,
+            "priority": 0.029,
+            "likelihood": 0.042,
+            "consequence": 0.422,
+            "urgency": 0.05,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.081,
+                "reports": 0.003,
+                "critical_sites": 0.8,
+                "loss_volume": 0.0,
+                "population": 0.508,
+                "urgency": 0.05
+            },
+            "role_contributions": {
+                "temporal": -0.0,
+                "hydraulic": 0.972,
+                "reports": 0.028
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": null,
+            "evidence": [
+                "night_flow_kl_h 12.4 on 2025-12-01 vs 28-day baseline 12.5 (-1%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 10 kL vs baseline 10 (-0 kL/day)",
+                "metered_consumption_kl 382 vs baseline 381 (+0%)",
+                "PE-4403 low pressure event ended 38h ago (155 kPa)",
+                "WO-9100 meter_audit, status open, 2 days old, owner unassigned, SLA 114h left",
+                "1 reports -> 1 distinct messages -> 1 incidents",
+                "critical sites in DMA: Dhanmondi Diagnostic Center (clinic)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (26 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 4,
+            "alert_en": "PRIORITY CASE: DMA-DHN-003 | Rank #4\nPattern: no unusual pattern\nEvidence: WO-9100 open 2d\nImpact: critical site in DMA\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (26 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "WO-9100": "hydraulic.open_work_orders.age_days"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-BRD-005",
+            "name": "Johnson Road",
+            "rank_score": 0.0,
+            "priority": 0.0,
+            "likelihood": 0.0,
+            "consequence": 0.096,
+            "urgency": 0.0,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0,
+                "critical_sites": 0.0,
+                "loss_volume": 0.001,
+                "population": 0.475,
+                "urgency": 0.0
+            },
+            "role_contributions": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": [
+                0,
+                4
+            ],
+            "evidence": [
+                "night_flow_kl_h 8.5 on 2025-12-01 vs 28-day baseline 8.5 (+0%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 22 kL vs baseline 22 (+0 kL/day)",
+                "metered_consumption_kl 378 vs baseline 379 (-0%)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (28 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 5,
+            "alert_en": "PRIORITY CASE: DMA-BRD-005 | Rank #5\nPattern: no unusual pattern\nImpact: NRW band 0-4 kL/day\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "nrw_band_kl_day": "temporal.nrw_band_kl_day"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-MDP-019",
+            "name": "Mirpur-12 Pallabi",
+            "rank_score": 0.0,
+            "priority": 0.0,
+            "likelihood": 0.0,
+            "consequence": 0.2,
+            "urgency": 0.0,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0,
+                "critical_sites": 0.0,
+                "loss_volume": 0.001,
+                "population": 1.0,
+                "urgency": 0.0
+            },
+            "role_contributions": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": [
+                0,
+                6
+            ],
+            "evidence": [
+                "night_flow_kl_h 16.2 on 2025-12-01 vs 28-day baseline 16.2 (-0%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 10 kL vs baseline 10 (+0 kL/day)",
+                "metered_consumption_kl 590 vs baseline 591 (-0%)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (28 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 6,
+            "alert_en": "PRIORITY CASE: DMA-MDP-019 | Rank #6\nPattern: no unusual pattern\nImpact: NRW band 0-6 kL/day\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "nrw_band_kl_day": "temporal.nrw_band_kl_day"
+            },
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-MOT-012",
+            "name": "Motijheel Commercial",
+            "rank_score": 0.0,
+            "priority": 0.0,
+            "likelihood": 0.0,
+            "consequence": 0.039,
+            "urgency": 0.0,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0,
+                "critical_sites": 0.0,
+                "loss_volume": 0.0,
+                "population": 0.197,
+                "urgency": 0.0
+            },
+            "role_contributions": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": null,
+            "evidence": [
+                "night_flow_kl_h 7.1 on 2025-12-01 vs 28-day baseline 7.1 (+1%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 12 kL vs baseline 12 (-0 kL/day)",
+                "metered_consumption_kl 238 vs baseline 238 (+0%)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (28 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 7,
+            "alert_en": "PRIORITY CASE: DMA-MOT-012 | Rank #7\nPattern: no unusual pattern\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {},
+            "explain_version": "explain-1.0"
+        },
+        {
+            "dma_id": "DMA-UTT-011",
+            "name": "Uttara Sector 7",
+            "rank_score": 0.0,
+            "priority": 0.0,
+            "likelihood": 0.0,
+            "consequence": 0.125,
+            "urgency": 0.0,
+            "confidence": 0.85,
+            "confidence_band": "high",
+            "review_required": false,
+            "factors": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0,
+                "critical_sites": 0.0,
+                "loss_volume": 0.001,
+                "population": 0.623,
+                "urgency": 0.0
+            },
+            "role_contributions": {
+                "temporal": 0.0,
+                "hydraulic": 0.0,
+                "reports": 0.0
+            },
+            "role_confidence": {
+                "temporal": 1.0,
+                "hydraulic": 1.0,
+                "reports": 1.0
+            },
+            "patterns": [],
+            "hypotheses": [
+                {
+                    "cause": "physical_loss",
+                    "score": 0.0
+                },
+                {
+                    "cause": "demand_surge",
+                    "score": 0.0
+                },
+                {
+                    "cause": "data_artifact",
+                    "score": 0.0
+                },
+                {
+                    "cause": "unverified_complaints",
+                    "score": 0.0
+                }
+            ],
+            "narrative": null,
+            "nrw_band_kl_day": [
+                0,
+                4
+            ],
+            "evidence": [
+                "night_flow_kl_h 11.2 on 2025-12-01 vs 28-day baseline 11.2 (+0%)",
+                "apparent loss (inflow_kl - metered_consumption_kl) 7 kL vs baseline 7 (+0 kL/day)",
+                "metered_consumption_kl 398 vs baseline 396 (+1%)"
+            ],
+            "conflicts": [],
+            "caveats": [
+                "Baseline is mostly generated history (28 of 28 days)"
+            ],
+            "rules_fired": [],
+            "next_step": "monitor",
+            "alternatives": [],
+            "humans_decide": [
+                "Confirm any crew dispatch: the system only suggests"
+            ],
+            "roles_used": [
+                "temporal",
+                "hydraulic",
+                "reports"
+            ],
+            "roles_missing": [],
+            "as_of": null,
+            "suggested_crew": null,
+            "crew_note": null,
+            "policy_version": "fusion-1.0",
+            "model_version": "temporal-1.0",
+            "ranker_version": "ranker-1.0",
+            "rank": 8,
+            "alert_en": "PRIORITY CASE: DMA-UTT-011 | Rank #8\nPattern: no unusual pattern\nImpact: NRW band 0-4 kL/day\nNext step: Keep monitoring\nConfidence: high (0.85)\nCaveat: Baseline is mostly generated history (28 of 28 days)",
+            "alert_bn": "তাই এই মূল্যায়নের ওপর আস্থা উচ্চ। পরবর্তী নিরাপদ পদক্ষেপ: পর্যবেক্ষণ চালিয়ে যাওয়া।",
+            "cited_fields": {
+                "nrw_band_kl_day": "temporal.nrw_band_kl_day"
+            },
+            "explain_version": "explain-1.0"
+        }
+    ],
+    "versions": {
+        "temporal": "temporal-1.0",
+        "hydraulic": "hydraulic-1.1",
+        "reports": "reports-1.0",
+        "fusion": "fusion-1.0",
+        "ranker": "ranker-1.0",
+        "explain": "explain-1.0"
+    },
+    "disabled_roles": [],
+    "scenarios": [
+        "e"
+    ]
+}

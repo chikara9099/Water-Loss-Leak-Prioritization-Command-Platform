@@ -135,3 +135,11 @@ def test_item_has_contract_fields():
                 "next_step", "alternatives", "suggested_crew", "roles_used", "roles_missing",
                 "as_of", "policy_version", "model_version"]:
         assert key in gul, key
+
+
+def test_scenario_e_gul_goes_to_monitor():
+    q = queue(["e"], "2025-12-02T06:00:00Z")
+    gul = item(q, "DMA-GUL-014")
+    assert gul["next_step"] == "monitor"
+    assert gul["urgency"] == 0.0
+    assert gul["rank_score"] < 0.1

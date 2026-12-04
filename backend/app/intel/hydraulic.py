@@ -4,7 +4,9 @@
 # Offline feed: the role says it cannot judge this DMA.
 from datetime import datetime, timezone
 
-ROLE_VERSION = "hydraulic-1.0"
+from app.common.clock import DEFAULT_SIM_NOW
+
+ROLE_VERSION = "hydraulic-1.1"
 
 SEVERITY = {"low": 0.3, "medium": 0.6, "high": 1.0}
 WO_TYPE = {"suspected_leak": 1.0, "pressure_survey": 0.6, "meter_audit": 0.3, "illegal_connection_review": 0.3}
@@ -13,6 +15,10 @@ ENDED_HALF_LIFE_HOURS = 24.0
 PRESSURE_WEIGHT = 0.6
 WO_WEIGHT = 0.4
 FRESHNESS = {"live": 1.0, "stale": 0.4, "offline": 0.0}
+
+# sla_hours_remaining in work_orders.csv has no time of its own.
+# We take it as true at the load time and count it down from there.
+SLA_REFERENCE_TS = DEFAULT_SIM_NOW
 
 
 def parse_ts(text):
@@ -35,7 +41,18 @@ def feed_for_dma(dma_id, feed, pressure_events):
     return {"status": "live", "last_live_at": None, "sensor_id": None}
 
 
-def pressure_part(events, as_of):
+def repair_time(orders, as_of):
+    # latest repair of a suspected leak in this DMA, if any
+    latest = None
+    for wo in orders:
+        if wo["type"] == "suspected_leak" and wo["status"] == "closed" and wo.get("closed_at"):
+            closed = parse_ts(wo["closed_at"])
+            if closed <= as_of and (latest is None or closed > latest[0]):
+                latest = (closed, wo["wo_id"])
+    return latest
+
+
+def pressure_part(events, as_of, repair):
     best = 0.0
     best_event = None
     lines = []
@@ -44,6 +61,11 @@ def pressure_part(events, as_of):
         if start > as_of:
             continue
         sev = SEVERITY.get(e["severity"], 0.3)
+        # an event still open when the leak was repaired is taken as solved by that repair
+        if e["ts_end"] is None and repair is not None and start < repair[0]:
+            lines.append("%s treated as solved at %s (%s repaired)"
+                         % (e["event_id"], repair[0].strftime("%Y-%m-%dT%H:%M:%SZ"), repair[1]))
+            continue
         if e["ts_end"] is None or parse_ts(e["ts_end"]) > as_of:
             value = sev
             hours_open = (as_of - start).total_seconds() / 3600
@@ -62,6 +84,14 @@ def fmt_kpa(e):
     if e.get("pressure_kpa") is None:
         return "?"
     return "%.0f" % e["pressure_kpa"]
+
+
+def sla_left(wo, now):
+    sla = wo.get("sla_hours_remaining")
+    if sla is None:
+        return None
+    passed = (now - parse_ts(SLA_REFERENCE_TS)).total_seconds() / 3600
+    return round(sla - max(0.0, passed), 1)
 
 
 def work_order_part(orders, now):
@@ -83,12 +113,18 @@ def work_order_part(orders, now):
             "type": wo["type"],
             "status": wo["status"],
             "age_days": round(age_days, 1),
-            "sla_hours_remaining": wo.get("sla_hours_remaining"),
+            "sla_hours_remaining": sla_left(wo, now),
             "assignee_role": wo.get("assignee_role"),
             "priority_hint": wo.get("priority_hint"),
         })
         owner = wo.get("assignee_role") or "unassigned"
-        lines.append("%s %s, status %s, %.0f days old, owner %s" % (wo["wo_id"], wo["type"], wo["status"], age_days, owner))
+        line = "%s %s, status %s, %.0f days old, owner %s" % (wo["wo_id"], wo["type"], wo["status"], age_days, owner)
+        left = sla_left(wo, now)
+        if left is not None and left <= 0:
+            line += ", SLA overdue"
+        elif left is not None:
+            line += ", SLA %.0fh left" % left
+        lines.append(line)
         if value > best:
             best = value
             best_wo = wo["wo_id"]
@@ -119,7 +155,7 @@ def score_dma(dma_id, pressure_events, work_orders, feed, now_ts):
     if status == "offline":
         p_value, p_event, p_lines = 0.0, None, []
     else:
-        p_value, p_event, p_lines = pressure_part(events, as_of)
+        p_value, p_event, p_lines = pressure_part(events, as_of, repair_time(orders, as_of))
 
     w_value, w_id, w_lines, open_orders = work_order_part(orders, now)
 

@@ -7,6 +7,7 @@ import math
 from datetime import datetime, timezone
 
 from app.intel.fusion import WEIGHTS
+from app.intel.explain import explain_item
 
 RANKER_VERSION = "ranker-1.0"
 
@@ -200,6 +201,10 @@ def build_queue(run_output, state):
         item["rank"] = i
 
     assign_crews(items, state["crews"], run_output["now"])
+
+    for item in items:
+        text = explain_item(item, run_output["dmas"][item["dma_id"]], state["gazetteer"], run_output["now"])
+        item.update(text)
 
     return {
         "now": run_output["now"],

@@ -105,3 +105,23 @@ def test_scenario_e_closed_work_order():
     assert after["work_order_score"] == 0.0
     assert after["score"] < before["score"]
     assert "WO-8831 closed (leak_repaired)" in " ".join(after["evidence"])
+
+
+def test_repair_solves_open_pressure_event():
+    # PE-4401 has no ts_end in the data; WO-8831 repair at 20:15 should end it
+    wos = loader.merge_work_order_update(loader.load_work_orders(), loader.load_work_order_update())
+    r = run("2025-12-02T06:00:00Z", work_orders=wos)["by_dma"]["DMA-GUL-014"]
+    assert r["pressure_score"] == 0.0
+    assert "PE-4401 treated as solved at 2025-12-01T20:15:00Z (WO-8831 repaired)" in r["evidence"]
+    # before the repair time the event still counts
+    before = run("2025-12-01T20:00:00Z", work_orders=wos)["by_dma"]["DMA-GUL-014"]
+    assert before["pressure_score"] == 0.6
+
+
+def test_sla_counts_down():
+    now = run()["by_dma"]["DMA-GUL-014"]["open_work_orders"][0]
+    assert now["sla_hours_remaining"] == 36
+    later = run("2025-12-02T18:00:00Z")["by_dma"]["DMA-GUL-014"]
+    assert later["open_work_orders"][0]["sla_hours_remaining"] == 12
+    overdue = run("2025-12-03T18:00:00Z")["by_dma"]["DMA-GUL-014"]
+    assert "SLA overdue" in " ".join(overdue["evidence"])

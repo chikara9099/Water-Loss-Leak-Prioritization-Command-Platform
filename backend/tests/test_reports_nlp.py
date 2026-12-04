@@ -157,3 +157,19 @@ def test_quiet_dma_scores_zero():
     out = run(loader.load_base_reports())["by_dma"]
     assert out["DMA-UTT-011"]["score"] == 0.0
     assert out["DMA-UTT-011"]["raw_count"] == 0
+
+
+def test_group_keeps_every_symptom():
+    gul = run(loader.load_base_reports())["by_dma"]["DMA-GUL-014"]
+    group = [m for m in gul["messages"] if "RPT-1003" in m["report_ids"]][0]
+    assert group["all_symptoms"] == ["low_pressure", "no_water"]
+
+
+def test_broad_place_alone_is_approximate():
+    loc = rn.locate(fake("low pressure dhanmondi"), ALIASES, MASTER)
+    assert loc["dma_id"] == "DMA-DHN-003"
+    assert loc["approximate"] is True
+    exact = rn.locate(fake("Dhanmondi 27 no water"), ALIASES, MASTER)
+    assert exact["approximate"] is False
+    both = rn.locate(fake("Mohammadpur beribadh low pressure"), ALIASES, MASTER)
+    assert both["approximate"] is False
