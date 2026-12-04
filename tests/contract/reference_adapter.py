@@ -18,12 +18,15 @@ Optional: active_patterns(dma_id, day) -> set[str];  recommended_action(wo_id) -
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from datagen.paths import SAMPLES  # noqa: E402
 FLAG_ENUM = {"ok", "estimated", "stale", "interpolated", "billing_batch"}
 
 
@@ -37,7 +40,7 @@ def _ts_ok(s: str) -> bool:
 
 class ReferenceAdapter:
     def __init__(self):
-        master = pd.read_csv(ROOT / "Data_Pack/samples/dma_master.csv", dtype=str)
+        master = pd.read_csv(SAMPLES / "dma_master.csv", dtype=str)
         self.dmas = set(master["dma_id"])
         self.reset()
 

@@ -1,0 +1,14 @@
+.git
+Data_Pack
+data
+ui
+docs
+prototype
+tests
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.venv
+**/node_modules
+**/local.db
+.env

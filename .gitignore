@@ -20,3 +20,4 @@ data/external/raw/
 /Data_Pack/samples/
 /Data_Pack/scenarios/
 /Data_Pack/schemas/
+backend/local.db

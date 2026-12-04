@@ -5,9 +5,10 @@ import pandas as pd
 import pytest
 
 from conftest import ROOT
+from datagen.paths import DATA_PACK
 
-S = ROOT / "Data_Pack" / "samples"
-SC = ROOT / "Data_Pack" / "scenarios"
+S = DATA_PACK / "samples"
+SC = DATA_PACK / "scenarios"
 GEN = ROOT / "data" / "generated"
 
 
