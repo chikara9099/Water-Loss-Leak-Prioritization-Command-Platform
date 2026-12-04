@@ -1,0 +1,156 @@
+[
+  {
+    "id": "I01-DMA-GUL-014",
+    "severity": "inconsistency",
+    "files": "samples/dma_metrics.csv",
+    "message": "DMA-GUL-014: leak tagged from 2025-12-01 but apparent loss already 35->42, 55 kL on 2025-11-29, 2025-11-30 (night flow rising too)",
+    "handling": "annotated as EV-ORIG leak starting at the first elevated day; evaluate against events.csv"
+  },
+  {
+    "id": "I02-WO-8831",
+    "severity": "inconsistency",
+    "files": "work_orders.csv",
+    "message": "WO-8831 (DMA-GUL-014) opened 2025-11-18, before the first metric row (2025-11-28), so no metric evidence predates it",
+    "handling": "keep; narrative assumption (WO from earlier complaints)"
+  },
+  {
+    "id": "I02-WO-9155",
+    "severity": "inconsistency",
+    "files": "work_orders.csv",
+    "message": "WO-9155 (DMA-JTR-002) opened 2025-11-30, before the first metric row (2025-12-01), so no metric evidence predates it",
+    "handling": "keep; narrative assumption (WO from earlier complaints)"
+  },
+  {
+    "id": "I03-SLA",
+    "severity": "inconsistency",
+    "files": "work_orders.csv",
+    "message": "implied total SLA (age at 12-01 16:00Z + remaining): WO-8831 high 356 h, WO-9012 medium 222 h, WO-9100 low 170 h, WO-9155 medium 82 h",
+    "handling": "treat sla_hours_remaining as given; generated WOs sample budgets from these implied ranges"
+  },
+  {
+    "id": "I04-WO-9100",
+    "severity": "inconsistency",
+    "files": "work_orders.csv, dma_metrics.csv",
+    "message": "WO-9100 meter_audit opened 2025-11-29T14:00 before the billing_batch row 2025-11-30 in DMA-DHN-003",
+    "handling": "keep; document"
+  },
+  {
+    "id": "I05-crew_lead_night",
+    "severity": "inconsistency",
+    "files": "crews.csv, work_orders.csv",
+    "message": "role crew_lead_night maps to ['CREW-N1', 'CREW-N2']; a work order's assignee_role does not identify one crew",
+    "handling": "platform: resolve role -> crew by crew_type and status"
+  },
+  {
+    "id": "I06a-DMA-MDP-007",
+    "severity": "inconsistency",
+    "files": "dma_metrics.csv, scenario D",
+    "message": "DMA-MDP-007: physical_leak_onset repeated on 3 days (2025-11-30, 2025-12-01, 2025-12-02); the tag marks leak days, not only the onset",
+    "handling": "evaluate with events.csv windows"
+  },
+  {
+    "id": "I06b-DMA-MDP-007-2025-12-03",
+    "severity": "inconsistency",
+    "files": "scenarios/scenario_d_combined_stress/dma_metrics_overlay.csv",
+    "message": "DMA-MDP-007 2025-12-03 tagged only heat_demand_surge but apparent loss 167 kL (baseline 10): the leak is still running",
+    "handling": "annotated as multi-cause in events.csv"
+  },
+  {
+    "id": "I07-holdout-ok",
+    "severity": "inconsistency",
+    "files": "holdout_injection.csv",
+    "message": "negative control tagged 'ok' while clean rows elsewhere have an empty tag",
+    "handling": "treat '' and 'ok' alike"
+  },
+  {
+    "id": "I08-DMA-DHN-003-2025-12-01",
+    "severity": "inconsistency",
+    "files": "scenario B overlay vs dma_metrics.csv",
+    "message": "DMA-DHN-003 2025-12-01T18:00:00Z differs from the daily row in ['metered_consumption_kl', 'inflow_kl'] (['382.0', '391.5'] vs ['382.5', '392.0'])",
+    "handling": "platform: daily row is the value of record; intraday row is a point check"
+  },
+  {
+    "id": "I09-invalid-keys",
+    "severity": "inconsistency",
+    "files": "invalid_ingest.csv, scenarios D/E",
+    "message": "invalid rows share (dma_id, ts) with scenario rows: [('DMA-GUL-014', '2025-12-02T00:00:00Z'), ('DMA-MDP-007', '2025-12-02T00:00:00Z')]",
+    "handling": "platform: reject before merge; an invalid row must never overwrite a valid one (test it)"
+  },
+  {
+    "id": "R01-RPT-1003",
+    "severity": "inconsistency",
+    "files": "citizen_reports.csv",
+    "message": "RPT-1003 (no_water) marked duplicate_of RPT-1001 (low_pressure)",
+    "handling": "dedup on incident (place+time), not on identical intent"
+  },
+  {
+    "id": "R02-landmark-field",
+    "severity": "inconsistency",
+    "files": "citizen_reports",
+    "message": "landmark field filled although the text names no gazetteer place: ['RPT-B-0004']",
+    "handling": "do not use the landmark field when evaluating text->DMA mapping"
+  },
+  {
+    "id": "G01-metric-history",
+    "severity": "gap",
+    "files": "dma_metrics.csv",
+    "message": "days of history per DMA: DMA-BRD-005 1, DMA-DHN-003 4, DMA-GUL-014 4, DMA-JTR-002 1, DMA-MDP-007 4, DMA-MDP-019 1, DMA-MOT-012 1, DMA-UTT-011 1",
+    "handling": "datagen backcast (90 days, labelled generated)"
+  },
+  {
+    "id": "G02-boundaries",
+    "severity": "gap",
+    "files": "dma_boundaries.geojson",
+    "message": "polygons for ['DMA-GUL-014', 'DMA-MDP-007'] only (2/8)",
+    "handling": "dma_boundaries_extended.geojson (synthetic squares, originals verbatim)"
+  },
+  {
+    "id": "G03-critical-sites",
+    "severity": "gap",
+    "files": "critical_sites.csv",
+    "message": "DMAs without critical sites: ['DMA-BRD-005', 'DMA-MDP-019', 'DMA-MOT-012', 'DMA-UTT-011']",
+    "handling": "critical_sites_extended.csv (OSM / synthetic)"
+  },
+  {
+    "id": "G04-pressure",
+    "severity": "gap",
+    "files": "pressure_events.csv, scenario C",
+    "message": "DMAs without pressure events or sensors: ['DMA-BRD-005', 'DMA-JTR-002', 'DMA-MDP-019', 'DMA-MOT-012', 'DMA-UTT-011']",
+    "handling": "pressure_events_extended.csv covers all DMAs"
+  },
+  {
+    "id": "G05-crew-roster",
+    "severity": "gap",
+    "files": "crews.csv",
+    "message": "no crew shifts for scenario days ['2025-12-02', '2025-12-03']",
+    "handling": "crews_extended.csv (planned roster)"
+  },
+  {
+    "id": "G06-landmark-coords",
+    "severity": "gap",
+    "files": "landmark_gazetteer.csv",
+    "message": "8/8 landmark coordinates equal the DMA centroid (no extra precision)",
+    "handling": "document"
+  },
+  {
+    "id": "G07-offline-DMA-MDP-007",
+    "severity": "gap",
+    "files": "scenario C",
+    "message": "SNS-MDP-07B is offline but data_quality_flags has no 'offline' token (overlay says only stale)",
+    "handling": "platform: take offline status from sensors[]"
+  },
+  {
+    "id": "G08-WO-9155",
+    "severity": "gap",
+    "files": "work_orders.csv",
+    "message": "WO-9155 suspected_leak in DMA-JTR-002 has no supporting metric or pressure signal",
+    "handling": "valid false-positive / verification-first case"
+  },
+  {
+    "id": "Q01-language-labels",
+    "severity": "quirk",
+    "files": "citizen_reports",
+    "message": "RPT-1003 (Bangla script labelled mixed); RPT-1010 (Banglish labelled en); RPT-1020 (Banglish labelled en)",
+    "handling": "NLP: detect language from text"
+  }
+]

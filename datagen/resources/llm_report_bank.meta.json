@@ -1,0 +1,18 @@
+{
+  "artifact": "datagen/resources/llm_report_bank.jsonl",
+  "generated_by": {
+    "model": "Claude Opus 5.5",
+    "model_id": "claude-opus-5-5",
+    "provider": "Anthropic",
+    "interface": "Claude Code session (text written directly by the model; no API call at build time)",
+    "date": "2026-12-04"
+  },
+  "prompt": "Write short citizen complaint messages, as residents of Dhaka would send to a water utility hotline, app, ward booth or social media. Languages: Bangla script (bn), English (en), and romanised Bangla / Banglish (banglish). Intents: no_water, low_pressure, visible_leak, dirty_water, and 'other' with sub-intents billing, new_connection, meter_issue, waterlogging, drainage, and off-topic complaints (electricity, garbage, road, gas, mosquito, streetlight). Include hard negatives that share vocabulary with water complaints (e.g. 'gas pressure', drain or rain water). Use the slot {lm} for the place name and {n} for a small number. No personal names, phone numbers, addresses, house numbers or account numbers. No claims of theft or blame of individuals. Vary register (polite, urgent, terse) and length. Banglish uses canonical spellings (pani, chap, nai, kom, moyla, ashe); spelling variation is added by the generator.",
+  "post_processing": [
+    "Stored verbatim in JSONL; no automatic paraphrasing at build time.",
+    "At build time the generator fills {lm} with gazetteer / OSM landmark aliases and {n} with 2-5 (Bangla digits 70% of the time in Bangla text).",
+    "Banglish canonical tokens are swapped for spelling variants with the same weights as the templates (BanglaTLit frequencies in public mode).",
+    "Selection is deterministic from --seed (named RNG stream 'reports')."
+  ],
+  "review": "Checked by tests/datagen/test_llm_bank.py: schema of every entry, script matches language, {lm} slot present, no PII patterns, no duplicates, coverage of every intent x language."
+}

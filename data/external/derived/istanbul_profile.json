@@ -1,0 +1,31 @@
+{
+  "ar_phi": 0.5418676211523937,
+  "column": "Total_Consumption",
+  "date_format": "%m/%d/%Y",
+  "excess_kurtosis": 6.980359440920222,
+  "file": "Istanbul_BarrageIntakeandConsumption.csv",
+  "first_date": "2011-01-01",
+  "last_date": "2024-02-18",
+  "n_days": 4797,
+  "seasonal_amplitude_max_over_min_month": 1.1486284254376193,
+  "sigma": 0.025509382957955302,
+  "source": "istanbul",
+  "t_df": 4.859554590387829,
+  "temperature_response": {
+    "anomaly_corr": 0.427363359591301,
+    "beta_anomaly_per_c": 0.00460045209582555,
+    "beta_seasonal_per_c": 0.006430683457578012,
+    "n_days": 4797,
+    "n_rain_days": 298,
+    "rain_gt10mm_effect": -0.03180872101133025
+  },
+  "weekday_factors_bd_mon_to_sun": [
+    0.9890569388267747,
+    0.9931849678070696,
+    0.9979131857937057,
+    0.9971545878520331,
+    1.0032542358997294,
+    1.0179418153722963,
+    1.0017500166259419
+  ]
+}

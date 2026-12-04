@@ -1,0 +1,301 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.366,
+              23.754
+            ],
+            [
+              90.371,
+              23.754
+            ],
+            [
+              90.371,
+              23.759
+            ],
+            [
+              90.366,
+              23.759
+            ],
+            [
+              90.366,
+              23.754
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-GUL-014",
+        "name": "Mohammadpur Beribadh"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.366,
+              23.805
+            ],
+            [
+              90.371,
+              23.805
+            ],
+            [
+              90.371,
+              23.81
+            ],
+            [
+              90.366,
+              23.81
+            ],
+            [
+              90.366,
+              23.805
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-MDP-007",
+        "name": "Mirpur-10 Block A"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.3799,
+              23.7436
+            ],
+            [
+              90.3849,
+              23.7436
+            ],
+            [
+              90.3849,
+              23.7486
+            ],
+            [
+              90.3799,
+              23.7486
+            ],
+            [
+              90.3799,
+              23.7436
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-DHN-003",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Dhanmondi Rd 27 West",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.396,
+              23.8723
+            ],
+            [
+              90.401,
+              23.8723
+            ],
+            [
+              90.401,
+              23.8773
+            ],
+            [
+              90.396,
+              23.8773
+            ],
+            [
+              90.396,
+              23.8723
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-UTT-011",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Uttara Sector 7",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.4406,
+              23.7077
+            ],
+            [
+              90.4456,
+              23.7077
+            ],
+            [
+              90.4456,
+              23.7127
+            ],
+            [
+              90.4406,
+              23.7127
+            ],
+            [
+              90.4406,
+              23.7077
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-JTR-002",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Jatrabari Kadamtali",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.4087,
+              23.7215
+            ],
+            [
+              90.4137,
+              23.7215
+            ],
+            [
+              90.4137,
+              23.7265
+            ],
+            [
+              90.4087,
+              23.7265
+            ],
+            [
+              90.4087,
+              23.7215
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-BRD-005",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Johnson Road",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.415,
+              23.7283
+            ],
+            [
+              90.42,
+              23.7283
+            ],
+            [
+              90.42,
+              23.7333
+            ],
+            [
+              90.415,
+              23.7333
+            ],
+            [
+              90.415,
+              23.7283
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-MOT-012",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Motijheel Commercial",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              90.3542,
+              23.8196
+            ],
+            [
+              90.3592,
+              23.8196
+            ],
+            [
+              90.3592,
+              23.8246
+            ],
+            [
+              90.3542,
+              23.8246
+            ],
+            [
+              90.3542,
+              23.8196
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "dma_id": "DMA-MDP-019",
+        "generator_version": "datagen-1.0.0",
+        "geometry_note": "synthetic square centred on the DMA centroid, same size as the original polygons; illustrative only",
+        "name": "Mirpur-12 Pallabi",
+        "seed": 42,
+        "source": "generated"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}

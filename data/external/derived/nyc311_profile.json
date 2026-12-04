@@ -1,0 +1,41 @@
+{
+  "intent_counts": {
+    "dirty_water": 10523,
+    "low_pressure": 1542,
+    "no_water": 3057,
+    "visible_leak": 12691
+  },
+  "intent_shares": {
+    "dirty_water": 0.3783482544134038,
+    "low_pressure": 0.05544169992449574,
+    "no_water": 0.10991263078416567,
+    "visible_leak": 0.4562974148779348
+  },
+  "source": "nyc311",
+  "time_to_close": {
+    "dirty_water": {
+      "median_h": 29.466661953242465,
+      "mu_log_h": 3.289082505899441,
+      "n": 4644,
+      "sigma_log_h": 1.9837828944088791
+    },
+    "low_pressure": {
+      "median_h": 11.550000000000002,
+      "mu_log_h": 2.432403112241386,
+      "n": 1451,
+      "sigma_log_h": 2.017725641432921
+    },
+    "no_water": {
+      "median_h": 2.6166666666666667,
+      "mu_log_h": 1.0084532727248137,
+      "n": 2665,
+      "sigma_log_h": 1.8818847923887052
+    },
+    "visible_leak": {
+      "median_h": 3.216666666666667,
+      "mu_log_h": 1.838652985837926,
+      "n": 7675,
+      "sigma_log_h": 2.8224698035038696
+    }
+  }
+}

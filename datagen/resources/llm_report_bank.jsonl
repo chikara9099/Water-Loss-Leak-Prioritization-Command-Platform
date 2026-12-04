@@ -1,0 +1,198 @@
+{"id": "LLM-BN-no_supply-01", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় আজ সকাল থেকে এক ফোঁটা পানিও আসেনি"}
+{"id": "LLM-BN-no_supply-02", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{n} দিন ধরে {lm}-এ লাইনে পানি নেই, খুব কষ্টে আছি"}
+{"id": "LLM-BN-no_supply-03", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ রাত ১২টার পর থেকে পানি বন্ধ, কেউ কিছু জানাচ্ছে না"}
+{"id": "LLM-BN-no_supply-04", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "আমাদের {lm} মহল্লায় গতকাল থেকে পানি সরবরাহ বন্ধ"}
+{"id": "LLM-BN-no_supply-05", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ ট্যাংকে পানি নেই, রান্না-গোসল সব বন্ধ"}
+{"id": "LLM-BN-no_supply-06", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "ওয়াসার পানি {lm} এ আসছে না, দয়া করে দ্রুত ব্যবস্থা নিন"}
+{"id": "LLM-BN-no_supply-07", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় সারারাত পানি আসেনি, সকালেও নেই"}
+{"id": "LLM-BN-no_supply-08", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ {n} দিন ধরে পানি নাই, বাইরে থেকে কিনে খেতে হচ্ছে"}
+{"id": "LLM-BN-no_supply-09", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "কলে পানি নেই। {lm}"}
+{"id": "LLM-BN-no_supply-10", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ ভোর থেকে পানি বন্ধ, অফিসে যাওয়ার আগে গোসল করতে পারিনি"}
+{"id": "LLM-BN-no_supply-11", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "পানি নাই পানি নাই! {lm} এলাকায় দেখার কেউ নেই"}
+{"id": "LLM-BN-no_supply-12", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই"}
+{"id": "LLM-BN-no_supply-13", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ দুপুর থেকে পানি সরবরাহ নেই, বাচ্চাদের নিয়ে সমস্যায় আছি"}
+{"id": "LLM-BN-no_supply-14", "intent": "no_water", "sub_intent": "no_supply", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকার কয়েকটি বাড়িতে পানি আসছে না"}
+{"id": "LLM-EN-no_supply-01", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "No water in {lm} since this morning, not a single drop"}
+{"id": "LLM-EN-no_supply-02", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Our area {lm} has had no water supply for {n} days"}
+{"id": "LLM-EN-no_supply-03", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Taps completely dry at {lm}. Please restore supply"}
+{"id": "LLM-EN-no_supply-04", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "No water since midnight in {lm}, nobody is giving any update"}
+{"id": "LLM-EN-no_supply-05", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "{lm}: no supply today, families are buying jars of water"}
+{"id": "LLM-EN-no_supply-06", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Water supply cut at {lm} without notice"}
+{"id": "LLM-EN-no_supply-07", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Still no water in {lm}, day {n} now"}
+{"id": "LLM-EN-no_supply-08", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Entire lane near {lm} without water since yesterday"}
+{"id": "LLM-EN-no_supply-09", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "No water at home ({lm}). Can't cook or bathe"}
+{"id": "LLM-EN-no_supply-10", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "WASA line dry in {lm} again"}
+{"id": "LLM-EN-no_supply-11", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Is there maintenance at {lm}? We have had no water all day"}
+{"id": "LLM-EN-no_supply-12", "intent": "no_water", "sub_intent": "no_supply", "lang": "en", "is_water_supply_issue": true, "text": "Water not coming at {lm} since last night"}
+{"id": "LLM-BA-no_supply-01", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e sokal theke ek fota pani o ashe nai"}
+{"id": "LLM-BA-no_supply-02", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{n} din dhore {lm} e line e pani nai, khub koshto"}
+{"id": "LLM-BA-no_supply-03", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e raat 12 tar por theke pani bondho, keu kichu bolche na"}
+{"id": "LLM-BA-no_supply-04", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "amader {lm} mohollay kal theke pani supply bondho"}
+{"id": "LLM-BA-no_supply-05", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e tank e pani nai, ranna gosol sob bondho"}
+{"id": "LLM-BA-no_supply-06", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "wasa r pani {lm} e ashe na, please taratari kichu koren"}
+{"id": "LLM-BA-no_supply-07", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e sara raat pani ashe nai, sokale o nai"}
+{"id": "LLM-BA-no_supply-08", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e {n} din pani nai, baire theke kine khaite hocche"}
+{"id": "LLM-BA-no_supply-09", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "kole pani nai. {lm}"}
+{"id": "LLM-BA-no_supply-10", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "pani nai pani nai!! {lm} e dekhar keu nai"}
+{"id": "LLM-BA-no_supply-11", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e pump chalaileo pani uthe na, line ei pani nai"}
+{"id": "LLM-BA-no_supply-12", "intent": "no_water", "sub_intent": "no_supply", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} er kichu bari te pani ashe na"}
+{"id": "LLM-BN-low_pressure-01", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ পানির চাপ এত কম যে দোতলায় পানি ওঠে না"}
+{"id": "LLM-BN-low_pressure-02", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ পানি আসে কিন্তু সুতার মতো সরু ধারায়"}
+{"id": "LLM-BN-low_pressure-03", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "গত {n} দিন ধরে {lm} এলাকায় পানির প্রেশার খুবই কম"}
+{"id": "LLM-BN-low_pressure-04", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ সন্ধ্যার পর পানির চাপ একদম পড়ে যায়"}
+{"id": "LLM-BN-low_pressure-05", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ মোটর ছাড়া পানি পাওয়া যাচ্ছে না, চাপ নেই বললেই চলে"}
+{"id": "LLM-BN-low_pressure-06", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় পানি টিপটিপ করে পড়ছে, বালতি ভরতে এক ঘণ্টা লাগে"}
+{"id": "LLM-BN-low_pressure-07", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ সকালে কিছুক্ষণ চাপ থাকে, তারপর একদম কমে যায়"}
+{"id": "LLM-BN-low_pressure-08", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "চাপ খুব কম, {lm}। উপরের তলার কেউ পানি পাচ্ছে না"}
+{"id": "LLM-BN-low_pressure-09", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ রিজার্ভ ট্যাংক ভরছে না, পানির চাপ কম"}
+{"id": "LLM-BN-low_pressure-10", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} রোডে পানির লাইনে চাপ কম, কল খুললে হাওয়া বের হয়"}
+{"id": "LLM-BN-low_pressure-11", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় পানির ধারা আগের চেয়ে অনেক দুর্বল"}
+{"id": "LLM-BN-low_pressure-12", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ রাতে চাপ থাকে না, শুধু ভোরে একটু পানি আসে"}
+{"id": "LLM-BN-low_pressure-13", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "পানির প্রেশার কম {lm} এ, বিষয়টি দেখার অনুরোধ করছি"}
+{"id": "LLM-BN-low_pressure-14", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ ছাদের ট্যাংকে পানি উঠছে না, প্রেশার নেই"}
+{"id": "LLM-EN-low_pressure-01", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Water pressure at {lm} is so low it can't reach the second floor"}
+{"id": "LLM-EN-low_pressure-02", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Very weak flow in {lm}, takes an hour to fill a bucket"}
+{"id": "LLM-EN-low_pressure-03", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Pressure drops completely in the evening at {lm}"}
+{"id": "LLM-EN-low_pressure-04", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Low pressure for the last {n} days near {lm}"}
+{"id": "LLM-EN-low_pressure-05", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "At {lm} we only get a thin trickle from the tap"}
+{"id": "LLM-EN-low_pressure-06", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Overhead tank not filling at {lm}, pressure too low"}
+{"id": "LLM-EN-low_pressure-07", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Pressure is fine in the morning but almost nothing after 10am at {lm}"}
+{"id": "LLM-EN-low_pressure-08", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Pump runs dry at {lm} because line pressure is very low"}
+{"id": "LLM-EN-low_pressure-09", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Air comes out of the tap before water at {lm}, pressure very low"}
+{"id": "LLM-EN-low_pressure-10", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Please check the pressure in {lm}, upper floors have no water"}
+{"id": "LLM-EN-low_pressure-11", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "en", "is_water_supply_issue": true, "text": "Weak water pressure in {lm} block since last week"}
+{"id": "LLM-BA-low_pressure-01", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e panir chap eto kom je dotolay pani uthe na"}
+{"id": "LLM-BA-low_pressure-02", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e pani ashe kintu sutar moto"}
+{"id": "LLM-BA-low_pressure-03", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "last {n} din dhore {lm} e pressure khub kom"}
+{"id": "LLM-BA-low_pressure-04", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e sondhar por chap ekdom kome jay"}
+{"id": "LLM-BA-low_pressure-05", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e motor chara pani pai na, chap nai bolle e chole"}
+{"id": "LLM-BA-low_pressure-06", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e pani tiptip kore pore, balti bhorte 1 ghonta lage"}
+{"id": "LLM-BA-low_pressure-07", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "chap khub kom {lm}, uporer tolay keu pani pacche na"}
+{"id": "LLM-BA-low_pressure-08", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e reserve tank bhore na, panir chap kom"}
+{"id": "LLM-BA-low_pressure-09", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e kol khulle hawa ber hoy, pressure nai"}
+{"id": "LLM-BA-low_pressure-10", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e panir dhara ager theke onek durbol"}
+{"id": "LLM-BA-low_pressure-11", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "vai {lm} e pressure ta ektu dekhen, upore pani jay na"}
+{"id": "LLM-BA-low_pressure-12", "intent": "low_pressure", "sub_intent": "low_pressure", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e shower e pani kom ashe"}
+{"id": "LLM-BN-visible_leak-01", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} মোড়ে রাস্তার নিচ থেকে পরিষ্কার পানি উঠে আসছে"}
+{"id": "LLM-BN-visible_leak-02", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ ওয়াসার পাইপ ফেটে রাস্তায় পানি গড়িয়ে যাচ্ছে"}
+{"id": "LLM-BN-visible_leak-03", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এর গলিতে {n} দিন ধরে পাইপ লিক করে পানি জমে আছে"}
+{"id": "LLM-BN-visible_leak-04", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় ফুটপাতের নিচ থেকে অনবরত পানি বের হচ্ছে"}
+{"id": "LLM-BN-visible_leak-05", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ মেইন লাইন লিক, প্রচুর পানি নষ্ট হচ্ছে"}
+{"id": "LLM-BN-visible_leak-06", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} স্কুলের সামনে পাইপ ভেঙে পানি ছিটকে পড়ছে"}
+{"id": "LLM-BN-visible_leak-07", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "রাস্তা খোঁড়ার পর থেকে {lm} এ পানির লাইন দিয়ে পানি বের হচ্ছে"}
+{"id": "LLM-BN-visible_leak-08", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ ভালভের কাছ থেকে পানি চুইয়ে পড়ছে"}
+{"id": "LLM-BN-visible_leak-09", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ রাস্তায় হঠাৎ গর্ত হয়ে পানি উঠছে, মনে হয় পাইপ ফেটেছে"}
+{"id": "LLM-BN-visible_leak-10", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} বাজারের পাশে পানির লাইন লিক করছে, রাস্তা কাদা হয়ে গেছে"}
+{"id": "LLM-BN-visible_leak-11", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় রাতভর রাস্তায় পরিষ্কার পানি বয়ে যাচ্ছে"}
+{"id": "LLM-BN-visible_leak-12", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ মিটারের পাশের পাইপ জোড়া থেকে পানি পড়ছে"}
+{"id": "LLM-EN-visible_leak-01", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Clean water gushing out of the road at {lm}"}
+{"id": "LLM-EN-visible_leak-02", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Burst pipe near {lm}, water flowing into the drain"}
+{"id": "LLM-EN-visible_leak-03", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Leaking water line at {lm} for {n} days, road is muddy"}
+{"id": "LLM-EN-visible_leak-04", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Water bubbling up from under the footpath at {lm}"}
+{"id": "LLM-EN-visible_leak-05", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Big leak at the {lm} junction, lots of water wasted"}
+{"id": "LLM-EN-visible_leak-06", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Pipe broken after road digging at {lm}, water spraying out"}
+{"id": "LLM-EN-visible_leak-07", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Water seeping from the valve chamber at {lm}"}
+{"id": "LLM-EN-visible_leak-08", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Sinkhole forming at {lm} with water coming up, looks like a pipe burst"}
+{"id": "LLM-EN-visible_leak-09", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Main line leak near {lm} market"}
+{"id": "LLM-EN-visible_leak-10", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "en", "is_water_supply_issue": true, "text": "Water has been running on the street at {lm} all night"}
+{"id": "LLM-BA-visible_leak-01", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} mor e rastar nich theke porishkar pani uthtese"}
+{"id": "LLM-BA-visible_leak-02", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e wasa r pipe fete rastay pani jacche"}
+{"id": "LLM-BA-visible_leak-03", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} er golite {n} din dhore pipe leak, pani jome ache"}
+{"id": "LLM-BA-visible_leak-04", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e footpath er nich theke pani ber hocche"}
+{"id": "LLM-BA-visible_leak-05", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e main line leak, onek pani noshto hocche"}
+{"id": "LLM-BA-visible_leak-06", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "rasta khorar por theke {lm} e line diye pani ber hocche"}
+{"id": "LLM-BA-visible_leak-07", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e hothat rastay gorto, pani uthtese, mone hoy pipe fatse"}
+{"id": "LLM-BA-visible_leak-08", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} bazar er pashe line leak, rasta kada hoye gese"}
+{"id": "LLM-BA-visible_leak-09", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e sara raat rastay pani boye jacche"}
+{"id": "LLM-BA-visible_leak-10", "intent": "visible_leak", "sub_intent": "visible_leak", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e meter er pasher joint theke pani pore"}
+{"id": "LLM-BN-dirty_water-01", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ কলের পানি হলুদ আর দুর্গন্ধযুক্ত"}
+{"id": "LLM-BN-dirty_water-02", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ পানিতে ময়লা আর কাদা আসছে"}
+{"id": "LLM-BN-dirty_water-03", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকায় পানিতে নর্দমার গন্ধ, খাওয়া যাচ্ছে না"}
+{"id": "LLM-BN-dirty_water-04", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{n} দিন ধরে {lm} এ ঘোলা পানি আসছে"}
+{"id": "LLM-BN-dirty_water-05", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এর পানিতে পোকা দেখা যাচ্ছে, বাচ্চারা অসুস্থ হওয়ার ভয়ে আছি"}
+{"id": "LLM-BN-dirty_water-06", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm}-এ পানি কালচে রঙের, ফিটকিরি দিয়েও পরিষ্কার হচ্ছে না"}
+{"id": "LLM-BN-dirty_water-07", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ সাপ্লাইয়ের পানিতে তেলের মতো আস্তরণ"}
+{"id": "LLM-BN-dirty_water-08", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এলাকার পানি ফুটিয়েও গন্ধ যাচ্ছে না"}
+{"id": "LLM-BN-dirty_water-09", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "{lm} এ পানিতে বালু আসছে, ফিল্টার আটকে যাচ্ছে"}
+{"id": "LLM-BN-dirty_water-10", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "bn", "is_water_supply_issue": true, "text": "ময়লা পানি আসছে {lm} এ, দ্রুত দেখুন"}
+{"id": "LLM-EN-dirty_water-01", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Yellowish, smelly water from the tap at {lm}"}
+{"id": "LLM-EN-dirty_water-02", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Muddy water supply in {lm} for {n} days"}
+{"id": "LLM-EN-dirty_water-03", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Water at {lm} smells like sewage, cannot drink it"}
+{"id": "LLM-EN-dirty_water-04", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Black particles in the supply water at {lm}"}
+{"id": "LLM-EN-dirty_water-05", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Sand in the water at {lm}, filters keep clogging"}
+{"id": "LLM-EN-dirty_water-06", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Water still smells even after boiling, {lm}"}
+{"id": "LLM-EN-dirty_water-07", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Dirty water coming at {lm}, please check the line"}
+{"id": "LLM-EN-dirty_water-08", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "en", "is_water_supply_issue": true, "text": "Worms seen in tap water at {lm}"}
+{"id": "LLM-BA-dirty_water-01", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e koler pani holud ar gondho"}
+{"id": "LLM-BA-dirty_water-02", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e panite moyla ar kada ashe"}
+{"id": "LLM-BA-dirty_water-03", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e panite drain er gondho, khawa jay na"}
+{"id": "LLM-BA-dirty_water-04", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{n} din dhore {lm} e gola pani ashe"}
+{"id": "LLM-BA-dirty_water-05", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} er panite poka dekha jay"}
+{"id": "LLM-BA-dirty_water-06", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e pani kalo rong er, fitkiri diyeo porishkar hoy na"}
+{"id": "LLM-BA-dirty_water-07", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e pani futaileo gondho jay na"}
+{"id": "LLM-BA-dirty_water-08", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "{lm} e panite balu ashe, filter atke jay"}
+{"id": "LLM-BA-dirty_water-09", "intent": "dirty_water", "sub_intent": "dirty_water", "lang": "banglish", "is_water_supply_issue": true, "text": "moyla pani ashe {lm} e, taratari dekhen"}
+{"id": "LLM-BN-billing-01", "intent": "other", "sub_intent": "billing", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ এই মাসে পানির বিল দ্বিগুণ এসেছে, অথচ ব্যবহার একই"}
+{"id": "LLM-BN-billing-02", "intent": "other", "sub_intent": "billing", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ মিটার রিডিং নিতে কেউ আসেনি, কিন্তু বিল চলে এসেছে"}
+{"id": "LLM-BN-billing-03", "intent": "other", "sub_intent": "billing", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ গত মাসের বিল দুইবার কাটা হয়েছে"}
+{"id": "LLM-EN-billing-01", "intent": "other", "sub_intent": "billing", "lang": "en", "is_water_supply_issue": false, "text": "Water bill doubled this month at {lm} though usage is the same"}
+{"id": "LLM-EN-billing-02", "intent": "other", "sub_intent": "billing", "lang": "en", "is_water_supply_issue": false, "text": "Bill came without anyone reading the meter at {lm}"}
+{"id": "LLM-EN-billing-03", "intent": "other", "sub_intent": "billing", "lang": "en", "is_water_supply_issue": false, "text": "Charged twice for last month's water bill, {lm}"}
+{"id": "LLM-BA-billing-01", "intent": "other", "sub_intent": "billing", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e ei mash e panir bill double asche, use to same"}
+{"id": "LLM-BA-billing-02", "intent": "other", "sub_intent": "billing", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e meter reading nite keu ashe nai kintu bill chole asche"}
+{"id": "LLM-BN-new_connection-01", "intent": "other", "sub_intent": "new_connection", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ নতুন পানির সংযোগের আবেদন কীভাবে করব?"}
+{"id": "LLM-BN-new_connection-02", "intent": "other", "sub_intent": "new_connection", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ নতুন বাড়ির জন্য সংযোগ নিতে কত দিন লাগে?"}
+{"id": "LLM-EN-new_connection-01", "intent": "other", "sub_intent": "new_connection", "lang": "en", "is_water_supply_issue": false, "text": "How do I apply for a new water connection at {lm}?"}
+{"id": "LLM-EN-new_connection-02", "intent": "other", "sub_intent": "new_connection", "lang": "en", "is_water_supply_issue": false, "text": "How long does a new connection take in {lm}?"}
+{"id": "LLM-BA-new_connection-01", "intent": "other", "sub_intent": "new_connection", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e notun panir line er jonno kivabe apply korbo?"}
+{"id": "LLM-BA-new_connection-02", "intent": "other", "sub_intent": "new_connection", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e notun connection pete koto din lage?"}
+{"id": "LLM-BN-meter_issue-01", "intent": "other", "sub_intent": "meter_issue", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ আমাদের পানির মিটার নষ্ট, রিডিং ঘুরছে না"}
+{"id": "LLM-BN-meter_issue-02", "intent": "other", "sub_intent": "meter_issue", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ মিটারের কাচ ভেঙে গেছে, বদলাতে চাই"}
+{"id": "LLM-EN-meter_issue-01", "intent": "other", "sub_intent": "meter_issue", "lang": "en", "is_water_supply_issue": false, "text": "Our water meter at {lm} is not moving, seems broken"}
+{"id": "LLM-EN-meter_issue-02", "intent": "other", "sub_intent": "meter_issue", "lang": "en", "is_water_supply_issue": false, "text": "Meter glass broken at {lm}, need a replacement"}
+{"id": "LLM-BA-meter_issue-01", "intent": "other", "sub_intent": "meter_issue", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e amader meter nosto, reading ghure na"}
+{"id": "LLM-BN-waterlogging-01", "intent": "other", "sub_intent": "waterlogging", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ বৃষ্টির পর রাস্তায় হাঁটু পানি জমে আছে"}
+{"id": "LLM-BN-waterlogging-02", "intent": "other", "sub_intent": "waterlogging", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ জলাবদ্ধতা, ঘরে পানি ঢুকে গেছে"}
+{"id": "LLM-BN-waterlogging-03", "intent": "other", "sub_intent": "waterlogging", "lang": "bn", "is_water_supply_issue": false, "text": "সামান্য বৃষ্টিতেই {lm} ডুবে যায়"}
+{"id": "LLM-EN-waterlogging-01", "intent": "other", "sub_intent": "waterlogging", "lang": "en", "is_water_supply_issue": false, "text": "Knee-deep water on the road at {lm} after the rain"}
+{"id": "LLM-EN-waterlogging-02", "intent": "other", "sub_intent": "waterlogging", "lang": "en", "is_water_supply_issue": false, "text": "{lm} flooded again after a short shower, water entering houses"}
+{"id": "LLM-EN-waterlogging-03", "intent": "other", "sub_intent": "waterlogging", "lang": "en", "is_water_supply_issue": false, "text": "Waterlogging at {lm}, not a supply issue but nobody clears it"}
+{"id": "LLM-BA-waterlogging-01", "intent": "other", "sub_intent": "waterlogging", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e brishtir por rastay hatu pani"}
+{"id": "LLM-BA-waterlogging-02", "intent": "other", "sub_intent": "waterlogging", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e jolaboddhota, ghore pani dhuke gese"}
+{"id": "LLM-BA-waterlogging-03", "intent": "other", "sub_intent": "waterlogging", "lang": "banglish", "is_water_supply_issue": false, "text": "olpo brishtitei {lm} dube jay"}
+{"id": "LLM-BN-drainage-01", "intent": "other", "sub_intent": "drainage", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ ড্রেন উপচে ময়লা পানি রাস্তায়"}
+{"id": "LLM-BN-drainage-02", "intent": "other", "sub_intent": "drainage", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এর নর্দমা বন্ধ হয়ে দুর্গন্ধ ছড়াচ্ছে"}
+{"id": "LLM-EN-drainage-01", "intent": "other", "sub_intent": "drainage", "lang": "en", "is_water_supply_issue": false, "text": "Drain overflowing at {lm}, sewage on the road"}
+{"id": "LLM-EN-drainage-02", "intent": "other", "sub_intent": "drainage", "lang": "en", "is_water_supply_issue": false, "text": "Blocked drain at {lm} smells terrible"}
+{"id": "LLM-BA-drainage-01", "intent": "other", "sub_intent": "drainage", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e drain uthe moyla pani rastay"}
+{"id": "LLM-BA-drainage-02", "intent": "other", "sub_intent": "drainage", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} er nordoma bondho, gondho chorasse"}
+{"id": "LLM-BN-off_topic_electricity-01", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ সকাল থেকে বিদ্যুৎ নেই"}
+{"id": "LLM-BN-off_topic_electricity-02", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এলাকায় দিনে {n} বার লোডশেডিং হচ্ছে"}
+{"id": "LLM-EN-off_topic_electricity-01", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "en", "is_water_supply_issue": false, "text": "No electricity at {lm} since morning"}
+{"id": "LLM-EN-off_topic_electricity-02", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "en", "is_water_supply_issue": false, "text": "Load shedding {n} times a day in {lm}"}
+{"id": "LLM-BA-off_topic_electricity-01", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e sokal theke current nai"}
+{"id": "LLM-BA-off_topic_electricity-02", "intent": "other", "sub_intent": "off_topic_electricity", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e dine {n} bar load shedding"}
+{"id": "LLM-BN-off_topic_garbage-01", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} মোড়ে {n} দিন ধরে ময়লা নেওয়া হয়নি"}
+{"id": "LLM-BN-off_topic_garbage-02", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ রাস্তার পাশে ময়লার স্তূপ"}
+{"id": "LLM-EN-off_topic_garbage-01", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "en", "is_water_supply_issue": false, "text": "Garbage not collected at {lm} for {n} days"}
+{"id": "LLM-EN-off_topic_garbage-02", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "en", "is_water_supply_issue": false, "text": "Pile of garbage by the road at {lm}"}
+{"id": "LLM-BA-off_topic_garbage-01", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} mor e {n} din dhore moyla nei nai"}
+{"id": "LLM-BA-off_topic_garbage-02", "intent": "other", "sub_intent": "off_topic_garbage", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e rastar pashe moylar stup"}
+{"id": "LLM-BN-off_topic_road-01", "intent": "other", "sub_intent": "off_topic_road", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এর রাস্তায় বড় বড় গর্ত, রিকশা উল্টে যাচ্ছে"}
+{"id": "LLM-BN-off_topic_road-02", "intent": "other", "sub_intent": "off_topic_road", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ রাস্তার কাজ অর্ধেক করে ফেলে রেখেছে"}
+{"id": "LLM-EN-off_topic_road-01", "intent": "other", "sub_intent": "off_topic_road", "lang": "en", "is_water_supply_issue": false, "text": "Huge potholes on the road at {lm}"}
+{"id": "LLM-EN-off_topic_road-02", "intent": "other", "sub_intent": "off_topic_road", "lang": "en", "is_water_supply_issue": false, "text": "Road work left half-finished at {lm}"}
+{"id": "LLM-BA-off_topic_road-01", "intent": "other", "sub_intent": "off_topic_road", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} er rastay boro boro gorto"}
+{"id": "LLM-BA-off_topic_road-02", "intent": "other", "sub_intent": "off_topic_road", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e rastar kaj ordhek kore fele rakhse"}
+{"id": "LLM-BN-off_topic_gas-01", "intent": "other", "sub_intent": "off_topic_gas", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ গ্যাসের চাপ নেই, চুলা জ্বলছে না"}
+{"id": "LLM-BN-off_topic_gas-02", "intent": "other", "sub_intent": "off_topic_gas", "lang": "bn", "is_water_supply_issue": false, "text": "{lm}-এ দুপুরে গ্যাস থাকে না"}
+{"id": "LLM-EN-off_topic_gas-01", "intent": "other", "sub_intent": "off_topic_gas", "lang": "en", "is_water_supply_issue": false, "text": "No gas pressure at {lm}, stove won't light"}
+{"id": "LLM-EN-off_topic_gas-02", "intent": "other", "sub_intent": "off_topic_gas", "lang": "en", "is_water_supply_issue": false, "text": "Gas supply off every afternoon at {lm}"}
+{"id": "LLM-BA-off_topic_gas-01", "intent": "other", "sub_intent": "off_topic_gas", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e gas er chap nai, chula jole na"}
+{"id": "LLM-BA-off_topic_gas-02", "intent": "other", "sub_intent": "off_topic_gas", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e dupure gas thake na"}
+{"id": "LLM-BN-off_topic_mosquito-01", "intent": "other", "sub_intent": "off_topic_mosquito", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} এ মশার উপদ্রব অনেক বেড়েছে, ওষুধ দেওয়া হয় না"}
+{"id": "LLM-EN-off_topic_mosquito-01", "intent": "other", "sub_intent": "off_topic_mosquito", "lang": "en", "is_water_supply_issue": false, "text": "Mosquito problem is terrible in {lm}, no spraying"}
+{"id": "LLM-BA-off_topic_mosquito-01", "intent": "other", "sub_intent": "off_topic_mosquito", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} e moshar utpat khub bere gese"}
+{"id": "LLM-BN-off_topic_streetlight-01", "intent": "other", "sub_intent": "off_topic_streetlight", "lang": "bn", "is_water_supply_issue": false, "text": "{lm} রোডের স্ট্রিটলাইট {n} সপ্তাহ ধরে নষ্ট"}
+{"id": "LLM-EN-off_topic_streetlight-01", "intent": "other", "sub_intent": "off_topic_streetlight", "lang": "en", "is_water_supply_issue": false, "text": "Street lights at {lm} have been off for {n} weeks"}
+{"id": "LLM-BA-off_topic_streetlight-01", "intent": "other", "sub_intent": "off_topic_streetlight", "lang": "banglish", "is_water_supply_issue": false, "text": "{lm} road er street light {n} soptaho dhore nosto"}

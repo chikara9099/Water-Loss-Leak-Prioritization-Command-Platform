@@ -1,0 +1,308 @@
+report_id,ts,channel,text,language,landmark,dma_id_hint,lat,lon,duplicate_of,source,generator_version,seed
+RPT-G-00001,2025-08-30T14:33:00Z,call_center,মিরপুর-১০ রাস্তায় পাইপ ফেটে পানি পড়ছে,bn,Mirpur-10,DMA-MDP-007,23.8081,90.3689,,generated,datagen-1.0.0,42
+RPT-G-00002,2025-08-31T01:03:00Z,app,ধানমন্ডি ২৭ এলাকার পানি ফুটিয়েও গন্ধ যাচ্ছে না,bn,Dhanmondi 27,DMA-DHN-003,23.7438,90.3819,,llm_generated,datagen-1.0.0,42
+RPT-G-00003,2025-09-02T13:36:00Z,app,"beribandh e pressure kom, upore pani uthe na",mixed,Beribadh,DMA-GUL-014,23.7590,90.3665,,generated,datagen-1.0.0,42
+RPT-G-00004,2025-09-02T15:44:00Z,call_center,"ধানমন্ডি ২৭ মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",mixed,Dhanmondi 27,DMA-DHN-003,23.7489,90.3867,,generated,datagen-1.0.0,42
+RPT-G-00005,2025-09-03T03:08:00Z,social,"johnson road e tank e pani nei, ranna gosol sob bondho",mixed,,,23.7215,90.4126,,llm_generated,datagen-1.0.0,42
+RPT-G-00006,2025-09-03T03:30:00Z,call_center,ধানমন্ডি ২৭ রাস্তায় পাইপ ফেটে পানি পড়ছে,bn,Dhanmondi 27,,,,,generated,datagen-1.0.0,42
+RPT-G-00007,2025-09-03T06:32:00Z,call_center,"মিরপুর-১০ এলাকায় সারারাত পানি আসেনি, সকালেও নেই",bn,Mirpur-10,DMA-MDP-007,23.8090,90.3681,,llm_generated,datagen-1.0.0,42
+RPT-G-00008,2025-09-03T13:15:00Z,call_center,olpo brishtitei Mirpur 12 dube jay,en,Mirpur-12,DMA-MDP-019,23.8206,90.3557,,llm_generated,datagen-1.0.0,42
+RPT-G-00009,2025-09-03T13:38:00Z,social,মিরপুর-১০ এ ওয়াসার পাইপ ফেটে রাস্তায় পানি গড়িয়ে যাচ্ছে,bn,Mirpur-10,DMA-MDP-007,23.8089,90.3692,,llm_generated,datagen-1.0.0,42
+RPT-G-00010,2025-09-10T03:58:00Z,app,"মিরপুর-১০ মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",bn,,,23.8093,90.3690,,generated,datagen-1.0.0,42
+RPT-G-00011,2025-09-10T14:07:00Z,social,jatrabari er kichu bari te pani ase na,mixed,,,23.7109,90.4412,,llm_generated,datagen-1.0.0,42
+RPT-G-00012,2025-09-10T14:11:00Z,social,jatrabari er kichu bari te pani ase na,mixed,Jatrabari,DMA-JTR-002,23.7138,90.4408,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00013,2025-09-10T14:11:00Z,social,jatrabari er kichu bari te pani ase na,mixed,,DMA-JTR-002,23.7083,90.4406,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00014,2025-09-10T14:12:00Z,social,jatrabari er kichu bari te pani ase na #WASA,mixed,Jatrabari,DMA-JTR-002,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00015,2025-09-10T14:14:00Z,social,jatrabari er kichu bari te pani ase na,en,Jatrabari,DMA-JTR-002,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00016,2025-09-10T14:17:00Z,social,jatrabari er kichu bari te pani ase na #WASA,mixed,Jatrabari,DMA-JTR-002,,,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00017,2025-09-10T14:21:00Z,social,jatrabari er kichu bari te pani ase na,mixed,Jatrabari,,,,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00018,2025-09-10T14:25:00Z,app,jatrabari er kichu bari te pani ase na,en,Jatrabari,DMA-JTR-002,23.7097,90.4422,,llm_generated,datagen-1.0.0,42
+RPT-G-00019,2025-09-10T14:30:00Z,social,jatrabari er kichu bari te pani ase na,mixed,Jatrabari,DMA-JTR-002,23.7085,90.4436,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00020,2025-09-10T14:30:00Z,social,"আমাদের বাসায় পানি নেই, নিমতলা",bn,,,,,RPT-G-00011,generated,datagen-1.0.0,42
+RPT-G-00021,2025-09-10T14:31:00Z,social,jatrabari er kichu bari te pani ase na!!!,en,Jatrabari,,23.7084,90.4455,,llm_generated,datagen-1.0.0,42
+RPT-G-00022,2025-09-10T14:31:00Z,social,"যাত্রাবাড়ী এ ৩ দিন ধরে পানি নাই, বাইরে থেকে কিনে খেতে হচ্ছে",mixed,Jatrabari,,23.7084,90.4472,RPT-G-00011,llm_generated,datagen-1.0.0,42
+RPT-G-00023,2025-09-10T14:33:00Z,social,jatrabari er kichu bari te pani ase na,mixed,Jatrabari,DMA-JTR-002,23.7097,90.4437,,llm_generated,datagen-1.0.0,42
+RPT-G-00024,2025-09-10T14:33:00Z,social,jatrabari er kichu bari te pani ase na,mixed,,DMA-JTR-002,23.7105,90.4438,,llm_generated,datagen-1.0.0,42
+RPT-G-00025,2025-09-10T15:14:00Z,call_center,kadamtali e pani gola ashe,mixed,Jatrabari,,23.7084,90.4452,,generated,datagen-1.0.0,42
+RPT-G-00026,2025-09-11T06:26:00Z,ward_booth,ধানমন্ডি 27-এ মাটির নিচ থেকে পরিষ্কার পানি বের হচ্ছে,bn,,DMA-DHN-003,23.7469,90.3808,,generated,datagen-1.0.0,42
+RPT-G-00027,2025-09-11T06:38:00Z,call_center,"burst pipe near pallabi, water flowing into the drain",en,Mirpur-12,DMA-MDP-019,23.8235,90.3560,,llm_generated,datagen-1.0.0,42
+RPT-G-00028,2025-09-11T13:30:00Z,call_center,Pallabi pani ase kintu chapp nai,en,Mirpur-12,,23.8219,90.3579,,generated,datagen-1.0.0,42
+RPT-G-00029,2025-09-11T14:25:00Z,call_center,জনসন রোড-এ ভালভের কাছ থেকে পানি চুইয়ে পড়ছে,bn,Johnson Road,DMA-BRD-005,23.7238,90.4097,,llm_generated,datagen-1.0.0,42
+RPT-G-00030,2025-09-12T18:41:00Z,app,"আলু বাজার-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,,23.8328,90.3347,RPT-G-00027,llm_generated,datagen-1.0.0,42
+RPT-G-00031,2025-09-14T06:55:00Z,social,"Waterlogging at Pallabi, not a supply issue but nobody clears it",en,Mirpur-12,DMA-MDP-019,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00032,2025-09-15T02:00:00Z,call_center,Water has been running on the street at Pallabi all night,en,Mirpur-12,,23.8202,90.3540,,llm_generated,datagen-1.0.0,42
+RPT-G-00033,2025-09-15T03:27:00Z,social,সেগুনবাগিচা এ ওয়াসার পাইপ ফেটে রাস্তায় পানি গড়িয়ে যাচ্ছে,bn,,,23.8270,90.3221,,llm_generated,datagen-1.0.0,42
+RPT-G-00034,2025-09-16T12:14:00Z,social,Mirpur 12 e sara raat rastay pani boye jacche,mixed,,DMA-MDP-019,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00035,2025-09-17T03:35:00Z,social,Bill came without anyone reading the meter at Dhanmondi,en,Dhanmondi 27,,23.7463,90.3818,,llm_generated,datagen-1.0.0,42
+RPT-G-00036,2025-09-17T07:57:00Z,ward_booth,"চাপ খুব কম, বেড়িবাঁধ। উপরের তলার কেউ পানি পাচ্ছে না",bn,Beribadh,DMA-GUL-014,23.7572,90.3665,,llm_generated,datagen-1.0.0,42
+RPT-G-00037,2025-09-17T09:50:00Z,app,No water at home (Beribadh). Can't cook or bathe,en,Beribadh,DMA-GUL-014,23.7572,90.3692,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00038,2025-09-17T10:42:00Z,call_center,"বেড়িবাধ এ ছাদের ট্যাংকে পানি উঠছে না, প্রেশার নেই",bn,Beribadh,DMA-GUL-014,23.7592,90.3693,,llm_generated,datagen-1.0.0,42
+RPT-G-00039,2025-09-17T11:15:00Z,call_center,"মিরপুর-১২ এ পানিতে বালু আসছে, ফিল্টার আটকে যাচ্ছে",bn,,DMA-MDP-019,23.8191,90.3526,,llm_generated,datagen-1.0.0,42
+RPT-G-00040,2025-09-18T03:24:00Z,ward_booth,Beribadh er rastay pipe fete pani porche,en,,,,,,generated,datagen-1.0.0,42
+RPT-G-00041,2025-09-18T06:49:00Z,call_center,uttara sector 7 e drain uthe moyla paani rastay,mixed,Uttara Sector 7,,23.8739,90.4015,,llm_generated,datagen-1.0.0,42
+RPT-G-00042,2025-09-18T08:08:00Z,social,গত ৩ দিন ধরে বেড়িবাঁধ এলাকায় পানির প্রেশার খুবই কম,bn,,DMA-GUL-014,23.7589,90.3680,,llm_generated,datagen-1.0.0,42
+RPT-G-00043,2025-09-18T17:12:00Z,ward_booth,is there maintenance at beri bandh? we have had no water all day,en,Beribadh,DMA-GUL-014,23.7547,90.3676,,llm_generated,datagen-1.0.0,42
+RPT-G-00044,2025-09-18T20:49:00Z,social,দক্ষিণ গোড়ান-এ গতকাল রাত থেকে পানি আসছে না,bn,,,,,,generated,datagen-1.0.0,42
+RPT-G-00045,2025-09-19T01:48:00Z,app,Main line leak near Beri Bandh market,en,,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00046,2025-09-19T06:12:00Z,app,Low pressure for the last 2 days near Beribadh,en,Beribadh,DMA-GUL-014,23.7567,90.3697,,llm_generated,datagen-1.0.0,42
+RPT-G-00047,2025-09-19T10:55:00Z,app,Is there maintenance at Polashpur? We have had no water all day,en,,,23.7538,90.3690,,llm_generated,datagen-1.0.0,42
+RPT-G-00048,2025-09-19T14:21:00Z,ward_booth,"পানির প্রেশার কম বেড়িবাধ এ, বিষয়টি দেখার অনুরোধ করছি",bn,,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00049,2025-09-19T15:06:00Z,social,মোহাম্মদপুর এলাকায় পানি ঘোলা ও দুর্গন্ধযুক্ত,bn,,,23.7565,90.3687,,generated,datagen-1.0.0,42
+RPT-G-00050,2025-09-20T12:16:00Z,call_center,"Overhead tank not filling at Beribandh, pressure too low",en,Beribadh,,23.7576,90.3685,,llm_generated,datagen-1.0.0,42
+RPT-G-00051,2025-09-20T13:46:00Z,ward_booth,"Pipe burst near Mirpur-10, water flowing on the road",en,Mirpur-10,DMA-MDP-007,23.8074,90.3681,,generated,datagen-1.0.0,42
+RPT-G-00052,2025-09-21T00:28:00Z,call_center,পল্লবী এলাকায় সকাল থেকে পানি নেই,bn,Mirpur-12,DMA-MDP-019,23.8229,90.3569,RPT-G-00027,generated,datagen-1.0.0,42
+RPT-G-00053,2025-09-21T00:46:00Z,app,mohammadpur e panir chap eto kom je dotolay pani uthe na,mixed,Beribadh,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00054,2025-09-21T11:20:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,,DMA-MOT-012,,,,generated,datagen-1.0.0,42
+RPT-G-00055,2025-09-21T11:20:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,,,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00056,2025-09-21T11:22:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,,DMA-MOT-012,23.7290,90.4161,,generated,datagen-1.0.0,42
+RPT-G-00057,2025-09-21T11:22:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই ...,mixed,Motijheel,DMA-MOT-012,23.7310,90.4171,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00058,2025-09-21T11:23:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,23.7293,90.4171,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00059,2025-09-21T11:24:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই plz share,bn,Motijheel,DMA-MOT-012,23.7303,90.4182,,generated,datagen-1.0.0,42
+RPT-G-00060,2025-09-21T11:30:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,,DMA-MOT-012,,,,generated,datagen-1.0.0,42
+RPT-G-00061,2025-09-21T11:34:00Z,app,মতিঝিল এ পানি আসে কিন্তু চাপ নাই!!!,bn,Motijheel,DMA-GUL-014,23.7279,90.4161,,generated,datagen-1.0.0,42
+RPT-G-00062,2025-09-21T11:37:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,,,23.7296,90.4167,,generated,datagen-1.0.0,42
+RPT-G-00063,2025-09-21T11:41:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,23.7268,90.4185,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00064,2025-09-21T11:41:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,,,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00065,2025-09-21T11:47:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,,,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00066,2025-09-21T11:51:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,,,,generated,datagen-1.0.0,42
+RPT-G-00067,2025-09-21T11:51:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই!!!,bn,Motijheel,DMA-MOT-012,23.7301,90.4159,,generated,datagen-1.0.0,42
+RPT-G-00068,2025-09-21T11:53:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই plz share,bn,Motijheel,DMA-MOT-012,23.7301,90.4186,,generated,datagen-1.0.0,42
+RPT-G-00069,2025-09-21T11:55:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,,DMA-MOT-012,23.7310,90.4184,,generated,datagen-1.0.0,42
+RPT-G-00070,2025-09-21T11:55:00Z,social,মতিঝিল এ পানি আসে কিন্তু চাপ নাই,bn,Motijheel,DMA-MOT-012,23.7281,90.4138,RPT-G-00054,generated,datagen-1.0.0,42
+RPT-G-00071,2025-09-21T12:03:00Z,social,"Air comes out of the tap before water at Motijheel, pressure very low",en,,DMA-MOT-012,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00072,2025-09-21T12:20:00Z,app,"4 din dhore Beribandh e line e pani nei, khub koshto",en,Beribadh,DMA-GUL-014,23.7588,90.3683,,llm_generated,datagen-1.0.0,42
+RPT-G-00073,2025-09-21T15:24:00Z,social,Dhanmondi 27 e panite moyla ar kada ase,mixed,Dhanmondi 27,DMA-DHN-003,23.7458,90.3830,,llm_generated,datagen-1.0.0,42
+RPT-G-00074,2025-09-21T15:34:00Z,call_center,Water pressure at Beri Bandh is so low it can't reach the second floor,en,Beribadh,DMA-GUL-014,23.7550,90.3686,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00075,2025-09-22T01:39:00Z,call_center,"চাপ খুব কম, ধানমন্ডি 27। উপরের তলার কেউ পানি পাচ্ছে না",bn,Dhanmondi 27,DMA-DHN-003,23.7471,90.3834,,llm_generated,datagen-1.0.0,42
+RPT-G-00076,2025-09-22T02:13:00Z,call_center,knee-deep water on the road at motijheel after the rain,en,Motijheel,DMA-MOT-012,23.7346,90.4165,,llm_generated,datagen-1.0.0,42
+RPT-G-00077,2025-09-22T03:52:00Z,call_center,beribadh e 5 din dhore pani ase na,mixed,Beribadh,DMA-GUL-014,,,,generated,datagen-1.0.0,42
+RPT-G-00078,2025-09-22T04:40:00Z,ward_booth,Gawair e 5 din dhore pani asche na,mixed,,,23.7557,90.3678,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00079,2025-09-22T07:48:00Z,social,বেড়িবাধ এ সন্ধ্যার পর পানির চাপ একদম পড়ে যায়,bn,Beribadh,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00080,2025-09-22T09:22:00Z,app,সামান্য বৃষ্টিতেই বকশীবাগ ডুবে যায়,bn,,,23.7369,90.3811,,llm_generated,datagen-1.0.0,42
+RPT-G-00081,2025-09-23T02:28:00Z,call_center,"যাত্রাবাড়ী মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",bn,,DMA-JTR-002,23.7121,90.4436,,generated,datagen-1.0.0,42
+RPT-G-00082,2025-09-23T14:36:00Z,call_center,আগা নগর এলাকায় পানির ধারা আগের চেয়ে অনেক দুর্বল,bn,,,23.9037,90.4130,,llm_generated,datagen-1.0.0,42
+RPT-G-00083,2025-09-23T16:32:00Z,ward_booth,"ধানমন্ডি ২৭ এ ভোর থেকে পানি বন্ধ, অফিসে যাওয়ার আগে গোসল করতে পারিনি",bn,Dhanmondi 27,,23.7484,90.3810,,llm_generated,datagen-1.0.0,42
+RPT-G-00084,2025-09-24T01:19:00Z,ward_booth,"muddy, smelly water supply in pallabi",en,Mirpur-12,DMA-MDP-019,23.8197,90.3574,,generated,datagen-1.0.0,42
+RPT-G-00085,2025-09-24T01:47:00Z,social,water leaking from underground line at mirpur,en,,,23.8241,90.3545,,generated,datagen-1.0.0,42
+RPT-G-00086,2025-09-24T03:02:00Z,social,মিরপুর এ পানি আসে কিন্তু চাপ নাই,bn,,,,,,generated,datagen-1.0.0,42
+RPT-G-00087,2025-09-24T03:05:00Z,ward_booth,"বেড়িবাধ-এ মোটর ছাড়া পানি পাওয়া যাচ্ছে না, চাপ নেই বললেই চলে",bn,Beribadh,DMA-GUL-014,23.7578,90.3699,,llm_generated,datagen-1.0.0,42
+RPT-G-00088,2025-09-24T06:21:00Z,call_center,"মোহাম্মদপুর এ সকালে কিছুক্ষণ চাপ থাকে, তারপর একদম কমে যায়",mixed,Beribadh,,23.7535,90.3659,,llm_generated,datagen-1.0.0,42
+RPT-G-00089,2025-09-24T11:04:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,DMA-MOT-012,23.7281,90.4171,,generated,datagen-1.0.0,42
+RPT-G-00090,2025-09-24T11:10:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,,,,,RPT-G-00089,generated,datagen-1.0.0,42
+RPT-G-00091,2025-09-24T11:12:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,DMA-MOT-012,23.7335,90.4170,,generated,datagen-1.0.0,42
+RPT-G-00092,2025-09-24T11:13:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,DMA-MOT-012,,,RPT-G-00089,generated,datagen-1.0.0,42
+RPT-G-00093,2025-09-24T11:14:00Z,social,"Motijheel: no supply today, families are buying jars of water",en,Motijheel,DMA-UTT-011,23.7301,90.4175,,llm_generated,datagen-1.0.0,42
+RPT-G-00094,2025-09-24T11:19:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,,DMA-MOT-012,,,,generated,datagen-1.0.0,42
+RPT-G-00095,2025-09-24T11:19:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল!!!",bn,Motijheel,,,,,generated,datagen-1.0.0,42
+RPT-G-00096,2025-09-24T11:20:00Z,social,মতিঝিল-এ গতকাল রাত থেকে পানি আসছে না,bn,Motijheel,DMA-MOT-012,23.7310,90.4187,,generated,datagen-1.0.0,42
+RPT-G-00097,2025-09-24T11:22:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,DMA-MOT-012,23.7311,90.4171,,generated,datagen-1.0.0,42
+RPT-G-00098,2025-09-24T11:22:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,,,,RPT-G-00089,generated,datagen-1.0.0,42
+RPT-G-00099,2025-09-24T11:23:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল",bn,Motijheel,DMA-MOT-012,,,,generated,datagen-1.0.0,42
+RPT-G-00100,2025-09-24T11:25:00Z,call_center,Pressure is fine in the morning but almost nothing after 10am at Beribadh,en,Beribadh,,23.7543,90.3709,,llm_generated,datagen-1.0.0,42
+RPT-G-00101,2025-09-24T11:26:00Z,app,"No water since midnight in Motijheel, nobody is giving any update",en,Motijheel,DMA-MOT-012,23.7317,90.4170,RPT-G-00089,llm_generated,datagen-1.0.0,42
+RPT-G-00102,2025-09-24T11:28:00Z,social,"আমাদের বাসায় পানি নেই, মতিঝিল ...",bn,Motijheel,DMA-MOT-012,23.7294,90.4150,,generated,datagen-1.0.0,42
+RPT-G-00103,2025-09-24T18:31:00Z,ward_booth,"Big leak at the Mohammadpur junction, lots of water wasted",en,Beribadh,DMA-GUL-014,23.7599,90.3697,,llm_generated,datagen-1.0.0,42
+RPT-G-00104,2025-09-25T07:02:00Z,app,"বেড়িবাধ মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",bn,,DMA-GUL-014,,,,generated,datagen-1.0.0,42
+RPT-G-00105,2025-09-25T13:44:00Z,app,"Pallabi mor e line leak, rasta te pani jome ache",mixed,,DMA-MDP-019,23.8207,90.3601,,generated,datagen-1.0.0,42
+RPT-G-00106,2025-09-25T15:35:00Z,app,"Dirty water coming at Johnson Road, please check the line",en,Johnson Road,DMA-BRD-005,23.7245,90.4123,,llm_generated,datagen-1.0.0,42
+RPT-G-00107,2025-09-25T16:54:00Z,app,"বেড়িবাঁধ এ রাস্তায় হঠাৎ গর্ত হয়ে পানি উঠছে, মনে হয় পাইপ ফেটেছে",mixed,Beribadh,,23.7587,90.3668,,llm_generated,datagen-1.0.0,42
+RPT-G-00108,2025-09-26T02:02:00Z,call_center,"muddy, smelly water supply in mirpur-10",en,,DMA-MDP-007,23.8094,90.3671,,generated,datagen-1.0.0,42
+RPT-G-00109,2025-09-26T02:17:00Z,social,"জনসন রোড এলাকায় পানি টিপটিপ করে পড়ছে, বালতি ভরতে এক ঘণ্টা লাগে",bn,Johnson Road,DMA-BRD-005,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00110,2025-09-26T23:21:00Z,ward_booth,Water pressure at Mohammadpur is so low it can't reach the second floor,en,Beribadh,DMA-MDP-007,23.7540,90.3661,,llm_generated,datagen-1.0.0,42
+RPT-G-00111,2025-09-27T04:14:00Z,app,"বেড়িবাঁধ-এ ট্যাংকে পানি নেই, রান্না-গোসল সব বন্ধ",bn,Beribadh,,23.7539,90.3707,,llm_generated,datagen-1.0.0,42
+RPT-G-00112,2025-09-27T06:12:00Z,call_center,মোহাম্মদপুর এলাকায় সকাল থেকে পানি নেই,mixed,,DMA-GUL-014,23.7577,90.3677,,generated,datagen-1.0.0,42
+RPT-G-00113,2025-09-27T14:39:00Z,social,"Mirpur-10 e pani tiptip kore pore, balti bhorte 1 ghonta lage",mixed,,DMA-MDP-007,23.8085,90.3685,,llm_generated,datagen-1.0.0,42
+RPT-G-00114,2025-09-27T17:33:00Z,ward_booth,"উত্তর বাসাবো এ 2 দিন ধরে পানি নাই, বাইরে থেকে কিনে খেতে হচ্ছে",bn,,,23.7554,90.3676,,llm_generated,datagen-1.0.0,42
+RPT-G-00115,2025-09-28T00:24:00Z,call_center,বেড়িবাধ-এ পানির চাপ খুব কম,mixed,Beribadh,DMA-GUL-014,23.7583,90.3691,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00116,2025-09-28T00:41:00Z,app,মোহাম্মদপুর-এ পানি আসে কিন্তু সুতার মতো সরু ধারায়,bn,,DMA-GUL-014,23.7563,90.3687,,llm_generated,datagen-1.0.0,42
+RPT-G-00117,2025-09-28T11:14:00Z,social,last 5 din dhore beribandh e pressure khub kom,mixed,Beribadh,,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00118,2025-09-28T11:28:00Z,social,মোহাম্মদপুর-এ পানির চাপ খুব কম,bn,Beribadh,DMA-GUL-014,,,,generated,datagen-1.0.0,42
+RPT-G-00119,2025-09-28T11:36:00Z,call_center,"Beribandh e pump chalaileo pani uthe na, line ei pani nai",mixed,Beribadh,DMA-GUL-014,23.7553,90.3696,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00120,2025-09-28T17:50:00Z,call_center,No water supply in Beribadh since morning,en,,DMA-GUL-014,,,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00121,2025-09-28T18:53:00Z,ward_booth,Beribadh e sokal theke panee nai,en,Beribadh,DMA-GUL-014,,,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00122,2025-09-28T21:32:00Z,call_center,Water supply cut at Mohammadpur without notice,en,Beribadh,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00123,2025-09-29T02:56:00Z,app,"chap khub kom Beribadh, uporer tolay keu pani pacche na",en,Beribadh,DMA-GUL-014,23.7582,90.3659,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00124,2025-09-29T09:28:00Z,ward_booth,"leak at mohammadpur junction, road wet with clean water",en,Beribadh,DMA-GUL-014,23.7576,90.3687,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00125,2025-09-29T11:11:00Z,social,last 4 din dhore Beribadh e pressure khub kom,mixed,Beribadh,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00126,2025-09-30T02:36:00Z,call_center,"Yellowish, smelly water from the tap at Mirpur 10",en,Mirpur-10,DMA-MDP-007,23.8068,90.3687,,llm_generated,datagen-1.0.0,42
+RPT-G-00127,2025-09-30T06:14:00Z,app,Mohammadpur pani ashche kintu chap nai,mixed,,DMA-GUL-014,23.7538,90.3663,RPT-G-00036,generated,datagen-1.0.0,42
+RPT-G-00128,2025-10-01T02:04:00Z,social,Very low water pressure near Mofizbagh Housing,en,,,,,,generated,datagen-1.0.0,42
+RPT-G-00129,2025-10-01T12:28:00Z,social,"mirpur-10 e moyla pani ashe, gondho",mixed,Mirpur-10,DMA-MDP-007,23.8067,90.3678,,generated,datagen-1.0.0,42
+RPT-G-00130,2025-10-01T16:20:00Z,social,Mirpur 10: taps dry for 2 days,en,,DMA-MDP-007,23.8071,90.3703,,generated,datagen-1.0.0,42
+RPT-G-00131,2025-10-02T01:35:00Z,call_center,বেড়িবাঁধ-এ পানি আসে কিন্তু সুতার মতো সরু ধারায়,bn,Beribadh,DMA-GUL-014,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00132,2025-10-02T02:28:00Z,call_center,মিরপুর ১০ এলাকায় ফুটপাতের নিচ থেকে অনবরত পানি বের হচ্ছে,bn,Mirpur-10,,23.8096,90.3662,,llm_generated,datagen-1.0.0,42
+RPT-G-00133,2025-10-02T10:27:00Z,app,"Beribandh e sara raat pani ashe nai, sokale o nai",mixed,Beribadh,DMA-GUL-014,23.7578,90.3668,,llm_generated,datagen-1.0.0,42
+RPT-G-00134,2025-10-02T11:04:00Z,call_center,Our area Beribadh has had no water supply for 2 days,en,Beribadh,DMA-GUL-014,23.7559,90.3698,,llm_generated,datagen-1.0.0,42
+RPT-G-00135,2025-10-02T12:04:00Z,call_center,জনসন রোড এ বৃষ্টির পর রাস্তায় হাঁটু পানি জমে আছে,bn,Johnson Road,DMA-BRD-005,23.7247,90.4094,,llm_generated,datagen-1.0.0,42
+RPT-G-00136,2025-10-02T16:05:00Z,ward_booth,মোহাম্মদপুর এলাকায় আজ সকাল থেকে এক ফোঁটা পানিও আসেনি,bn,,DMA-GUL-014,23.7552,90.3665,,llm_generated,datagen-1.0.0,42
+RPT-G-00137,2025-10-02T18:28:00Z,app,"মিরপুর ১০ এলাকায় পানি টিপটিপ করে পড়ছে, বালতি ভরতে এক ঘণ্টা লাগে",bn,,DMA-MDP-007,23.8044,90.3739,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00138,2025-10-03T05:31:00Z,app,Water pressure at Mirpur is so low it can't reach the second floor,en,,,23.8063,90.3674,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00139,2025-10-03T09:33:00Z,social,"মিরপুর ১২-এ মিটার রিডিং নিতে কেউ আসেনি, কিন্তু বিল চলে এসেছে",bn,Mirpur-12,DMA-MDP-019,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00140,2025-10-03T12:12:00Z,call_center,"Muddy, smelly water supply in Jatrabari",en,,DMA-JTR-002,23.7124,90.4421,,generated,datagen-1.0.0,42
+RPT-G-00141,2025-10-03T13:24:00Z,ward_booth,WASA line dry Mirpur-10,en,,DMA-MDP-007,23.8088,90.3665,,generated,datagen-1.0.0,42
+RPT-G-00142,2025-10-03T13:25:00Z,app,রমনা-এ পানির চাপ খুব কম,bn,,,23.7573,90.3712,,generated,datagen-1.0.0,42
+RPT-G-00143,2025-10-03T16:18:00Z,call_center,বেড়িবাঁধ-এ পানিতে ময়লা আর কাদা আসছে,bn,Beribadh,DMA-GUL-014,,,RPT-G-00036,llm_generated,datagen-1.0.0,42
+RPT-G-00144,2025-10-04T01:12:00Z,ward_booth,basay pani nei mirpur-10,mixed,Mirpur-10,DMA-MDP-007,23.8102,90.3699,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00145,2025-10-04T17:32:00Z,app,Mirpur-10 e shower e pani nai,mixed,,DMA-MDP-007,,,,generated,datagen-1.0.0,42
+RPT-G-00146,2025-10-05T03:32:00Z,social,how do i apply for a new water connection at mirpur-10?,en,Mirpur-10,DMA-MDP-007,23.8094,90.3697,,llm_generated,datagen-1.0.0,42
+RPT-G-00147,2025-10-05T04:38:00Z,app,মোহাম্মদপুর-এ ভালভের কাছ থেকে পানি চুইয়ে পড়ছে,bn,Beribadh,DMA-GUL-014,23.7560,90.3684,,llm_generated,datagen-1.0.0,42
+RPT-G-00148,2025-10-05T05:37:00Z,ward_booth,Mirpur 10 er rastay pipe fete pani porche,mixed,Mirpur-10,,23.8070,90.3665,,generated,datagen-1.0.0,42
+RPT-G-00149,2025-10-05T06:20:00Z,app,"Pipe burst near Motijheel, water flowing on the road",en,Motijheel,DMA-MOT-012,23.7295,90.4148,,generated,datagen-1.0.0,42
+RPT-G-00150,2025-10-05T06:57:00Z,call_center,Jatrabari er rastay pipe fete paani porche,mixed,Jatrabari,DMA-JTR-002,23.7116,90.4413,,generated,datagen-1.0.0,42
+RPT-G-00151,2025-10-05T12:20:00Z,app,"পানির প্রেশার কম বেড়িবাঁধ এ, বিষয়টি দেখার অনুরোধ করছি",bn,,DMA-GUL-014,23.7538,90.3715,,llm_generated,datagen-1.0.0,42
+RPT-G-00152,2025-10-05T14:06:00Z,ward_booth,"Jatrabari e jolaboddhota, ghore pani dhuke gese",mixed,,DMA-JTR-002,23.7097,90.4414,,llm_generated,datagen-1.0.0,42
+RPT-G-00153,2025-10-05T14:59:00Z,app,"ওয়াসার পানি রূপনগর এ আসছে না, দয়া করে দ্রুত ব্যবস্থা নিন",bn,,,23.7776,90.3530,,llm_generated,datagen-1.0.0,42
+RPT-G-00154,2025-10-05T16:05:00Z,social,মিরপুর ১০ এলাকায় পানির ধারা আগের চেয়ে অনেক দুর্বল,bn,,DMA-MDP-007,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00155,2025-10-06T10:46:00Z,social,"Mirpur-10 e main line leak, onek pani noshto hocche",mixed,Mirpur-10,DMA-MDP-007,23.8043,90.3668,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00156,2025-10-07T01:41:00Z,app,মিরপুর ১২ এ ড্রেন উপচে ময়লা পানি রাস্তায়,bn,Mirpur-12,DMA-MDP-019,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00157,2025-10-08T02:52:00Z,call_center,Uttara e pani gola asche,en,Uttara Sector 7,DMA-UTT-011,23.8756,90.3986,,generated,datagen-1.0.0,42
+RPT-G-00158,2025-10-08T09:49:00Z,social,Water bubbling up from under the footpath at Pallabi,en,Mirpur-12,DMA-MDP-019,23.8229,90.3550,,llm_generated,datagen-1.0.0,42
+RPT-G-00159,2025-10-08T15:48:00Z,app,our area mirpur-10 has had no water supply for 5 days,en,,DMA-MDP-007,23.8018,90.3693,,llm_generated,datagen-1.0.0,42
+RPT-G-00160,2025-10-08T18:46:00Z,app,Mirpur-10 e sokal theke panee nai,mixed,Mirpur-10,DMA-MDP-007,23.8081,90.3706,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00161,2025-10-09T09:21:00Z,app,main line leak near kalshi market,en,,,23.8050,90.3685,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00162,2025-10-10T02:35:00Z,call_center,"motijheel flooded again after a short shower, water entering houses",en,Motijheel,DMA-MOT-012,23.7328,90.4175,,llm_generated,datagen-1.0.0,42
+RPT-G-00163,2025-10-10T06:55:00Z,app,olpo brishtitei Motijheel dube jay,mixed,Motijheel,DMA-MDP-019,23.7276,90.4179,,llm_generated,datagen-1.0.0,42
+RPT-G-00164,2025-10-10T11:01:00Z,app,"Mirpur e pani tiptip kore pore, balti bhorte 1 ghonta lage",mixed,,,23.8073,90.3673,,llm_generated,datagen-1.0.0,42
+RPT-G-00165,2025-10-10T13:50:00Z,social,"waterlogging at pallabi, not a supply issue but nobody clears it",en,,,23.8228,90.3577,,llm_generated,datagen-1.0.0,42
+RPT-G-00166,2025-10-11T01:31:00Z,call_center,Mirpur-10 mor e rastar nich theke porishkar pani uthtese,mixed,Mirpur-10,DMA-MDP-007,23.8052,90.3683,,llm_generated,datagen-1.0.0,42
+RPT-G-00167,2025-10-11T10:34:00Z,call_center,মিরপুর ১০ এ পানির চাপ এত কম যে দোতলায় পানি ওঠে না,bn,Mirpur-10,DMA-MDP-007,23.8075,90.3692,,llm_generated,datagen-1.0.0,42
+RPT-G-00168,2025-10-11T12:15:00Z,call_center,WASA line dry Kadamtali,en,Jatrabari,,23.7133,90.4432,,generated,datagen-1.0.0,42
+RPT-G-00169,2025-10-11T14:49:00Z,social,Dhanmondi 27 e pani gola ase,mixed,,DMA-DHN-003,,,,generated,datagen-1.0.0,42
+RPT-G-00170,2025-10-11T16:02:00Z,app,"Mirpur 10 e pressure kom, upore pani uthe na",mixed,Mirpur-10,,,,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00171,2025-10-12T01:30:00Z,app,Muddy water supply in Motijheel for 5 days,en,Motijheel,DMA-MOT-012,23.7330,90.4152,,llm_generated,datagen-1.0.0,42
+RPT-G-00172,2025-10-12T03:03:00Z,call_center,"Pipe burst near Mirpur 10, water flowing on the road",en,Mirpur-10,DMA-MDP-007,23.8055,90.3677,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00173,2025-10-13T01:41:00Z,social,"Johnson Road e pump chalaileo pani uthe na, line ei pani nai",mixed,Johnson Road,DMA-BRD-005,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00174,2025-10-14T02:18:00Z,app,4 din dhore dhanmondi road 27 e gola pani ashe,en,,DMA-DHN-003,23.7452,90.3833,,llm_generated,datagen-1.0.0,42
+RPT-G-00175,2025-10-14T03:00:00Z,call_center,Motijheel mor e 5 din dhore moyla nei nai,mixed,,DMA-MOT-012,23.7281,90.4184,,llm_generated,datagen-1.0.0,42
+RPT-G-00176,2025-10-15T01:52:00Z,call_center,"মিরপুর-১২ মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",bn,Mirpur-12,,23.8215,90.3564,,generated,datagen-1.0.0,42
+RPT-G-00177,2025-10-15T10:56:00Z,app,"Mirpur-10 e kol khulle hawa ber hoy, pressure nai",en,Mirpur-10,DMA-MDP-007,23.8066,90.3695,,llm_generated,datagen-1.0.0,42
+RPT-G-00178,2025-10-15T11:41:00Z,call_center,মিরপুর-১০ এ ৩ দিন ধরে লাইনে পানি নাই,bn,Mirpur-10,DMA-MDP-007,,,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00179,2025-10-15T18:25:00Z,social,"mirpur 10 e sara raat pani ashche nai, sokale o nai",mixed,Mirpur-10,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00180,2025-10-16T02:50:00Z,ward_booth,Mirpur-10 pani ashe kintu chap nai,mixed,Mirpur-10,DMA-MDP-007,23.8050,90.3710,,generated,datagen-1.0.0,42
+RPT-G-00181,2025-10-16T03:55:00Z,app,"Johnson Road: no supply today, families are buying jars of water",en,Johnson Road,DMA-BRD-005,23.7247,90.4096,,llm_generated,datagen-1.0.0,42
+RPT-G-00182,2025-10-16T12:43:00Z,call_center,3 দিন ধরে মিরপুর এ ঘোলা পানি আসছে,bn,,,23.8223,90.3542,,llm_generated,datagen-1.0.0,42
+RPT-G-00183,2025-10-17T01:25:00Z,app,মিরপুর-১২ এলাকায় ফুটপাতের নিচ থেকে অনবরত পানি বের হচ্ছে,bn,,DMA-MDP-019,23.8220,90.3567,,llm_generated,datagen-1.0.0,42
+RPT-G-00184,2025-10-17T01:45:00Z,call_center,"motijheel e panite drain er gondho, khawa jay na",mixed,Motijheel,,23.7287,90.4161,,llm_generated,datagen-1.0.0,42
+RPT-G-00185,2025-10-17T06:40:00Z,call_center,mirpur-10 e shower e pani kom,mixed,Mirpur-10,DMA-MDP-007,23.8076,90.3684,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00186,2025-10-17T13:24:00Z,social,"Malakartola e kol khulle hawa ber hoy, pressure nai",mixed,,,23.6812,90.4358,,llm_generated,datagen-1.0.0,42
+RPT-G-00187,2025-10-18T06:23:00Z,call_center,pile of garbage by the road at dhanmondi road 27,en,,,23.7458,90.3812,,llm_generated,datagen-1.0.0,42
+RPT-G-00188,2025-10-18T07:40:00Z,social,mirpur-10 er rastay pipe fete pani porche,mixed,Mirpur-10,DMA-MDP-007,23.8062,90.3679,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00189,2025-10-19T03:21:00Z,social,"Sinkhole forming at Beribadh with water coming up, looks like a pipe burst",en,Beribadh,DMA-GUL-014,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00190,2025-10-19T09:26:00Z,app,"mirpur-10 e pani tiptip kore pore, balti bhorte 1 ghonta lage",mixed,,,23.8072,90.3673,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00191,2025-10-19T09:29:00Z,app,"Mirpur-10 e pump chalaileo pani uthe na, line ei pani nai",mixed,,DMA-MDP-007,23.8074,90.3703,,llm_generated,datagen-1.0.0,42
+RPT-G-00192,2025-10-19T12:24:00Z,app,baten nagar er kichu bari te pani ashe na,mixed,,,23.7340,90.4269,,llm_generated,datagen-1.0.0,42
+RPT-G-00193,2025-10-19T13:12:00Z,ward_booth,মিরপুর এলাকায় সকাল থেকে পানি নেই,mixed,,,23.8082,90.3702,,generated,datagen-1.0.0,42
+RPT-G-00194,2025-10-19T13:39:00Z,call_center,"যাত্রাবাড়ী এ রাত ১২টার পর থেকে পানি বন্ধ, কেউ কিছু জানাচ্ছে না",bn,Jatrabari,DMA-JTR-002,23.7099,90.4465,,llm_generated,datagen-1.0.0,42
+RPT-G-00195,2025-10-20T13:06:00Z,call_center,"Mirpur 10 e panite drain er gondho, khawa jay na",mixed,Mirpur-10,,23.8085,90.3678,,llm_generated,datagen-1.0.0,42
+RPT-G-00196,2025-10-21T04:19:00Z,app,Very low water pressure near Mirpur-10,en,,DMA-MDP-007,23.8068,90.3697,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00197,2025-10-22T15:57:00Z,call_center,"মিরপুর-১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00198,2025-10-23T02:12:00Z,social,"Mirpur-10 e motor chara pani pai na, chap nai bolle e chole",mixed,,DMA-MDP-007,23.8063,90.3682,,llm_generated,datagen-1.0.0,42
+RPT-G-00199,2025-10-24T01:08:00Z,social,Water bubbling up from under the footpath at Mohammadpur,en,Beribadh,DMA-GUL-014,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00200,2025-10-24T10:13:00Z,app,"মিরপুর-১০-এ রাতে চাপ থাকে না, শুধু ভোরে একটু পানি আসে",bn,,DMA-MDP-007,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00201,2025-10-25T06:37:00Z,call_center,Mirpur 10 e shower e pani nai,mixed,Mirpur-10,DMA-MDP-007,23.8068,90.3670,,generated,datagen-1.0.0,42
+RPT-G-00202,2025-10-25T12:47:00Z,call_center,"muddy, smelly water supply in mirpur 12",en,,DMA-MDP-019,23.8230,90.3592,,generated,datagen-1.0.0,42
+RPT-G-00203,2025-10-26T12:04:00Z,app,পল্লবী-এ পানির চাপ খুব কম,bn,Mirpur-12,DMA-MDP-019,23.8218,90.3555,,generated,datagen-1.0.0,42
+RPT-G-00204,2025-10-26T15:13:00Z,app,no water at mirpur 10 area since last night,en,,DMA-MDP-007,23.8027,90.3683,RPT-G-00113,generated,datagen-1.0.0,42
+RPT-G-00205,2025-10-26T17:16:00Z,social,"Mirpur 10 e kol khulle hawa ber hoy, pressure nei",mixed,Mirpur-10,,23.8059,90.3661,,llm_generated,datagen-1.0.0,42
+RPT-G-00206,2025-10-27T00:03:00Z,app,last 4 din dhore Mirpur-10 e pressure khub kom,mixed,Mirpur-10,DMA-MDP-007,23.8079,90.3698,,llm_generated,datagen-1.0.0,42
+RPT-G-00207,2025-10-27T00:20:00Z,social,আমাদের মিরপুর মহল্লায় গতকাল থেকে পানি সরবরাহ বন্ধ,bn,,,,,RPT-G-00113,llm_generated,datagen-1.0.0,42
+RPT-G-00208,2025-10-27T13:30:00Z,social,পানি নাই পানি নাই! মিরপুর ১২ এলাকায় দেখার কেউ নেই,bn,Mirpur-12,,23.8217,90.3565,,llm_generated,datagen-1.0.0,42
+RPT-G-00209,2025-10-28T03:45:00Z,app,kazirbag e pani gola asche,mixed,,,23.7290,90.4185,,generated,datagen-1.0.0,42
+RPT-G-00210,2025-10-28T09:33:00Z,social,"ধানমন্ডি-এ ট্যাংকে পানি নেই, রান্না-গোসল সব বন্ধ",bn,Dhanmondi 27,DMA-DHN-003,23.7455,90.3831,,llm_generated,datagen-1.0.0,42
+RPT-G-00211,2025-10-28T16:01:00Z,call_center,মিরপুর ১০ এলাকায় সকাল থেকে পানি নেই,bn,Mirpur-10,DMA-MDP-007,,,,generated,datagen-1.0.0,42
+RPT-G-00212,2025-10-29T14:33:00Z,social,সামান্য বৃষ্টিতেই কদমতলী ডুবে যায়,bn,Jatrabari,DMA-JTR-002,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00213,2025-10-29T14:56:00Z,ward_booth,মতিঝিল-এ নতুন বাড়ির জন্য সংযোগ নিতে কত দিন লাগে?,bn,Motijheel,DMA-MOT-012,23.7327,90.4172,,llm_generated,datagen-1.0.0,42
+RPT-G-00214,2025-10-29T18:57:00Z,ward_booth,মতিঝিল-এ গতকাল রাত থেকে পানি আসছে না,bn,,DMA-MOT-012,23.7308,90.4178,,generated,datagen-1.0.0,42
+RPT-G-00215,2025-10-30T06:42:00Z,social,mirpur er rastay pipe fete pani porche,en,,,23.8064,90.3676,,generated,datagen-1.0.0,42
+RPT-G-00216,2025-10-30T12:12:00Z,app,আমাদের উত্তরা সেক্টর ৭ মহল্লায় গতকাল থেকে পানি সরবরাহ বন্ধ,bn,Uttara Sector 7,DMA-UTT-011,23.8716,90.3957,,llm_generated,datagen-1.0.0,42
+RPT-G-00217,2025-10-31T12:20:00Z,social,Load shedding 4 times a day in Dhanmondi,en,Dhanmondi 27,DMA-DHN-003,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00218,2025-10-31T14:23:00Z,call_center,"মোহাম্মদপুর এ গ্যাসের চাপ নেই, চুলা জ্বলছে না",bn,Beribadh,DMA-GUL-014,23.7532,90.3693,,llm_generated,datagen-1.0.0,42
+RPT-G-00219,2025-11-02T01:41:00Z,call_center,"dirty water coming at nobaberbag, please check the line",en,,,23.7465,90.3812,,llm_generated,datagen-1.0.0,42
+RPT-G-00220,2025-11-02T09:47:00Z,social,"মিরপুর ১২-এ জলাবদ্ধতা, ঘরে পানি ঢুকে গেছে",bn,,DMA-MDP-019,23.8230,90.3573,,llm_generated,datagen-1.0.0,42
+RPT-G-00221,2025-11-02T13:45:00Z,app,"Low pressure in Johnson Road, water not reaching upper floors",en,Johnson Road,,23.7250,90.4162,RPT-G-00181,generated,datagen-1.0.0,42
+RPT-G-00222,2025-11-03T06:41:00Z,app,mirpur 10 er paanite poka dekha jay,mixed,,DMA-MDP-007,23.8031,90.3713,,llm_generated,datagen-1.0.0,42
+RPT-G-00223,2025-11-03T12:08:00Z,app,রঘুনাথপুর রাস্তায় পাইপ ফেটে পানি পড়ছে,bn,,,23.7512,90.3957,,generated,datagen-1.0.0,42
+RPT-G-00224,2025-11-03T12:22:00Z,call_center,"নূরপুর এ ভোর থেকে পানি বন্ধ, অফিসে যাওয়ার আগে গোসল করতে পারিনি",bn,,,23.7328,90.4175,RPT-G-00209,llm_generated,datagen-1.0.0,42
+RPT-G-00225,2025-11-04T11:56:00Z,call_center,মিরপুর ১২-এ পানির চাপ খুব কম,bn,Mirpur-12,DMA-MDP-019,23.8219,90.3544,,generated,datagen-1.0.0,42
+RPT-G-00226,2025-11-05T00:57:00Z,social,"মতিঝিল মোড়ে পানির লাইন লিক, রাস্তায় পানি জমে আছে",bn,Motijheel,DMA-MOT-012,23.7309,90.4174,,generated,datagen-1.0.0,42
+RPT-G-00227,2025-11-05T15:45:00Z,call_center,মতিঝিল এলাকায় রাতভর রাস্তায় পরিষ্কার পানি বয়ে যাচ্ছে,bn,,DMA-MOT-012,23.7283,90.4183,,llm_generated,datagen-1.0.0,42
+RPT-G-00228,2025-11-05T15:51:00Z,call_center,Muddy water supply in Johnson Road for 4 days,en,,DMA-BRD-005,23.7275,90.4112,,llm_generated,datagen-1.0.0,42
+RPT-G-00229,2025-11-06T01:48:00Z,ward_booth,No water at Green View Housing area since last night,en,,,23.8040,90.3366,,generated,datagen-1.0.0,42
+RPT-G-00230,2025-11-06T03:11:00Z,ward_booth,গত ২ দিন ধরে মিরপুর এলাকায় পানির প্রেশার খুবই কম,bn,,,23.8204,90.3554,,llm_generated,datagen-1.0.0,42
+RPT-G-00231,2025-11-06T05:21:00Z,app,"Mirpur e motor chara pani pai na, chap nai bolle e chole",mixed,,,,,RPT-G-00225,llm_generated,datagen-1.0.0,42
+RPT-G-00232,2025-11-07T08:02:00Z,ward_booth,Pallabi e 2 din dhore pani ashe na,mixed,Mirpur-12,DMA-MDP-019,23.8205,90.3576,,generated,datagen-1.0.0,42
+RPT-G-00233,2025-11-07T09:09:00Z,call_center,pallabi e panir chap khub kam,mixed,Mirpur-12,,23.8214,90.3566,RPT-G-00225,generated,datagen-1.0.0,42
+RPT-G-00234,2025-11-07T13:54:00Z,ward_booth,মিরপুর-১২-এর গলিতে 2 দিন ধরে পাইপ লিক করে পানি জমে আছে,bn,Mirpur-12,DMA-MDP-019,23.8209,90.3587,,llm_generated,datagen-1.0.0,42
+RPT-G-00235,2025-11-07T15:31:00Z,app,উত্তরা সেক্টর ৭ স্কুলের সামনে পাইপ ভেঙে পানি ছিটকে পড়ছে,bn,Uttara Sector 7,DMA-UTT-011,23.8745,90.3974,,llm_generated,datagen-1.0.0,42
+RPT-G-00236,2025-11-08T09:12:00Z,call_center,"5 din dhore motijheel e line e pani nae, khub koshto",en,,DMA-MOT-012,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00237,2025-11-09T03:49:00Z,call_center,রাস্তা খোঁড়ার পর থেকে মোহাম্মদপুর এ পানির লাইন দিয়ে পানি বের হচ্ছে,bn,Beribadh,DMA-GUL-014,23.7569,90.3682,,llm_generated,datagen-1.0.0,42
+RPT-G-00238,2025-11-09T13:17:00Z,social,no water supply in pallabi since morning,en,Mirpur-12,DMA-MDP-019,,,RPT-G-00225,generated,datagen-1.0.0,42
+RPT-G-00239,2025-11-09T14:18:00Z,app,কদমতলী-এ গতকাল রাত থেকে পানি আসছে না,bn,Jatrabari,,,,,generated,datagen-1.0.0,42
+RPT-G-00240,2025-11-10T06:16:00Z,app,Johnson Road e meter reading nite keu asche nai kintu bill chole asche,en,,DMA-BRD-005,23.7237,90.4113,,llm_generated,datagen-1.0.0,42
+RPT-G-00241,2025-11-10T06:57:00Z,social,Clean water gushing out of the road at Dhanmondi,en,Dhanmondi 27,DMA-DHN-003,23.7460,90.3802,,llm_generated,datagen-1.0.0,42
+RPT-G-00242,2025-11-10T13:05:00Z,app,Water not coming at Beribadh since last night,en,Beribadh,DMA-GUL-014,23.7578,90.3700,,llm_generated,datagen-1.0.0,42
+RPT-G-00243,2025-11-11T04:30:00Z,app,"২ দিন ধরে পল্লবী-এ লাইনে পানি নেই, খুব কষ্টে আছি",bn,Mirpur-12,DMA-MDP-019,23.8208,90.3572,,llm_generated,datagen-1.0.0,42
+RPT-G-00244,2025-11-12T00:22:00Z,ward_booth,Pallabi e pani ashe kintu sutar moto,mixed,Mirpur-12,,23.8215,90.3575,RPT-G-00225,llm_generated,datagen-1.0.0,42
+RPT-G-00245,2025-11-12T10:20:00Z,app,"পানির প্রেশার কম পল্লবী এ, বিষয়টি দেখার অনুরোধ করছি",bn,Mirpur-12,DMA-MDP-019,23.8231,90.3572,RPT-G-00225,llm_generated,datagen-1.0.0,42
+RPT-G-00246,2025-11-12T14:50:00Z,ward_booth,"Yellowish, smelly water from the tap at Mirpur-10",en,Mirpur-10,DMA-MDP-007,23.8060,90.3673,,llm_generated,datagen-1.0.0,42
+RPT-G-00247,2025-11-13T06:22:00Z,ward_booth,Mirpur 12 e moshar utpat khub bere gese,mixed,,DMA-MDP-019,23.8204,90.3582,,llm_generated,datagen-1.0.0,42
+RPT-G-00248,2025-11-13T14:34:00Z,ward_booth,Dhanmondi Road 27 e dupure gas thake na,mixed,,,23.7454,90.3826,,llm_generated,datagen-1.0.0,42
+RPT-G-00249,2025-11-14T16:17:00Z,app,"পল্লবী-এ ট্যাংকে পানি নেই, রান্না-গোসল সব বন্ধ",bn,Mirpur-12,DMA-MDP-019,23.8220,90.3561,,llm_generated,datagen-1.0.0,42
+RPT-G-00250,2025-11-15T02:53:00Z,social,"জনসন রোড এ ৩ দিন ধরে পানি নাই, বাইরে থেকে কিনে খেতে হচ্ছে",bn,Johnson Road,DMA-BRD-005,23.7267,90.4100,,llm_generated,datagen-1.0.0,42
+RPT-G-00251,2025-11-15T13:01:00Z,app,Mirpur 12 e panir dhara ager theke onek durbol,mixed,Mirpur-12,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00252,2025-11-16T07:37:00Z,app,"Pallabi e motor chara panee pai na, chap nai bolle e chole",en,Mirpur-12,DMA-MDP-019,23.8226,90.3569,,llm_generated,datagen-1.0.0,42
+RPT-G-00253,2025-11-16T13:38:00Z,app,Mirpur 10 e shower e pani kom,mixed,Mirpur-10,,,,,generated,datagen-1.0.0,42
+RPT-G-00254,2025-11-17T03:54:00Z,ward_booth,মিরপুর-১২ এলাকায় সকাল থেকে পানি নেই,bn,Mirpur-12,DMA-MDP-019,23.8237,90.3562,,generated,datagen-1.0.0,42
+RPT-G-00255,2025-11-17T14:51:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,DMA-MDP-007,23.8087,90.3669,,llm_generated,datagen-1.0.0,42
+RPT-G-00256,2025-11-17T14:52:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,DMA-MDP-007,,,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00257,2025-11-17T14:53:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,DMA-JTR-002,23.8071,90.3714,,llm_generated,datagen-1.0.0,42
+RPT-G-00258,2025-11-17T14:59:00Z,app,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8089,90.3664,,llm_generated,datagen-1.0.0,42
+RPT-G-00259,2025-11-17T15:06:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,,,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00260,2025-11-17T15:09:00Z,app,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8071,90.3680,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00261,2025-11-17T15:09:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,DMA-MDP-007,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00262,2025-11-17T15:10:00Z,social,mirpur 10 e 5 din dhore pani asche na,mixed,Mirpur-10,DMA-MDP-007,,,RPT-G-00255,generated,datagen-1.0.0,42
+RPT-G-00263,2025-11-17T15:12:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,,,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00264,2025-11-17T15:12:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8060,90.3682,,llm_generated,datagen-1.0.0,42
+RPT-G-00265,2025-11-17T15:15:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,DMA-MDP-007,,,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00266,2025-11-17T15:16:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই !!",bn,Mirpur-10,DMA-MDP-007,23.8075,90.3695,,llm_generated,datagen-1.0.0,42
+RPT-G-00267,2025-11-17T15:19:00Z,social,পানি নাই পানি নাই! মিরপুর ১০ এলাকায় দেখার কেউ নেই,bn,,DMA-MDP-007,23.8068,90.3677,,llm_generated,datagen-1.0.0,42
+RPT-G-00268,2025-11-17T15:20:00Z,social,Mirpur 10 e shower e pani nei,mixed,Mirpur-10,,,,,generated,datagen-1.0.0,42
+RPT-G-00269,2025-11-17T15:23:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,,23.8059,90.3646,,llm_generated,datagen-1.0.0,42
+RPT-G-00270,2025-11-17T15:26:00Z,app,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8077,90.3703,,llm_generated,datagen-1.0.0,42
+RPT-G-00271,2025-11-17T15:28:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,,,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00272,2025-11-17T15:34:00Z,app,no water at home (mirpur-10). can't cook or bathe,en,Mirpur-10,DMA-MDP-007,23.8067,90.3661,,llm_generated,datagen-1.0.0,42
+RPT-G-00273,2025-11-17T15:34:00Z,social,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8071,90.3678,,llm_generated,datagen-1.0.0,42
+RPT-G-00274,2025-11-17T15:38:00Z,app,"মিরপুর ১০-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,Mirpur-10,DMA-MDP-007,23.8095,90.3684,RPT-G-00255,llm_generated,datagen-1.0.0,42
+RPT-G-00275,2025-11-17T16:15:00Z,app,"বেড়িবাঁধ-এ জলাবদ্ধতা, ঘরে পানি ঢুকে গেছে",bn,Beribadh,DMA-GUL-014,23.7551,90.3666,,llm_generated,datagen-1.0.0,42
+RPT-G-00276,2025-11-18T02:10:00Z,app,"Mirpur 12 mor e line leak, rasta te pani jome ache",mixed,Mirpur-12,,23.8222,90.3557,,generated,datagen-1.0.0,42
+RPT-G-00277,2025-11-18T06:51:00Z,call_center,Water bill doubled this month at Mirpur-10 though usage is the same,en,,DMA-MDP-007,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00278,2025-11-19T14:00:00Z,call_center,"কদমতলী এ রিজার্ভ ট্যাংক ভরছে না, পানির চাপ কম",bn,,,23.7123,90.4414,,llm_generated,datagen-1.0.0,42
+RPT-G-00279,2025-11-20T03:57:00Z,app,"আমাদের বাসায় পানি নেই, জনসন রোড",bn,Johnson Road,,23.7231,90.4089,RPT-G-00250,generated,datagen-1.0.0,42
+RPT-G-00280,2025-11-20T14:21:00Z,social,কদমতলী এলাকায় দিনে ৩ বার লোডশেডিং হচ্ছে,bn,Jatrabari,DMA-JTR-002,23.7122,90.4459,,llm_generated,datagen-1.0.0,42
+RPT-G-00281,2025-11-21T01:45:00Z,app,"Mirpur-10 e ei mash e panir bill double asche, use to same",mixed,Mirpur-10,DMA-MDP-007,23.8096,90.3675,,llm_generated,datagen-1.0.0,42
+RPT-G-00282,2025-11-21T12:31:00Z,call_center,যাত্রাবাড়ী-এ পানি আসে কিন্তু সুতার মতো সরু ধারায়,bn,,DMA-JTR-002,23.7100,90.4408,,llm_generated,datagen-1.0.0,42
+RPT-G-00283,2025-11-21T13:05:00Z,app,"বেড়িবাঁধ এর পানিতে পোকা দেখা যাচ্ছে, বাচ্চারা অসুস্থ হওয়ার ভয়ে আছি",bn,Beribadh,DMA-GUL-014,23.7571,90.3713,,llm_generated,datagen-1.0.0,42
+RPT-G-00284,2025-11-21T15:53:00Z,app,জনসন রোড-এ পানির চাপ খুব কম,bn,Johnson Road,DMA-BRD-005,23.7229,90.4136,RPT-G-00250,generated,datagen-1.0.0,42
+RPT-G-00285,2025-11-23T01:22:00Z,ward_booth,"beribadh er golite 5 din dhore pipe leak, pani jome ache",mixed,Beribadh,,23.7564,90.3684,,llm_generated,datagen-1.0.0,42
+RPT-G-00286,2025-11-23T02:59:00Z,call_center,"Yellowish, smelly water from the tap at Mirpur 10",en,Mirpur-10,DMA-MDP-007,23.8082,90.3691,,llm_generated,datagen-1.0.0,42
+RPT-G-00287,2025-11-23T18:38:00Z,call_center,very low water pressure near east kazipara,en,,,23.7194,90.4123,,generated,datagen-1.0.0,42
+RPT-G-00288,2025-11-24T14:08:00Z,ward_booth,Pallabi e meter reading nite keu asche nei kintu bill chole asche,en,,DMA-MDP-019,23.8206,90.3561,,llm_generated,datagen-1.0.0,42
+RPT-G-00289,2025-11-24T14:46:00Z,app,মিরপুর ১০ এ পানি আসে কিন্তু চাপ নাই,bn,Mirpur-10,DMA-MDP-007,23.8061,90.3677,,generated,datagen-1.0.0,42
+RPT-G-00290,2025-11-24T15:24:00Z,app,"chap khub kom motijheel, uporer tolay keu pani pacche na",mixed,,DMA-MOT-012,23.7293,90.4164,,llm_generated,datagen-1.0.0,42
+RPT-G-00291,2025-11-25T15:05:00Z,call_center,যাত্রাবাড়ী-এ মাটির নিচ থেকে পরিষ্কার পানি বের হচ্ছে,bn,,DMA-JTR-002,23.7109,90.4440,RPT-G-00282,generated,datagen-1.0.0,42
+RPT-G-00292,2025-11-26T01:30:00Z,app,"dhanmondi e hothat rastay gorto, pani uthtese, mone hoy pipe fatse",mixed,Dhanmondi 27,DMA-DHN-003,23.7465,90.3831,,llm_generated,datagen-1.0.0,42
+RPT-G-00293,2025-11-26T02:19:00Z,call_center,"ঋষিপাড়া-এ পাম্প চালিয়েও পানি উঠছে না, লাইনেই পানি নেই",bn,,,23.7114,90.4421,,llm_generated,datagen-1.0.0,42
+RPT-G-00294,2025-11-26T12:25:00Z,call_center,"ময়লা পানি আসছে মিরপুর-১০ এ, দ্রুত দেখুন",bn,Mirpur-10,DMA-MDP-007,23.8060,90.3688,,llm_generated,datagen-1.0.0,42
+RPT-G-00295,2025-11-26T14:07:00Z,call_center,সোনালীবাগ এ সকাল থেকে বিদ্যুৎ নেই,bn,,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00296,2025-11-26T14:08:00Z,app,"Kolabagan e hothat rastay gorto, pani uthtese, mone hoy pipe fatse",en,,,,,,llm_generated,datagen-1.0.0,42
+RPT-G-00297,2025-11-27T00:22:00Z,app,"ময়লা পানি আসছে যাত্রাবাড়ী এ, দ্রুত দেখুন",bn,,DMA-JTR-002,23.7110,90.4439,RPT-G-00282,llm_generated,datagen-1.0.0,42
+RPT-G-00298,2025-11-27T01:43:00Z,call_center,জনসন রোড এ পানি আসে কিন্তু চাপ নাই,bn,Johnson Road,,23.7249,90.4124,,generated,datagen-1.0.0,42
+RPT-G-00299,2025-11-27T12:35:00Z,call_center,"water at mirpur 10 smells like sewage, cannot drink it",en,Mirpur-10,,23.8049,90.3695,,llm_generated,datagen-1.0.0,42
+RPT-1020,2025-11-28T11:30:00Z,ward_booth,Dhanmondi road e matro trickle,en,Dhanmondi 27,DMA-DHN-003,23.7465,90.3820,,original,,
+RPT-G-00300,2025-11-29T01:30:00Z,app,"যাত্রাবাড়ী এ ২ দিন ধরে পানি নাই, বাইরে থেকে কিনে খেতে হচ্ছে",bn,,DMA-JTR-002,23.7100,90.4430,,llm_generated,datagen-1.0.0,42
+RPT-G-00301,2025-11-29T09:49:00Z,ward_booth,"Yellowish, smelly water from the tap at Mirpur 12",en,Mirpur-12,DMA-MDP-019,23.8230,90.3575,,llm_generated,datagen-1.0.0,42
+RPT-G-00302,2025-11-30T06:04:00Z,app,Johnson Road e koler pani holud ar gondho,en,Johnson Road,DMA-BRD-005,23.7264,90.4097,,llm_generated,datagen-1.0.0,42
+RPT-1010,2025-11-30T09:00:00Z,call_center,Mirpur 10 e shower e pani kom,en,Mirpur-10,DMA-MDP-007,23.8069,90.3680,,original,,
+RPT-1001,2025-12-01T16:05:00Z,social,মোহাম্মদপুর বেড়িবাধে পানির চাপ খুব কম,bn,Beribadh,DMA-GUL-014,23.7568,90.3685,,original,,
+RPT-1002,2025-12-01T16:12:00Z,app,Low pressure near Beribadh WASA line,en,Beribadh,DMA-GUL-014,23.7560,90.3690,,original,,
+RPT-1003,2025-12-01T16:14:00Z,social,বেড়িবাধে পানি আসে না পুরো রাত,mixed,Beribadh,DMA-GUL-014,,,RPT-1001,original,,

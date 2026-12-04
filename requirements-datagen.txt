@@ -1,0 +1,6 @@
+# Data generator (datagen) dependencies. CPU only.
+numpy>=1.26
+pandas>=2.2
+jsonschema>=4.20
+requests>=2.31     # public mode only (python -m datagen fetch)
+pytest>=8.0        # tests/datagen

@@ -1,0 +1,3561 @@
+{
+  "places": [
+    {
+      "lat": 23.7304913,
+      "lon": 90.4347901,
+      "name_bn": "মদীনাবাগ",
+      "name_en": "Madinabag",
+      "osm_id": "node/10079803798"
+    },
+    {
+      "lat": 23.7348802,
+      "lon": 90.4301047,
+      "name_bn": "মায়াকানন",
+      "name_en": "Mayakanon",
+      "osm_id": "node/10081723147"
+    },
+    {
+      "lat": 23.7332228,
+      "lon": 90.429072,
+      "name_bn": "সবুজকানন",
+      "name_en": "Sabujkanon",
+      "osm_id": "node/10081723148"
+    },
+    {
+      "lat": 23.7604462,
+      "lon": 90.4050384,
+      "name_bn": "বেগুনবাড়ী",
+      "name_en": "Begunbari",
+      "osm_id": "node/10316962342"
+    },
+    {
+      "lat": 23.7562013,
+      "lon": 90.4101983,
+      "name_bn": "নয়াটোলা",
+      "name_en": "Noyatola",
+      "osm_id": "node/11049031592"
+    },
+    {
+      "lat": 23.7516705,
+      "lon": 90.4062424,
+      "name_bn": "পেয়ারাবাগ",
+      "name_en": "Peyarabag",
+      "osm_id": "node/11050264539"
+    },
+    {
+      "lat": 23.7275629,
+      "lon": 90.448004,
+      "name_bn": "ব্লক এ",
+      "name_en": "Block A",
+      "osm_id": "node/11054840012"
+    },
+    {
+      "lat": 23.7295174,
+      "lon": 90.4506003,
+      "name_bn": "ব্লক বি",
+      "name_en": "Block B",
+      "osm_id": "node/11054840013"
+    },
+    {
+      "lat": 23.7261092,
+      "lon": 90.4506647,
+      "name_bn": "ব্লক সি",
+      "name_en": "Block C",
+      "osm_id": "node/11054840014"
+    },
+    {
+      "lat": 23.7270718,
+      "lon": 90.454409,
+      "name_bn": "ব্লক ডি",
+      "name_en": "Block D",
+      "osm_id": "node/11054840015"
+    },
+    {
+      "lat": 23.7310103,
+      "lon": 90.4539907,
+      "name_bn": "ব্লক ই",
+      "name_en": "Block E",
+      "osm_id": "node/11054840016"
+    },
+    {
+      "lat": 23.7313296,
+      "lon": 90.4582875,
+      "name_bn": "ব্লক এইচ",
+      "name_en": "Block H",
+      "osm_id": "node/11054840017"
+    },
+    {
+      "lat": 23.7297335,
+      "lon": 90.4565226,
+      "name_bn": "ব্লক জি",
+      "name_en": "Block G",
+      "osm_id": "node/11054840018"
+    },
+    {
+      "lat": 23.7339961,
+      "lon": 90.4544305,
+      "name_bn": "ব্লক এম",
+      "name_en": "Block M",
+      "osm_id": "node/11054840020"
+    },
+    {
+      "lat": 23.7289987,
+      "lon": 90.4539721,
+      "name_bn": "ব্লক এফ",
+      "name_en": "Block F",
+      "osm_id": "node/11056029505"
+    },
+    {
+      "lat": 23.7486,
+      "lon": 90.4151556,
+      "name_bn": "বকশীবাগ",
+      "name_en": "Bakshibag",
+      "osm_id": "node/11058042557"
+    },
+    {
+      "lat": 23.7238926,
+      "lon": 90.4039032,
+      "name_bn": "আনন্দবাজার",
+      "name_en": "Anandabazar",
+      "osm_id": "node/11109360712"
+    },
+    {
+      "lat": 23.6870319,
+      "lon": 90.4334897,
+      "name_bn": "আলীবহর",
+      "name_en": "Alibohar",
+      "osm_id": "node/11111043625"
+    },
+    {
+      "lat": 23.7419776,
+      "lon": 90.4347901,
+      "name_bn": "ছায়াবিথি",
+      "name_en": "Chhayabithi",
+      "osm_id": "node/11166092115"
+    },
+    {
+      "lat": 23.8055413,
+      "lon": 90.3832134,
+      "name_bn": "মিরপুর ১৫",
+      "name_en": "Mirpur 15",
+      "osm_id": "node/11167038804"
+    },
+    {
+      "lat": 23.720056,
+      "lon": 90.430191,
+      "name_bn": "কাজিরবাগ",
+      "name_en": "Kazirbag",
+      "osm_id": "node/11195210730"
+    },
+    {
+      "lat": 23.7236951,
+      "lon": 90.4367834,
+      "name_bn": "পূর্ব মানিকনগর",
+      "name_en": "East Maniknagar",
+      "osm_id": "node/11195296719"
+    },
+    {
+      "lat": 23.7254385,
+      "lon": 90.433318,
+      "name_bn": "উত্তর মানিকনগর",
+      "name_en": "North Maniknagar",
+      "osm_id": "node/11195296720"
+    },
+    {
+      "lat": 23.7230419,
+      "lon": 90.4318749,
+      "name_bn": "পুকুরপাড়",
+      "name_en": "Pukurpar",
+      "osm_id": "node/11195296721"
+    },
+    {
+      "lat": 23.7284309,
+      "lon": 90.4412586,
+      "name_bn": "দক্ষিণ মান্ডা",
+      "name_en": "South Manda",
+      "osm_id": "node/11209916400"
+    },
+    {
+      "lat": 23.7235445,
+      "lon": 90.4388958,
+      "name_bn": "বালুর মাঠ",
+      "name_en": "Balur Math",
+      "osm_id": "node/11215671125"
+    },
+    {
+      "lat": 23.7256981,
+      "lon": 90.4349919,
+      "name_bn": "খালপাড়",
+      "name_en": "Khalpar",
+      "osm_id": "node/11232998960"
+    },
+    {
+      "lat": 23.7069586,
+      "lon": 90.467983,
+      "name_bn": "আদর্শবাগ",
+      "name_en": "Adorshobag",
+      "osm_id": "node/11521137999"
+    },
+    {
+      "lat": 23.7142076,
+      "lon": 90.4474789,
+      "name_bn": "সামাদনগর",
+      "name_en": "Samadnagar",
+      "osm_id": "node/11525788767"
+    },
+    {
+      "lat": 23.7046154,
+      "lon": 90.453038,
+      "name_bn": "গোবিন্দপুর",
+      "name_en": "Gobindapur",
+      "osm_id": "node/11527382875"
+    },
+    {
+      "lat": 23.712619,
+      "lon": 90.4534223,
+      "name_bn": "মৃধাবাড়ী",
+      "name_en": "Mridhabari",
+      "osm_id": "node/11527435475"
+    },
+    {
+      "lat": 23.7258327,
+      "lon": 90.4331156,
+      "name_bn": "শান্তিধারা সোসাইটি",
+      "name_en": "Shantidhara Society",
+      "osm_id": "node/11663604531"
+    },
+    {
+      "lat": 23.7256314,
+      "lon": 90.4310637,
+      "name_bn": "আনন্দধারা",
+      "name_en": "Anondodhara",
+      "osm_id": "node/11663604532"
+    },
+    {
+      "lat": 23.7952277,
+      "lon": 90.3644375,
+      "name_bn": "মোল্লাপাড়া",
+      "name_en": "Mollapara",
+      "osm_id": "node/11774841405"
+    },
+    {
+      "lat": 23.8589118,
+      "lon": 90.4113111,
+      "name_bn": "মোল্লারটেক",
+      "name_en": "Mollartek",
+      "osm_id": "node/11799830383"
+    },
+    {
+      "lat": 23.8650921,
+      "lon": 90.4169271,
+      "name_bn": "চালাবন",
+      "name_en": "Chalabon",
+      "osm_id": "node/11813085067"
+    },
+    {
+      "lat": 23.7895292,
+      "lon": 90.3704756,
+      "name_bn": "অলি মিয়ার টেক",
+      "name_en": "Oli Miar Tek",
+      "osm_id": "node/11991447441"
+    },
+    {
+      "lat": 23.760239,
+      "lon": 90.3545999,
+      "name_bn": "মোহাম্মদিয়া হাউজিং লি:",
+      "name_en": "Mohammadia Housing Ltd.",
+      "osm_id": "node/12692064068"
+    },
+    {
+      "lat": 23.8369827,
+      "lon": 90.3693618,
+      "name_bn": "মিরপুর ডিওএইচএস",
+      "name_en": "Mirpur DOHS",
+      "osm_id": "node/12849206266"
+    },
+    {
+      "lat": 23.8580256,
+      "lon": 90.4068893,
+      "name_bn": "কসাইবাড়ী",
+      "name_en": "Koshaibari",
+      "osm_id": "node/12908935536"
+    },
+    {
+      "lat": 23.8569727,
+      "lon": 90.4132396,
+      "name_bn": "প্রেমবাগান",
+      "name_en": "Prembagan",
+      "osm_id": "node/12908939555"
+    },
+    {
+      "lat": 23.7367284,
+      "lon": 90.4450894,
+      "name_bn": "কুসুমবাগ",
+      "name_en": "Kushumbagh",
+      "osm_id": "node/13055833631"
+    },
+    {
+      "lat": 23.9003971,
+      "lon": 90.4032369,
+      "name_bn": "",
+      "name_en": "National Tubes Colony",
+      "osm_id": "node/13288700113"
+    },
+    {
+      "lat": 23.8044193,
+      "lon": 90.3675067,
+      "name_bn": "",
+      "name_en": "Christian Para",
+      "osm_id": "node/13306949201"
+    },
+    {
+      "lat": 23.7582467,
+      "lon": 90.343243,
+      "name_bn": "ব্লক এ",
+      "name_en": "Block A",
+      "osm_id": "node/13748364984"
+    },
+    {
+      "lat": 23.757957,
+      "lon": 90.3414834,
+      "name_bn": "ব্লক বি",
+      "name_en": "Block B",
+      "osm_id": "node/13748364985"
+    },
+    {
+      "lat": 23.7577017,
+      "lon": 90.3397346,
+      "name_bn": "ব্লক সি",
+      "name_en": "Block C",
+      "osm_id": "node/13748364986"
+    },
+    {
+      "lat": 23.7077137,
+      "lon": 90.4439323,
+      "name_bn": "দক্ষিণ কাজলা",
+      "name_en": "South Kajla",
+      "osm_id": "node/13786706820"
+    },
+    {
+      "lat": 23.7908858,
+      "lon": 90.3444452,
+      "name_bn": "বর্ধনবাড়ী",
+      "name_en": "Bardhanbari",
+      "osm_id": "node/13987905513"
+    },
+    {
+      "lat": 23.7901711,
+      "lon": 90.3529854,
+      "name_bn": "স্টাফ কোয়ার্টার",
+      "name_en": "Staff Quarrter",
+      "osm_id": "node/13987962201"
+    },
+    {
+      "lat": 23.799578,
+      "lon": 90.3659721,
+      "name_bn": "মধ্য মনিপুর",
+      "name_en": "Middle Monipur",
+      "osm_id": "node/13987963701"
+    },
+    {
+      "lat": 23.8021538,
+      "lon": 90.3685942,
+      "name_bn": "পূর্ব মনিপুর",
+      "name_en": "East Monipur",
+      "osm_id": "node/13987973146"
+    },
+    {
+      "lat": 23.7974561,
+      "lon": 90.370014,
+      "name_bn": "পশ্চিম কাজিপাড়া",
+      "name_en": "West Kazipara",
+      "osm_id": "node/13987973147"
+    },
+    {
+      "lat": 23.7942741,
+      "lon": 90.3770442,
+      "name_bn": "পূর্ব শেওড়াপাড়া",
+      "name_en": "East Shewrapara",
+      "osm_id": "node/13987973604"
+    },
+    {
+      "lat": 23.7875302,
+      "lon": 90.3874049,
+      "name_bn": "পূর্ব কাফরুল",
+      "name_en": "East Kafrul",
+      "osm_id": "node/13988017983"
+    },
+    {
+      "lat": 23.7981266,
+      "lon": 90.3893662,
+      "name_bn": "সেনাপল্লী",
+      "name_en": "Senapolli",
+      "osm_id": "node/13988110468"
+    },
+    {
+      "lat": 23.8096449,
+      "lon": 90.380105,
+      "name_bn": "বাইশটেকি",
+      "name_en": "Baishteki",
+      "osm_id": "node/13988110469"
+    },
+    {
+      "lat": 23.8073009,
+      "lon": 90.3868342,
+      "name_bn": "ধামালকোট",
+      "name_en": "Dhamalkot",
+      "osm_id": "node/13988110470"
+    },
+    {
+      "lat": 23.8031301,
+      "lon": 90.3898125,
+      "name_bn": "লালসরাই",
+      "name_en": "Lalsorai",
+      "osm_id": "node/13988110471"
+    },
+    {
+      "lat": 23.8082344,
+      "lon": 90.3932457,
+      "name_bn": "নির্ঝর আবাসিক",
+      "name_en": "Nirjhor Residential",
+      "osm_id": "node/13988116246"
+    },
+    {
+      "lat": 23.8135866,
+      "lon": 90.3898195,
+      "name_bn": "ভাষানটেক",
+      "name_en": "Bhashantek",
+      "osm_id": "node/13988167539"
+    },
+    {
+      "lat": 23.8208444,
+      "lon": 90.3806182,
+      "name_bn": "বাউনিয়াবাদ",
+      "name_en": "Bauniabad",
+      "osm_id": "node/13988404737"
+    },
+    {
+      "lat": 23.8910114,
+      "lon": 90.3784194,
+      "name_bn": "রাজাবাড়ী",
+      "name_en": "Rajabari",
+      "osm_id": "node/13988648795"
+    },
+    {
+      "lat": 23.8654785,
+      "lon": 90.3810115,
+      "name_bn": "খানটেক",
+      "name_en": "Khantek",
+      "osm_id": "node/13988656978"
+    },
+    {
+      "lat": 23.8620326,
+      "lon": 90.3928904,
+      "name_bn": "বাদশারটেক",
+      "name_en": "Badshartek",
+      "osm_id": "node/13988656979"
+    },
+    {
+      "lat": 23.7298986,
+      "lon": 90.433155,
+      "name_bn": "জান্নাতবাগ",
+      "name_en": "Jannatbag",
+      "osm_id": "node/13989834668"
+    },
+    {
+      "lat": 23.7312679,
+      "lon": 90.4393138,
+      "name_bn": "উত্তর মান্ডা",
+      "name_en": "North Manda",
+      "osm_id": "node/13989953179"
+    },
+    {
+      "lat": 23.7358938,
+      "lon": 90.4493024,
+      "name_bn": "বেগুনবাড়ী",
+      "name_en": "Begunbari",
+      "osm_id": "node/13989953180"
+    },
+    {
+      "lat": 23.7892822,
+      "lon": 90.3642081,
+      "name_bn": "পশ্চিম পীরেরবাগ",
+      "name_en": "West Pirerbag",
+      "osm_id": "node/13990474846"
+    },
+    {
+      "lat": 23.7763777,
+      "lon": 90.3596009,
+      "name_bn": "ঢাকা হাউজিং",
+      "name_en": "Dhaka Housing",
+      "osm_id": "node/13990548229"
+    },
+    {
+      "lat": 23.7598997,
+      "lon": 90.3580661,
+      "name_bn": "চানমিয়া হাউজিং",
+      "name_en": "Chanmia Housing",
+      "osm_id": "node/13990591896"
+    },
+    {
+      "lat": 23.7700217,
+      "lon": 90.3597811,
+      "name_bn": "টিক্কাপাড়া",
+      "name_en": "Tikkapara",
+      "osm_id": "node/13990609727"
+    },
+    {
+      "lat": 23.7683996,
+      "lon": 90.3654545,
+      "name_bn": "জেনেভা ক্যাম্প",
+      "name_en": "Geneva Camp",
+      "osm_id": "node/13990609728"
+    },
+    {
+      "lat": 23.7423989,
+      "lon": 90.4181268,
+      "name_bn": "মোমেনবাগ",
+      "name_en": "Momenbagh",
+      "osm_id": "node/13995383893"
+    },
+    {
+      "lat": 23.7504704,
+      "lon": 90.4121122,
+      "name_bn": "বাগানবাড়ী",
+      "name_en": "Banganbari",
+      "osm_id": "node/13995518001"
+    },
+    {
+      "lat": 23.751146,
+      "lon": 90.4107561,
+      "name_bn": "সোনালীবাগ",
+      "name_en": "Sonalibagh",
+      "osm_id": "node/13995518002"
+    },
+    {
+      "lat": 23.7473814,
+      "lon": 90.41155,
+      "name_bn": "পশ্চিম মালিবাগ",
+      "name_en": "West Malibagh",
+      "osm_id": "node/13995518003"
+    },
+    {
+      "lat": 23.7229152,
+      "lon": 90.4233556,
+      "name_bn": "ব্যাংক কলোনী",
+      "name_en": "Bank Colony",
+      "osm_id": "node/13995544733"
+    },
+    {
+      "lat": 23.7059158,
+      "lon": 90.4399792,
+      "name_bn": "দক্ষিণ কুতুবখালী",
+      "name_en": "South Kutubkhali",
+      "osm_id": "node/13997357176"
+    },
+    {
+      "lat": 23.6956596,
+      "lon": 90.4392925,
+      "name_bn": "মুরাদপুর",
+      "name_en": "Muradpur",
+      "osm_id": "node/13997357177"
+    },
+    {
+      "lat": 23.7021783,
+      "lon": 90.4457125,
+      "name_bn": "দাসপাড়া",
+      "name_en": "Daspara",
+      "osm_id": "node/13997371090"
+    },
+    {
+      "lat": 23.692113,
+      "lon": 90.4517058,
+      "name_bn": "স্মৃতিধারা",
+      "name_en": "Smritidhara",
+      "osm_id": "node/13997395267"
+    },
+    {
+      "lat": 23.7018334,
+      "lon": 90.4183394,
+      "name_bn": "মালাকারটোলা",
+      "name_en": "Malakartola",
+      "osm_id": "node/13998044871"
+    },
+    {
+      "lat": 23.7661345,
+      "lon": 90.342854,
+      "name_bn": "তুরাগ হাউজিং",
+      "name_en": "Turag Housing",
+      "osm_id": "node/14004600188"
+    },
+    {
+      "lat": 23.7662064,
+      "lon": 90.3444002,
+      "name_bn": "একতা হাউজিং",
+      "name_en": "Ekota Housing",
+      "osm_id": "node/14004600199"
+    },
+    {
+      "lat": 23.7685786,
+      "lon": 90.3469237,
+      "name_bn": "প্রভাতি হাউজিং",
+      "name_en": "Provati Housing",
+      "osm_id": "node/14004600200"
+    },
+    {
+      "lat": 23.7461657,
+      "lon": 90.3682161,
+      "name_bn": "মধুবাজার",
+      "name_en": "Modhubazar",
+      "osm_id": "node/14004610608"
+    },
+    {
+      "lat": 23.7431174,
+      "lon": 90.3628205,
+      "name_bn": "সুলতানগঞ্জ",
+      "name_en": "Sultanganj",
+      "osm_id": "node/14004634503"
+    },
+    {
+      "lat": 23.7405846,
+      "lon": 90.361872,
+      "name_bn": "চরকঘাটা",
+      "name_en": "Chorokghata",
+      "osm_id": "node/14004634504"
+    },
+    {
+      "lat": 23.7427233,
+      "lon": 90.3551717,
+      "name_bn": "বরইখালী",
+      "name_en": "Boroikhali",
+      "osm_id": "node/14004650385"
+    },
+    {
+      "lat": 23.7446481,
+      "lon": 90.3539615,
+      "name_bn": "মেট্রো হাউজিং",
+      "name_en": "Metro Housing",
+      "osm_id": "node/14004650386"
+    },
+    {
+      "lat": 23.7438546,
+      "lon": 90.3475757,
+      "name_bn": "ওয়াশপুর",
+      "name_en": "Washpur",
+      "osm_id": "node/14004650387"
+    },
+    {
+      "lat": 23.7482071,
+      "lon": 90.3492236,
+      "name_bn": "বসিলা সিটি",
+      "name_en": "Bosila City",
+      "osm_id": "node/14004650388"
+    },
+    {
+      "lat": 23.7492441,
+      "lon": 90.3467088,
+      "name_bn": "বসিলা মডেল টাউন",
+      "name_en": "Bosila Model Town",
+      "osm_id": "node/14004650389"
+    },
+    {
+      "lat": 23.7576034,
+      "lon": 90.3567239,
+      "name_bn": "স্বপ্ননীড় হাউজিং",
+      "name_en": "Swapnoneer Housing",
+      "osm_id": "node/14004718044"
+    },
+    {
+      "lat": 23.7440257,
+      "lon": 90.3505245,
+      "name_bn": "বসিলা পশ্চিম ধানমন্ডি",
+      "name_en": "Bosila West Dhanmondi",
+      "osm_id": "node/14004721487"
+    },
+    {
+      "lat": 23.7552231,
+      "lon": 90.3575908,
+      "name_bn": "গ্রীন ভিউ হাউজিং",
+      "name_en": "Green View Housing",
+      "osm_id": "node/14004776558"
+    },
+    {
+      "lat": 23.7663291,
+      "lon": 90.3496675,
+      "name_bn": "শ্যামলী হাউজিং",
+      "name_en": "Shyamoli Housing",
+      "osm_id": "node/14004809812"
+    },
+    {
+      "lat": 23.7718418,
+      "lon": 90.3468157,
+      "name_bn": "সুনিবিড় হাউজিং",
+      "name_en": "Sunibir Housing",
+      "osm_id": "node/14004819269"
+    },
+    {
+      "lat": 23.7936211,
+      "lon": 90.3850126,
+      "name_bn": "দক্ষিণ ইব্রাহিমপুর",
+      "name_en": "South Ibrahimpur",
+      "osm_id": "node/14029007949"
+    },
+    {
+      "lat": 23.7974222,
+      "lon": 90.3832402,
+      "name_bn": "উত্তর ইব্রাহিমপুর",
+      "name_en": "North Ibrahimpur",
+      "osm_id": "node/14029015748"
+    },
+    {
+      "lat": 23.7865874,
+      "lon": 90.356292,
+      "name_bn": "সড়ক গবেষণাগার",
+      "name_en": "Road Research Lab",
+      "osm_id": "node/14029029935"
+    },
+    {
+      "lat": 23.774113,
+      "lon": 90.3489365,
+      "name_bn": "কমফোর্ট হাউজিং",
+      "name_en": "Comfort Housing",
+      "osm_id": "node/14029063935"
+    },
+    {
+      "lat": 23.6881707,
+      "lon": 90.4370055,
+      "name_bn": "আলমবাগ",
+      "name_en": "Alambagh",
+      "osm_id": "node/14031638301"
+    },
+    {
+      "lat": 23.7009913,
+      "lon": 90.4578319,
+      "name_bn": "রশিদবাগ",
+      "name_en": "Rashidbagh",
+      "osm_id": "node/14031647047"
+    },
+    {
+      "lat": 23.6992126,
+      "lon": 90.4633424,
+      "name_bn": "ইসলামনগর",
+      "name_en": "Islamnagar",
+      "osm_id": "node/14031656284"
+    },
+    {
+      "lat": 23.7551955,
+      "lon": 90.4233946,
+      "name_bn": "নতুনবাগ",
+      "name_en": "Notunbagh",
+      "osm_id": "node/14039389453"
+    },
+    {
+      "lat": 23.8693275,
+      "lon": 90.3926893,
+      "name_bn": "উত্তরা",
+      "name_en": "Uttara",
+      "osm_id": "node/141466267"
+    },
+    {
+      "lat": 23.859681,
+      "lon": 90.4034916,
+      "name_bn": "সেক্টর ২",
+      "name_en": "Sector 2",
+      "osm_id": "node/266875778"
+    },
+    {
+      "lat": 23.7506546,
+      "lon": 90.4232818,
+      "name_bn": "খিলগাঁও",
+      "name_en": "Khilgaon",
+      "osm_id": "node/2822082507"
+    },
+    {
+      "lat": 23.7270762,
+      "lon": 90.3893378,
+      "name_bn": "পলাশী",
+      "name_en": "Polashi",
+      "osm_id": "node/3006696194"
+    },
+    {
+      "lat": 23.7530626,
+      "lon": 90.4117488,
+      "name_bn": "টিএন্ডটি কলোনী",
+      "name_en": "T&T Colony",
+      "osm_id": "node/3093677117"
+    },
+    {
+      "lat": 23.892026,
+      "lon": 90.418379,
+      "name_bn": "মিরাসপাড়া",
+      "name_en": "Miraspur",
+      "osm_id": "node/3104950871"
+    },
+    {
+      "lat": 23.887975,
+      "lon": 90.409803,
+      "name_bn": "পূর্ব আর্শিপুর",
+      "name_en": "East Arishpur",
+      "osm_id": "node/3104950872"
+    },
+    {
+      "lat": 23.8885075,
+      "lon": 90.4054148,
+      "name_bn": "পূর্ব আরিচপুর",
+      "name_en": "Purbo Arichpur",
+      "osm_id": "node/3104950873"
+    },
+    {
+      "lat": 23.7390436,
+      "lon": 90.3639584,
+      "name_bn": "সনাতনগড়",
+      "name_en": "Sonatangor",
+      "osm_id": "node/3298693542"
+    },
+    {
+      "lat": 23.7301358,
+      "lon": 90.3618185,
+      "name_bn": "ভূঁইয়া এস্টেট",
+      "name_en": "Bhuiyan Estate",
+      "osm_id": "node/3313809466"
+    },
+    {
+      "lat": 23.7295225,
+      "lon": 90.3683751,
+      "name_bn": "বটতলা",
+      "name_en": "Bottola",
+      "osm_id": "node/3313837648"
+    },
+    {
+      "lat": 23.7317582,
+      "lon": 90.3668771,
+      "name_bn": "নবীপুর",
+      "name_en": "Nobipur",
+      "osm_id": "node/3313848052"
+    },
+    {
+      "lat": 23.7325233,
+      "lon": 90.3598656,
+      "name_bn": "ঝাউ চর",
+      "name_en": "Jhau Char",
+      "osm_id": "node/3313863536"
+    },
+    {
+      "lat": 23.7391922,
+      "lon": 90.368659,
+      "name_bn": "মনেশ্বর",
+      "name_en": "Maneshwar",
+      "osm_id": "node/3313905928"
+    },
+    {
+      "lat": 23.7344338,
+      "lon": 90.364419,
+      "name_bn": "গজমহল",
+      "name_en": "Gazmahal",
+      "osm_id": "node/3313941306"
+    },
+    {
+      "lat": 23.7402647,
+      "lon": 90.3576183,
+      "name_bn": "শিকদার এস্টেট",
+      "name_en": "Sikdar Estate",
+      "osm_id": "node/3313941307"
+    },
+    {
+      "lat": 23.7431995,
+      "lon": 90.3641602,
+      "name_bn": "নিমতলা",
+      "name_en": "Nimtola",
+      "osm_id": "node/3313951250"
+    },
+    {
+      "lat": 23.7354762,
+      "lon": 90.3677441,
+      "name_bn": "হাজারীবাগ ট্যানারি এলাকা",
+      "name_en": "Hazaribagh Tannery Area",
+      "osm_id": "node/3313961085"
+    },
+    {
+      "lat": 23.7353903,
+      "lon": 90.3636415,
+      "name_bn": "শিকারিতলা বস্তি",
+      "name_en": "Shikaritola Slum",
+      "osm_id": "node/3332768487"
+    },
+    {
+      "lat": 23.7319838,
+      "lon": 90.368413,
+      "name_bn": "হাজারীবাগ",
+      "name_en": "Hazaribagh",
+      "osm_id": "node/3374308396"
+    },
+    {
+      "lat": 23.7280141,
+      "lon": 90.4512815,
+      "name_bn": "গ্রীন মডেল টাউন",
+      "name_en": "Green Model Town",
+      "osm_id": "node/3396191063"
+    },
+    {
+      "lat": 23.7317561,
+      "lon": 90.4114187,
+      "name_bn": "পল্টন",
+      "name_en": "Paltan",
+      "osm_id": "node/3396195793"
+    },
+    {
+      "lat": 23.7806848,
+      "lon": 90.3613321,
+      "name_bn": "কল্যাণপুর",
+      "name_en": "Kallyanpur",
+      "osm_id": "node/3808575870"
+    },
+    {
+      "lat": 23.7665373,
+      "lon": 90.3535725,
+      "name_bn": "প্রমিনেন্ট হাউজিং",
+      "name_en": "Prominent Housing",
+      "osm_id": "node/387550966"
+    },
+    {
+      "lat": 23.7735835,
+      "lon": 90.3574638,
+      "name_bn": "আদাবর",
+      "name_en": "Adabar",
+      "osm_id": "node/387552183"
+    },
+    {
+      "lat": 23.7567008,
+      "lon": 90.3691554,
+      "name_bn": "লালমাটিয়া",
+      "name_en": "Lalmatia",
+      "osm_id": "node/387552378"
+    },
+    {
+      "lat": 23.7271597,
+      "lon": 90.4176702,
+      "name_bn": "দিলকুশা",
+      "name_en": "Dilkusha",
+      "osm_id": "node/387807673"
+    },
+    {
+      "lat": 23.8626201,
+      "lon": 90.4091237,
+      "name_bn": "দক্ষিণ আজমপুর",
+      "name_en": "South Azampur",
+      "osm_id": "node/391700671"
+    },
+    {
+      "lat": 23.877637,
+      "lon": 90.4069082,
+      "name_bn": "গোয়ালটেক",
+      "name_en": "Goaltek",
+      "osm_id": "node/391701399"
+    },
+    {
+      "lat": 23.8777293,
+      "lon": 90.4038344,
+      "name_bn": "সেক্টর ৮",
+      "name_en": "Sector 8",
+      "osm_id": "node/391702460"
+    },
+    {
+      "lat": 23.8774447,
+      "lon": 90.3981802,
+      "name_bn": "সেক্টর ৯",
+      "name_en": "Sector 9",
+      "osm_id": "node/391703052"
+    },
+    {
+      "lat": 23.8773859,
+      "lon": 90.3904662,
+      "name_bn": "সেক্টর ১১",
+      "name_en": "Sector 11",
+      "osm_id": "node/391703509"
+    },
+    {
+      "lat": 23.8713405,
+      "lon": 90.3875569,
+      "name_bn": "সেক্টর ১৩",
+      "name_en": "Sector 13",
+      "osm_id": "node/391703977"
+    },
+    {
+      "lat": 23.8716563,
+      "lon": 90.3815934,
+      "name_bn": "সেক্টর ১২",
+      "name_en": "Sector 12",
+      "osm_id": "node/391704335"
+    },
+    {
+      "lat": 23.8671966,
+      "lon": 90.3894678,
+      "name_bn": "সেক্টর ১৪",
+      "name_en": "Sector 14",
+      "osm_id": "node/391704900"
+    },
+    {
+      "lat": 23.8634958,
+      "lon": 90.3903093,
+      "name_bn": "সেক্টর ৫",
+      "name_en": "Sector 5",
+      "osm_id": "node/391705481"
+    },
+    {
+      "lat": 23.8699595,
+      "lon": 90.3973375,
+      "name_bn": "সেক্টর ৭",
+      "name_en": "Sector 7",
+      "osm_id": "node/391706301"
+    },
+    {
+      "lat": 23.8641802,
+      "lon": 90.3961525,
+      "name_bn": "সেক্টর ৩",
+      "name_en": "Sector 3",
+      "osm_id": "node/391707225"
+    },
+    {
+      "lat": 23.8641998,
+      "lon": 90.4028027,
+      "name_bn": "সেক্টর ৪",
+      "name_en": "Sector 4",
+      "osm_id": "node/391708467"
+    },
+    {
+      "lat": 23.8580674,
+      "lon": 90.4011307,
+      "name_bn": "সেক্টর ১",
+      "name_en": "Sector 1",
+      "osm_id": "node/391709102"
+    },
+    {
+      "lat": 23.8605262,
+      "lon": 90.3878313,
+      "name_bn": "ধলিপাড়া",
+      "name_en": "Dholipara",
+      "osm_id": "node/391710839"
+    },
+    {
+      "lat": 23.8064,
+      "lon": 90.3776496,
+      "name_bn": "মিরপুর ১৩",
+      "name_en": "Mirpur 13",
+      "osm_id": "node/392523363"
+    },
+    {
+      "lat": 23.801924,
+      "lon": 90.3523456,
+      "name_bn": "মিরপুর ১",
+      "name_en": "Mirpur 1",
+      "osm_id": "node/392523377"
+    },
+    {
+      "lat": 23.8050427,
+      "lon": 90.3585246,
+      "name_bn": "মিরপুর ২",
+      "name_en": "Mirpur 2",
+      "osm_id": "node/392523379"
+    },
+    {
+      "lat": 23.8183441,
+      "lon": 90.3630547,
+      "name_bn": "মিরপুর ৭",
+      "name_en": "Mirpur 7",
+      "osm_id": "node/392523449"
+    },
+    {
+      "lat": 23.7130418,
+      "lon": 90.4103431,
+      "name_bn": "রায় সাহেব বাজার",
+      "name_en": "Ray Shaheb Bazar",
+      "osm_id": "node/393920339"
+    },
+    {
+      "lat": 23.7101557,
+      "lon": 90.4088089,
+      "name_bn": "শাঁখারিবাজার",
+      "name_en": "Shakhari Bazar",
+      "osm_id": "node/393920647"
+    },
+    {
+      "lat": 23.7099344,
+      "lon": 90.402599,
+      "name_bn": "বাবু বাজার",
+      "name_en": "Babu bazar",
+      "osm_id": "node/393921009"
+    },
+    {
+      "lat": 23.7121498,
+      "lon": 90.4078798,
+      "name_bn": "তাঁতি বাজার",
+      "name_en": "Tanti bazar",
+      "osm_id": "node/393921256"
+    },
+    {
+      "lat": 23.7102696,
+      "lon": 90.4068341,
+      "name_bn": "ইসলামপুর",
+      "name_en": "Islampur",
+      "osm_id": "node/394216065"
+    },
+    {
+      "lat": 23.696653,
+      "lon": 90.4238625,
+      "name_bn": "ফরিদাবাদ",
+      "name_en": "Faridabad",
+      "osm_id": "node/396674646"
+    },
+    {
+      "lat": 23.6972061,
+      "lon": 90.4259042,
+      "name_bn": "বাংলাদেশ ব্যাংক কলোনী",
+      "name_en": "Bangladesh Bank Colony",
+      "osm_id": "node/396676228"
+    },
+    {
+      "lat": 23.7104417,
+      "lon": 90.4246393,
+      "name_bn": "দয়াগঞ্জ",
+      "name_en": "Dayaganj",
+      "osm_id": "node/396686487"
+    },
+    {
+      "lat": 23.7031127,
+      "lon": 90.4160782,
+      "name_bn": "ফরাশগঞ্জ",
+      "name_en": "Farashganj",
+      "osm_id": "node/396693325"
+    },
+    {
+      "lat": 23.7046919,
+      "lon": 90.4168812,
+      "name_bn": "ডালপট্টি",
+      "name_en": "Dailpotti",
+      "osm_id": "node/396694530"
+    },
+    {
+      "lat": 23.7039592,
+      "lon": 90.4135783,
+      "name_bn": "শ্যামবাজার",
+      "name_en": "Shayam Bazar",
+      "osm_id": "node/396698366"
+    },
+    {
+      "lat": 23.7062942,
+      "lon": 90.4121696,
+      "name_bn": "বাংলাবাজার",
+      "name_en": "Bangla Bazar",
+      "osm_id": "node/396699842"
+    },
+    {
+      "lat": 23.7082186,
+      "lon": 90.4155455,
+      "name_bn": "লক্ষ্মীবাজার",
+      "name_en": "Lakshmibazar",
+      "osm_id": "node/396703556"
+    },
+    {
+      "lat": 23.7067735,
+      "lon": 90.4167282,
+      "name_bn": "শিংটোলা",
+      "name_en": "Shingtola",
+      "osm_id": "node/396706056"
+    },
+    {
+      "lat": 23.7064981,
+      "lon": 90.4188205,
+      "name_bn": "কুলুটোলা",
+      "name_en": "Kulutola",
+      "osm_id": "node/396707096"
+    },
+    {
+      "lat": 23.7218052,
+      "lon": 90.4082481,
+      "name_bn": "সিদ্দিক বাজার",
+      "name_en": "Siddik Bazar",
+      "osm_id": "node/401838006"
+    },
+    {
+      "lat": 23.8179245,
+      "lon": 90.3721367,
+      "name_bn": "মিরপুর ১১",
+      "name_en": "Mirpur 11",
+      "osm_id": "node/4310456538"
+    },
+    {
+      "lat": 23.7370106,
+      "lon": 90.3701235,
+      "name_bn": "নিঝুম আবাসিক এলাকা",
+      "name_en": "Nijhum Residential Area",
+      "osm_id": "node/4408556637"
+    },
+    {
+      "lat": 23.7901025,
+      "lon": 90.3728584,
+      "name_bn": "পশ্চিম শেওড়াপাড়া",
+      "name_en": "West Shewrapara",
+      "osm_id": "node/4421025500"
+    },
+    {
+      "lat": 23.7218199,
+      "lon": 90.4250575,
+      "name_bn": "গোপীবাগ",
+      "name_en": "Gopibag",
+      "osm_id": "node/4422610156"
+    },
+    {
+      "lat": 23.8253801,
+      "lon": 90.3697167,
+      "name_bn": "মিরপুর ১২",
+      "name_en": "Mirpur 12",
+      "osm_id": "node/4423517137"
+    },
+    {
+      "lat": 23.799231,
+      "lon": 90.3760404,
+      "name_bn": "পূর্ব কাজীপাড়া",
+      "name_en": "East Kazipara",
+      "osm_id": "node/4468158721"
+    },
+    {
+      "lat": 23.7743951,
+      "lon": 90.3654285,
+      "name_bn": "শ্যামলী",
+      "name_en": "Shyamoli",
+      "osm_id": "node/4594967589"
+    },
+    {
+      "lat": 23.8831669,
+      "lon": 90.3776533,
+      "name_bn": "ধরাংগারটেক",
+      "name_en": "Dhorongartek",
+      "osm_id": "node/4881246278"
+    },
+    {
+      "lat": 23.7331201,
+      "lon": 90.4172013,
+      "name_bn": "ফকিরাপুল",
+      "name_en": "Fakirapool",
+      "osm_id": "node/4907143421"
+    },
+    {
+      "lat": 23.7636683,
+      "lon": 90.363244,
+      "name_bn": "মোহাম্মদপুর",
+      "name_en": "Mohammadpur",
+      "osm_id": "node/4914582442"
+    },
+    {
+      "lat": 23.8598562,
+      "lon": 90.422805,
+      "name_bn": "দক্ষিণ খান",
+      "name_en": "Dokkhin Khan",
+      "osm_id": "node/4954685546"
+    },
+    {
+      "lat": 23.7837151,
+      "lon": 90.3750935,
+      "name_bn": "তালতলা",
+      "name_en": "Taltola",
+      "osm_id": "node/5054370483"
+    },
+    {
+      "lat": 23.7479124,
+      "lon": 90.3745866,
+      "name_bn": "ধানমন্ডি",
+      "name_en": "Dhanmondi",
+      "osm_id": "node/5162463804"
+    },
+    {
+      "lat": 23.7698495,
+      "lon": 90.3934246,
+      "name_bn": "পশ্চিম নাখালপাড়া",
+      "name_en": "West Nakhalpara",
+      "osm_id": "node/5219237982"
+    },
+    {
+      "lat": 23.8210016,
+      "lon": 90.3424006,
+      "name_bn": "গোড়ান চটবাড়ী",
+      "name_en": "Goran Chatbari",
+      "osm_id": "node/5660209443"
+    },
+    {
+      "lat": 23.7093978,
+      "lon": 90.433806,
+      "name_bn": "যাত্রাবাড়ী",
+      "name_en": "Jatrabari",
+      "osm_id": "node/590055605"
+    },
+    {
+      "lat": 23.7465353,
+      "lon": 90.4391245,
+      "name_bn": "উত্তর মাদারটেক",
+      "name_en": "North Madartek",
+      "osm_id": "node/6500321342"
+    },
+    {
+      "lat": 23.7415414,
+      "lon": 90.4319335,
+      "name_bn": "মধ্য বাসাবো",
+      "name_en": "Middle Bashabo",
+      "osm_id": "node/6500321343"
+    },
+    {
+      "lat": 23.724667,
+      "lon": 90.4278033,
+      "name_bn": "টিটিপাড়া",
+      "name_en": "Titipara",
+      "osm_id": "node/6517497240"
+    },
+    {
+      "lat": 23.7385042,
+      "lon": 90.4238777,
+      "name_bn": "দক্ষিণ শাহজাহানপুর",
+      "name_en": "South Shahjahanpur",
+      "osm_id": "node/6517554710"
+    },
+    {
+      "lat": 23.7418638,
+      "lon": 90.4239533,
+      "name_bn": "শাহজাহানপুর রেলওয়ে কলোনি",
+      "name_en": "Shahjahanpur Railway Colony",
+      "osm_id": "node/6517559026"
+    },
+    {
+      "lat": 23.7936268,
+      "lon": 90.3600837,
+      "name_bn": "আহমেদ নগর",
+      "name_en": "Ahmed Nagar",
+      "osm_id": "node/6538843560"
+    },
+    {
+      "lat": 23.7974702,
+      "lon": 90.3563554,
+      "name_bn": "শাহ আলী বাগ",
+      "name_en": "Shah Ali Bagh",
+      "osm_id": "node/6538843561"
+    },
+    {
+      "lat": 23.8007553,
+      "lon": 90.366653,
+      "name_bn": "মনিপুর",
+      "name_en": "Monipur",
+      "osm_id": "node/6538859550"
+    },
+    {
+      "lat": 23.8003725,
+      "lon": 90.3603177,
+      "name_bn": "বসতি হাউজিং",
+      "name_en": "Basati Housing",
+      "osm_id": "node/6538880411"
+    },
+    {
+      "lat": 23.7995165,
+      "lon": 90.3580346,
+      "name_bn": "জনতা হাউজিং",
+      "name_en": "Janata Housing",
+      "osm_id": "node/6538880412"
+    },
+    {
+      "lat": 23.7857924,
+      "lon": 90.3620411,
+      "name_bn": "দক্ষিণ পাইকপাড়া",
+      "name_en": "South Paikpara",
+      "osm_id": "node/6538882717"
+    },
+    {
+      "lat": 23.7859785,
+      "lon": 90.3692218,
+      "name_bn": "দক্ষিণ পীরেরবাগ",
+      "name_en": "South Pirerbag",
+      "osm_id": "node/6538882718"
+    },
+    {
+      "lat": 23.7784144,
+      "lon": 90.3654452,
+      "name_bn": "উত্তর শ্যামলী",
+      "name_en": "North Shyamoli",
+      "osm_id": "node/6538882719"
+    },
+    {
+      "lat": 23.8024879,
+      "lon": 90.362058,
+      "name_bn": "বড়বাগ",
+      "name_en": "Borobagh",
+      "osm_id": "node/6538885127"
+    },
+    {
+      "lat": 23.797027,
+      "lon": 90.3643539,
+      "name_bn": "পশ্চিম মনিপুর",
+      "name_en": "West Monipur",
+      "osm_id": "node/6538886598"
+    },
+    {
+      "lat": 23.7954381,
+      "lon": 90.3673911,
+      "name_bn": "দক্ষিণ মনিপুর",
+      "name_en": "South Monipur",
+      "osm_id": "node/6538907196"
+    },
+    {
+      "lat": 23.7900521,
+      "lon": 90.3598314,
+      "name_bn": "মধ্য পাইকপাড়া",
+      "name_en": "Middle Paikpara",
+      "osm_id": "node/6548896383"
+    },
+    {
+      "lat": 23.7804758,
+      "lon": 90.3685508,
+      "name_bn": "পশ্চিম আগারগাঁও",
+      "name_en": "West Agaragaon",
+      "osm_id": "node/6548896871"
+    },
+    {
+      "lat": 23.772786,
+      "lon": 90.3756784,
+      "name_bn": "শের-এ-বাংলা নগর",
+      "name_en": "Sher-E-Bangla Nagar",
+      "osm_id": "node/6548910409"
+    },
+    {
+      "lat": 23.768279,
+      "lon": 90.3517225,
+      "name_bn": "আব্দুল রফিক হাউজিং",
+      "name_en": "Abdul Rafiq Housing",
+      "osm_id": "node/6642896630"
+    },
+    {
+      "lat": 23.7684185,
+      "lon": 90.3501741,
+      "name_bn": "মফিজবাগ হাউজিং",
+      "name_en": "Mofizbagh Housing",
+      "osm_id": "node/6642910891"
+    },
+    {
+      "lat": 23.8371883,
+      "lon": 90.3689834,
+      "name_bn": "মিরপুর ডিওএইচএস",
+      "name_en": "Mirpur DOHS",
+      "osm_id": "node/6716131866"
+    },
+    {
+      "lat": 23.8235044,
+      "lon": 90.3531154,
+      "name_bn": "পল্লবী ২",
+      "name_en": "Pallabi 2",
+      "osm_id": "node/6717737216"
+    },
+    {
+      "lat": 23.8232296,
+      "lon": 90.3599121,
+      "name_bn": "বর্ধিত পল্লবী",
+      "name_en": "Extended Pallabi",
+      "osm_id": "node/6717767693"
+    },
+    {
+      "lat": 23.8249938,
+      "lon": 90.3579782,
+      "name_bn": "পল্লবী",
+      "name_en": "Pallabi",
+      "osm_id": "node/6717775240"
+    },
+    {
+      "lat": 23.786054,
+      "lon": 90.3845963,
+      "name_bn": "দক্ষিণ কাফরুল",
+      "name_en": "South Kafrul",
+      "osm_id": "node/6752954208"
+    },
+    {
+      "lat": 23.7849152,
+      "lon": 90.3756013,
+      "name_bn": "পশ্চিম কাফরুল",
+      "name_en": "West Kafrul",
+      "osm_id": "node/6752955724"
+    },
+    {
+      "lat": 23.7913318,
+      "lon": 90.3842702,
+      "name_bn": "উত্তর কাফরুল",
+      "name_en": "North Kafrul",
+      "osm_id": "node/6752955725"
+    },
+    {
+      "lat": 23.8041544,
+      "lon": 90.3719391,
+      "name_bn": "সেনপাড়া পর্বতা",
+      "name_en": "Senpara Porbota",
+      "osm_id": "node/6758638999"
+    },
+    {
+      "lat": 23.7456336,
+      "lon": 90.4403008,
+      "name_bn": "এলাহিবাগ",
+      "name_en": "Elahibag",
+      "osm_id": "node/6772711306"
+    },
+    {
+      "lat": 23.7858083,
+      "lon": 90.3717024,
+      "name_bn": "মুক্তি হাউজিং",
+      "name_en": "Mukti Housing",
+      "osm_id": "node/6784312557"
+    },
+    {
+      "lat": 23.7249037,
+      "lon": 90.4120785,
+      "name_bn": "গুলিস্তান",
+      "name_en": "Gulistan",
+      "osm_id": "node/6786775142"
+    },
+    {
+      "lat": 23.7504878,
+      "lon": 90.4086957,
+      "name_bn": "ওয়ারলেস",
+      "name_en": "Wireless",
+      "osm_id": "node/6789206142"
+    },
+    {
+      "lat": 23.7407406,
+      "lon": 90.4240134,
+      "name_bn": "শাহজাহানপুর",
+      "name_en": "Shahjahanpur",
+      "osm_id": "node/6834351428"
+    },
+    {
+      "lat": 23.8659188,
+      "lon": 90.4239986,
+      "name_bn": "মোল্লাপাড়া",
+      "name_en": "Mollapara",
+      "osm_id": "node/6904798689"
+    },
+    {
+      "lat": 23.8709818,
+      "lon": 90.4241811,
+      "name_bn": "ভূঁইয়া পাড়া",
+      "name_en": "Bhuiyan Para",
+      "osm_id": "node/6904801439"
+    },
+    {
+      "lat": 23.8809825,
+      "lon": 90.4072432,
+      "name_bn": "কোটবাড়ী বাজার",
+      "name_en": "Kotbari Bazar",
+      "osm_id": "node/6904846587"
+    },
+    {
+      "lat": 23.8775745,
+      "lon": 90.4121849,
+      "name_bn": "ফায়দাবাদ",
+      "name_en": "Faydabad",
+      "osm_id": "node/6904846588"
+    },
+    {
+      "lat": 23.8798678,
+      "lon": 90.4201636,
+      "name_bn": "আটিপাড়া",
+      "name_en": "Atipara",
+      "osm_id": "node/6904846589"
+    },
+    {
+      "lat": 23.8827607,
+      "lon": 90.4181899,
+      "name_bn": "রাজাবাড়ী",
+      "name_en": "Rajabari",
+      "osm_id": "node/6904846590"
+    },
+    {
+      "lat": 23.7301534,
+      "lon": 90.4199327,
+      "name_bn": "আরামবাগ",
+      "name_en": "Arambag",
+      "osm_id": "node/6923865801"
+    },
+    {
+      "lat": 23.7304029,
+      "lon": 90.4247983,
+      "name_bn": "কমলাপুর",
+      "name_en": "Kamalapur",
+      "osm_id": "node/6924452088"
+    },
+    {
+      "lat": 23.7376465,
+      "lon": 90.3889382,
+      "name_bn": "কাঁটাবন",
+      "name_en": "Katabon",
+      "osm_id": "node/7880933181"
+    },
+    {
+      "lat": 23.7885732,
+      "lon": 90.3654816,
+      "name_bn": "শিমুলতলা",
+      "name_en": "Shimultola",
+      "osm_id": "node/8889514796"
+    },
+    {
+      "lat": 23.7888883,
+      "lon": 90.3666704,
+      "name_bn": "মধ্য পীরেরবাগ",
+      "name_en": "Middle Pirerbag",
+      "osm_id": "node/8889587807"
+    },
+    {
+      "lat": 23.7870863,
+      "lon": 90.3650313,
+      "name_bn": "ঝিলপাড়",
+      "name_en": "Jhilpar",
+      "osm_id": "node/8948933297"
+    },
+    {
+      "lat": 23.7919291,
+      "lon": 90.3653639,
+      "name_bn": "উত্তর পীরেরবাগ",
+      "name_en": "North Pirerbag",
+      "osm_id": "node/8948933298"
+    },
+    {
+      "lat": 23.7890822,
+      "lon": 90.3619843,
+      "name_bn": "বউ বাজার",
+      "name_en": "Bow Bazar",
+      "osm_id": "node/8948933299"
+    },
+    {
+      "lat": 23.7272598,
+      "lon": 90.4211957,
+      "name_bn": "মতিঝিল",
+      "name_en": "Motijheel",
+      "osm_id": "node/8953203672"
+    },
+    {
+      "lat": 23.8123629,
+      "lon": 90.3640891,
+      "name_bn": "মিরপুর",
+      "name_en": "Mirpur",
+      "osm_id": "node/8953925035"
+    },
+    {
+      "lat": 23.781597,
+      "lon": 90.3762317,
+      "name_bn": "আগারগাঁও",
+      "name_en": "Agargaon",
+      "osm_id": "node/8968735495"
+    },
+    {
+      "lat": 23.7992493,
+      "lon": 90.3726036,
+      "name_bn": "কাজীপাড়া",
+      "name_en": "Kazipara",
+      "osm_id": "node/8968772336"
+    },
+    {
+      "lat": 23.7924342,
+      "lon": 90.3751652,
+      "name_bn": "শেওড়াপাড়া",
+      "name_en": "Shewrapara",
+      "osm_id": "node/8968799603"
+    },
+    {
+      "lat": 23.8061192,
+      "lon": 90.3680624,
+      "name_bn": "ফলপট্টি",
+      "name_en": "Folpotti",
+      "osm_id": "node/8973762524"
+    },
+    {
+      "lat": 23.7982712,
+      "lon": 90.3543634,
+      "name_bn": "কলওয়ালা পাড়া",
+      "name_en": "Kolwala Para",
+      "osm_id": "node/8973762525"
+    },
+    {
+      "lat": 23.7892641,
+      "lon": 90.356698,
+      "name_bn": "শাহ সাহেব নগর",
+      "name_en": "Shah Shaheb Nogor",
+      "osm_id": "node/8973762526"
+    },
+    {
+      "lat": 23.7929478,
+      "lon": 90.3603047,
+      "name_bn": "হাবুলের পুকুরপাড়",
+      "name_en": "Habuler Pukurpar",
+      "osm_id": "node/8982494282"
+    },
+    {
+      "lat": 23.7846745,
+      "lon": 90.3676719,
+      "name_bn": "আমতলা",
+      "name_en": "Amtola",
+      "osm_id": "node/8989397855"
+    },
+    {
+      "lat": 23.7953947,
+      "lon": 90.3843326,
+      "name_bn": "ইব্রাহিমপুর",
+      "name_en": "Ibrahimpur",
+      "osm_id": "node/8989423001"
+    },
+    {
+      "lat": 23.7340321,
+      "lon": 90.4076745,
+      "name_bn": "সেগুনবাগিচা",
+      "name_en": "Segunbagicha",
+      "osm_id": "node/9021942369"
+    },
+    {
+      "lat": 23.7350516,
+      "lon": 90.4153724,
+      "name_bn": "নয়া পল্টন",
+      "name_en": "Noya Paltan",
+      "osm_id": "node/9021942370"
+    },
+    {
+      "lat": 23.7443956,
+      "lon": 90.4104633,
+      "name_bn": "সিদ্ধেশ্বরী",
+      "name_en": "Shiddheswari",
+      "osm_id": "node/9024316832"
+    },
+    {
+      "lat": 23.7470671,
+      "lon": 90.4137718,
+      "name_bn": "মালিবাগ",
+      "name_en": "Malibagh",
+      "osm_id": "node/9024343174"
+    },
+    {
+      "lat": 23.7444911,
+      "lon": 90.4182639,
+      "name_bn": "শান্তিবাগ",
+      "name_en": "Shantibagh",
+      "osm_id": "node/9024343175"
+    },
+    {
+      "lat": 23.742639,
+      "lon": 90.4195322,
+      "name_bn": "শহীদবাগ",
+      "name_en": "Shahidbagh",
+      "osm_id": "node/9024343176"
+    },
+    {
+      "lat": 23.7385358,
+      "lon": 90.4139156,
+      "name_bn": "শান্তিনগর",
+      "name_en": "Shantinagar",
+      "osm_id": "node/9024389533"
+    },
+    {
+      "lat": 23.7395964,
+      "lon": 90.4171128,
+      "name_bn": "রাজারবাগ",
+      "name_en": "Rajarbag",
+      "osm_id": "node/9024389534"
+    },
+    {
+      "lat": 23.7474285,
+      "lon": 90.4286463,
+      "name_bn": "",
+      "name_en": "Tilpapara",
+      "osm_id": "node/9024389535"
+    },
+    {
+      "lat": 23.7616919,
+      "lon": 90.3859025,
+      "name_bn": "মণিপুরি পাড়া",
+      "name_en": "Monipuri Para",
+      "osm_id": "node/9024389537"
+    },
+    {
+      "lat": 23.7549507,
+      "lon": 90.3848351,
+      "name_bn": "রাজাবাজার",
+      "name_en": "Rajabazar",
+      "osm_id": "node/9024389538"
+    },
+    {
+      "lat": 23.7559523,
+      "lon": 90.3775127,
+      "name_bn": "সোবহানবাগ",
+      "name_en": "Sobhanbag",
+      "osm_id": "node/9024389539"
+    },
+    {
+      "lat": 23.7488966,
+      "lon": 90.3821314,
+      "name_bn": "কলাবাগান",
+      "name_en": "Kolabagan",
+      "osm_id": "node/9024389540"
+    },
+    {
+      "lat": 23.7509245,
+      "lon": 90.3810584,
+      "name_bn": "লেক সার্কাস",
+      "name_en": "Lake Circus",
+      "osm_id": "node/9024389541"
+    },
+    {
+      "lat": 23.7478163,
+      "lon": 90.3889764,
+      "name_bn": "কাঠালবাগান",
+      "name_en": "Kathalbagan",
+      "osm_id": "node/9024389542"
+    },
+    {
+      "lat": 23.7675876,
+      "lon": 90.3550894,
+      "name_bn": "পিসিকালচার হাউজিং",
+      "name_en": "Pisciculture Housing",
+      "osm_id": "node/9024423310"
+    },
+    {
+      "lat": 23.758147,
+      "lon": 90.3896469,
+      "name_bn": "ফার্মগেট",
+      "name_en": "Farmgate",
+      "osm_id": "node/9024430196"
+    },
+    {
+      "lat": 23.7719713,
+      "lon": 90.362621,
+      "name_bn": "জহুরী মহল্লা",
+      "name_en": "Johuri Moholla",
+      "osm_id": "node/9024430197"
+    },
+    {
+      "lat": 23.7700636,
+      "lon": 90.3610782,
+      "name_bn": "বিজলি মহল্লা",
+      "name_en": "Bijli Moholla",
+      "osm_id": "node/9024430198"
+    },
+    {
+      "lat": 23.7677944,
+      "lon": 90.3614945,
+      "name_bn": "আজিজ মহল্লা",
+      "name_en": "Aziz Moholla",
+      "osm_id": "node/9024430199"
+    },
+    {
+      "lat": 23.7628204,
+      "lon": 90.3912992,
+      "name_bn": "তেজগাঁও",
+      "name_en": "Tejgaon",
+      "osm_id": "node/9024489330"
+    },
+    {
+      "lat": 23.7510428,
+      "lon": 90.4064602,
+      "name_bn": "মগবাজার",
+      "name_en": "Mogbazar",
+      "osm_id": "node/9024489331"
+    },
+    {
+      "lat": 23.7291223,
+      "lon": 90.4335651,
+      "name_bn": "মুগদা",
+      "name_en": "Mugda",
+      "osm_id": "node/9026037312"
+    },
+    {
+      "lat": 23.755428,
+      "lon": 90.4134813,
+      "name_bn": "পূর্ব নয়াটোলা",
+      "name_en": "East Noyatola",
+      "osm_id": "node/9028507254"
+    },
+    {
+      "lat": 23.7527402,
+      "lon": 90.4229935,
+      "name_bn": "তালতলা",
+      "name_en": "Taltola",
+      "osm_id": "node/9028541801"
+    },
+    {
+      "lat": 23.7890992,
+      "lon": 90.352055,
+      "name_bn": "টোলারবাগ",
+      "name_en": "Tolarbag",
+      "osm_id": "node/9029141717"
+    },
+    {
+      "lat": 23.7688388,
+      "lon": 90.3960119,
+      "name_bn": "নাখালপাড়া",
+      "name_en": "Nakhalpara",
+      "osm_id": "node/9031188306"
+    },
+    {
+      "lat": 23.7656181,
+      "lon": 90.3907977,
+      "name_bn": "এলেনবাড়ী",
+      "name_en": "Elenbari",
+      "osm_id": "node/9031188307"
+    },
+    {
+      "lat": 23.7884405,
+      "lon": 90.3610923,
+      "name_bn": "পাইকপাড়া",
+      "name_en": "Paikpara",
+      "osm_id": "node/9031188308"
+    },
+    {
+      "lat": 23.7901781,
+      "lon": 90.3666203,
+      "name_bn": "পীরেরবাগ",
+      "name_en": "Pirerbag",
+      "osm_id": "node/9031188309"
+    },
+    {
+      "lat": 23.7891562,
+      "lon": 90.3856222,
+      "name_bn": "কাফরুল",
+      "name_en": "Kafrul",
+      "osm_id": "node/9031306963"
+    },
+    {
+      "lat": 23.7176039,
+      "lon": 90.4066335,
+      "name_bn": "বংশাল",
+      "name_en": "Bongshal",
+      "osm_id": "node/9031452193"
+    },
+    {
+      "lat": 23.7168771,
+      "lon": 90.4118102,
+      "name_bn": "নবাবপুর",
+      "name_en": "Nawabpur",
+      "osm_id": "node/9031452194"
+    },
+    {
+      "lat": 23.7186574,
+      "lon": 90.4153989,
+      "name_bn": "ওয়ারী",
+      "name_en": "Wari",
+      "osm_id": "node/9031452195"
+    },
+    {
+      "lat": 23.7139744,
+      "lon": 90.4016165,
+      "name_bn": "আরমানিটোলা",
+      "name_en": "Armanitola",
+      "osm_id": "node/9031452196"
+    },
+    {
+      "lat": 23.7405474,
+      "lon": 90.4333478,
+      "name_bn": "বাসাবো",
+      "name_en": "Bashabo",
+      "osm_id": "node/9031486862"
+    },
+    {
+      "lat": 23.747854,
+      "lon": 90.4336267,
+      "name_bn": "গোড়ান",
+      "name_en": "Goran",
+      "osm_id": "node/9031486863"
+    },
+    {
+      "lat": 23.7393296,
+      "lon": 90.4375234,
+      "name_bn": "পূর্ব বাসাবো",
+      "name_en": "East Bashabo",
+      "osm_id": "node/9031486864"
+    },
+    {
+      "lat": 23.7431008,
+      "lon": 90.4399835,
+      "name_bn": "মাদারটেক",
+      "name_en": "Madartek",
+      "osm_id": "node/9031486865"
+    },
+    {
+      "lat": 23.7252946,
+      "lon": 90.3834641,
+      "name_bn": "আজিমপুর",
+      "name_en": "Azimpur",
+      "osm_id": "node/9031543667"
+    },
+    {
+      "lat": 23.7180752,
+      "lon": 90.3846389,
+      "name_bn": "লালবাগ",
+      "name_en": "Lalbag",
+      "osm_id": "node/9031543668"
+    },
+    {
+      "lat": 23.7373359,
+      "lon": 90.3961724,
+      "name_bn": "শাহবাগ",
+      "name_en": "Shahbag",
+      "osm_id": "node/9031839911"
+    },
+    {
+      "lat": 23.7988425,
+      "lon": 90.3847119,
+      "name_bn": "মিরপুর ১৪",
+      "name_en": "Mirpur 14",
+      "osm_id": "node/9032323756"
+    },
+    {
+      "lat": 23.7960232,
+      "lon": 90.3891108,
+      "name_bn": "কচুক্ষেত",
+      "name_en": "Kochukhet",
+      "osm_id": "node/9032323757"
+    },
+    {
+      "lat": 23.7231537,
+      "lon": 90.4328687,
+      "name_bn": "মানিকনগর",
+      "name_en": "Maniknagar",
+      "osm_id": "node/9032373441"
+    },
+    {
+      "lat": 23.7135177,
+      "lon": 90.4279613,
+      "name_bn": "সায়দাবাদ",
+      "name_en": "Saydabad",
+      "osm_id": "node/9032373442"
+    },
+    {
+      "lat": 23.7537064,
+      "lon": 90.3797806,
+      "name_bn": "শুক্রাবাদ",
+      "name_en": "Shukrabad",
+      "osm_id": "node/9034042879"
+    },
+    {
+      "lat": 23.8590755,
+      "lon": 90.4169446,
+      "name_bn": "গাওয়াইর",
+      "name_en": "Gawair",
+      "osm_id": "node/9034444570"
+    },
+    {
+      "lat": 23.8665496,
+      "lon": 90.4100105,
+      "name_bn": "আজমপুর",
+      "name_en": "Azampur",
+      "osm_id": "node/9034444571"
+    },
+    {
+      "lat": 23.7421235,
+      "lon": 90.3947115,
+      "name_bn": "পরিবাগ",
+      "name_en": "Poribag",
+      "osm_id": "node/9034489800"
+    },
+    {
+      "lat": 23.7329358,
+      "lon": 90.3860855,
+      "name_bn": "নীলক্ষেত",
+      "name_en": "Nilkhet",
+      "osm_id": "node/9034519817"
+    },
+    {
+      "lat": 23.715323,
+      "lon": 90.3954354,
+      "name_bn": "চকবাজার",
+      "name_en": "Chawkbazar",
+      "osm_id": "node/9035013164"
+    },
+    {
+      "lat": 23.8647364,
+      "lon": 90.4206092,
+      "name_bn": "নগরিয়া বাড়ি",
+      "name_en": "Nogoria Bari",
+      "osm_id": "node/9035163552"
+    },
+    {
+      "lat": 23.8806844,
+      "lon": 90.401847,
+      "name_bn": "আব্দুল্লাহপুর",
+      "name_en": "Abdullahpur",
+      "osm_id": "node/9036157076"
+    },
+    {
+      "lat": 23.8728982,
+      "lon": 90.4030022,
+      "name_bn": "সেক্টর ৬",
+      "name_en": "Sector 6",
+      "osm_id": "node/9036184831"
+    },
+    {
+      "lat": 23.8081259,
+      "lon": 90.3545167,
+      "name_bn": "মিরপুর ৩",
+      "name_en": "Mirpur 3",
+      "osm_id": "node/9036224433"
+    },
+    {
+      "lat": 23.8105081,
+      "lon": 90.3635557,
+      "name_bn": "মিরপুর ৬",
+      "name_en": "Mirpur 6",
+      "osm_id": "node/9036224434"
+    },
+    {
+      "lat": 23.810407,
+      "lon": 90.3714629,
+      "name_bn": "মিরপুর ১০",
+      "name_en": "Mirpur 10",
+      "osm_id": "node/9036224435"
+    },
+    {
+      "lat": 23.7962741,
+      "lon": 90.3499241,
+      "name_bn": "বিশিল",
+      "name_en": "Bishil",
+      "osm_id": "node/9036243801"
+    },
+    {
+      "lat": 23.8054258,
+      "lon": 90.3467265,
+      "name_bn": "কাজি ফুরি",
+      "name_en": "Kazi Furi",
+      "osm_id": "node/9037174037"
+    },
+    {
+      "lat": 23.8089595,
+      "lon": 90.3413192,
+      "name_bn": "নবাবেরবাগ",
+      "name_en": "Nobaberbag",
+      "osm_id": "node/9037174038"
+    },
+    {
+      "lat": 23.7971997,
+      "lon": 90.3413084,
+      "name_bn": "ছোট দিয়াবাড়ী",
+      "name_en": "Chhoto Diabari",
+      "osm_id": "node/9037174039"
+    },
+    {
+      "lat": 23.7894836,
+      "lon": 90.3465441,
+      "name_bn": "লালকুঠি",
+      "name_en": "Lalkuthi",
+      "osm_id": "node/9037174042"
+    },
+    {
+      "lat": 23.8218238,
+      "lon": 90.3773602,
+      "name_bn": "কালশী",
+      "name_en": "Kalshi",
+      "osm_id": "node/9037252044"
+    },
+    {
+      "lat": 23.8183169,
+      "lon": 90.377726,
+      "name_bn": "লালমাটি",
+      "name_en": "Lalmati",
+      "osm_id": "node/9037252045"
+    },
+    {
+      "lat": 23.8823382,
+      "lon": 90.3893745,
+      "name_bn": "সেক্টর ১০",
+      "name_en": "Sector 10",
+      "osm_id": "node/9039547459"
+    },
+    {
+      "lat": 23.8146694,
+      "lon": 90.3545683,
+      "name_bn": "রূপনগর",
+      "name_en": "Rupnagar",
+      "osm_id": "node/9040791346"
+    },
+    {
+      "lat": 23.7029148,
+      "lon": 90.4240806,
+      "name_bn": "গেন্ডারিয়া",
+      "name_en": "Gendaria",
+      "osm_id": "node/9044627628"
+    },
+    {
+      "lat": 23.6917791,
+      "lon": 90.4287048,
+      "name_bn": "পোস্তগোলা",
+      "name_en": "Postogola",
+      "osm_id": "node/9044653284"
+    },
+    {
+      "lat": 23.7189757,
+      "lon": 90.424011,
+      "name_bn": "টিকাটুলি",
+      "name_en": "Tikatuli",
+      "osm_id": "node/9044656200"
+    },
+    {
+      "lat": 23.7102727,
+      "lon": 90.4172518,
+      "name_bn": "ধোলাইখাল",
+      "name_en": "Dholaikhal",
+      "osm_id": "node/9044656201"
+    },
+    {
+      "lat": 23.7450029,
+      "lon": 90.3629553,
+      "name_bn": "রায়ের বাজার",
+      "name_en": "Rayer Bazar",
+      "osm_id": "node/9044670144"
+    },
+    {
+      "lat": 23.7403194,
+      "lon": 90.372048,
+      "name_bn": "জিগাতলা",
+      "name_en": "Jigatola",
+      "osm_id": "node/9044670146"
+    },
+    {
+      "lat": 23.6861888,
+      "lon": 90.4390936,
+      "name_bn": "শ্যামপুর",
+      "name_en": "Shyampur",
+      "osm_id": "node/9044700736"
+    },
+    {
+      "lat": 23.7052675,
+      "lon": 90.4606328,
+      "name_bn": "মাতুয়াইল",
+      "name_en": "Matuail",
+      "osm_id": "node/9044700738"
+    },
+    {
+      "lat": 23.7036614,
+      "lon": 90.4508803,
+      "name_bn": "শনির আখড়া",
+      "name_en": "Shonir Akhra",
+      "osm_id": "node/9044700739"
+    },
+    {
+      "lat": 23.7026053,
+      "lon": 90.4353396,
+      "name_bn": "ধোলাইরপাড়",
+      "name_en": "Dholairpar",
+      "osm_id": "node/9044700740"
+    },
+    {
+      "lat": 23.7434682,
+      "lon": 90.3693513,
+      "name_bn": "স্টাফ কোয়ার্টার",
+      "name_en": "Staff Quarter",
+      "osm_id": "node/9044757150"
+    },
+    {
+      "lat": 23.8389781,
+      "lon": 90.359597,
+      "name_bn": "মিরপুর সেনানিবাস",
+      "name_en": "Mirpur Cantonment",
+      "osm_id": "node/9052262820"
+    },
+    {
+      "lat": 23.6962458,
+      "lon": 90.4343127,
+      "name_bn": "জুরাইন",
+      "name_en": "Jurain",
+      "osm_id": "node/9056157965"
+    },
+    {
+      "lat": 23.7063869,
+      "lon": 90.3959837,
+      "name_bn": "জিঞ্জিরা",
+      "name_en": "Zinzira",
+      "osm_id": "node/9057685710"
+    },
+    {
+      "lat": 23.7385398,
+      "lon": 90.4071475,
+      "name_bn": "কাকরাইল",
+      "name_en": "Kakrail",
+      "osm_id": "node/9064090941"
+    },
+    {
+      "lat": 23.7398559,
+      "lon": 90.4022658,
+      "name_bn": "রমনা",
+      "name_en": "Ramna",
+      "osm_id": "node/9064090942"
+    },
+    {
+      "lat": 23.7452621,
+      "lon": 90.3995515,
+      "name_bn": "ইস্কাটন গার্ডেন",
+      "name_en": "Eskaton Garden",
+      "osm_id": "node/9064090943"
+    },
+    {
+      "lat": 23.75174,
+      "lon": 90.3938496,
+      "name_bn": "কাওরান বাজার",
+      "name_en": "Kawran Bazar",
+      "osm_id": "node/9064097554"
+    },
+    {
+      "lat": 23.750704,
+      "lon": 90.3864735,
+      "name_bn": "পান্থপথ",
+      "name_en": "Panthopath",
+      "osm_id": "node/9064097563"
+    },
+    {
+      "lat": 23.7704607,
+      "lon": 90.3514987,
+      "name_bn": "শেখেরটেক",
+      "name_en": "Shekhertek",
+      "osm_id": "node/9065167441"
+    },
+    {
+      "lat": 23.7485019,
+      "lon": 90.3431089,
+      "name_bn": "বসিলা",
+      "name_en": "Bosila",
+      "osm_id": "node/9065338880"
+    },
+    {
+      "lat": 23.7780349,
+      "lon": 90.3549041,
+      "name_bn": "দারুস সালাম",
+      "name_en": "Darus Salam",
+      "osm_id": "node/9066914331"
+    },
+    {
+      "lat": 23.6980479,
+      "lon": 90.457102,
+      "name_bn": "রায়েরবাগ",
+      "name_en": "Rayerbag",
+      "osm_id": "node/9070791839"
+    },
+    {
+      "lat": 23.7011038,
+      "lon": 90.4451495,
+      "name_bn": "দনিয়া",
+      "name_en": "Donia",
+      "osm_id": "node/9070817029"
+    },
+    {
+      "lat": 23.7618151,
+      "lon": 90.3924323,
+      "name_bn": "তেজকুনিপাড়া",
+      "name_en": "Tejkunipara",
+      "osm_id": "node/9072733838"
+    },
+    {
+      "lat": 23.7410453,
+      "lon": 90.3909907,
+      "name_bn": "হাতিরপুল",
+      "name_en": "Hatirpul",
+      "osm_id": "node/9072760927"
+    },
+    {
+      "lat": 23.7317491,
+      "lon": 90.3757956,
+      "name_bn": "পিলখানা",
+      "name_en": "Pilkhana",
+      "osm_id": "node/9072812094"
+    },
+    {
+      "lat": 23.7122811,
+      "lon": 90.4186614,
+      "name_bn": "নারিন্দা",
+      "name_en": "Narinda",
+      "osm_id": "node/9076243667"
+    },
+    {
+      "lat": 23.713396,
+      "lon": 90.4235859,
+      "name_bn": "স্বামীবাগ",
+      "name_en": "Swamibag",
+      "osm_id": "node/9076243668"
+    },
+    {
+      "lat": 23.708983,
+      "lon": 90.4040466,
+      "name_bn": "বাদামতলী",
+      "name_en": "Badamtoli",
+      "osm_id": "node/9076402950"
+    },
+    {
+      "lat": 23.7075366,
+      "lon": 90.4088558,
+      "name_bn": "পাটুয়াটুলি",
+      "name_en": "Patuatuli",
+      "osm_id": "node/9076402951"
+    },
+    {
+      "lat": 23.7064485,
+      "lon": 90.416873,
+      "name_bn": "সূত্রাপুর",
+      "name_en": "Sutrapur",
+      "osm_id": "node/9076402952"
+    },
+    {
+      "lat": 23.7170017,
+      "lon": 90.3984914,
+      "name_bn": "বেগম বাজার",
+      "name_en": "Begum Bazar",
+      "osm_id": "node/9076478270"
+    },
+    {
+      "lat": 23.7172386,
+      "lon": 90.4020011,
+      "name_bn": "মাহুৎটুলী",
+      "name_en": "Mahuttuli",
+      "osm_id": "node/9076478271"
+    },
+    {
+      "lat": 23.7159862,
+      "lon": 90.4000484,
+      "name_bn": "বেচারাম দেউড়ি",
+      "name_en": "Becharam Dewri",
+      "osm_id": "node/9076478272"
+    },
+    {
+      "lat": 23.7231344,
+      "lon": 90.3998903,
+      "name_bn": "চানখারপুল",
+      "name_en": "Chankharpul",
+      "osm_id": "node/9076503767"
+    },
+    {
+      "lat": 23.716018,
+      "lon": 90.397235,
+      "name_bn": "মুকিম কাটরা",
+      "name_en": "Muqim Katra",
+      "osm_id": "node/9076503768"
+    },
+    {
+      "lat": 23.7228913,
+      "lon": 90.3765364,
+      "name_bn": "নবাবগঞ্জ",
+      "name_en": "Nawabganj",
+      "osm_id": "node/9076503769"
+    },
+    {
+      "lat": 23.7063077,
+      "lon": 90.4219302,
+      "name_bn": "ধূপখোলা",
+      "name_en": "Dhupkhola",
+      "osm_id": "node/9076605422"
+    },
+    {
+      "lat": 23.7040126,
+      "lon": 90.4303866,
+      "name_bn": "মীর হাজিরবাগ",
+      "name_en": "Mir Hajirbag",
+      "osm_id": "node/9076605430"
+    },
+    {
+      "lat": 23.7173189,
+      "lon": 90.3943644,
+      "name_bn": "চুড়িহাট্টা",
+      "name_en": "Churihatta",
+      "osm_id": "node/9077110904"
+    },
+    {
+      "lat": 23.7234591,
+      "lon": 90.4018747,
+      "name_bn": "নিমতলী",
+      "name_en": "Nimtali",
+      "osm_id": "node/9077110909"
+    },
+    {
+      "lat": 23.7556247,
+      "lon": 90.360496,
+      "name_bn": "কাটাসুর",
+      "name_en": "Katasur",
+      "osm_id": "node/9079656744"
+    },
+    {
+      "lat": 23.763315,
+      "lon": 90.3439246,
+      "name_bn": "ঢাকা উদ্যান",
+      "name_en": "Dhaka Uddyan",
+      "osm_id": "node/9079656745"
+    },
+    {
+      "lat": 23.7587113,
+      "lon": 90.3596028,
+      "name_bn": "বাঁশবাড়ি",
+      "name_en": "Bashbari",
+      "osm_id": "node/9081847942"
+    },
+    {
+      "lat": 23.7247424,
+      "lon": 90.4058706,
+      "name_bn": "ফুলবাড়িয়া",
+      "name_en": "Fulbaria",
+      "osm_id": "node/9081874794"
+    },
+    {
+      "lat": 23.7218221,
+      "lon": 90.3949665,
+      "name_bn": "বকশীবাজার",
+      "name_en": "Bokshibazar",
+      "osm_id": "node/9081884485"
+    },
+    {
+      "lat": 23.7186292,
+      "lon": 90.4289597,
+      "name_bn": "গোলাপবাগ",
+      "name_en": "Golapbag",
+      "osm_id": "node/9084115678"
+    },
+    {
+      "lat": 23.7147468,
+      "lon": 90.4057705,
+      "name_bn": "নয়াবাজার",
+      "name_en": "Noyabazar",
+      "osm_id": "node/9084115688"
+    },
+    {
+      "lat": 23.7129885,
+      "lon": 90.4056148,
+      "name_bn": "জিন্দাবাহার",
+      "name_en": "Zindabahar",
+      "osm_id": "node/9084115689"
+    },
+    {
+      "lat": 23.7150022,
+      "lon": 90.4100405,
+      "name_bn": "মালিটোলা",
+      "name_en": "Malitola",
+      "osm_id": "node/9084115690"
+    },
+    {
+      "lat": 23.7136797,
+      "lon": 90.3892772,
+      "name_bn": "ইসলামবাগ",
+      "name_en": "Islambag",
+      "osm_id": "node/9085812857"
+    },
+    {
+      "lat": 23.7152391,
+      "lon": 90.3978441,
+      "name_bn": "মৌলভীবাজার",
+      "name_en": "Moulovibazar",
+      "osm_id": "node/9085812858"
+    },
+    {
+      "lat": 23.7163974,
+      "lon": 90.4037523,
+      "name_bn": "কসাইটুলী",
+      "name_en": "Koshaituli",
+      "osm_id": "node/9085911452"
+    },
+    {
+      "lat": 23.7187683,
+      "lon": 90.4051886,
+      "name_bn": "সিক্কাটুলি",
+      "name_en": "Shikkatuli",
+      "osm_id": "node/9085911453"
+    },
+    {
+      "lat": 23.7191621,
+      "lon": 90.4073917,
+      "name_bn": "নাজিরা বাজার",
+      "name_en": "Nazira Bazar",
+      "osm_id": "node/9087435013"
+    },
+    {
+      "lat": 23.7200168,
+      "lon": 90.4083652,
+      "name_bn": "আলু বাজার",
+      "name_en": "Alu Bazar",
+      "osm_id": "node/9087441016"
+    },
+    {
+      "lat": 23.7222987,
+      "lon": 90.4131118,
+      "name_bn": "কাপ্তান বাজার",
+      "name_en": "Kaptan Bazar",
+      "osm_id": "node/9087451770"
+    },
+    {
+      "lat": 23.7207532,
+      "lon": 90.4131547,
+      "name_bn": "ঠাটারী বাজার",
+      "name_en": "Thatari Bazar",
+      "osm_id": "node/9087543553"
+    },
+    {
+      "lat": 23.7299685,
+      "lon": 90.440036,
+      "name_bn": "মান্ডা",
+      "name_en": "Manda",
+      "osm_id": "node/9087777208"
+    },
+    {
+      "lat": 23.7372455,
+      "lon": 90.4293578,
+      "name_bn": "সবুজবাগ",
+      "name_en": "Sabujbag",
+      "osm_id": "node/9088618494"
+    },
+    {
+      "lat": 23.7478707,
+      "lon": 90.3978719,
+      "name_bn": "নিউ ইস্কাটন",
+      "name_en": "New Eskaton",
+      "osm_id": "node/9088683950"
+    },
+    {
+      "lat": 23.7477368,
+      "lon": 90.4176892,
+      "name_bn": "গুলবাগ",
+      "name_en": "Gulbag",
+      "osm_id": "node/9088714392"
+    },
+    {
+      "lat": 23.7446728,
+      "lon": 90.4231583,
+      "name_bn": "",
+      "name_en": "North Shahjahanpur",
+      "osm_id": "node/9088748626"
+    },
+    {
+      "lat": 23.7222349,
+      "lon": 90.3831938,
+      "name_bn": "শেখ সাহেব বাজার",
+      "name_en": "Sheikh Shaheb Bazar",
+      "osm_id": "node/9091240738"
+    },
+    {
+      "lat": 23.7198322,
+      "lon": 90.3825549,
+      "name_bn": "আমলিগোলা",
+      "name_en": "Amligola",
+      "osm_id": "node/9091270283"
+    },
+    {
+      "lat": 23.7232807,
+      "lon": 90.3814004,
+      "name_bn": "কাশ্মীরিতলা",
+      "name_en": "Kashmiritola",
+      "osm_id": "node/9091309946"
+    },
+    {
+      "lat": 23.7216256,
+      "lon": 90.3815157,
+      "name_bn": "চৌধুরী বাজার",
+      "name_en": "Chowdhury Bazar",
+      "osm_id": "node/9091309947"
+    },
+    {
+      "lat": 23.7204927,
+      "lon": 90.3734665,
+      "name_bn": "রসূলপুর",
+      "name_en": "Rasulpur",
+      "osm_id": "node/9091339485"
+    },
+    {
+      "lat": 23.700538,
+      "lon": 90.4200278,
+      "name_bn": "মিল ব্যারাক",
+      "name_en": "Mill Barrack",
+      "osm_id": "node/9093373503"
+    },
+    {
+      "lat": 23.712287,
+      "lon": 90.4343803,
+      "name_bn": "উত্তর যাত্রাবাড়ী",
+      "name_en": "North Jatrabari",
+      "osm_id": "node/9093413433"
+    },
+    {
+      "lat": 23.7111572,
+      "lon": 90.4434998,
+      "name_bn": "কাজলা",
+      "name_en": "Kajla",
+      "osm_id": "node/9093413434"
+    },
+    {
+      "lat": 23.7084815,
+      "lon": 90.4300308,
+      "name_bn": "পশ্চিম যাত্রাবাড়ী",
+      "name_en": "West Jatrabari",
+      "osm_id": "node/9093413435"
+    },
+    {
+      "lat": 23.7060471,
+      "lon": 90.4352579,
+      "name_bn": "দক্ষিণ যাত্রাবাড়ী",
+      "name_en": "South Jatrabari",
+      "osm_id": "node/9093413436"
+    },
+    {
+      "lat": 23.7017602,
+      "lon": 90.4374707,
+      "name_bn": "পূর্ব ধোলাইরপাড়",
+      "name_en": "East Dholairpar",
+      "osm_id": "node/9093435016"
+    },
+    {
+      "lat": 23.701102,
+      "lon": 90.4337691,
+      "name_bn": "পশ্চিম ধোলাইরপাড়",
+      "name_en": "West Dholairpar",
+      "osm_id": "node/9093454217"
+    },
+    {
+      "lat": 23.6972215,
+      "lon": 90.4393052,
+      "name_bn": "জনতা মার্কেট",
+      "name_en": "Janata Market",
+      "osm_id": "node/9093454218"
+    },
+    {
+      "lat": 23.7119045,
+      "lon": 90.41338,
+      "name_bn": "কলতাবাজার",
+      "name_en": "Koltabazar",
+      "osm_id": "node/9093739856"
+    },
+    {
+      "lat": 23.7041258,
+      "lon": 90.4169794,
+      "name_bn": "কাগজিটোলা",
+      "name_en": "Kagojitola",
+      "osm_id": "node/9093896373"
+    },
+    {
+      "lat": 23.7440138,
+      "lon": 90.4006661,
+      "name_bn": "সবজি বাগান",
+      "name_en": "Sobji Bagan",
+      "osm_id": "node/9097356766"
+    },
+    {
+      "lat": 23.7101067,
+      "lon": 90.3868623,
+      "name_bn": "মুসলিমবাগ",
+      "name_en": "Muslimbag",
+      "osm_id": "node/9097727697"
+    },
+    {
+      "lat": 23.7458397,
+      "lon": 90.3949387,
+      "name_bn": "বাংলা মোটর",
+      "name_en": "Bangla Motor",
+      "osm_id": "node/9102552548"
+    },
+    {
+      "lat": 23.7444126,
+      "lon": 90.4415431,
+      "name_bn": "পূর্ব মাদারটেক",
+      "name_en": "East Madartek",
+      "osm_id": "node/9102581508"
+    },
+    {
+      "lat": 23.7522957,
+      "lon": 90.4318434,
+      "name_bn": "সিপাহীবাগ",
+      "name_en": "Sipahibag",
+      "osm_id": "node/9102588351"
+    },
+    {
+      "lat": 23.7509383,
+      "lon": 90.43215,
+      "name_bn": "উত্তর গোড়ান",
+      "name_en": "North Goran",
+      "osm_id": "node/9102588352"
+    },
+    {
+      "lat": 23.7436122,
+      "lon": 90.4350361,
+      "name_bn": "দক্ষিণ গোড়ান",
+      "name_en": "South Goran",
+      "osm_id": "node/9102588353"
+    },
+    {
+      "lat": 23.7365333,
+      "lon": 90.4352377,
+      "name_bn": "কদমতলা",
+      "name_en": "Kodomtola",
+      "osm_id": "node/9102588541"
+    },
+    {
+      "lat": 23.738633,
+      "lon": 90.4300955,
+      "name_bn": "দক্ষিণ বাসাবো",
+      "name_en": "South Bashabo",
+      "osm_id": "node/9102588542"
+    },
+    {
+      "lat": 23.7432489,
+      "lon": 90.4295,
+      "name_bn": "উত্তর বাসাবো",
+      "name_en": "North Bashabo",
+      "osm_id": "node/9102588543"
+    },
+    {
+      "lat": 23.7323941,
+      "lon": 90.4325175,
+      "name_bn": "উত্তর মুগদা",
+      "name_en": "North Mugda",
+      "osm_id": "node/9102643739"
+    },
+    {
+      "lat": 23.7272573,
+      "lon": 90.4310584,
+      "name_bn": "দক্ষিণ মুগদা",
+      "name_en": "South Mugda",
+      "osm_id": "node/9102643740"
+    },
+    {
+      "lat": 23.7158229,
+      "lon": 90.4672934,
+      "name_bn": "কোনাপাড়া",
+      "name_en": "Konapara",
+      "osm_id": "node/9103046907"
+    },
+    {
+      "lat": 23.7571091,
+      "lon": 90.392513,
+      "name_bn": "তেজতুরী বাজার",
+      "name_en": "Tejturi Bazar",
+      "osm_id": "node/9105114610"
+    },
+    {
+      "lat": 23.7756845,
+      "lon": 90.3524522,
+      "name_bn": "মনসুরাবাদ",
+      "name_en": "Monsurabad",
+      "osm_id": "node/9105185317"
+    },
+    {
+      "lat": 23.8272661,
+      "lon": 90.3565405,
+      "name_bn": "দুয়ারিপাড়া",
+      "name_en": "Duaripara",
+      "osm_id": "node/9113080723"
+    },
+    {
+      "lat": 23.8305833,
+      "lon": 90.3507845,
+      "name_bn": "ইস্টার্ন হাউজিং",
+      "name_en": "Eastern Housing",
+      "osm_id": "node/9113080724"
+    },
+    {
+      "lat": 23.8352149,
+      "lon": 90.3536691,
+      "name_bn": "আলুব্দি",
+      "name_en": "Alubdi",
+      "osm_id": "node/9113080725"
+    },
+    {
+      "lat": 23.8950823,
+      "lon": 90.381631,
+      "name_bn": "ভাটুলিয়া",
+      "name_en": "Bhatulia",
+      "osm_id": "node/9116014681"
+    },
+    {
+      "lat": 23.8865519,
+      "lon": 90.3798157,
+      "name_bn": "বামনারটেক",
+      "name_en": "Bamnartek",
+      "osm_id": "node/9116014683"
+    },
+    {
+      "lat": 23.879255,
+      "lon": 90.3842241,
+      "name_bn": "ফুলবাড়ি",
+      "name_en": "Fulbari",
+      "osm_id": "node/9116059279"
+    },
+    {
+      "lat": 23.8277528,
+      "lon": 90.3858914,
+      "name_bn": "মাস্টারটেক",
+      "name_en": "Mastertek",
+      "osm_id": "node/9119036266"
+    },
+    {
+      "lat": 23.822198,
+      "lon": 90.3883658,
+      "name_bn": "নামাপাড়া",
+      "name_en": "Namapara",
+      "osm_id": "node/9119048414"
+    },
+    {
+      "lat": 23.8146313,
+      "lon": 90.3817798,
+      "name_bn": "পলাশ নগর",
+      "name_en": "Polash Nagar",
+      "osm_id": "node/9119093404"
+    },
+    {
+      "lat": 23.8336077,
+      "lon": 90.3781573,
+      "name_bn": "সাগুফতা",
+      "name_en": "Shagufta",
+      "osm_id": "node/9120274349"
+    },
+    {
+      "lat": 23.7418095,
+      "lon": 90.4133813,
+      "name_bn": "চামেলিবাগ",
+      "name_en": "Chamelibag",
+      "osm_id": "node/9121826541"
+    },
+    {
+      "lat": 23.7140571,
+      "lon": 90.3930462,
+      "name_bn": "রহমতগঞ্জ",
+      "name_en": "Rahmatganj",
+      "osm_id": "node/9160274267"
+    },
+    {
+      "lat": 23.7233154,
+      "lon": 90.3780042,
+      "name_bn": "মালিটোলা",
+      "name_en": "Malitola",
+      "osm_id": "node/9160337677"
+    },
+    {
+      "lat": 23.6973546,
+      "lon": 90.4215265,
+      "name_bn": "আলমগঞ্জ",
+      "name_en": "Alamganj",
+      "osm_id": "node/9160354773"
+    },
+    {
+      "lat": 23.7213771,
+      "lon": 90.3804514,
+      "name_bn": "নগর বেলতলী",
+      "name_en": "Nagar Beltoli",
+      "osm_id": "node/9161734199"
+    },
+    {
+      "lat": 23.7203223,
+      "lon": 90.400665,
+      "name_bn": "কায়েতটুলি",
+      "name_en": "Kayettuli",
+      "osm_id": "node/9161758600"
+    },
+    {
+      "lat": 23.8099324,
+      "lon": 90.3579062,
+      "name_bn": "শিয়ালবাড়ী",
+      "name_en": "Shialbari",
+      "osm_id": "node/9161780408"
+    },
+    {
+      "lat": 23.7199584,
+      "lon": 90.3917252,
+      "name_bn": "খাজে দেওয়ান",
+      "name_en": "Khaze Dewan",
+      "osm_id": "node/9167657503"
+    },
+    {
+      "lat": 23.7126485,
+      "lon": 90.3986862,
+      "name_bn": "নলগোলা",
+      "name_en": "Nolgola",
+      "osm_id": "node/9167658093"
+    },
+    {
+      "lat": 23.7196969,
+      "lon": 90.3994063,
+      "name_bn": "সাত রওজা",
+      "name_en": "Sat Rawza",
+      "osm_id": "node/9167665920"
+    },
+    {
+      "lat": 23.7126958,
+      "lon": 90.4255029,
+      "name_bn": "করাতিটোলা",
+      "name_en": "Karatitola",
+      "osm_id": "node/9167682203"
+    },
+    {
+      "lat": 23.8834168,
+      "lon": 90.3727061,
+      "name_bn": "নয়া নগর",
+      "name_en": "Naya Nagar",
+      "osm_id": "node/9167812184"
+    },
+    {
+      "lat": 23.786474,
+      "lon": 90.3487619,
+      "name_bn": "বাতেন নগর",
+      "name_en": "Baten Nagar",
+      "osm_id": "node/9168989724"
+    },
+    {
+      "lat": 23.754527,
+      "lon": 90.4158254,
+      "name_bn": "চৌধুরীপাড়া",
+      "name_en": "Chowdhurypara",
+      "osm_id": "node/9172080182"
+    },
+    {
+      "lat": 23.706867,
+      "lon": 90.440453,
+      "name_bn": "কুতুবখালী",
+      "name_en": "Kutubkhali",
+      "osm_id": "node/9206652981"
+    },
+    {
+      "lat": 23.7044871,
+      "lon": 90.441761,
+      "name_bn": "রসুলপুর",
+      "name_en": "Rasulpur",
+      "osm_id": "node/9206652982"
+    },
+    {
+      "lat": 23.7542175,
+      "lon": 90.4258564,
+      "name_bn": "রিয়াজবাগ",
+      "name_en": "Riazbag",
+      "osm_id": "node/9207103762"
+    },
+    {
+      "lat": 23.7923503,
+      "lon": 90.3483909,
+      "name_bn": "২য় কলোনী",
+      "name_en": "2nd Colony",
+      "osm_id": "node/9227024282"
+    },
+    {
+      "lat": 23.7998185,
+      "lon": 90.3462112,
+      "name_bn": "উত্তর বিশিল",
+      "name_en": "North Bishil",
+      "osm_id": "node/9227034610"
+    },
+    {
+      "lat": 23.7905443,
+      "lon": 90.3563389,
+      "name_bn": "বিহারিপাড়া",
+      "name_en": "Biharipara",
+      "osm_id": "node/9306398087"
+    },
+    {
+      "lat": 23.8320555,
+      "lon": 90.3744432,
+      "name_bn": "মিরপুর ৯",
+      "name_en": "Mirpur 9",
+      "osm_id": "node/9320854352"
+    },
+    {
+      "lat": 23.7265334,
+      "lon": 90.4246303,
+      "name_bn": "দক্ষিণ কমলাপুর",
+      "name_en": "South Kamalapur",
+      "osm_id": "node/9327076279"
+    },
+    {
+      "lat": 23.7024633,
+      "lon": 90.4003175,
+      "name_bn": "আগা নগর",
+      "name_en": "Aga Nagar",
+      "osm_id": "node/9331577204"
+    },
+    {
+      "lat": 23.755238,
+      "lon": 90.3533432,
+      "name_bn": "চাঁদ উদ্যান",
+      "name_en": "Chand Uddan",
+      "osm_id": "node/9331577210"
+    },
+    {
+      "lat": 23.6936367,
+      "lon": 90.4376458,
+      "name_bn": "পূর্ব জুরাইন",
+      "name_en": "East Jurain",
+      "osm_id": "node/9331577211"
+    },
+    {
+      "lat": 23.6995563,
+      "lon": 90.4006318,
+      "name_bn": "ঝাউবাড়ি",
+      "name_en": "Jhaubari",
+      "osm_id": "node/9331577214"
+    },
+    {
+      "lat": 23.7047017,
+      "lon": 90.4005948,
+      "name_bn": "কাঠুরিয়া",
+      "name_en": "Kathuria",
+      "osm_id": "node/9331577215"
+    },
+    {
+      "lat": 23.7000302,
+      "lon": 90.4102439,
+      "name_bn": "চরকালিগঞ্জ",
+      "name_en": "Charkaliganj",
+      "osm_id": "node/9331599917"
+    },
+    {
+      "lat": 23.7006014,
+      "lon": 90.4059,
+      "name_bn": "কালিগঞ্জ",
+      "name_en": "Kaliganj",
+      "osm_id": "node/9331599918"
+    },
+    {
+      "lat": 23.7110146,
+      "lon": 90.3854095,
+      "name_bn": "রঘুনাথপুর",
+      "name_en": "Raghunathpur",
+      "osm_id": "node/9331599920"
+    },
+    {
+      "lat": 23.712064,
+      "lon": 90.3910658,
+      "name_bn": "কামালবাগ",
+      "name_en": "Kamalbag",
+      "osm_id": "node/9331599925"
+    },
+    {
+      "lat": 23.7244858,
+      "lon": 90.3766107,
+      "name_bn": "ভাগলপুর",
+      "name_en": "Bhagalpur",
+      "osm_id": "node/9331599927"
+    },
+    {
+      "lat": 23.7256366,
+      "lon": 90.3769434,
+      "name_bn": "এনায়েতগঞ্জ",
+      "name_en": "Enayetganj",
+      "osm_id": "node/9331599928"
+    },
+    {
+      "lat": 23.729461,
+      "lon": 90.3672388,
+      "name_bn": "বুরহানপুর",
+      "name_en": "Burhanpur",
+      "osm_id": "node/9331599929"
+    },
+    {
+      "lat": 23.7296303,
+      "lon": 90.3730985,
+      "name_bn": "মনেশ্বর",
+      "name_en": "Maneshwar",
+      "osm_id": "node/9331599930"
+    },
+    {
+      "lat": 23.7407907,
+      "lon": 90.3678104,
+      "name_bn": "তল্লাবাগ",
+      "name_en": "Tallabag",
+      "osm_id": "node/9331599931"
+    },
+    {
+      "lat": 23.7492476,
+      "lon": 90.3620324,
+      "name_bn": "জাফরাবাদ",
+      "name_en": "Zafarabad",
+      "osm_id": "node/9331599932"
+    },
+    {
+      "lat": 23.749615,
+      "lon": 90.3660979,
+      "name_bn": "শংকর",
+      "name_en": "Shankar",
+      "osm_id": "node/9331599933"
+    },
+    {
+      "lat": 23.7601972,
+      "lon": 90.3467096,
+      "name_bn": "নবীনগর হাউজিং",
+      "name_en": "Nabinagar Housing",
+      "osm_id": "node/9331599934"
+    },
+    {
+      "lat": 23.8628371,
+      "lon": 90.3844212,
+      "name_bn": "আহালিয়া",
+      "name_en": "Ahalia",
+      "osm_id": "node/9331599935"
+    },
+    {
+      "lat": 23.8547004,
+      "lon": 90.3807744,
+      "name_bn": "বাদলদি",
+      "name_en": "Badaldi",
+      "osm_id": "node/9331599937"
+    },
+    {
+      "lat": 23.7395589,
+      "lon": 90.4406377,
+      "name_bn": "বাগানবাড়ি",
+      "name_en": "Baganbari",
+      "osm_id": "node/9331599943"
+    },
+    {
+      "lat": 23.7356036,
+      "lon": 90.4321615,
+      "name_bn": "আহমদবাগ",
+      "name_en": "Ahmadbag",
+      "osm_id": "node/9331599944"
+    },
+    {
+      "lat": 23.7167229,
+      "lon": 90.433494,
+      "name_bn": "ধলপুর",
+      "name_en": "Dholpur",
+      "osm_id": "node/9331599945"
+    },
+    {
+      "lat": 23.711717,
+      "lon": 90.4213764,
+      "name_bn": "ঋষিপাড়া",
+      "name_en": "Rishipara",
+      "osm_id": "node/9331599946"
+    },
+    {
+      "lat": 23.8725099,
+      "lon": 90.3741196,
+      "name_bn": "চন্ডালভোগ",
+      "name_en": "Chandalbhog",
+      "osm_id": "node/9331599947"
+    },
+    {
+      "lat": 23.890603,
+      "lon": 90.3839301,
+      "name_bn": "কামারপাড়া",
+      "name_en": "Kamarpara",
+      "osm_id": "node/9331599948"
+    },
+    {
+      "lat": 23.8774872,
+      "lon": 90.3755181,
+      "name_bn": "নলভোগ",
+      "name_en": "Nalbhog",
+      "osm_id": "node/9331599949"
+    },
+    {
+      "lat": 23.8840328,
+      "lon": 90.3842518,
+      "name_bn": "রানাভোলা",
+      "name_en": "Ranabhola",
+      "osm_id": "node/9331599950"
+    },
+    {
+      "lat": 23.8725897,
+      "lon": 90.4089569,
+      "name_bn": "দেওয়ানপাড়া",
+      "name_en": "Dewanpara",
+      "osm_id": "node/9331599951"
+    },
+    {
+      "lat": 23.8756449,
+      "lon": 90.4203898,
+      "name_bn": "চানবাড়ি",
+      "name_en": "Chanbari",
+      "osm_id": "node/9331599952"
+    },
+    {
+      "lat": 23.8833811,
+      "lon": 90.422976,
+      "name_bn": "বড়বাগ",
+      "name_en": "Borobag",
+      "osm_id": "node/9331599953"
+    },
+    {
+      "lat": 23.8701344,
+      "lon": 90.4149737,
+      "name_bn": "চালাবন",
+      "name_en": "Chalabon",
+      "osm_id": "node/9331599954"
+    },
+    {
+      "lat": 23.8641804,
+      "lon": 90.3790661,
+      "name_bn": "পাকুরিয়া",
+      "name_en": "Pakuria",
+      "osm_id": "node/9331599955"
+    },
+    {
+      "lat": 23.8628064,
+      "lon": 90.4191236,
+      "name_bn": "কাজিবাড়ি",
+      "name_en": "Kazibari",
+      "osm_id": "node/9331599958"
+    },
+    {
+      "lat": 23.8620288,
+      "lon": 90.4240036,
+      "name_bn": "অনুরবাগ",
+      "name_en": "Anurbag",
+      "osm_id": "node/9331599959"
+    },
+    {
+      "lat": 23.8632798,
+      "lon": 90.4147242,
+      "name_bn": "হাজিপাড়া",
+      "name_en": "Hazipara",
+      "osm_id": "node/9331599960"
+    },
+    {
+      "lat": 23.7358296,
+      "lon": 90.440817,
+      "name_bn": "রাজারবাগ",
+      "name_en": "Rajarbag",
+      "osm_id": "node/9331599973"
+    },
+    {
+      "lat": 23.7415082,
+      "lon": 90.4404885,
+      "name_bn": "দক্ষিণ মাদারটেক",
+      "name_en": "South Madartek",
+      "osm_id": "node/9331599974"
+    },
+    {
+      "lat": 23.746933,
+      "lon": 90.4299346,
+      "name_bn": "প্রভাতিবাগ",
+      "name_en": "Provatibag",
+      "osm_id": "node/9331599975"
+    },
+    {
+      "lat": 23.7457036,
+      "lon": 90.4314052,
+      "name_bn": "শান্তিপুর",
+      "name_en": "Shantipur",
+      "osm_id": "node/9331599976"
+    },
+    {
+      "lat": 23.7499257,
+      "lon": 90.4343562,
+      "name_bn": "নুরবাগ",
+      "name_en": "Nurbag",
+      "osm_id": "node/9331599979"
+    },
+    {
+      "lat": 23.7514109,
+      "lon": 90.4339787,
+      "name_bn": "আদর্শবাগ",
+      "name_en": "Adarshabag",
+      "osm_id": "node/9331599980"
+    },
+    {
+      "lat": 23.7481983,
+      "lon": 90.4365253,
+      "name_bn": "পূর্ব গোড়ান",
+      "name_en": "East Goran",
+      "osm_id": "node/9331599981"
+    },
+    {
+      "lat": 23.7876127,
+      "lon": 90.3631266,
+      "name_bn": "বটতলা",
+      "name_en": "Bottola",
+      "osm_id": "node/9333465940"
+    },
+    {
+      "lat": 23.7874164,
+      "lon": 90.36384,
+      "name_bn": "সোনালি নগর",
+      "name_en": "Sonali Nagar",
+      "osm_id": "node/9333465941"
+    },
+    {
+      "lat": 23.7950566,
+      "lon": 90.3516303,
+      "name_bn": "দক্ষিণ বিশিল",
+      "name_en": "South Bishil",
+      "osm_id": "node/9355050132"
+    },
+    {
+      "lat": 23.6964874,
+      "lon": 90.4591712,
+      "name_bn": "মুজাহিদ নগর",
+      "name_en": "Mujahid Nagar",
+      "osm_id": "node/9363852600"
+    },
+    {
+      "lat": 23.6937562,
+      "lon": 90.4612954,
+      "name_bn": "হাবিব নগর",
+      "name_en": "Habib Nagar",
+      "osm_id": "node/9363852601"
+    },
+    {
+      "lat": 23.6972216,
+      "lon": 90.4564024,
+      "name_bn": "মদিনাবাগ",
+      "name_en": "Madinabag",
+      "osm_id": "node/9365180889"
+    },
+    {
+      "lat": 23.7084309,
+      "lon": 90.4188312,
+      "name_bn": "বানিয়া নগর",
+      "name_en": "Bania Nagar",
+      "osm_id": "node/9365246448"
+    },
+    {
+      "lat": 23.6985971,
+      "lon": 90.4549024,
+      "name_bn": "জনতাবাগ",
+      "name_en": "Janatabag",
+      "osm_id": "node/9382042748"
+    },
+    {
+      "lat": 23.7006113,
+      "lon": 90.4494454,
+      "name_bn": "নূরপুর",
+      "name_en": "Noorpur",
+      "osm_id": "node/9382109172"
+    },
+    {
+      "lat": 23.6918794,
+      "lon": 90.4578818,
+      "name_bn": "মেরাজনগর",
+      "name_en": "Merajnagar",
+      "osm_id": "node/9383507264"
+    },
+    {
+      "lat": 23.705849,
+      "lon": 90.4464455,
+      "name_bn": "ছনটেক",
+      "name_en": "Chhantek",
+      "osm_id": "node/9383680784"
+    },
+    {
+      "lat": 23.7064138,
+      "lon": 90.4496964,
+      "name_bn": "শেখদি",
+      "name_en": "Sheikhdi",
+      "osm_id": "node/9383680785"
+    },
+    {
+      "lat": 23.6851838,
+      "lon": 90.4489623,
+      "name_bn": "কদমতলী",
+      "name_en": "Kadamtali",
+      "osm_id": "node/9383689420"
+    },
+    {
+      "lat": 23.6862567,
+      "lon": 90.4559412,
+      "name_bn": "মোহাম্মদবাগ",
+      "name_en": "Mohammadbag",
+      "osm_id": "node/9383707159"
+    },
+    {
+      "lat": 23.6957649,
+      "lon": 90.4297404,
+      "name_bn": "পশ্চিম জুরাইন",
+      "name_en": "West Jurain",
+      "osm_id": "node/9421970183"
+    },
+    {
+      "lat": 23.7025124,
+      "lon": 90.4487083,
+      "name_bn": "নয়াপাড়া",
+      "name_en": "Noyapara",
+      "osm_id": "node/9421997131"
+    },
+    {
+      "lat": 23.6999604,
+      "lon": 90.4518613,
+      "name_bn": "পলাশপুর",
+      "name_en": "Polashpur",
+      "osm_id": "node/9422011918"
+    },
+    {
+      "lat": 23.7106536,
+      "lon": 90.4506008,
+      "name_bn": "কাজীরগাঁও",
+      "name_en": "Kazirgaon",
+      "osm_id": "node/9422544252"
+    },
+    {
+      "lat": 23.7212159,
+      "lon": 90.4699353,
+      "name_bn": "ধার্মিকপাড়া",
+      "name_en": "Dharmikpara",
+      "osm_id": "node/9422576199"
+    },
+    {
+      "lat": 23.7016642,
+      "lon": 90.43983,
+      "name_bn": "নুরবাগ",
+      "name_en": "Nurbag",
+      "osm_id": "node/9422598044"
+    },
+    {
+      "lat": 23.703216,
+      "lon": 90.4398165,
+      "name_bn": "কবিরাজবাগ",
+      "name_en": "Kabirajbag",
+      "osm_id": "node/9422604628"
+    },
+    {
+      "lat": 23.7002887,
+      "lon": 90.4416557,
+      "name_bn": "সরাই",
+      "name_en": "Sorai",
+      "osm_id": "node/9422639654"
+    },
+    {
+      "lat": 23.6909272,
+      "lon": 90.4354288,
+      "name_bn": "নতুন জুরাইন",
+      "name_en": "New Jurain",
+      "osm_id": "node/9442285744"
+    },
+    {
+      "lat": 23.7571836,
+      "lon": 90.340782,
+      "name_bn": "চন্দ্রিমা মডেল টাউন",
+      "name_en": "Chandrima Model Town",
+      "osm_id": "node/9582859133"
+    },
+    {
+      "lat": 23.7577389,
+      "lon": 90.3509724,
+      "name_bn": "সাত মসজিদ হাউজিং",
+      "name_en": "Sat Masjid Housing",
+      "osm_id": "node/9591512989"
+    },
+    {
+      "lat": 23.7639044,
+      "lon": 90.3515576,
+      "name_bn": "নবোদয় হাউজিং",
+      "name_en": "Naboday Housing",
+      "osm_id": "node/9594344609"
+    },
+    {
+      "lat": 23.7631703,
+      "lon": 90.3557167,
+      "name_bn": "মোহাম্মদিয়া হাউজিং সোসাইটি",
+      "name_en": "Mohammadia Housing Society",
+      "osm_id": "node/9597015219"
+    },
+    {
+      "lat": 23.764705,
+      "lon": 90.357781,
+      "name_bn": "জাপান গার্ডেন সিটি",
+      "name_en": "Japan Garden City",
+      "osm_id": "node/9597015220"
+    },
+    {
+      "lat": 23.753596,
+      "lon": 90.3597805,
+      "name_bn": "কাদেরাবাদ হাউজিং",
+      "name_en": "Kaderabad Housing",
+      "osm_id": "node/9676683355"
+    },
+    {
+      "lat": 23.7349523,
+      "lon": 90.4105821,
+      "name_bn": "বিজয়নগর",
+      "name_en": "Bijoynagar",
+      "osm_id": "node/9907368470"
+    }
+  ],
+  "source": "osm_overpass"
+}

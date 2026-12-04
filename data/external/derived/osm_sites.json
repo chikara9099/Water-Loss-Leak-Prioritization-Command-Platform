@@ -1,0 +1,5766 @@
+{
+  "sites": [
+    {
+      "lat": 23.747125,
+      "lon": 90.385587,
+      "name": "Vision Eye Hospital",
+      "osm_id": "node/11067361245",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.862485,
+      "lon": 90.394955,
+      "name": "Scholastica School Uttara Junior Campus",
+      "osm_id": "node/11111058556",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.8627,
+      "lon": 90.40217,
+      "name": "Scholastica School Junior Campus Uttara Sector-04, Uttara , Dhaka",
+      "osm_id": "node/11111064735",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744561,
+      "lon": 90.37314,
+      "name": "Scholastica Junior Campus Dhanmondi, Dhanmondi, Dhaka",
+      "osm_id": "node/11111082004",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738562,
+      "lon": 90.388014,
+      "name": "General Medical Hospital",
+      "osm_id": "node/11204043265",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.737327,
+      "lon": 90.386867,
+      "name": "Dr A G Khan",
+      "osm_id": "node/11224272811",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.738122,
+      "lon": 90.390827,
+      "name": "Vet-RX",
+      "osm_id": "node/11282273768",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.73846,
+      "lon": 90.391015,
+      "name": "A G Homeo Clinic",
+      "osm_id": "node/11443840000",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.761144,
+      "lon": 90.367825,
+      "name": "St. Jacob School",
+      "osm_id": "node/11500281571",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.762313,
+      "lon": 90.368395,
+      "name": "St. Patrick International School",
+      "osm_id": "node/11500281770",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.703855,
+      "lon": 90.434853,
+      "name": "Asia Digital Eye Hospital, South Jatrabari, West Side of Dholaipar Flyover Toll Plaza, Dhaka",
+      "osm_id": "node/11716225063",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.706323,
+      "lon": 90.434556,
+      "name": "Scholar Pre-Cadet & High School, Dhaka - Barisal Highway, Dhaka",
+      "osm_id": "node/11716248122",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.705327,
+      "lon": 90.434538,
+      "name": "Al Bayt Hospital, Hospital, Dhaka - Mawa Hwy, Dhaka",
+      "osm_id": "node/11716250560",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.705668,
+      "lon": 90.432328,
+      "name": "Medi Bangla General Hospital, Hospital, New Road, Dhaka",
+      "osm_id": "node/11716297664",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.707011,
+      "lon": 90.434512,
+      "name": "Al-Hakim eye hospital and Phaco Center, Hospital, Haque Plaza, Dhaka",
+      "osm_id": "node/11722235514",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.709819,
+      "lon": 90.433155,
+      "name": "Al Baraka Diagnostic Complex ltd, Hospital, Rahman Plaza, Shahid Faruk Sarak, Jatrabari, Dhaka",
+      "osm_id": "node/11726749096",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.710031,
+      "lon": 90.433215,
+      "name": "Best One Hijama Center, Hospital, Samiullah Plaza, Sahid Faruq Sarak, Dhaka",
+      "osm_id": "node/11726754389",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82506,
+      "lon": 90.353853,
+      "name": "Kabi Nazrul Academy School and College",
+      "osm_id": "node/11734239598",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823621,
+      "lon": 90.353641,
+      "name": "Aesthetic amd Baby Care",
+      "osm_id": "node/11734260558",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.707344,
+      "lon": 90.435694,
+      "name": "Bangladesh Water Development Board Primary School, South Jatrabari, Dhaka",
+      "osm_id": "node/11740489629",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.70851,
+      "lon": 90.435242,
+      "name": "Metropolitan School & College, South Jatrabari, Dhaka",
+      "osm_id": "node/11740536192",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.710802,
+      "lon": 90.433835,
+      "name": "Safa Marwa Hospital Jatrabari",
+      "osm_id": "node/11740567176",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.713432,
+      "lon": 90.406088,
+      "name": "Zindabahar Govment Primary School, Zindabahar 2nd Ln, Dhaka",
+      "osm_id": "node/11757443021",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.713843,
+      "lon": 90.40455,
+      "name": "Hammadia High School, Naya Bazar, Dhaka",
+      "osm_id": "node/11765643667",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714,
+      "lon": 90.404264,
+      "name": "Ahmed Bawany Academy School and College, Kassabtuly/Kasaituly Ln, Dhaka",
+      "osm_id": "node/11765657699",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714076,
+      "lon": 90.40514,
+      "name": "Dhaka Mohanagar General Hospital, Babubazar Bridge, Dhaka",
+      "osm_id": "node/11765666261",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.713144,
+      "lon": 90.415,
+      "name": "Dokhin Muhoshindi Sorkari Prathomik Biddaloy, School, Lal Mohan Saha Street, Thana- Sutrapur, Dhaka",
+      "osm_id": "node/11768471102",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.713043,
+      "lon": 90.41541,
+      "name": "Muslim Govt. Primary School, Lal Mohan Saha Street, Dhaka",
+      "osm_id": "node/11768476487",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.71367,
+      "lon": 90.41407,
+      "name": "Dholaikhal Madrasa, Religious school, Goal Ghat Lane, Dhaka",
+      "osm_id": "node/11768485990",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.71671,
+      "lon": 90.423309,
+      "name": "Mitali Biddyapith High School, Swamibagh Rd, Dhaka",
+      "osm_id": "node/11780076016",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.719385,
+      "lon": 90.418169,
+      "name": "Bangladesh Oxford School - Wari, Chandi Charan Bosh St, Dhaka",
+      "osm_id": "node/11782394533",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.721106,
+      "lon": 90.41729,
+      "name": "Evergreen Education School ~ Wari, Joykali Mondir Road, Wari, Dhaka",
+      "osm_id": "node/11786444632",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.720279,
+      "lon": 90.417966,
+      "name": "Wari Abed High School, Jatrabari Gulistan Flyover, Dhaka",
+      "osm_id": "node/11786447990",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.72368,
+      "lon": 90.400973,
+      "name": "Ahmed Specialized Hospital, Mazed Sardar Road, Nimtoli Ln, Dhaka",
+      "osm_id": "node/11801270751",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.723547,
+      "lon": 90.399804,
+      "name": "Royal Care & Surgical Hospital, Hussaini Dalan Rd, Dhaka",
+      "osm_id": "node/11801300141",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.722726,
+      "lon": 90.405278,
+      "name": "National Veterinary Hospital, Bangabazar Chakkar, Dhaka",
+      "osm_id": "node/11801306198",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.723642,
+      "lon": 90.399523,
+      "name": "Paranpur A. Rouf Memorial School & College, Hosseni Dalan Road, Dhaka",
+      "osm_id": "node/11801311808",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.723282,
+      "lon": 90.400372,
+      "name": "Chowdhury General Hospital, Nazimuddin Rd, Dhaka",
+      "osm_id": "node/11801317395",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.724655,
+      "lon": 90.39949,
+      "name": "Burn & Plastic Surgery Unit, Hospital, Secretariate Road, Dhaka Medical College Hospital, Dhaka",
+      "osm_id": "node/11821795271",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.726031,
+      "lon": 90.397656,
+      "name": "Dhaka Medical College Hospital, Government hospital, Secretariat Rd, Dhaka",
+      "osm_id": "node/11821823342",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738565,
+      "lon": 90.379751,
+      "name": "Popular Medical College, Road No. 2, Dhaka",
+      "osm_id": "node/11824640904",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.734556,
+      "lon": 90.386457,
+      "name": "Sandhani Eye Hospital",
+      "osm_id": "node/11824655924",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.733514,
+      "lon": 90.387686,
+      "name": "Nilkhet High School, Katabon Rd, Dhaka",
+      "osm_id": "node/11824660004",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.735758,
+      "lon": 90.388681,
+      "name": "Shahid Buddhijibi Dr. Amin Uddin Government Primary School, Katabon Rd, Dhaka",
+      "osm_id": "node/11824662472",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741501,
+      "lon": 90.39311,
+      "name": "Module General Hospital, Poribagh Rd Number 2, Dhaka",
+      "osm_id": "node/11828173441",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.73874,
+      "lon": 90.393815,
+      "name": "BSMMU Outdoor 1 (Medicine), Hospital, BSMMU, Shahbagh Rd, Dhaka",
+      "osm_id": "node/11828200183",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740616,
+      "lon": 90.391266,
+      "name": "Bangladesh Endocrine Society (BES), Doctor, Sonargaon Road, Dhaka",
+      "osm_id": "node/11828230399",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.744287,
+      "lon": 90.384957,
+      "name": "Unico Hospitals PLC, Green Rd, Dhaka",
+      "osm_id": "node/11834658965",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.747225,
+      "lon": 90.392475,
+      "name": "Padma General Hospital, Sonargaon Road, Dhaka",
+      "osm_id": "node/11834684953",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.75068,
+      "lon": 90.387201,
+      "name": "SIBL Foundation Hospital, Fattah Plaza, Panthapath, Dhaka",
+      "osm_id": "node/11834701214",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742983,
+      "lon": 90.385221,
+      "name": "YWCA Higher Secondary Girls School, Green Corner, Green Square Road, Dhaka",
+      "osm_id": "node/11834701215",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750391,
+      "lon": 90.388749,
+      "name": "Platinum Hospital Limited, Panthapath, Dhaka",
+      "osm_id": "node/11834703012",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742586,
+      "lon": 90.38448,
+      "name": "Mukul Dental Clinic, Hospital, Green Square Road, Dhaka",
+      "osm_id": "node/11834727902",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.747985,
+      "lon": 90.390751,
+      "name": "Khan Hasan Adarsha Government Primary School, Sonargaon Road, Dhaka",
+      "osm_id": "node/11834735319",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741491,
+      "lon": 90.386127,
+      "name": "National Public School Dhaka, Public educational institution, Central Road, Dhaka",
+      "osm_id": "node/11834739127",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746509,
+      "lon": 90.385887,
+      "name": "Green Life Medical College Hospital, Bir Uttam Shafiullah Sarak, Green Rd, Dhaka",
+      "osm_id": "node/11834742028",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.745822,
+      "lon": 90.386344,
+      "name": "Reliance General & Renal Hospital, Corner, Green Rd, Dhaka",
+      "osm_id": "node/11834749924",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742135,
+      "lon": 90.384638,
+      "name": "Labid hospital Dhanmondi, Hospital, Green Square Road, Dhaka",
+      "osm_id": "node/11834760356",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.817283,
+      "lon": 90.355632,
+      "name": "Kamal Ahmed Majumdar School and College",
+      "osm_id": "node/11888927468",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817064,
+      "lon": 90.356106,
+      "name": "Ruonagar Central Hospital and Diagnoatics Center",
+      "osm_id": "node/11888938176",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.748207,
+      "lon": 90.38033,
+      "name": "The International Driving School",
+      "osm_id": "node/11922086094",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.75222,
+      "lon": 90.38069,
+      "name": "Apollo Hospital Information Center, Health consultant",
+      "osm_id": "node/11928192988",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.817226,
+      "lon": 90.366811,
+      "name": "Nahar Academy",
+      "osm_id": "node/11932360278",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816946,
+      "lon": 90.366382,
+      "name": "IMT Physiotheraphy Centre",
+      "osm_id": "node/11932386948",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809356,
+      "lon": 90.368445,
+      "name": "My Dentist Point",
+      "osm_id": "node/11932388164",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809198,
+      "lon": 90.368188,
+      "name": "Crescent Specialized Dental Service",
+      "osm_id": "node/11932388209",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809143,
+      "lon": 90.368216,
+      "name": "Hearing Care Centre",
+      "osm_id": "node/11932393023",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809398,
+      "lon": 90.36863,
+      "name": "Mars Hearing & Health",
+      "osm_id": "node/11932406800",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.810431,
+      "lon": 90.361331,
+      "name": "Madrasa E Baitul Kur'an",
+      "osm_id": "node/11932416801",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.809544,
+      "lon": 90.369266,
+      "name": "Shahid Abu Taleb High School",
+      "osm_id": "node/11932421169",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807046,
+      "lon": 90.355052,
+      "name": "Sirajia Islamia Madrasa",
+      "osm_id": "node/11939681874",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818786,
+      "lon": 90.365134,
+      "name": "Islami Bank Hospital",
+      "osm_id": "node/11939914491",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.818332,
+      "lon": 90.365273,
+      "name": "Metro Escape",
+      "osm_id": "node/11939931417",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.817992,
+      "lon": 90.365381,
+      "name": "Mentors",
+      "osm_id": "node/11939935377",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816466,
+      "lon": 90.365776,
+      "name": "Delta Health Care",
+      "osm_id": "node/11939966029",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.808983,
+      "lon": 90.367225,
+      "name": "DR. AZMAL HOSPITAL LTD.",
+      "osm_id": "node/11947042146",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809046,
+      "lon": 90.367457,
+      "name": "AALOK HEALTHCARE",
+      "osm_id": "node/11947045499",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.818292,
+      "lon": 90.36573,
+      "name": "Unique pain and paralysis center",
+      "osm_id": "node/11947046270",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.818991,
+      "lon": 90.365542,
+      "name": "Twinkle dental center",
+      "osm_id": "node/11947092835",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.820584,
+      "lon": 90.365098,
+      "name": "Reza's dental care",
+      "osm_id": "node/11947106144",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809776,
+      "lon": 90.368065,
+      "name": "Ideal Hearing Centre",
+      "osm_id": "node/11949225848",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.810093,
+      "lon": 90.36798,
+      "name": "Shono Bangladesh Hearing",
+      "osm_id": "node/11949232737",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.810598,
+      "lon": 90.367786,
+      "name": "Mery Stops",
+      "osm_id": "node/11949302142",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.814642,
+      "lon": 90.366309,
+      "name": "Novo Health Care",
+      "osm_id": "node/11949305051",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.810071,
+      "lon": 90.368024,
+      "name": "Princess Gallery",
+      "osm_id": "node/11949320549",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.811607,
+      "lon": 90.367565,
+      "name": "DigiLab",
+      "osm_id": "node/11949327413",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.74855,
+      "lon": 90.396275,
+      "name": "BIAM Model School and College",
+      "osm_id": "node/11951681628",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741874,
+      "lon": 90.410991,
+      "name": "Siddheswari girls' high school",
+      "osm_id": "node/11955225643",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.763252,
+      "lon": 90.361579,
+      "name": "Mohammadpur Swasthoseba Kendra",
+      "osm_id": "node/11978997959",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.764627,
+      "lon": 90.359024,
+      "name": "Cambridge school and college",
+      "osm_id": "node/11993561811",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.736439,
+      "lon": 90.408613,
+      "name": "Haji Shakhawat Anwara Eye Hospital, Private hospita",
+      "osm_id": "node/12002693645",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.737478,
+      "lon": 90.407569,
+      "name": "SKN Health services, Hospital",
+      "osm_id": "node/12002696339",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.751752,
+      "lon": 90.386153,
+      "name": "Retina Glaucoma Center & Superspecialty Eye Hospital",
+      "osm_id": "node/12009432533",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.755542,
+      "lon": 90.376201,
+      "name": "Bangladesh ENT Hospital",
+      "osm_id": "node/12009447140",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.751629,
+      "lon": 90.368341,
+      "name": "Neuro ICU, IBN SINA HOSPITAL",
+      "osm_id": "node/12012260642",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.75041,
+      "lon": 90.369892,
+      "name": "Bangladesh Medical College Hospital",
+      "osm_id": "node/12012276822",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.749415,
+      "lon": 90.37531,
+      "name": "Sunnydale Junior School (I to V)",
+      "osm_id": "node/12012280712",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747698,
+      "lon": 90.373541,
+      "name": "Junior Laboratory High School",
+      "osm_id": "node/12012289714",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.753633,
+      "lon": 90.376314,
+      "name": "Mastermind English Medium School (Junior Section)",
+      "osm_id": "node/12012290247",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.7458,
+      "lon": 90.374359,
+      "name": "Green Gems International School",
+      "osm_id": "node/12012297419",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750421,
+      "lon": 90.368919,
+      "name": "Wisdom International School",
+      "osm_id": "node/12012300037",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739447,
+      "lon": 90.378692,
+      "name": "Iranian International School",
+      "osm_id": "node/12012303329",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744435,
+      "lon": 90.379656,
+      "name": "Sunnydale Middle School",
+      "osm_id": "node/12012316099",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757486,
+      "lon": 90.360517,
+      "name": "Borabo Government Primary School",
+      "osm_id": "node/12014757065",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750028,
+      "lon": 90.368696,
+      "name": "Rainbow Heart Limited",
+      "osm_id": "node/12014800180",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753814,
+      "lon": 90.365772,
+      "name": "Al-Noor Eye Hospital, Hospita",
+      "osm_id": "node/12014805277",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.758474,
+      "lon": 90.363011,
+      "name": "Dipalok Ideal School",
+      "osm_id": "node/12014812711",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.755588,
+      "lon": 90.368149,
+      "name": "Lalmatia Girls High School and College",
+      "osm_id": "node/12014814945",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.760661,
+      "lon": 90.368923,
+      "name": "Summerfield International School",
+      "osm_id": "node/12014822698",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.752045,
+      "lon": 90.358039,
+      "name": "Al Noor Eye Hospital ( Permanent Building )",
+      "osm_id": "node/12022698666",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.756304,
+      "lon": 90.360265,
+      "name": "Child Heaven International School",
+      "osm_id": "node/12022698797",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756919,
+      "lon": 90.357385,
+      "name": "Drop In Center For Street & Working Children",
+      "osm_id": "node/12022724181",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738205,
+      "lon": 90.407313,
+      "name": "Willes Little Flower School And College",
+      "osm_id": "node/12028985686",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.734889,
+      "lon": 90.419197,
+      "name": "T&T Colony Clinic, Government hospital",
+      "osm_id": "node/12031141752",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.733546,
+      "lon": 90.420041,
+      "name": "T & T High School",
+      "osm_id": "node/12031146307",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.734267,
+      "lon": 90.420843,
+      "name": "Post Office High School",
+      "osm_id": "node/12033045582",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.730726,
+      "lon": 90.415372,
+      "name": "Uttar Brodol Primary School",
+      "osm_id": "node/12033120147",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743836,
+      "lon": 90.413694,
+      "name": "Malibag Dental Clinic, Hospital",
+      "osm_id": "node/12033292250",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742247,
+      "lon": 90.411242,
+      "name": "Shiddeshwari Girls High School",
+      "osm_id": "node/12033292330",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739321,
+      "lon": 90.410507,
+      "name": "Aurora Specialized Hospital Ltd.",
+      "osm_id": "node/12033301617",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742847,
+      "lon": 90.415083,
+      "name": "Rajarbag Police Lines School And College",
+      "osm_id": "node/12039817558",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74352,
+      "lon": 90.416076,
+      "name": "BNK Hospital Limited",
+      "osm_id": "node/12039836012",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740831,
+      "lon": 90.41926,
+      "name": "The Barakah General Hospital Limited,",
+      "osm_id": "node/12039837605",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741014,
+      "lon": 90.418879,
+      "name": "Safe Ideal School",
+      "osm_id": "node/12039840239",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.733185,
+      "lon": 90.423974,
+      "name": "Ideal Govt. Primary School",
+      "osm_id": "node/12041449368",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.736625,
+      "lon": 90.422629,
+      "name": "Motijheel Colony High School",
+      "osm_id": "node/12041452224",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738301,
+      "lon": 90.421149,
+      "name": "Motijheel Government Girls High School",
+      "osm_id": "node/12041458611",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738443,
+      "lon": 90.422006,
+      "name": "Pan Pacific Hospital,Training & Research Institute Ltd",
+      "osm_id": "node/12041458864",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738613,
+      "lon": 90.420343,
+      "name": "Motijheel Government Boys High School",
+      "osm_id": "node/12041472918",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.735583,
+      "lon": 90.42307,
+      "name": "Ideal School and College",
+      "osm_id": "node/12041480718",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.72122,
+      "lon": 90.422899,
+      "name": "Ramakrishna Mission High School",
+      "osm_id": "node/12043377578",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.726529,
+      "lon": 90.42305,
+      "name": "Bangladesh Bank Medical Center",
+      "osm_id": "node/12043411274",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.719067,
+      "lon": 90.422637,
+      "name": "Kamrunnesa Govt. Girls High School",
+      "osm_id": "node/12045828553",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739891,
+      "lon": 90.427608,
+      "name": "Apollo Hospitals Information Centre",
+      "osm_id": "node/12055114747",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.737426,
+      "lon": 90.428823,
+      "name": "Atish diponkor sarak, Hospital",
+      "osm_id": "node/12055114749",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.735496,
+      "lon": 90.430068,
+      "name": "Dharmaragika High School",
+      "osm_id": "node/12055136614",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.73061,
+      "lon": 90.428792,
+      "name": "Friends Care Hospital Ltd, Hospital",
+      "osm_id": "node/12055149772",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.729248,
+      "lon": 90.430542,
+      "name": "Rowshan Ara Hospital, Hospital",
+      "osm_id": "node/12055156667",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.733162,
+      "lon": 90.428911,
+      "name": "Bismillah Driving School",
+      "osm_id": "node/12055182315",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.758461,
+      "lon": 90.385006,
+      "name": "Ispahani Islamia Eye Institute and Hospital",
+      "osm_id": "node/12056911932",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753028,
+      "lon": 90.38171,
+      "name": "Square Hospital",
+      "osm_id": "node/12056943177",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.732475,
+      "lon": 90.430027,
+      "name": "Mugda Medical College & Hospital",
+      "osm_id": "node/12056985340",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.715549,
+      "lon": 90.431484,
+      "name": "ICDDRB, Kamalapur Field office",
+      "osm_id": "node/12057038789",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.716684,
+      "lon": 90.430733,
+      "name": "Brahmonchiron Government Primary School",
+      "osm_id": "node/12057082878",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.713186,
+      "lon": 90.430621,
+      "name": "Al-Karim General Hospital limited",
+      "osm_id": "node/12057091932",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.722373,
+      "lon": 90.428491,
+      "name": "Shaheed Shah Jahan Government Primary School",
+      "osm_id": "node/12057092245",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.716477,
+      "lon": 90.431002,
+      "name": "Rose Garden High School Main Branch",
+      "osm_id": "node/12057095383",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.870154,
+      "lon": 90.39105,
+      "name": "QED",
+      "osm_id": "node/12075640869",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.861533,
+      "lon": 90.400471,
+      "name": "Millennium Orthopaedic Hospital, Hospital",
+      "osm_id": "node/12082606288",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.869833,
+      "lon": 90.399786,
+      "name": "RMC Hospital, Hospital",
+      "osm_id": "node/12086867999",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.869613,
+      "lon": 90.399447,
+      "name": "Averroes International School - Uttara Branch",
+      "osm_id": "node/12086881885",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.868715,
+      "lon": 90.401632,
+      "name": "Azampur Darul Ulum Madrasa, Religious school",
+      "osm_id": "node/12086910705",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.824673,
+      "lon": 90.355136,
+      "name": "Duaripara Government College",
+      "osm_id": "node/12103758401",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.884355,
+      "lon": 90.39648,
+      "name": "Tongi Gonosastho Hospital",
+      "osm_id": "node/12104110385",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.886408,
+      "lon": 90.39873,
+      "name": "Monnoo textile mills high school,School administration office",
+      "osm_id": "node/12104120403",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.885756,
+      "lon": 90.399349,
+      "name": "Jyoti Hygiene Solution at Ashraf Textile High School",
+      "osm_id": "node/12104121178",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807177,
+      "lon": 90.355583,
+      "name": "South Asian Scholars School and College",
+      "osm_id": "node/12140026014",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.806179,
+      "lon": 90.35691,
+      "name": "Orchid International School",
+      "osm_id": "node/12186239811",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.805682,
+      "lon": 90.357358,
+      "name": "Fiqh Research Center",
+      "osm_id": "node/12187515520",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.811895,
+      "lon": 90.377537,
+      "name": "Grameen Shikkha Non-Formal Slum School",
+      "osm_id": "node/12194295829",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814776,
+      "lon": 90.36889,
+      "name": "",
+      "osm_id": "node/12196290690",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815926,
+      "lon": 90.359693,
+      "name": "TA-Block Upashthanik Primary School -1",
+      "osm_id": "node/12196484062",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815211,
+      "lon": 90.358254,
+      "name": "Shikhon kendro",
+      "osm_id": "node/12196484065",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81568,
+      "lon": 90.358712,
+      "name": "TA-Block Upashthanik Primary School -2",
+      "osm_id": "node/12196484086",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81854,
+      "lon": 90.371679,
+      "name": "Progress prepratory School",
+      "osm_id": "node/12196548219",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818321,
+      "lon": 90.371749,
+      "name": "Markajut Tanjil Hifzul Quran Madrasha",
+      "osm_id": "node/12196548220",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814176,
+      "lon": 90.369595,
+      "name": "Makrajul Hudda",
+      "osm_id": "node/12196593667",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818957,
+      "lon": 90.371909,
+      "name": "Foyjane Khaja Goribe Newaj",
+      "osm_id": "node/12196650690",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818998,
+      "lon": 90.372082,
+      "name": "Rowjatul Ulum Madrasa",
+      "osm_id": "node/12196650698",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817268,
+      "lon": 90.370329,
+      "name": "Hajrat Aisha Mohila Madrasha",
+      "osm_id": "node/12196660752",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817597,
+      "lon": 90.373386,
+      "name": "Brac Clinic",
+      "osm_id": "node/12196751278",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.811679,
+      "lon": 90.348605,
+      "name": "Jamiah Islamiah Hamiussunnah Madrasa",
+      "osm_id": "node/12196781884",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.812264,
+      "lon": 90.348793,
+      "name": "Ananda Niketan Primary School",
+      "osm_id": "node/12196781885",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.811808,
+      "lon": 90.348581,
+      "name": "Radda HmSfp centre",
+      "osm_id": "node/12196803239",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.814106,
+      "lon": 90.376616,
+      "name": "Dhaka Ahsania Mission",
+      "osm_id": "node/12196886408",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815403,
+      "lon": 90.360692,
+      "name": "Madrashatul Madina",
+      "osm_id": "node/12197284174",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817726,
+      "lon": 90.369943,
+      "name": "PDAP School",
+      "osm_id": "node/12198377158",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818641,
+      "lon": 90.369661,
+      "name": "Mijamuddin Memmorial Pre School",
+      "osm_id": "node/12198377161",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.82809,
+      "lon": 90.358684,
+      "name": "Markazul Uloom Al Islamia Madrasha",
+      "osm_id": "node/12198821903",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827244,
+      "lon": 90.358551,
+      "name": "Alokito Mission School",
+      "osm_id": "node/12198821908",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826818,
+      "lon": 90.357188,
+      "name": "Mosjid Bhittik Shishu O Gonoshikkha Karjokrom",
+      "osm_id": "node/12198821909",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828513,
+      "lon": 90.356915,
+      "name": "Alo Clinic",
+      "osm_id": "node/12198821913",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.827306,
+      "lon": 90.357206,
+      "name": "Brac Primary School",
+      "osm_id": "node/12198821930",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828364,
+      "lon": 90.358617,
+      "name": "Khadimul Quran Madrasha",
+      "osm_id": "node/12198821945",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828312,
+      "lon": 90.358063,
+      "name": "Madrashaye Jillul Quran O Atimkhana",
+      "osm_id": "node/12198821946",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827522,
+      "lon": 90.358193,
+      "name": "Hope Child Day Care & Mother Care Centre",
+      "osm_id": "node/12198821948",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814332,
+      "lon": 90.368708,
+      "name": "",
+      "osm_id": "node/12198873083",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820766,
+      "lon": 90.367299,
+      "name": "Mirpur general hospital",
+      "osm_id": "node/12216061701",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.818616,
+      "lon": 90.372171,
+      "name": "Progress preparatory school",
+      "osm_id": "node/12218492236",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.88534,
+      "lon": 90.390063,
+      "name": "Uttara General Hospital",
+      "osm_id": "node/12278512822",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.878437,
+      "lon": 90.394055,
+      "name": "Uttara Lake View Specialized Hospital (Pvt.) LTD",
+      "osm_id": "node/12278513242",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.757322,
+      "lon": 90.368996,
+      "name": "",
+      "osm_id": "node/12306592742",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.709468,
+      "lon": 90.432988,
+      "name": "Udvash Jatrabari Branch",
+      "osm_id": "node/12438469001",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.704345,
+      "lon": 90.446257,
+      "name": "Salman Hospital and Diagnosis center",
+      "osm_id": "node/12438469002",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.769599,
+      "lon": 90.367628,
+      "name": "Bangladesh Trauma Specialized Hospital, Hospital",
+      "osm_id": "node/12500525024",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768438,
+      "lon": 90.368641,
+      "name": "Remedy Care Hospital Limited, Hospital",
+      "osm_id": "node/12500528723",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.748593,
+      "lon": 90.369725,
+      "name": "Dr. Lina's Skin & Aesthetics",
+      "osm_id": "node/12666787705",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.808181,
+      "lon": 90.38215,
+      "name": "OGSB HOSPITAL ওজিএসবি হাসপাতাল",
+      "osm_id": "node/12809436001",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.824811,
+      "lon": 90.368771,
+      "name": "Zara health care hospital diagnostic center জারা হেলথ কেয়ার হাসপাতাল ও ডায়াগনস্টিক সেন্টার",
+      "osm_id": "node/12823844802",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.800936,
+      "lon": 90.358371,
+      "name": "UCEP Mirpur Technical School",
+      "osm_id": "node/13260941812",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804986,
+      "lon": 90.36427,
+      "name": "Apple Tree International School, International school",
+      "osm_id": "node/13264864139",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.806472,
+      "lon": 90.367232,
+      "name": "National Healthcare Network, Ibrahim General Hospital, Hospital",
+      "osm_id": "node/13264876696",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.806857,
+      "lon": 90.370502,
+      "name": "Adarsha High School, High school",
+      "osm_id": "node/13264889801",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808006,
+      "lon": 90.367865,
+      "name": "FSCD Burn Unite Hospital, Hospital",
+      "osm_id": "node/13266817855",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.807346,
+      "lon": 90.370032,
+      "name": "Radda MCH-FP Centre (Mirpur-10), Hospital",
+      "osm_id": "node/13266865265",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.807561,
+      "lon": 90.370015,
+      "name": "Government Outdoor Dispensary mirpur 10 (GPD), Hospital",
+      "osm_id": "node/13266871699",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.793818,
+      "lon": 90.365245,
+      "name": "Al ihsaanah",
+      "osm_id": "node/13357431001",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822551,
+      "lon": 90.364683,
+      "name": "কসমো স্কুল",
+      "osm_id": "node/13372075002",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804824,
+      "lon": 90.380697,
+      "name": "Development Research Initiative (dRi)",
+      "osm_id": "node/13526108401",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807235,
+      "lon": 90.375103,
+      "name": "Al-Sharif International School",
+      "osm_id": "node/13526299602",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807081,
+      "lon": 90.379643,
+      "name": "Hazi Ali Hossain High School",
+      "osm_id": "node/13527557801",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.806887,
+      "lon": 90.370741,
+      "name": "Adarsha high school gate",
+      "osm_id": "node/13527619402",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808139,
+      "lon": 90.373176,
+      "name": "Hope International School",
+      "osm_id": "node/13528529501",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808163,
+      "lon": 90.372838,
+      "name": "ERGO Academic Care",
+      "osm_id": "node/13528537601",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808749,
+      "lon": 90.372483,
+      "name": "শিক্ষানীড় একাডেমিক কোচিং",
+      "osm_id": "node/13528606501",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747346,
+      "lon": 90.371607,
+      "name": "Maple Leaf International School",
+      "osm_id": "node/13653354301",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738687,
+      "lon": 90.393641,
+      "name": "Medicine and Dental OPD PG Hospital",
+      "osm_id": "node/13720464602",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738696,
+      "lon": 90.394141,
+      "name": "BMU Surgery OPD",
+      "osm_id": "node/13720465401",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.721411,
+      "lon": 90.421476,
+      "name": "icddr,b diagnostic laboratories at Motijheel",
+      "osm_id": "node/13743283919",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.87369,
+      "lon": 90.388337,
+      "name": "GUK EYE HOSPITAL",
+      "osm_id": "node/13798510101",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809753,
+      "lon": 90.367718,
+      "name": "আলোক ডায়াগনোস্টিক সেন্টার",
+      "osm_id": "node/13813786616",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.739172,
+      "lon": 90.394678,
+      "name": "D Block, BMU",
+      "osm_id": "node/13875153001",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.751869,
+      "lon": 90.385745,
+      "name": "BRB Hospital",
+      "osm_id": "node/13954370219",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.758531,
+      "lon": 90.373154,
+      "name": "Monovubon Center",
+      "osm_id": "node/13955183042",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.878936,
+      "lon": 90.392664,
+      "name": "Shaheed Monsur Ali medical college and hospital",
+      "osm_id": "node/13986125001",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.705038,
+      "lon": 90.446452,
+      "name": "জামি'আ ইসলামিয়া আশরাফুল উলূম মহিলা মাদ্রাসা ও এতিমখানা",
+      "osm_id": "node/14100366601",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.70507,
+      "lon": 90.446459,
+      "name": "ছন্টেক মহিলা মাদ্রাসা",
+      "osm_id": "node/14100366701",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745651,
+      "lon": 90.385346,
+      "name": "Labaid Cancer Hospital",
+      "osm_id": "node/14109866201",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.752165,
+      "lon": 90.385023,
+      "name": "Dhaka Fertility Center",
+      "osm_id": "node/14138630769",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.76899,
+      "lon": 90.368692,
+      "name": "পপুলার ডায়াগনস্টিক সেন্টার",
+      "osm_id": "node/14150090401",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.745759,
+      "lon": 90.372694,
+      "name": "IBN SINA TRUST (supply chain management)",
+      "osm_id": "node/14162005001",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.721539,
+      "lon": 90.424489,
+      "name": "",
+      "osm_id": "node/14219792419",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.73882,
+      "lon": 90.375504,
+      "name": "Nitor Hospital",
+      "osm_id": "node/14245880957",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.742054,
+      "lon": 90.373781,
+      "name": "Liver Gastric Colorectal Specialized Hospital",
+      "osm_id": "node/14246337224",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742026,
+      "lon": 90.373811,
+      "name": "Professor Dr. Md. Shahidur Rahman",
+      "osm_id": "node/14246337225",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.745678,
+      "lon": 90.372101,
+      "name": "Women and Children's General Hospital",
+      "osm_id": "node/14247677134",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746169,
+      "lon": 90.37169,
+      "name": "Justice Amin Ahmed Charity Clinic",
+      "osm_id": "node/14247677161",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.746238,
+      "lon": 90.371076,
+      "name": "IBN Sina Cancer Hospital",
+      "osm_id": "node/14247677172",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.746273,
+      "lon": 90.371052,
+      "name": "Paediatric Pulmonologist - Dr. MS Khaled",
+      "osm_id": "node/14247677173",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.748346,
+      "lon": 90.369705,
+      "name": "Cancer Services and Research Center",
+      "osm_id": "node/14252416709",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.749369,
+      "lon": 90.369005,
+      "name": "Apollo Clinic",
+      "osm_id": "node/14252772900",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.749242,
+      "lon": 90.369099,
+      "name": "Dr Tamjeed Alam",
+      "osm_id": "node/14252785301",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.750487,
+      "lon": 90.36823,
+      "name": "Sikder Medical Hall",
+      "osm_id": "node/14252785320",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.750882,
+      "lon": 90.368494,
+      "name": "Dhaka Cancer and General Hospital",
+      "osm_id": "node/14252785325",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.751684,
+      "lon": 90.367844,
+      "name": "IBN Sina (Building 6)",
+      "osm_id": "node/14252785346",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.751604,
+      "lon": 90.36742,
+      "name": "Akij Insaf Diagnostic and Consultation Center",
+      "osm_id": "node/14252785351",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.754441,
+      "lon": 90.364844,
+      "name": "South Breeze School (Senior Section)",
+      "osm_id": "node/14259291960",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.754909,
+      "lon": 90.364343,
+      "name": "",
+      "osm_id": "node/14259291962",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756008,
+      "lon": 90.363132,
+      "name": "Dr Hasan Nazir Uddin",
+      "osm_id": "node/14259291966",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.759226,
+      "lon": 90.359113,
+      "name": "Baitush Sharaf Eye Car Center",
+      "osm_id": "node/14264129366",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.75851,
+      "lon": 90.363643,
+      "name": "Mohammadpur Prepatory School and College",
+      "osm_id": "node/14268507973",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738114,
+      "lon": 90.377028,
+      "name": "Laster Medical Center",
+      "osm_id": "node/14277555723",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741143,
+      "lon": 90.382628,
+      "name": "Creative Skills Limited",
+      "osm_id": "node/14286743969",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741198,
+      "lon": 90.382644,
+      "name": "New Horizons Computer Learning",
+      "osm_id": "node/14286743970",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741392,
+      "lon": 90.382599,
+      "name": "Creative IT Institute",
+      "osm_id": "node/14286743975",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741352,
+      "lon": 90.382517,
+      "name": "Brighskills",
+      "osm_id": "node/14286743976",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74139,
+      "lon": 90.382498,
+      "name": "Unilink Education",
+      "osm_id": "node/14286743977",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.87049,
+      "lon": 90.403546,
+      "name": "American SuperSpecialty Hospital",
+      "osm_id": "node/1496128734",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82458,
+      "lon": 90.363417,
+      "name": "Mother Teresa Catholic School",
+      "osm_id": "node/1723621140",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.751595,
+      "lon": 90.368919,
+      "name": "Ibn Sina Hospital",
+      "osm_id": "node/1787175313",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741014,
+      "lon": 90.412348,
+      "name": "Popular",
+      "osm_id": "node/1936362153",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753887,
+      "lon": 90.370731,
+      "name": "Oxford International School",
+      "osm_id": "node/2320124389",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.752392,
+      "lon": 90.385329,
+      "name": "Samorita Hospital",
+      "osm_id": "node/2320394258",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.722642,
+      "lon": 90.40078,
+      "name": "Nabab Katra Govt. Primary School",
+      "osm_id": "node/2454249973",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.716664,
+      "lon": 90.399309,
+      "name": "Holy Heart International School & College",
+      "osm_id": "node/2492201727",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.716736,
+      "lon": 90.39897,
+      "name": "Mowlovibazar Govt. Primary School",
+      "osm_id": "node/2492201731",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.719229,
+      "lon": 90.40287,
+      "name": "IET Govt. Primary School",
+      "osm_id": "node/2513005148",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.717204,
+      "lon": 90.402836,
+      "name": "Eden English School",
+      "osm_id": "node/2529402082",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.71664,
+      "lon": 90.402612,
+      "name": "",
+      "osm_id": "node/2529403544",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.716886,
+      "lon": 90.402529,
+      "name": "",
+      "osm_id": "node/2529403962",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.719965,
+      "lon": 90.405525,
+      "name": "Darut Ta-liz Modrara",
+      "osm_id": "node/2530818329",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.719958,
+      "lon": 90.404957,
+      "name": "Polash Academy",
+      "osm_id": "node/2530818331",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.732957,
+      "lon": 90.424034,
+      "name": "Motijheel Model High School and College",
+      "osm_id": "node/266105919",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.874799,
+      "lon": 90.396733,
+      "name": "Uttara Adhunik Medical College",
+      "osm_id": "node/266877864",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.867307,
+      "lon": 90.396671,
+      "name": "Uttara Cresent",
+      "osm_id": "node/266885101",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.869156,
+      "lon": 90.404109,
+      "name": "Uttara Community Hospital",
+      "osm_id": "node/2697236496",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.868717,
+      "lon": 90.402229,
+      "name": "DPS STS School",
+      "osm_id": "node/2712496060",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739122,
+      "lon": 90.394261,
+      "name": "Institute of Nuclear Medicine",
+      "osm_id": "node/3006174850",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.739674,
+      "lon": 90.395369,
+      "name": "Cabin Block",
+      "osm_id": "node/3006177812",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.730262,
+      "lon": 90.407265,
+      "name": "Free Friday Clinic",
+      "osm_id": "node/3015256422",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.756848,
+      "lon": 90.357496,
+      "name": "Inara International School",
+      "osm_id": "node/3070477433",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.884556,
+      "lon": 90.408193,
+      "name": "",
+      "osm_id": "node/3104950858",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.738681,
+      "lon": 90.37343,
+      "name": "BM Laboratory School",
+      "osm_id": "node/3294899861",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.740136,
+      "lon": 90.370805,
+      "name": "Mollick preparatory school / Singing Academy",
+      "osm_id": "node/3296902383",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739623,
+      "lon": 90.370622,
+      "name": "Amin Medical Center",
+      "osm_id": "node/3296935663",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.739135,
+      "lon": 90.375944,
+      "name": "Ibn Sina Consultation & Diagonastic Center",
+      "osm_id": "node/3315890011",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.739545,
+      "lon": 90.375045,
+      "name": "Japan Bangladesh Friendship Hospital",
+      "osm_id": "node/3315890963",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746031,
+      "lon": 90.359861,
+      "name": "Kochi Kantho School",
+      "osm_id": "node/3321019199",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756221,
+      "lon": 90.356294,
+      "name": "Faizur Rahman Ideal Institute",
+      "osm_id": "node/3321035210",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745469,
+      "lon": 90.362537,
+      "name": "Urban Primary Health Care Center",
+      "osm_id": "node/3321172255",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.74585,
+      "lon": 90.370343,
+      "name": "Naz-E-Noor Hospital",
+      "osm_id": "node/3328858519",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746324,
+      "lon": 90.368519,
+      "name": "Darul Guran Academy",
+      "osm_id": "node/3329002758",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745174,
+      "lon": 90.369006,
+      "name": "Holy Rose School and College",
+      "osm_id": "node/3330682713",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746377,
+      "lon": 90.36547,
+      "name": "Lotas National School",
+      "osm_id": "node/3330682715",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747628,
+      "lon": 90.366036,
+      "name": "Mohammadia Aliya Madrasha",
+      "osm_id": "node/3330682716",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743871,
+      "lon": 90.366865,
+      "name": "Razemosare National Primary School",
+      "osm_id": "node/3330682719",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747489,
+      "lon": 90.366951,
+      "name": "Sinnomul Sonkary Prathomik Biddaloy School",
+      "osm_id": "node/3330682720",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743749,
+      "lon": 90.367736,
+      "name": "West Dhanmondi Ideal School",
+      "osm_id": "node/3330682721",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74735,
+      "lon": 90.361342,
+      "name": "Al-Haj Abdul Hasem Khan UCEP School",
+      "osm_id": "node/3330896655",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746905,
+      "lon": 90.361411,
+      "name": "Confidence Ideal School",
+      "osm_id": "node/3330896656",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746993,
+      "lon": 90.36216,
+      "name": "Jaago Foundation",
+      "osm_id": "node/3330928332",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.748449,
+      "lon": 90.363241,
+      "name": "Dhaka Art College",
+      "osm_id": "node/3330955264",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74707,
+      "lon": 90.364927,
+      "name": "Cetona Bikash Kendro",
+      "osm_id": "node/3330957054",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747101,
+      "lon": 90.364908,
+      "name": "Dhaka Real School",
+      "osm_id": "node/3330957055",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.748361,
+      "lon": 90.364252,
+      "name": "Pathsala School",
+      "osm_id": "node/3330957056",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.749268,
+      "lon": 90.362315,
+      "name": "Safe School",
+      "osm_id": "node/3330992966",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.749513,
+      "lon": 90.366448,
+      "name": "Al Hossain Girls High School",
+      "osm_id": "node/3330995066",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.749695,
+      "lon": 90.36353,
+      "name": "Dhaka Pre Laboratory High School",
+      "osm_id": "node/3330995067",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.749382,
+      "lon": 90.366335,
+      "name": "West Dhanmondi Yusuf High School",
+      "osm_id": "node/3330995068",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.737549,
+      "lon": 90.372423,
+      "name": "Zigatola Model Government Primary School",
+      "osm_id": "node/3331741677",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739911,
+      "lon": 90.370841,
+      "name": "Mollick Preparatory School",
+      "osm_id": "node/3332686908",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750529,
+      "lon": 90.36305,
+      "name": "Children Gordon High School",
+      "osm_id": "node/3332706405",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750203,
+      "lon": 90.362158,
+      "name": "Muhammed Arabi Jalfizul Quran School",
+      "osm_id": "node/3332706408",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750788,
+      "lon": 90.36175,
+      "name": "Shahid Buddhisibi Ideal Acadamy",
+      "osm_id": "node/3332706409",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.75025,
+      "lon": 90.367775,
+      "name": "Safs London School and College",
+      "osm_id": "node/3332755941",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750134,
+      "lon": 90.367722,
+      "name": "School of Development (SODA)",
+      "osm_id": "node/3332755942",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.740653,
+      "lon": 90.374251,
+      "name": "Government Remeta Employee Hospital",
+      "osm_id": "node/3528909645",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742077,
+      "lon": 90.369492,
+      "name": "Radient Rose School",
+      "osm_id": "node/3528909646",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741647,
+      "lon": 90.37315,
+      "name": "Hieare School",
+      "osm_id": "node/3528984476",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743671,
+      "lon": 90.370006,
+      "name": "Just International School",
+      "osm_id": "node/3528984477",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74455,
+      "lon": 90.371275,
+      "name": "Redient Rose School",
+      "osm_id": "node/3529010373",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.740774,
+      "lon": 90.370636,
+      "name": "Vertex Educare",
+      "osm_id": "node/3529010374",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.871201,
+      "lon": 90.397187,
+      "name": "Uttara High School and College",
+      "osm_id": "node/363468052",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.751745,
+      "lon": 90.36737,
+      "name": "Bangladesh Eye Hospital",
+      "osm_id": "node/364419618",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.743483,
+      "lon": 90.382585,
+      "name": "Gonoshastha Nagar Hospital",
+      "osm_id": "node/364425541",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.737073,
+      "lon": 90.386652,
+      "name": "Meherun Homeo Pharmacy",
+      "osm_id": "node/3671354272",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.748974,
+      "lon": 90.377374,
+      "name": "Dhanmondi Girls School",
+      "osm_id": "node/373077652",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741027,
+      "lon": 90.418684,
+      "name": "AL-Barakah General Hospital",
+      "osm_id": "node/3731446676",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.802763,
+      "lon": 90.370642,
+      "name": "Al-Helal Hospital",
+      "osm_id": "node/3732390817",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.744251,
+      "lon": 90.372324,
+      "name": "Prime Bank Eye Hospitals",
+      "osm_id": "node/3732776471",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.74719,
+      "lon": 90.370439,
+      "name": "Eden Multicare Hospital",
+      "osm_id": "node/3732862292",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.737429,
+      "lon": 90.428586,
+      "name": "",
+      "osm_id": "node/3734289774",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.807559,
+      "lon": 90.369693,
+      "name": "radda",
+      "osm_id": "node/3734803537",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.868216,
+      "lon": 90.394064,
+      "name": "",
+      "osm_id": "node/3734921272",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.816138,
+      "lon": 90.374075,
+      "name": "Mirpur Shaheen School",
+      "osm_id": "node/3737236615",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816653,
+      "lon": 90.367458,
+      "name": "Eye hospital",
+      "osm_id": "node/3740064551",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809036,
+      "lon": 90.368553,
+      "name": "Amplifire Coaching Center",
+      "osm_id": "node/3781576312",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.80902,
+      "lon": 90.369259,
+      "name": "Mariam Hannan Memorial Model School",
+      "osm_id": "node/3781578491",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.809753,
+      "lon": 90.370037,
+      "name": "Sarkar Homeo Hall",
+      "osm_id": "node/3781601257",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.737574,
+      "lon": 90.409824,
+      "name": "Islami Bank Central Hospital",
+      "osm_id": "node/3797620952",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.731709,
+      "lon": 90.406109,
+      "name": "BIRDEM General Hospital 2",
+      "osm_id": "node/3797662116",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.813917,
+      "lon": 90.374126,
+      "name": "Alor Pothe Community Learning Centre",
+      "osm_id": "node/3810789982",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814675,
+      "lon": 90.373064,
+      "name": "Danida Frame School",
+      "osm_id": "node/3810804096",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.813757,
+      "lon": 90.372573,
+      "name": "Marie Stopes Clinic",
+      "osm_id": "node/3810805552",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.814609,
+      "lon": 90.371708,
+      "name": "Khankah Kaderia Mukhtaria",
+      "osm_id": "node/3810810664",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807457,
+      "lon": 90.379076,
+      "name": "Adiba Consultation Centre",
+      "osm_id": "node/3810811190",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.812936,
+      "lon": 90.373531,
+      "name": "Cambridge International School and Coaching Centre",
+      "osm_id": "node/3810840933",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.812986,
+      "lon": 90.375577,
+      "name": "Rahmania Hafizia Madrasah and Yatimkhana",
+      "osm_id": "node/3810906085",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.812098,
+      "lon": 90.36977,
+      "name": "Silver Lining International School",
+      "osm_id": "node/3810910300",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.812287,
+      "lon": 90.370005,
+      "name": "Saleha Khatun Memorial School",
+      "osm_id": "node/3810917204",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.810351,
+      "lon": 90.375268,
+      "name": "Apollo Dental Clinic & Medical Care",
+      "osm_id": "node/3810926785",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.815397,
+      "lon": 90.371043,
+      "name": "Saberi International School",
+      "osm_id": "node/3810930199",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815186,
+      "lon": 90.371355,
+      "name": "Tara Medical Centre",
+      "osm_id": "node/3810938213",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.8149,
+      "lon": 90.371597,
+      "name": "S. B. F. Model School",
+      "osm_id": "node/3810962885",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814434,
+      "lon": 90.375868,
+      "name": "The Learning Coaching Centre",
+      "osm_id": "node/3810970193",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.755034,
+      "lon": 90.368221,
+      "name": "Lalmatia Girls High School",
+      "osm_id": "node/387552314",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.755715,
+      "lon": 90.368589,
+      "name": "Lalmatia Mohila College",
+      "osm_id": "node/387552315",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.754077,
+      "lon": 90.360751,
+      "name": "Mokbul Hossain Degree College",
+      "osm_id": "node/387552421",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.866862,
+      "lon": 90.39551,
+      "name": "Uttara Cresent Hospital",
+      "osm_id": "node/3907717965",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.864678,
+      "lon": 90.394739,
+      "name": "Yale International School",
+      "osm_id": "node/3907734182",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.710653,
+      "lon": 90.411916,
+      "name": "National Hospital",
+      "osm_id": "node/395065676",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741474,
+      "lon": 90.387702,
+      "name": "",
+      "osm_id": "node/4068042738",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742148,
+      "lon": 90.383741,
+      "name": "World University of Bangladesh",
+      "osm_id": "node/4142190891",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.806547,
+      "lon": 90.367452,
+      "name": "Medinova Hospital",
+      "osm_id": "node/4206412116",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.872931,
+      "lon": 90.396695,
+      "name": "Parashmoni laboratory school.",
+      "osm_id": "node/4272686489",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807406,
+      "lon": 90.378448,
+      "name": "দারুল উলূম মাদ্রাসা Darul Ulum Madrasa",
+      "osm_id": "node/4307126059",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817432,
+      "lon": 90.368361,
+      "name": "Active Social welfare Society Health Clinic(একটিভ সোশাল ওয়েলফেয়ার সোসাইটি হেলথ ক্লিনিক)",
+      "osm_id": "node/4322832177",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.817176,
+      "lon": 90.3683,
+      "name": "Adorsho Dental Care(আদর্শ ডেন্টাল কেয়ার)",
+      "osm_id": "node/4322832178",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.818245,
+      "lon": 90.366055,
+      "name": "Akumunnessa Eye Clinic(আকুমুন্নেসা আই ক্লিনিক)",
+      "osm_id": "node/4322832184",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.819694,
+      "lon": 90.36679,
+      "name": "BGMEA Oboitinik School(বিজিএমইএ অবৈতনিক স্কুল)",
+      "osm_id": "node/4322832700",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.819662,
+      "lon": 90.367312,
+      "name": "BRAC (nurse)(ব্রাক (নার্স))",
+      "osm_id": "node/4322832701",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.817314,
+      "lon": 90.368085,
+      "name": "Baitul Mamur Madrasa Complex",
+      "osm_id": "node/4322832703",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817246,
+      "lon": 90.368768,
+      "name": "Creative Preparatory School(ক্রিয়েটিভ প্রিপারেটরি স্কুল)",
+      "osm_id": "node/4322832721",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81683,
+      "lon": 90.367641,
+      "name": "Dental and Maxilofacial Surgeon",
+      "osm_id": "node/4322832726",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.819308,
+      "lon": 90.370875,
+      "name": "Diamond Academy High School(ডায়মন্ড একাডেমি হাই স্কুল)",
+      "osm_id": "node/4322832729",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818263,
+      "lon": 90.366152,
+      "name": "Greenwich Academy(গ্রীনউইচ একাডেমী)",
+      "osm_id": "node/4322832748",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816655,
+      "lon": 90.366168,
+      "name": "Hamdord Laboratory and Health Centre",
+      "osm_id": "node/4322832751",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.820397,
+      "lon": 90.366981,
+      "name": "Holy Dental Clinic",
+      "osm_id": "node/4322832759",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.81778,
+      "lon": 90.366771,
+      "name": "Hritage Global School(হেরিটেজ গ্লোবাল স্কুল)",
+      "osm_id": "node/4322832761",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81951,
+      "lon": 90.365486,
+      "name": "Islami Bank Hospital",
+      "osm_id": "node/4322832764",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.81993,
+      "lon": 90.367042,
+      "name": "JS International Shhool(জে এস ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4322832765",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81658,
+      "lon": 90.375328,
+      "name": "Jafiya Islam International School(জাফিয়া ইসলাম ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4322832766",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820773,
+      "lon": 90.370365,
+      "name": "Lucky Pre Cadet School(লাকি প্রি ক্যাডেট স্কুল)",
+      "osm_id": "node/4322832991",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816752,
+      "lon": 90.366507,
+      "name": "Maa Dental Care(মা ডেন্টাল কেয়ার)",
+      "osm_id": "node/4322832996",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.81968,
+      "lon": 90.370592,
+      "name": "Madrasa Madinatul Ulum Yatimkhana",
+      "osm_id": "node/4322832997",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.819697,
+      "lon": 90.369449,
+      "name": "Mariyam Islamiya Madrasa and School",
+      "osm_id": "node/4322833000",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818829,
+      "lon": 90.369654,
+      "name": "Millat-E-Islamia Madrasa and School",
+      "osm_id": "node/4322833010",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820344,
+      "lon": 90.368507,
+      "name": "Mirpur Ideal Cadet High School(মিরপুর আইডিয়াল কাডেট হাই স্কুল)",
+      "osm_id": "node/4322833012",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81721,
+      "lon": 90.366351,
+      "name": "PDAP Clinic(পি ডি এ পি ক্লিনিক)",
+      "osm_id": "node/4322833030",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.817236,
+      "lon": 90.366357,
+      "name": "PDAP(পি ডি এ পি)",
+      "osm_id": "node/4322833031",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817406,
+      "lon": 90.366106,
+      "name": "Papyrus International School",
+      "osm_id": "node/4322833032",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817217,
+      "lon": 90.36858,
+      "name": "Pathsala priparetory school and Coaching",
+      "osm_id": "node/4322833034",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820602,
+      "lon": 90.371119,
+      "name": "Popular Dental Care(পপুলার ডেন্টাল কেয়ার)",
+      "osm_id": "node/4322833038",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.818299,
+      "lon": 90.366201,
+      "name": "Pre Cadet Child Care Home(প্রি ক্যাডেট চাইল্ড কেয়ার হোম)",
+      "osm_id": "node/4322833039",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818316,
+      "lon": 90.366346,
+      "name": "Prime Bank English Medium School",
+      "osm_id": "node/4322833040",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818942,
+      "lon": 90.368206,
+      "name": "Sotata Kindergarten School(সততা কিন্ডারগার্টেন স্কুল)",
+      "osm_id": "node/4322833395",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818915,
+      "lon": 90.367626,
+      "name": "Starlit Grammar School and College(স্টারলিট গ্রামার স্কুল এন্ড কলেজ)",
+      "osm_id": "node/4322833396",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81845,
+      "lon": 90.367452,
+      "name": "Sunmoon International School(সানমুন ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4322833401",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820063,
+      "lon": 90.368426,
+      "name": "T M I High School",
+      "osm_id": "node/4322833404",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.818547,
+      "lon": 90.367875,
+      "name": "The salvation army(দি সালভেসান আর্মি)",
+      "osm_id": "node/4322833413",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.818909,
+      "lon": 90.365547,
+      "name": "",
+      "osm_id": "node/4322833416",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.817775,
+      "lon": 90.370652,
+      "name": "Unique Grammar School(ইউনিক গ্রামার স্কুল)",
+      "osm_id": "node/4322833417",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817394,
+      "lon": 90.375473,
+      "name": "ability based learning centre(এবিলিটি বেসড লার্নিং সেন্টার)",
+      "osm_id": "node/4322833426",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817702,
+      "lon": 90.366379,
+      "name": "Physiotherapy Centre",
+      "osm_id": "node/4322833430",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.816759,
+      "lon": 90.366731,
+      "name": "shakti foundation(শক্তি ফাউন্ডেশন)",
+      "osm_id": "node/4322833432",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.703068,
+      "lon": 90.450805,
+      "name": "City Ideal School",
+      "osm_id": "node/4327682464",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817344,
+      "lon": 90.37321,
+      "name": "BRAC Metarnity Centre(ব্রাক মেটারনিটি সেন্টার)",
+      "osm_id": "node/4331663674",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.815943,
+      "lon": 90.37234,
+      "name": "Darul Ulum Koraniya Madrasa",
+      "osm_id": "node/4331663680",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815505,
+      "lon": 90.374005,
+      "name": "Dr. Priyanka Aziz Chamber(ডাঃ প্রিয়াংকা আজিজ চেম্বার)",
+      "osm_id": "node/4331663684",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.820919,
+      "lon": 90.366413,
+      "name": "Eden Mats (Eden Medical Assistant Training School)(ইডেন ম্যাটস ( ইডেন মেডিকেল এসিস্ট্যান্ট ট্রেনিং স্কুল))",
+      "osm_id": "node/4331663686",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815259,
+      "lon": 90.373993,
+      "name": "Fakirbari Bogdadiya Kuraniya Madrasa and Islami Pathhagar",
+      "osm_id": "node/4331663687",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816609,
+      "lon": 90.372602,
+      "name": "Friends Dental Care(ফ্রেন্ডস ডেন্টাল কেয়ার)",
+      "osm_id": "node/4331663790",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.815995,
+      "lon": 90.372477,
+      "name": "Grameen Shikkha School (GSID group)(গ্রামীন শিক্ষা স্কুল)",
+      "osm_id": "node/4331663791",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817369,
+      "lon": 90.373972,
+      "name": "Icddrb field office(আই সি ডি ডি আর বি ফিল্ড অফিস)",
+      "osm_id": "node/4331663794",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.8145,
+      "lon": 90.375286,
+      "name": "Joba Shishu Bandhob Shikkha Kendro(জবা শিশু বান্ধব শিক্ষা কেন্দ্র)",
+      "osm_id": "node/4331663800",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.821195,
+      "lon": 90.365133,
+      "name": "Layla dental clinic(লায়লা ডেন্টাল ক্লিনিক)",
+      "osm_id": "node/4331663803",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.824806,
+      "lon": 90.370265,
+      "name": "Madrasah Darus Sunnah",
+      "osm_id": "node/4331663808",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816443,
+      "lon": 90.373342,
+      "name": "Makki Jamiya Hafijia Madrasa and Etimkhana",
+      "osm_id": "node/4331663809",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817052,
+      "lon": 90.373879,
+      "name": "Mirpur Ideal School(মিরপুর আইডিয়াল স্কুল)",
+      "osm_id": "node/4331663816",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816055,
+      "lon": 90.373905,
+      "name": "Mirpur Shaheen school(মিরপুর শাহীন স্কুল)",
+      "osm_id": "node/4331663817",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816399,
+      "lon": 90.377697,
+      "name": "Palash Nagar Model School(পলাশ নগর মডেল স্কুল)",
+      "osm_id": "node/4331663826",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.817792,
+      "lon": 90.374329,
+      "name": "Progoti High School(প্রগতি উচ্চ বিদ্যালয়)",
+      "osm_id": "node/4331663828",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823519,
+      "lon": 90.370139,
+      "name": "Sultan Mollah Adorsho Uccho Bidyaloy(সুলতান মোল্লা আদর্শ উচ্চ বিদ্যালয়)",
+      "osm_id": "node/4331663846",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815439,
+      "lon": 90.374418,
+      "name": "Universal International School(ইউনিভার্সাল ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4331663852",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815596,
+      "lon": 90.374266,
+      "name": "Universal International School(ইউনিভার্সেল ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4331663853",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.735697,
+      "lon": 90.386316,
+      "name": "নিূরাণী কিন্ডার গার্ডেন",
+      "osm_id": "node/4333962593",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.766062,
+      "lon": 90.36949,
+      "name": "",
+      "osm_id": "node/4348283298",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.755228,
+      "lon": 90.380095,
+      "name": "",
+      "osm_id": "node/4357401918",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.739498,
+      "lon": 90.381416,
+      "name": "Modern Physiotherapy",
+      "osm_id": "node/4361747694",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738735,
+      "lon": 90.380268,
+      "name": "Anowara Medical Services",
+      "osm_id": "node/4361797738",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.741473,
+      "lon": 90.383012,
+      "name": "Motojogot Center",
+      "osm_id": "node/4362992806",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.741404,
+      "lon": 90.383021,
+      "name": "Advanced Laser Cosmetic and Skin Care Center",
+      "osm_id": "node/4363050365",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.735731,
+      "lon": 90.384301,
+      "name": "Medona Dental Clinic",
+      "osm_id": "node/4364200985",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.750568,
+      "lon": 90.368107,
+      "name": "",
+      "osm_id": "node/4365984245",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.881024,
+      "lon": 90.389208,
+      "name": "Parashmoni Labrador school",
+      "osm_id": "node/4377679429",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743883,
+      "lon": 90.416035,
+      "name": "Family Dentist",
+      "osm_id": "node/4381975631",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.717942,
+      "lon": 90.41599,
+      "name": "Nibedita General Hospital",
+      "osm_id": "node/4388781962",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.716,
+      "lon": 90.416376,
+      "name": "Bardem Hospital",
+      "osm_id": "node/4388841143",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.719424,
+      "lon": 90.416514,
+      "name": "Health Care",
+      "osm_id": "node/4388870973",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.739668,
+      "lon": 90.420587,
+      "name": "Islami Bank Hospital Buding 5",
+      "osm_id": "node/4389406404",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738045,
+      "lon": 90.42226,
+      "name": "Pan pacific Hospital",
+      "osm_id": "node/4389421503",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.822002,
+      "lon": 90.364888,
+      "name": "Academia(একাডেমিয়া)",
+      "osm_id": "node/4407990958",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.821452,
+      "lon": 90.368447,
+      "name": "Aftab Memorial Academy(আফতাব মেমোরিয়াল একাডেমি)",
+      "osm_id": "node/4407990960",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828406,
+      "lon": 90.36722,
+      "name": "Al Hikmah Hifz Madrasa",
+      "osm_id": "node/4407990963",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826746,
+      "lon": 90.368397,
+      "name": "Alim International School(আ\\'লিম ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4407990971",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815987,
+      "lon": 90.36777,
+      "name": "Ambission International school",
+      "osm_id": "node/4407990972",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827963,
+      "lon": 90.369653,
+      "name": "Bangladesh Sikkha Niketon High School (বাংলাদেশ আদর্শ শিক্ষা নিকেতন উচ্চ বিদ্যানিকেতন)",
+      "osm_id": "node/4407990980",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815856,
+      "lon": 90.368085,
+      "name": "Bluming Buds Centre for Autistic Children and Blooming Buds International School",
+      "osm_id": "node/4407990988",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823019,
+      "lon": 90.368893,
+      "name": "Dr Ainul Islam Khan Chamber(ড আইনুল ইসলাম চেম্বার)",
+      "osm_id": "node/4407994596",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.822871,
+      "lon": 90.36893,
+      "name": "Dr Nighat Rahman Chamber(ড নিঘাত রহমান)",
+      "osm_id": "node/4407994598",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.823088,
+      "lon": 90.368862,
+      "name": "Dr Sayeda Dil Afroz Chamber(ড সায়েদা দিল আফরোজ)",
+      "osm_id": "node/4407994599",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82792,
+      "lon": 90.366568,
+      "name": "EL Dorado Preparatory School(এল ডোরাডো প্রিপারেটরী স্কুল)",
+      "osm_id": "node/4407994604",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816526,
+      "lon": 90.367008,
+      "name": "Fatema nursing home(ফাতেমা নার্সিং হোম)",
+      "osm_id": "node/4407994610",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.81579,
+      "lon": 90.367999,
+      "name": "Ikra Ideal School(ইকরা আইডিয়াল স্কুল)",
+      "osm_id": "node/4407994620",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828383,
+      "lon": 90.368889,
+      "name": "Jamiya Arabia Ashrafia o Etimkhana",
+      "osm_id": "node/4407994625",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815749,
+      "lon": 90.367665,
+      "name": "Jamiya Islamia Kashemul Ulum Madrasah",
+      "osm_id": "node/4407994626",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815858,
+      "lon": 90.367634,
+      "name": "Jamiya Islamiya Kashemul Ulum Madrasa and Etim Khana",
+      "osm_id": "node/4407994627",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815619,
+      "lon": 90.366991,
+      "name": "Jannat Academy High School(জান্নাত একাডেমী হাই স্কুল)",
+      "osm_id": "node/4407994629",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823579,
+      "lon": 90.366197,
+      "name": "M D C model institute(এম ডি সি মডেল ইন্সটিটিউট)",
+      "osm_id": "node/4407994636",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823374,
+      "lon": 90.369244,
+      "name": "Madrasatul Darul Kuran",
+      "osm_id": "node/4407994644",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823252,
+      "lon": 90.369106,
+      "name": "Matri Chaya Dustho o Protibondhi Unnoyon school(মাতৃ ছায়া দুস্থ ও প্রতিবন্ধী উন্নয়ন স্কুল)",
+      "osm_id": "node/4407994649",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828522,
+      "lon": 90.368859,
+      "name": "Mirpur Mohila Madrasa",
+      "osm_id": "node/4407994655",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816251,
+      "lon": 90.371401,
+      "name": "Mirpur Shapla School",
+      "osm_id": "node/4407994656",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827774,
+      "lon": 90.366621,
+      "name": "Mitu manik kindergarten(মিতু মানিক কিন্ডারগার্টেন)",
+      "osm_id": "node/4407994657",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828552,
+      "lon": 90.367919,
+      "name": "Monoara Dental Care(মনোআরা ডেন্টাল কেয়ার)",
+      "osm_id": "node/4407994660",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.821536,
+      "lon": 90.365578,
+      "name": "Mysteria School intl(মিস্টেরিয়া স্কুল ইন্টারন্যাশনাল)",
+      "osm_id": "node/4407994664",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826357,
+      "lon": 90.364724,
+      "name": "Nahar academy ucccho biddaloy (নাহার একাডেমী উচ্চ বিদ্যালয়)",
+      "osm_id": "node/4407994665",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828239,
+      "lon": 90.368095,
+      "name": "Oral Dental Care(ওরাল ডেন্টাল কেয়ার)",
+      "osm_id": "node/4407994673",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.827912,
+      "lon": 90.365717,
+      "name": "Paradise international school",
+      "osm_id": "node/4407994676",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826884,
+      "lon": 90.366279,
+      "name": "Popular Medicine Corner (পপুলার মেডিসিন কর্নার)",
+      "osm_id": "node/4407994680",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.826563,
+      "lon": 90.364801,
+      "name": "Rabeya Maternity(রাবেয়া ম্যাটারনিটি)",
+      "osm_id": "node/4407994683",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.822894,
+      "lon": 90.368929,
+      "name": "Shishir Medical Hall(শিশির মেডিক্যাল হল)",
+      "osm_id": "node/4407994807",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.828954,
+      "lon": 90.366072,
+      "name": "Tabligul Ulum Madrasa o Etimkhana",
+      "osm_id": "node/4407994816",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828119,
+      "lon": 90.367813,
+      "name": "Tamirul Ummah Cadet Academy(তামিরুল উম্মাহ ক্যাডেট একাডেমি)",
+      "osm_id": "node/4407994820",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815487,
+      "lon": 90.367143,
+      "name": "The Australasian school and college(দি অস্ট্রেলেশিয়ান স্কুল অ্যান্ড কলেজ)",
+      "osm_id": "node/4407994822",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815946,
+      "lon": 90.371211,
+      "name": "Twinkle Kids Grammer School(টুইংকেল কিডস গ্রামার স্কুল)",
+      "osm_id": "node/4407994824",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822266,
+      "lon": 90.367446,
+      "name": "Esha-Atul Ulum Madrasha",
+      "osm_id": "node/4407994831",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.824268,
+      "lon": 90.367737,
+      "name": "littel angel international school(লিটল এনজেল ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4407994832",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.821418,
+      "lon": 90.369437,
+      "name": "shaheed Cadet Academy(শহিদ ক্যাডেট একাডেমি)",
+      "osm_id": "node/4407994834",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815546,
+      "lon": 90.36743,
+      "name": "south- east international school(সাউথ-ইস্ট ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4407994835",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828281,
+      "lon": 90.359014,
+      "name": "ঝিলের পাড় জামিয়া কিরাতুল হাফিজিয়া মাদ্রাসা",
+      "osm_id": "node/4432181512",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.82225,
+      "lon": 90.363286,
+      "name": "Adorsho Mohila Madrasa",
+      "osm_id": "node/4432181515",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.82608,
+      "lon": 90.368546,
+      "name": "Alif International School(আলিফ ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4432181526",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823468,
+      "lon": 90.364055,
+      "name": "Alok health Care(আলোক হেলথ কেয়ার)",
+      "osm_id": "node/4432181527",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82676,
+      "lon": 90.359045,
+      "name": "Alokita Mission School(আলোকিত মিশন স্কুল)",
+      "osm_id": "node/4432181528",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826483,
+      "lon": 90.362732,
+      "name": "Anwara Nursing Home(আনোয়ারা নার্সিং হোম)",
+      "osm_id": "node/4432181532",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82426,
+      "lon": 90.36176,
+      "name": "Apple tree international school(এ্যাপল ট্রি ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4432181534",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.824303,
+      "lon": 90.363526,
+      "name": "Asia Health Care and Diagonistic Centre(এসিয়া হেলথ কেয়ার অ্যান্ড ডায়াগনিস্টিক সেন্টার)",
+      "osm_id": "node/4432181536",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.826923,
+      "lon": 90.357386,
+      "name": "BRAC Pre-Primary School(ব্রাক প্রি-প্রাইমারী স্কুল)",
+      "osm_id": "node/4432181540",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827731,
+      "lon": 90.370098,
+      "name": "Brac Maternity Centre(ব্র্যাক মেটার্নিটি সেন্টার)",
+      "osm_id": "node/4432181553",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.826511,
+      "lon": 90.360706,
+      "name": "CANVAS Educational Institute(ক্যানভাস এডুকেশনাল ইন্সটিটিউট)",
+      "osm_id": "node/4432181554",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.825096,
+      "lon": 90.364994,
+      "name": "Candour International School(ক্যানডর ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4432181555",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.82318,
+      "lon": 90.364002,
+      "name": "Chowdury Doctors Chamber(চৌধুরী ডক্টরস চেম্বার)",
+      "osm_id": "node/4432181559",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.825205,
+      "lon": 90.365582,
+      "name": "Cosmic Health And Dental Care(কসমিক হেলথ এন্ড ডেন্টাল কেয়ার)",
+      "osm_id": "node/4432181561",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.824269,
+      "lon": 90.363335,
+      "name": "Dentist Square(ডেন্টিস্ট স্কয়ার)",
+      "osm_id": "node/4432181565",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.824225,
+      "lon": 90.362156,
+      "name": "Dhansiri Preparetory School(ধানসিঁড়ি প্রিপারেটরি স্কুল)",
+      "osm_id": "node/4432181568",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826311,
+      "lon": 90.357834,
+      "name": "Duari Para Darussunnah Adorsho Madrasa",
+      "osm_id": "node/4432181574",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822781,
+      "lon": 90.364006,
+      "name": "Fame International School(ফেইম ইন্টারন্যাশনাল স্কুল)",
+      "osm_id": "node/4432181581",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.8218,
+      "lon": 90.36393,
+      "name": "Gonoshasthaya Nagar Hospital mirpur (গণস্বাস্থ্য নগর হাসপাতাল ২ মিরপুর)",
+      "osm_id": "node/4432181587",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.823694,
+      "lon": 90.357093,
+      "name": "Holy Crisent School and College",
+      "osm_id": "node/4432181692",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827728,
+      "lon": 90.358202,
+      "name": "Hope Bangladesh Matri Seba Dan Kendro(হোপ বাংলাদেশ মাতৃসেবাদান কেন্দ্র)",
+      "osm_id": "node/4432181693",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.823285,
+      "lon": 90.357093,
+      "name": "Ibne Abbas Rahmatullah Institute",
+      "osm_id": "node/4432181694",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826413,
+      "lon": 90.368609,
+      "name": "Ideal Academy School(আইডিয়াল একাডেমী স্কুল)",
+      "osm_id": "node/4432181696",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823494,
+      "lon": 90.361489,
+      "name": "Juvenile English Medium School(জুভেনাইল ইংলিশ মিডিয়াম স্কুল)",
+      "osm_id": "node/4432181706",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827887,
+      "lon": 90.358837,
+      "name": "Khandakar Chamber(খন্দকার চেম্বার)",
+      "osm_id": "node/4432181714",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.823321,
+      "lon": 90.364036,
+      "name": "M I Dental Care(এম আই ডেন্টাল কেয়ার)",
+      "osm_id": "node/4432181723",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.823606,
+      "lon": 90.360267,
+      "name": "Madrasa Markatus Sunnah Tahiyatut Tullah",
+      "osm_id": "node/4432181727",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823755,
+      "lon": 90.357759,
+      "name": "Madrasa Sautul Hera",
+      "osm_id": "node/4432181728",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823163,
+      "lon": 90.357112,
+      "name": "Madrasatus Sufufa Al- Islamia Dhaka",
+      "osm_id": "node/4432181729",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827101,
+      "lon": 90.360837,
+      "name": "Markazud Dawah Al Islamia Dhaka",
+      "osm_id": "node/4432181732",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827858,
+      "lon": 90.361508,
+      "name": "Medic Health Care Ltd.(মেডিক হেলথ কেয়ার লি:)",
+      "osm_id": "node/4432181734",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.827694,
+      "lon": 90.36996,
+      "name": "Mirpur Cadet Dakhil Madrasa(মিরপুর ক্যাডেট দাখিল মাদ্রাসা)",
+      "osm_id": "node/4432181738",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822789,
+      "lon": 90.362931,
+      "name": "Mosjidul Aman",
+      "osm_id": "node/4432181744",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822902,
+      "lon": 90.357626,
+      "name": "Mou Rong Primary School",
+      "osm_id": "node/4432181745",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.821783,
+      "lon": 90.363928,
+      "name": "New international needs school(নিউ ইন্টারন্যাশনাল নিডস স্কুল)",
+      "osm_id": "node/4432181752",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823581,
+      "lon": 90.361033,
+      "name": "Noyontara UCLC(নয়নতারা ইউ সি এল সি)",
+      "osm_id": "node/4432181753",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822421,
+      "lon": 90.362118,
+      "name": "Obhijatrik School(অভিযাত্রিক স্কুল)",
+      "osm_id": "node/4432181755",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822973,
+      "lon": 90.364094,
+      "name": "Pallabi Dental Clinic(পল্লবী ডেন্টাল ক্লিনিক)",
+      "osm_id": "node/4432181760",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.82217,
+      "lon": 90.362319,
+      "name": "Pallabi Ta'limul Kuran Madrasha",
+      "osm_id": "node/4432181763",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826345,
+      "lon": 90.360994,
+      "name": "Play Land(প্লে ল্যান্ড)",
+      "osm_id": "node/4432181765",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826877,
+      "lon": 90.357636,
+      "name": "Pollobi Degree College(পল্লবী ডিগ্রী কলেজ)",
+      "osm_id": "node/4432181766",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.827747,
+      "lon": 90.363862,
+      "name": "Regent Hospital Ltd(রিজেন্ট হসপিটাল লিমিটেড)",
+      "osm_id": "node/4432181774",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.826022,
+      "lon": 90.366626,
+      "name": "Renaissanace Junior High School(রেনেসাঁ জুনিয়র হাই স্কুল)",
+      "osm_id": "node/4432181775",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.826417,
+      "lon": 90.359276,
+      "name": "Sher E Bangla Laboratory School(শের ই বাংলা ল্যাবরেটরি স্কুল)",
+      "osm_id": "node/4432181791",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.822806,
+      "lon": 90.357626,
+      "name": "Shishu Niramoy",
+      "osm_id": "node/4432181793",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.82616,
+      "lon": 90.363326,
+      "name": "Shurjomukhi Bidyaniketon(সুর্যমুখী বিদ্যানিকেতন)",
+      "osm_id": "node/4432181795",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.828174,
+      "lon": 90.364414,
+      "name": "সাউথ পয়েন্ট স্কুল অ্যান্ড কলেজ",
+      "osm_id": "node/4432181798",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823711,
+      "lon": 90.362022,
+      "name": "Tahsinul Quran Madrasa",
+      "osm_id": "node/4432181803",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.8222,
+      "lon": 90.362415,
+      "name": "Tania Hafij (Mukta) Chamber(তানিয়া হাফিজ (মুক্তা) চেম্বার)",
+      "osm_id": "node/4432181805",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.822214,
+      "lon": 90.362806,
+      "name": "Trust Model Academy(ট্রাস্ট মডেল একাডেমি)",
+      "osm_id": "node/4432181809",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.825924,
+      "lon": 90.365426,
+      "name": "ample education institute(এম্পল এডুকেশন ইন্সটিটিউট)",
+      "osm_id": "node/4432181815",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.825388,
+      "lon": 90.366308,
+      "name": "charulata pre school(চারুলতা প্রি স্কুল)",
+      "osm_id": "node/4432181818",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.820183,
+      "lon": 90.357073,
+      "name": "Gule Jannat Arifabad Mahila Madrasa",
+      "osm_id": "node/4432181825",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.824899,
+      "lon": 90.361954,
+      "name": "orgate creative academy(অরগেট ক্রিয়েটিভ একাডেমী)",
+      "osm_id": "node/4432181841",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.735813,
+      "lon": 90.417301,
+      "name": "Central Police Hospital",
+      "osm_id": "node/4436717701",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.729176,
+      "lon": 90.398666,
+      "name": "CARS",
+      "osm_id": "node/4462374792",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745954,
+      "lon": 90.374085,
+      "name": "Academia",
+      "osm_id": "node/4510512889",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745796,
+      "lon": 90.383633,
+      "name": "Dhanmondi Tutorial School",
+      "osm_id": "node/4517186491",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745296,
+      "lon": 90.381972,
+      "name": "Anwar Khan Modern Medical College Hospital",
+      "osm_id": "node/4518419989",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746376,
+      "lon": 90.385869,
+      "name": "Green Life Centre for Rheumatic Care and Research",
+      "osm_id": "node/4518976289",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.762516,
+      "lon": 90.3654,
+      "name": "Mohammadpur Infertility Care & Research Centre (ICRC)",
+      "osm_id": "node/4524681189",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.760188,
+      "lon": 90.37024,
+      "name": "Mohammadpur Preparatory High School (Boy's Section)",
+      "osm_id": "node/4527944326",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.761894,
+      "lon": 90.367684,
+      "name": "Mohammadpur Preparatory High School (Girl's Section)",
+      "osm_id": "node/4528121493",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.760488,
+      "lon": 90.371124,
+      "name": "YWCA School",
+      "osm_id": "node/4528171608",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.759718,
+      "lon": 90.370219,
+      "name": "St, Joseph School & College",
+      "osm_id": "node/4528473062",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.759608,
+      "lon": 90.3676,
+      "name": "SFX Green Herald School And College",
+      "osm_id": "node/4528473421",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.761288,
+      "lon": 90.371326,
+      "name": "London Grace School",
+      "osm_id": "node/4528529075",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.761498,
+      "lon": 90.371435,
+      "name": "Kriya, Drug Rehabilitation Center",
+      "osm_id": "node/4528529076",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.756797,
+      "lon": 90.374459,
+      "name": "Mother Care Hospital",
+      "osm_id": "node/4531545620",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.827649,
+      "lon": 90.368032,
+      "name": "English",
+      "osm_id": "node/4532130990",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746141,
+      "lon": 90.385489,
+      "name": "Green Life Medical College Hospital",
+      "osm_id": "node/4533184589",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.744768,
+      "lon": 90.376036,
+      "name": "Scholars' School & Collage (C1)",
+      "osm_id": "node/4543723790",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744152,
+      "lon": 90.374691,
+      "name": "Scholars's School & Collage (C2)",
+      "osm_id": "node/4543723791",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747373,
+      "lon": 90.372015,
+      "name": "Scholars' School & Collage (C3)",
+      "osm_id": "node/4543772190",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.863671,
+      "lon": 90.404964,
+      "name": "PADDO art school",
+      "osm_id": "node/4558061490",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746554,
+      "lon": 90.385764,
+      "name": "Green Life Medical College",
+      "osm_id": "node/4561237386",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809536,
+      "lon": 90.36812,
+      "name": "Popular Diagnostic Center Ltd Unit-2",
+      "osm_id": "node/4579879715",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.810617,
+      "lon": 90.369392,
+      "name": "Preparatory Grammar School",
+      "osm_id": "node/4579917601",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.811025,
+      "lon": 90.367697,
+      "name": "Merry's Stops",
+      "osm_id": "node/4580049596",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.806781,
+      "lon": 90.37083,
+      "name": "মিরপুর আদর্শ উচ্চবিদ্যালয়",
+      "osm_id": "node/4580053002",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750902,
+      "lon": 90.386855,
+      "name": "S@IFURS PANTHOPATH BRANCH",
+      "osm_id": "node/4582877889",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750558,
+      "lon": 90.369649,
+      "name": "Bangladesh Medical Collegee",
+      "osm_id": "node/4584791690",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.868912,
+      "lon": 90.396659,
+      "name": "Uttara modern hospital",
+      "osm_id": "node/4608145191",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.800375,
+      "lon": 90.356753,
+      "name": "DAPS",
+      "osm_id": "node/4658439289",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.752314,
+      "lon": 90.381317,
+      "name": "Square hospital extension bldg",
+      "osm_id": "node/4678674890",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.718229,
+      "lon": 90.416079,
+      "name": "",
+      "osm_id": "node/4685660690",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815457,
+      "lon": 90.36564,
+      "name": "Unique Physiotherapy",
+      "osm_id": "node/4693618889",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.73092,
+      "lon": 90.422823,
+      "name": "Bangladesh Bank High School",
+      "osm_id": "node/4712434387",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.75034,
+      "lon": 90.369591,
+      "name": "",
+      "osm_id": "node/4718786289",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.737513,
+      "lon": 90.423663,
+      "name": "Alo Art School",
+      "osm_id": "node/4737206825",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.865153,
+      "lon": 90.401741,
+      "name": "Dentist's Care",
+      "osm_id": "node/4743672022",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.805918,
+      "lon": 90.371898,
+      "name": "Mirpur Academy ( মিরপুর একাডেমি ) s2",
+      "osm_id": "node/4759028221",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.768152,
+      "lon": 90.367354,
+      "name": "Infertility Care and Research Centre (ICRC)",
+      "osm_id": "node/4795033621",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.765559,
+      "lon": 90.358267,
+      "name": "Begum Noorjahan Memorial Girls' High School",
+      "osm_id": "node/4838260793",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.755438,
+      "lon": 90.376102,
+      "name": "Deen Mohd Eye Hospital & Research Centre",
+      "osm_id": "node/4839320530",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.757145,
+      "lon": 90.375358,
+      "name": "Bangladesh Institute of Management (BIM)",
+      "osm_id": "node/4916754193",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.863514,
+      "lon": 90.405033,
+      "name": "Paddo Art School",
+      "osm_id": "node/5004826923",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.741308,
+      "lon": 90.424394,
+      "name": "Shahjahanpur Railway School",
+      "osm_id": "node/5017837723",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.800377,
+      "lon": 90.380955,
+      "name": "Rotary School and College",
+      "osm_id": "node/5171689522",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.746823,
+      "lon": 90.37668,
+      "name": "oronno school",
+      "osm_id": "node/5205948719",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.750946,
+      "lon": 90.365369,
+      "name": "Tokkhoshila Bidyalaya",
+      "osm_id": "node/5207808850",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.747515,
+      "lon": 90.373498,
+      "name": "kakoli school",
+      "osm_id": "node/5209798923",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.745237,
+      "lon": 90.372377,
+      "name": "Ibn Sina Hospital (head office)",
+      "osm_id": "node/5209803187",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.746359,
+      "lon": 90.372283,
+      "name": "",
+      "osm_id": "node/5209803627",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.747369,
+      "lon": 90.373593,
+      "name": "junior labotary",
+      "osm_id": "node/5209803878",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.870968,
+      "lon": 90.403577,
+      "name": "Kuwait Bangladesh Friendship Government Hospital",
+      "osm_id": "node/5216177321",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740358,
+      "lon": 90.394958,
+      "name": "Transfusion Unit",
+      "osm_id": "node/5298993124",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740335,
+      "lon": 90.394907,
+      "name": "Radiology And Imagine Department",
+      "osm_id": "node/5298993125",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740364,
+      "lon": 90.395134,
+      "name": "Physical Medicine and Rehabilitation Ward",
+      "osm_id": "node/5298993126",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740351,
+      "lon": 90.395021,
+      "name": "Transfusion Medicine Department",
+      "osm_id": "node/5299015622",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768748,
+      "lon": 90.369521,
+      "name": "Shaheed Suhrawardi Medical College Hospital",
+      "osm_id": "node/5342132622",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.733718,
+      "lon": 90.416093,
+      "name": "A Mohammodia Medical Center",
+      "osm_id": "node/5356283521",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.706813,
+      "lon": 90.433932,
+      "name": "Ideal kindergarten",
+      "osm_id": "node/5359446921",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.758175,
+      "lon": 90.366977,
+      "name": "Swapna Pharmacy",
+      "osm_id": "node/5494022722",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.757213,
+      "lon": 90.369167,
+      "name": "Winsom School and College",
+      "osm_id": "node/5494175123",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.712332,
+      "lon": 90.452552,
+      "name": "Matuail Adorsho Kidergarden & High School",
+      "osm_id": "node/5614470623",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.711578,
+      "lon": 90.449399,
+      "name": "Sristy Madokasokti Punorbason Kendra",
+      "osm_id": "node/5636427978",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.719369,
+      "lon": 90.422077,
+      "name": "Shahid Nabi High School",
+      "osm_id": "node/619037739",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744076,
+      "lon": 90.418449,
+      "name": "Shantibag High School",
+      "osm_id": "node/6192564961",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.732788,
+      "lon": 90.41954,
+      "name": "T&T University School and College",
+      "osm_id": "node/6419013794",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738214,
+      "lon": 90.422044,
+      "name": "প্যান প্যাসিফিক হাসপাতাল",
+      "osm_id": "node/6517470807",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.736401,
+      "lon": 90.423588,
+      "name": "Railway General Hospital",
+      "osm_id": "node/6517499159",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.731443,
+      "lon": 90.410975,
+      "name": "Little Jewels Nursery Infant and Junior School",
+      "osm_id": "node/6556320338",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.731324,
+      "lon": 90.408733,
+      "name": "Shegun Bagicha High School",
+      "osm_id": "node/6649783923",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.731321,
+      "lon": 90.408431,
+      "name": "Central Law College",
+      "osm_id": "node/6650007510",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.731282,
+      "lon": 90.409131,
+      "name": "Mahanagar Law College",
+      "osm_id": "node/6650007511",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744613,
+      "lon": 90.371074,
+      "name": "Mawla Dental Care",
+      "osm_id": "node/6771369985",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738963,
+      "lon": 90.374473,
+      "name": "Bangladesh Eye Care Hospital",
+      "osm_id": "node/6771640277",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.769181,
+      "lon": 90.371344,
+      "name": "Shahid Sohrawardy Medical College and Hospital",
+      "osm_id": "node/6900269014",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768362,
+      "lon": 90.370751,
+      "name": "National Center For Prevention Of Rheumatic Heart Diseases",
+      "osm_id": "node/6900269015",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768285,
+      "lon": 90.36888,
+      "name": "Jamuna General Hospital",
+      "osm_id": "node/6900269017",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768231,
+      "lon": 90.368904,
+      "name": "Prime Hospital",
+      "osm_id": "node/6900269018",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768285,
+      "lon": 90.368904,
+      "name": "Royal Multispecialist Hospital &Diagnostic Centre",
+      "osm_id": "node/6900269019",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768274,
+      "lon": 90.36881,
+      "name": "Dhaka Healthcare Hospital",
+      "osm_id": "node/6900269020",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768898,
+      "lon": 90.368689,
+      "name": "Care Medical College Hospital Ltd",
+      "osm_id": "node/6900269026",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.769136,
+      "lon": 90.368273,
+      "name": "College gate Diagnostic Center",
+      "osm_id": "node/6900269031",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.757731,
+      "lon": 90.370709,
+      "name": "Bangladesh Modern Homio Hall",
+      "osm_id": "node/6902628616",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.757605,
+      "lon": 90.369039,
+      "name": "Community Oncology Center",
+      "osm_id": "node/6902628625",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.75729,
+      "lon": 90.367811,
+      "name": "Diabetic Care & Advice",
+      "osm_id": "node/6902628626",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.758214,
+      "lon": 90.366985,
+      "name": "Sopna Pharmacy",
+      "osm_id": "node/6902628635",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.758874,
+      "lon": 90.366224,
+      "name": "Health Square",
+      "osm_id": "node/6902628639",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.763573,
+      "lon": 90.359386,
+      "name": "Dr Md Rezaul Karim",
+      "osm_id": "node/6902628659",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.764502,
+      "lon": 90.36096,
+      "name": "Khandakar Doctors Corner and Pharmacy",
+      "osm_id": "node/6902628662",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.769642,
+      "lon": 90.366676,
+      "name": "Ar Rafiyu General Hospital",
+      "osm_id": "node/6902628681",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.769394,
+      "lon": 90.36675,
+      "name": "National Diagnostic Complex Specialist Consultant Center",
+      "osm_id": "node/6902628682",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.767975,
+      "lon": 90.367089,
+      "name": "",
+      "osm_id": "node/6902628683",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768255,
+      "lon": 90.367992,
+      "name": "BDM Hospital",
+      "osm_id": "node/6902632988",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768457,
+      "lon": 90.368434,
+      "name": "Dhaka Institute Of Medical Technology",
+      "osm_id": "node/6902632990",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.768055,
+      "lon": 90.362036,
+      "name": "Popular Facio Dental Clinic",
+      "osm_id": "node/6902633001",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.762067,
+      "lon": 90.362944,
+      "name": "Sujon Homeo Clinic",
+      "osm_id": "node/6902633016",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.767567,
+      "lon": 90.367349,
+      "name": "Dhaka General Hospital",
+      "osm_id": "node/6902633029",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768123,
+      "lon": 90.36688,
+      "name": "Mononiramoy",
+      "osm_id": "node/6902633030",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.768112,
+      "lon": 90.366856,
+      "name": "Health Point Diagnostic",
+      "osm_id": "node/6902633031",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.769306,
+      "lon": 90.3672,
+      "name": "Thikana Madakashakti O Monorog Clinic",
+      "osm_id": "node/6902633032",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.769559,
+      "lon": 90.367114,
+      "name": "Vital Diagnostic Consultant Center",
+      "osm_id": "node/6902633040",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.718737,
+      "lon": 90.408066,
+      "name": "",
+      "osm_id": "node/6906207035",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.717797,
+      "lon": 90.416021,
+      "name": "",
+      "osm_id": "node/6906320136",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.760774,
+      "lon": 90.357155,
+      "name": "Al Shefa Medicine Centre, Dr Nazmul Islam",
+      "osm_id": "node/6908669759",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.760952,
+      "lon": 90.357065,
+      "name": "Doctors Care",
+      "osm_id": "node/6908669765",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.757184,
+      "lon": 90.361918,
+      "name": "Dhaka Diagnostic Center",
+      "osm_id": "node/6908669784",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.759013,
+      "lon": 90.364737,
+      "name": "Ahammed Pharma",
+      "osm_id": "node/6908693911",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.760754,
+      "lon": 90.363297,
+      "name": "Nagar Sastho Kendro",
+      "osm_id": "node/6908693915",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.761303,
+      "lon": 90.362403,
+      "name": "Islam's Homio & Harbal Care",
+      "osm_id": "node/6908693916",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.760068,
+      "lon": 90.36538,
+      "name": "Adorsha Homio Reacher Complex",
+      "osm_id": "node/6908693927",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.761955,
+      "lon": 90.365816,
+      "name": "Modern Harbal Group",
+      "osm_id": "node/6908693929",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.751528,
+      "lon": 90.368975,
+      "name": "IBN SINA HOSPITAL",
+      "osm_id": "node/6968431018",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.755485,
+      "lon": 90.369845,
+      "name": "Dr Mohammad Kamrujjaman (Ontu)",
+      "osm_id": "node/6968431036",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.754357,
+      "lon": 90.375135,
+      "name": "Farabi General Hospital",
+      "osm_id": "node/6968431041",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.753098,
+      "lon": 90.374747,
+      "name": "Dental Solution",
+      "osm_id": "node/6968431043",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.751609,
+      "lon": 90.360352,
+      "name": "Nagar Sastha Kendra",
+      "osm_id": "node/6968431066",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.765939,
+      "lon": 90.358764,
+      "name": "Japan City Dental",
+      "osm_id": "node/6968440923",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.75307,
+      "lon": 90.379441,
+      "name": "Sukrabad High School",
+      "osm_id": "node/6968675620",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816665,
+      "lon": 90.364768,
+      "name": "Dr. Abdullah al Mamun",
+      "osm_id": "node/7132442285",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.719759,
+      "lon": 90.41586,
+      "name": "Suborna Phermacy",
+      "osm_id": "node/7433554576",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.735435,
+      "lon": 90.42989,
+      "name": "ধর্মরাজিক উচ্চ বিদ্যালয়",
+      "osm_id": "node/7468105744",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.698347,
+      "lon": 90.444552,
+      "name": "A.K. School & College (2nd Campus)",
+      "osm_id": "node/7704393571",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.809502,
+      "lon": 90.36705,
+      "name": "New Life Int School",
+      "osm_id": "node/7711590605",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.701797,
+      "lon": 90.447381,
+      "name": "Shamsul Islam Ideal School and College",
+      "osm_id": "node/7732902776",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.697975,
+      "lon": 90.448792,
+      "name": "Star Light Pre Cadet School",
+      "osm_id": "node/7746922533",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.698344,
+      "lon": 90.445264,
+      "name": "S.R. Model School",
+      "osm_id": "node/7747038148",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.702574,
+      "lon": 90.44886,
+      "name": "Deshbangla Hospital and Diagnostic Centre",
+      "osm_id": "node/7787635920",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809461,
+      "lon": 90.374717,
+      "name": "Dr Elias Bhuiyan",
+      "osm_id": "node/8234544940",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809275,
+      "lon": 90.376667,
+      "name": "Barakah Homio Centre",
+      "osm_id": "node/8234545041",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.818292,
+      "lon": 90.365779,
+      "name": "Unique Pain & Paralysis Centre",
+      "osm_id": "node/8244931863",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809369,
+      "lon": 90.372406,
+      "name": "Dr Suja Uddin Ahmed",
+      "osm_id": "node/8340578498",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.809324,
+      "lon": 90.368197,
+      "name": "Mirpur Eye Hospital",
+      "osm_id": "node/8356460312",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809331,
+      "lon": 90.368216,
+      "name": "Al Hera Diagnostic Pvt. Ltd",
+      "osm_id": "node/8363086015",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.8194,
+      "lon": 90.364929,
+      "name": "Dr Z H Basunia",
+      "osm_id": "node/8389287314",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.806758,
+      "lon": 90.371272,
+      "name": "Save on Healthcare",
+      "osm_id": "node/8406878312",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809587,
+      "lon": 90.372917,
+      "name": "Jamiya Arabia Madinatul Ulum Madrasa",
+      "osm_id": "node/8535707485",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.81013,
+      "lon": 90.372783,
+      "name": "Oxford International School",
+      "osm_id": "node/8601748238",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808602,
+      "lon": 90.373223,
+      "name": "Charulata International School",
+      "osm_id": "node/8622546852",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.869171,
+      "lon": 90.388402,
+      "name": "Mastermind School Uttara Branch",
+      "osm_id": "node/8857848897",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.802595,
+      "lon": 90.378855,
+      "name": "Holy Vision International School",
+      "osm_id": "node/9523863298",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.72165,
+      "lon": 90.405879,
+      "name": "Mir Nawab Free Protibondhi School",
+      "osm_id": "node/9524757083",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.718198,
+      "lon": 90.407141,
+      "name": "Bongshal Rukon Uddin Tahfijul Kur'an Madrasa",
+      "osm_id": "node/9526094718",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.71318,
+      "lon": 90.411669,
+      "name": "Talimul Kur'an Madrasa",
+      "osm_id": "node/9526538916",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.733649,
+      "lon": 90.415646,
+      "name": "Al Maha Diagnostic Center & Medical Center",
+      "osm_id": "node/9528121566",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.733995,
+      "lon": 90.41585,
+      "name": "Best Diagnostic & Medical Center",
+      "osm_id": "node/9528144386",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.733444,
+      "lon": 90.415492,
+      "name": "Desh Diagnostic & Medical Centre",
+      "osm_id": "node/9528956536",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.734099,
+      "lon": 90.415886,
+      "name": "The Ideal Diagnostic & Medical",
+      "osm_id": "node/9528988918",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.732588,
+      "lon": 90.412971,
+      "name": "Bangladesh Diagnostic & Medical Centre",
+      "osm_id": "node/9528996422",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.732056,
+      "lon": 90.414255,
+      "name": "Medi Care Diagnostic & Consultations Centre",
+      "osm_id": "node/9528997127",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.732482,
+      "lon": 90.415088,
+      "name": "Modern Diagnostic Centre Ltd",
+      "osm_id": "node/9528998878",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.732304,
+      "lon": 90.415065,
+      "name": "Euro Asia Diagnostic & Medical Centre",
+      "osm_id": "node/9528999625",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.734854,
+      "lon": 90.417143,
+      "name": "Medicus Diagnostic & Medical Centre;Rahat Trade International",
+      "osm_id": "node/9529535162",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.734759,
+      "lon": 90.417431,
+      "name": "Asia Diagnostic & Medical Centre",
+      "osm_id": "node/9529540775",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.731575,
+      "lon": 90.420738,
+      "name": "Ras Health Care",
+      "osm_id": "node/9529695302",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.733616,
+      "lon": 90.383925,
+      "name": "",
+      "osm_id": "node/9530788909",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.712995,
+      "lon": 90.411726,
+      "name": "Old City Hearing Centre",
+      "osm_id": "node/9576982058",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.741566,
+      "lon": 90.373362,
+      "name": "Oboshorprapto Govt. Employees Hospital",
+      "osm_id": "node/9580169352",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.745664,
+      "lon": 90.365233,
+      "name": "Khadija Pre-Cadet & High School",
+      "osm_id": "node/9582340482",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.80709,
+      "lon": 90.369899,
+      "name": "Alif Homeo Hall",
+      "osm_id": "node/9589904057",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.80936,
+      "lon": 90.370486,
+      "name": "Homeopathy Pharmacy",
+      "osm_id": "node/9599455994",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.806779,
+      "lon": 90.373067,
+      "name": "Mirpur English Version school& college",
+      "osm_id": "node/9603259145",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.870329,
+      "lon": 90.390677,
+      "name": "Lubana General Hospital & Uttara Cardiac Center",
+      "osm_id": "node/9623365111",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.808304,
+      "lon": 90.379089,
+      "name": "Kisur Bidya Niketan",
+      "osm_id": "node/9693392349",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744542,
+      "lon": 90.385005,
+      "name": "Green View Clinic",
+      "osm_id": "node/9807891113",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.747729,
+      "lon": 90.385851,
+      "name": "B K Diagnostic",
+      "osm_id": "node/9807913077",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.743141,
+      "lon": 90.384418,
+      "name": "Dr. Shariful Alam",
+      "osm_id": "node/9807922690",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.743162,
+      "lon": 90.384425,
+      "name": "Thyroid Centre",
+      "osm_id": "node/9807925200",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.747696,
+      "lon": 90.385848,
+      "name": "DG Lab",
+      "osm_id": "node/9807941366",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.748662,
+      "lon": 90.386498,
+      "name": "Dhanmondi Clinic",
+      "osm_id": "node/9807941372",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.743154,
+      "lon": 90.384419,
+      "name": "Dr. Md. Abu Hanif",
+      "osm_id": "node/9807949855",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.743284,
+      "lon": 90.384473,
+      "name": "New Mukta Clinic",
+      "osm_id": "node/9807958176",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.749339,
+      "lon": 90.386448,
+      "name": "Comfort Doctors Chamber",
+      "osm_id": "node/9807963937",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.800271,
+      "lon": 90.35629,
+      "name": "PC LAB",
+      "osm_id": "node/9811086912",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.743603,
+      "lon": 90.415341,
+      "name": "Proshanti Hospital Limited",
+      "osm_id": "node/9811265398",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.75034,
+      "lon": 90.387093,
+      "name": "Unihealth Specialised Hospital",
+      "osm_id": "node/9811606429",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.809101,
+      "lon": 90.378985,
+      "name": "Kishalay Bidya Niketan",
+      "osm_id": "node/9811614934",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.809149,
+      "lon": 90.378444,
+      "name": "Kishalay Bidya Niketon B-2",
+      "osm_id": "node/9811639768",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.758056,
+      "lon": 90.381245,
+      "name": "রাজধানী উচ্চ বিদ্যালয়",
+      "osm_id": "relation/10186731",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757679,
+      "lon": 90.375326,
+      "name": "Dhanmondi Govt. Boys' High School",
+      "osm_id": "relation/10186779",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.814207,
+      "lon": 90.367436,
+      "name": "Mirpur Bangla High school",
+      "osm_id": "relation/6370535",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.823532,
+      "lon": 90.366261,
+      "name": "Mirpur Development College (M.D.C) Model School and College",
+      "osm_id": "relation/6397347",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.825776,
+      "lon": 90.361779,
+      "name": "Pallabi Majedul Islam Model High School",
+      "osm_id": "relation/6502330",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714949,
+      "lon": 90.402183,
+      "name": "Armanitola Govt. High School",
+      "osm_id": "relation/8284239",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.719421,
+      "lon": 90.403937,
+      "name": "Birsrestha Motiur Rahman Govt High School",
+      "osm_id": "relation/8665454",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.715623,
+      "lon": 90.401296,
+      "name": "Mahuttuli Govt Primary Boys & Girls School",
+      "osm_id": "relation/8670107",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.72433,
+      "lon": 90.399094,
+      "name": "Arafat General Hospital",
+      "osm_id": "way/103973022",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.725907,
+      "lon": 90.398045,
+      "name": "Dhaka Medical College Hospital",
+      "osm_id": "way/1049690948",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738,
+      "lon": 90.422352,
+      "name": "Islami Bank Hospital, Motijheel",
+      "osm_id": "way/1085151494",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.732513,
+      "lon": 90.430052,
+      "name": "Mugda Medical College Hospital",
+      "osm_id": "way/1100986259",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.756541,
+      "lon": 90.369615,
+      "name": "Averroes International School Junior Section",
+      "osm_id": "way/1235803203",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.753979,
+      "lon": 90.365484,
+      "name": "CIty Hospital",
+      "osm_id": "way/1240697230",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753579,
+      "lon": 90.367331,
+      "name": "Euro Bangla Heart Hospital",
+      "osm_id": "way/1240697231",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753806,
+      "lon": 90.365708,
+      "name": "Al-Noor Eye Hospital",
+      "osm_id": "way/1240697232",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.755416,
+      "lon": 90.367503,
+      "name": "Neonatal-Paediatric and General Hospital",
+      "osm_id": "way/1242266125",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.804837,
+      "lon": 90.355713,
+      "name": "Islamee Adarsha Uchcha Bidyalay",
+      "osm_id": "way/1313769334",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.731019,
+      "lon": 90.4289,
+      "name": "Ideal School & College, Mugda Branch",
+      "osm_id": "way/1411409781",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.720579,
+      "lon": 90.418588,
+      "name": "Sher E Bangla Balika Mahavidyalaya",
+      "osm_id": "way/1412501855",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.728888,
+      "lon": 90.401118,
+      "name": "Bangladesh Shishu Academy",
+      "osm_id": "way/1412504397",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714499,
+      "lon": 90.41872,
+      "name": "Boston International School",
+      "osm_id": "way/1412655218",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714499,
+      "lon": 90.419015,
+      "name": "Narinda K. E. Hamid Govt. Primary School",
+      "osm_id": "way/1412655219",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.815203,
+      "lon": 90.354657,
+      "name": "Government Rupnagar Model School and College",
+      "osm_id": "way/1506803635",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757267,
+      "lon": 90.371364,
+      "name": "Govt. Lalmatia Housing Society High School & College",
+      "osm_id": "way/1530347557",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756822,
+      "lon": 90.374576,
+      "name": "Mother Care Hospital (Pvt) Ltd.",
+      "osm_id": "way/1530967946",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.80697,
+      "lon": 90.379523,
+      "name": "Haji Ali High School",
+      "osm_id": "way/1556751415",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.73687,
+      "lon": 90.410726,
+      "name": "Sazzad's Amazing Dental",
+      "osm_id": "way/1562019222",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738634,
+      "lon": 90.379711,
+      "name": "Popular Medical College",
+      "osm_id": "way/1568502560",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.752467,
+      "lon": 90.385404,
+      "name": "Shomrita Pvt Hospital",
+      "osm_id": "way/223102062",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.721968,
+      "lon": 90.399034,
+      "name": "Diabetic Hospital",
+      "osm_id": "way/234110229",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.722655,
+      "lon": 90.40085,
+      "name": "",
+      "osm_id": "way/236072231",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744163,
+      "lon": 90.372042,
+      "name": "Northern International Medical College & Hospital",
+      "osm_id": "way/262506884",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.745292,
+      "lon": 90.372398,
+      "name": "IBN Sina Diagonistic and Imaging Centre",
+      "osm_id": "way/262513599",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741533,
+      "lon": 90.374953,
+      "name": "Medinova Medical Services",
+      "osm_id": "way/262527470",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.753022,
+      "lon": 90.381634,
+      "name": "Square Hospitals",
+      "osm_id": "way/263802748",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.804602,
+      "lon": 90.361442,
+      "name": "Mirpur Govt. Primary School",
+      "osm_id": "way/268587651",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.805222,
+      "lon": 90.362456,
+      "name": "National Bangla High School",
+      "osm_id": "way/268587652",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.734167,
+      "lon": 90.38796,
+      "name": "Nilkhet Schhol",
+      "osm_id": "way/296100641",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757047,
+      "lon": 90.39144,
+      "name": "Tejgao Govt. High School",
+      "osm_id": "way/296530691",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.74732,
+      "lon": 90.392498,
+      "name": "Padma General Hospital",
+      "osm_id": "way/296578259",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.740596,
+      "lon": 90.395288,
+      "name": "PG Outdoor",
+      "osm_id": "way/296797390",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.767628,
+      "lon": 90.363898,
+      "name": "Mohammadpur Government High School",
+      "osm_id": "way/297209648",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.767696,
+      "lon": 90.363476,
+      "name": "Mohammadpur Gov. High School Ground",
+      "osm_id": "way/297209781",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.765945,
+      "lon": 90.363005,
+      "name": "Kisholoy Girls' School",
+      "osm_id": "way/297224876",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742412,
+      "lon": 90.396081,
+      "name": "PG Nursing Department",
+      "osm_id": "way/297302859",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.763726,
+      "lon": 90.360095,
+      "name": "Bangabandhu Government Primary School",
+      "osm_id": "way/297328904",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756189,
+      "lon": 90.367364,
+      "name": "Lyceum International School",
+      "osm_id": "way/298820577",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.754995,
+      "lon": 90.364429,
+      "name": "Academia",
+      "osm_id": "way/298821505",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.749201,
+      "lon": 90.38623,
+      "name": "Comfort Hospital;Comfort Diagnostic Center",
+      "osm_id": "way/299229532",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.74316,
+      "lon": 90.382717,
+      "name": "Harun Eye Foundation Hospital",
+      "osm_id": "way/299284344",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.76573,
+      "lon": 90.364465,
+      "name": "Bushra Dental Clinic",
+      "osm_id": "way/302573049",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.745227,
+      "lon": 90.366137,
+      "name": "Imperial International School & College",
+      "osm_id": "way/322743164",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.744696,
+      "lon": 90.371155,
+      "name": "Northern Medical College & Hospital",
+      "osm_id": "way/323098339",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.742644,
+      "lon": 90.373398,
+      "name": "AB Bank Academy",
+      "osm_id": "way/323107638",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742635,
+      "lon": 90.372463,
+      "name": "Salvation School",
+      "osm_id": "way/323111064",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743413,
+      "lon": 90.370197,
+      "name": "Marie Stopes",
+      "osm_id": "way/326624837",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.702961,
+      "lon": 90.433903,
+      "name": "Dolairpar High School",
+      "osm_id": "way/332599781",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.743277,
+      "lon": 90.384208,
+      "name": "Central Hospital Limited",
+      "osm_id": "way/344865244",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.804466,
+      "lon": 90.378054,
+      "name": "Unani and Ayrbedic medical college and hospital",
+      "osm_id": "way/367202089",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.738894,
+      "lon": 90.42026,
+      "name": "Motijheel Government Boys' High School",
+      "osm_id": "way/367576427",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.737976,
+      "lon": 90.420968,
+      "name": "Motijheel Government Girls' High School",
+      "osm_id": "way/367577966",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807588,
+      "lon": 90.371264,
+      "name": "Mirpur Girls Ideal School and College",
+      "osm_id": "way/367803178",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807589,
+      "lon": 90.37047,
+      "name": "Shenpara Porbota primary School",
+      "osm_id": "way/367803641",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804018,
+      "lon": 90.366855,
+      "name": "Madrasah-E-Baitul Mamur",
+      "osm_id": "way/368124242",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.805147,
+      "lon": 90.366856,
+      "name": "Dhaka YMCA School",
+      "osm_id": "way/368134714",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804501,
+      "lon": 90.368628,
+      "name": "Baptist Mission Intergrated School",
+      "osm_id": "way/369352053",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.800199,
+      "lon": 90.363665,
+      "name": "Monipur High School",
+      "osm_id": "way/369386801",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.807522,
+      "lon": 90.369761,
+      "name": "RADDA",
+      "osm_id": "way/369448879",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.804225,
+      "lon": 90.369316,
+      "name": "",
+      "osm_id": "way/369449311",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808743,
+      "lon": 90.36835,
+      "name": "Aalok Diagnostic Center",
+      "osm_id": "way/369712205",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.811614,
+      "lon": 90.37702,
+      "name": "Poddo Shishu-Bandhob Sikkha Kendra",
+      "osm_id": "way/376336868",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.808823,
+      "lon": 90.37356,
+      "name": "Mirpur Pain Management Centre",
+      "osm_id": "way/376344765",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.814831,
+      "lon": 90.373244,
+      "name": "GHT OKAIDI Health Clinic",
+      "osm_id": "way/376353546",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.813057,
+      "lon": 90.376354,
+      "name": "Alhajj Abbas Uddin High School",
+      "osm_id": "way/377702274",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.869632,
+      "lon": 90.401846,
+      "name": "Rajuk field",
+      "osm_id": "way/381000283",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.763525,
+      "lon": 90.360847,
+      "name": "Motherland Int'L School",
+      "osm_id": "way/386391018",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.816206,
+      "lon": 90.354355,
+      "name": "ঢাকা আইডিয়াল স্কুল",
+      "osm_id": "way/399487720",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757078,
+      "lon": 90.370133,
+      "name": "Wheaton International School",
+      "osm_id": "way/409832434",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804333,
+      "lon": 90.368731,
+      "name": "",
+      "osm_id": "way/432426393",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738054,
+      "lon": 90.379389,
+      "name": "Dhanmondi Oro-Dental Surgery",
+      "osm_id": "way/438488906",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.741994,
+      "lon": 90.383036,
+      "name": "Labaid Specialized Hospital",
+      "osm_id": "way/438548318",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741635,
+      "lon": 90.383329,
+      "name": "Lab Aid Cardiac Hospital",
+      "osm_id": "way/438552972",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.741649,
+      "lon": 90.381994,
+      "name": "Saalim Wisdom School",
+      "osm_id": "way/438602398",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742893,
+      "lon": 90.382153,
+      "name": "Laser Skin",
+      "osm_id": "way/438718938",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.742081,
+      "lon": 90.384835,
+      "name": "Gonosastho Pharisaical",
+      "osm_id": "way/438720623",
+      "site_type": "clinic"
+    },
+    {
+      "lat": 23.718994,
+      "lon": 90.422627,
+      "name": "Kamrunnesa Govt Girls School",
+      "osm_id": "way/439208009",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.713918,
+      "lon": 90.41871,
+      "name": "Bangladesh Oxford International School",
+      "osm_id": "way/441230696",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.713031,
+      "lon": 90.418582,
+      "name": "Narinda Govt. Primary Girls School",
+      "osm_id": "way/441234796",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.806733,
+      "lon": 90.355611,
+      "name": "Chetona Model Academy",
+      "osm_id": "way/442294968",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.714677,
+      "lon": 90.420951,
+      "name": "Narinda Govt. High School",
+      "osm_id": "way/442878397",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.763657,
+      "lon": 90.361989,
+      "name": "Ananda Niketon European School",
+      "osm_id": "way/445784732",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742188,
+      "lon": 90.411173,
+      "name": "Siddheshwari Girls High School",
+      "osm_id": "way/447190950",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.738203,
+      "lon": 90.407626,
+      "name": "Wills Little Flower School and College",
+      "osm_id": "way/447737249",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.804713,
+      "lon": 90.368594,
+      "name": "",
+      "osm_id": "way/451852026",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757374,
+      "lon": 90.369013,
+      "name": "Averroes International School",
+      "osm_id": "way/457497096",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.739823,
+      "lon": 90.378486,
+      "name": "",
+      "osm_id": "way/468165190",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.878112,
+      "lon": 90.40167,
+      "name": "Malekabanu Ideal School",
+      "osm_id": "way/499602741",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.757143,
+      "lon": 90.369184,
+      "name": "Averroes International School - Girls Campus",
+      "osm_id": "way/500402303",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.754154,
+      "lon": 90.369051,
+      "name": "Mangrove",
+      "osm_id": "way/506036969",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.812564,
+      "lon": 90.355599,
+      "name": "Monipur High School & College Branch-1",
+      "osm_id": "way/558041930",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.762122,
+      "lon": 90.360808,
+      "name": "Mohammadpur Girls High School",
+      "osm_id": "way/560966913",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.756029,
+      "lon": 90.365657,
+      "name": "Lalmatia Jamia Madrasha",
+      "osm_id": "way/560981839",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.711218,
+      "lon": 90.429858,
+      "name": "Jatrabari Ideal High School",
+      "osm_id": "way/590948589",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.763644,
+      "lon": 90.361696,
+      "name": "Hercules International School",
+      "osm_id": "way/614449785",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.761598,
+      "lon": 90.370205,
+      "name": "Northern International School",
+      "osm_id": "way/629145281",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.800564,
+      "lon": 90.365275,
+      "name": "Monipur High School & College (Girls Section)",
+      "osm_id": "way/769866326",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.698326,
+      "lon": 90.444374,
+      "name": "",
+      "osm_id": "way/828864832",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.704052,
+      "lon": 90.44552,
+      "name": "",
+      "osm_id": "way/830299082",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.742796,
+      "lon": 90.379926,
+      "name": "",
+      "osm_id": "way/834548540",
+      "site_type": "school"
+    },
+    {
+      "lat": 23.803657,
+      "lon": 90.377332,
+      "name": "Ahsania mission cancer hospital",
+      "osm_id": "way/976597757",
+      "site_type": "hospital"
+    },
+    {
+      "lat": 23.736666,
+      "lon": 90.38138,
+      "name": "Government Laboratory High School",
+      "osm_id": "way/97801424",
+      "site_type": "school"
+    }
+  ],
+  "source": "osm_overpass"
+}

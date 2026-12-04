@@ -1,0 +1,7 @@
+# Keep generated data byte-identical across OSes (datagen determinism is checked with sha256).
+data/** text eol=lf
+datagen/resources/** text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.geojson text eol=lf

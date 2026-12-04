@@ -1,0 +1,46 @@
+wo_id,dma_id,opened_at,type,status,priority_hint,sla_hours_remaining,assignee_role,closed_at,resolution_code,notes,source,generator_version,seed
+WO-G-00001,DMA-GUL-014,2025-09-02T04:47:00Z,meter_audit,closed,low,-103,meter_audit_team,2025-09-15T08:11:00Z,meter_reading_corrected,Routine bulk meter audit.,generated,datagen-1.0.0,42
+WO-G-00002,DMA-MDP-019,2025-09-02T11:12:00Z,suspected_leak,closed,low,153,crew_lead_day,2025-09-02T16:47:00Z,no_leak_found,Night-flow uplift reported by control room; needs verification before excavation.,generated,datagen-1.0.0,42
+WO-G-00003,DMA-JTR-002,2025-09-03T12:18:00Z,pressure_survey,closed,low,150,crew_lead_day,2025-09-04T01:05:00Z,referred_to_dma_review,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-G-00004,DMA-GUL-014,2025-09-05T05:02:00Z,suspected_leak,closed,high,365,crew_lead_night,2025-09-05T07:39:00Z,no_leak_found,Citizen reports of low pressure; site check needed.,generated,datagen-1.0.0,42
+WO-G-00005,DMA-MDP-007,2025-09-06T03:22:00Z,suspected_leak,closed,medium,204,null,2025-09-07T04:02:00Z,no_leak_found,Night-flow uplift reported by control room; needs verification before excavation.,generated,datagen-1.0.0,42
+WO-G-00006,DMA-GUL-014,2025-09-07T06:24:00Z,suspected_leak,closed,low,198,crew_lead_night,2025-09-07T09:09:00Z,no_leak_found,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00007,DMA-MDP-019,2025-09-12T07:36:00Z,suspected_leak,closed,medium,-21,null,2025-09-21T03:48:00Z,leak_repaired,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00008,DMA-GUL-014,2025-09-16T22:31:00Z,suspected_leak,closed,high,-115,crew_lead_night,2025-10-05T06:51:00Z,leak_repaired,Citizen reports of low pressure; site check needed.,generated,datagen-1.0.0,42
+WO-G-00009,DMA-JTR-002,2025-09-18T02:25:00Z,meter_audit,closed,low,-154,meter_audit_team,2025-10-03T16:40:00Z,billing_batch_confirmed,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00010,DMA-MDP-007,2025-09-22T16:24:00Z,suspected_leak,closed,medium,-796,crew_lead_day,2025-10-29T09:49:00Z,leak_repaired,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00011,DMA-JTR-002,2025-09-26T06:21:00Z,meter_audit,closed,medium,-15,meter_audit_team,2025-10-06T00:59:00Z,billing_batch_confirmed,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00012,DMA-UTT-011,2025-09-26T08:14:00Z,suspected_leak,closed,medium,94,crew_lead_day,2025-09-26T15:20:00Z,no_leak_found,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00013,DMA-GUL-014,2025-09-28T06:59:00Z,meter_audit,closed,low,-284,meter_audit_team,2025-10-20T00:49:00Z,billing_batch_confirmed,Routine bulk meter audit.,generated,datagen-1.0.0,42
+WO-G-00014,DMA-BRD-005,2025-09-28T08:08:00Z,suspected_leak,closed,medium,-659,crew_lead_day,2025-11-02T20:12:00Z,leak_repaired,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00015,DMA-UTT-011,2025-10-02T04:24:00Z,illegal_connection_review,closed,low,-105,meter_audit_team,2025-10-13T02:07:00Z,review_closed_no_finding,Review category only - unexplained consumption pattern; no finding implied.,generated,datagen-1.0.0,42
+WO-G-00016,DMA-GUL-014,2025-10-04T12:48:00Z,pressure_survey,closed,high,335,crew_lead_day,2025-10-04T18:01:00Z,pressure_within_normal_range,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-G-00017,DMA-JTR-002,2025-10-08T13:14:00Z,pressure_survey,closed,low,145,crew_lead_day,2025-10-08T20:41:00Z,pressure_within_normal_range,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-G-00018,DMA-BRD-005,2025-10-11T11:15:00Z,meter_audit,closed,low,113,meter_audit_team,2025-10-15T17:58:00Z,no_fault_found,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00019,DMA-UTT-011,2025-10-16T13:05:00Z,meter_audit,closed,low,57,meter_audit_team,2025-10-21T05:54:00Z,billing_batch_confirmed,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00020,DMA-BRD-005,2025-10-21T07:34:00Z,pressure_survey,closed,low,159,crew_lead_day,2025-10-22T05:22:00Z,pressure_within_normal_range,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-G-00021,DMA-JTR-002,2025-10-22T13:30:00Z,meter_audit,closed,medium,57,meter_audit_team,2025-10-28T19:04:00Z,no_fault_found,Routine bulk meter audit.,generated,datagen-1.0.0,42
+WO-G-00022,DMA-MOT-012,2025-10-22T22:27:00Z,suspected_leak,closed,high,-131,null,2025-11-10T21:53:00Z,leak_repaired,Night-flow uplift reported by control room; needs verification before excavation.,generated,datagen-1.0.0,42
+WO-G-00023,DMA-GUL-014,2025-10-23T05:12:00Z,pressure_survey,closed,high,271,crew_lead_day,2025-10-24T18:15:00Z,referred_to_dma_review,Survey to confirm pressure profile at critical points.,generated,datagen-1.0.0,42
+WO-G-00024,DMA-GUL-014,2025-10-27T06:57:00Z,meter_audit,closed,low,106,meter_audit_team,2025-11-01T08:48:00Z,billing_batch_confirmed,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00025,DMA-DHN-003,2025-10-28T19:47:00Z,meter_audit,closed,low,-18,null,2025-11-05T03:21:00Z,no_fault_found,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00026,DMA-MDP-007,2025-10-29T07:44:00Z,meter_audit,closed,low,16,null,2025-11-05T10:20:00Z,billing_batch_confirmed,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00027,DMA-MDP-019,2025-11-02T05:06:00Z,pressure_survey,closed,low,212,zone_engineer_mirpur,2025-11-02T23:01:00Z,referred_to_dma_review,Survey to confirm pressure profile at critical points.,generated,datagen-1.0.0,42
+WO-G-00028,DMA-MDP-019,2025-11-04T01:50:00Z,suspected_leak,closed,medium,-165,crew_lead_night,2025-11-18T14:00:00Z,leak_repaired,Citizen reports of low pressure; site check needed.,generated,datagen-1.0.0,42
+WO-G-00029,DMA-MDP-019,2025-11-05T03:20:00Z,suspected_leak,closed,high,318,crew_lead_night,2025-11-05T06:45:00Z,no_leak_found,Night-flow uplift reported by control room; needs verification before excavation.,generated,datagen-1.0.0,42
+WO-G-00030,DMA-MOT-012,2025-11-08T13:11:00Z,suspected_leak,closed,low,191,crew_lead_day,2025-11-08T18:55:00Z,no_leak_found,Suspected loss; acoustic verification requested.,generated,datagen-1.0.0,42
+WO-G-00031,DMA-BRD-005,2025-11-15T16:27:00Z,suspected_leak,closed,medium,-183,crew_lead_day,2025-11-27T09:31:00Z,leak_repaired,Citizen reports of low pressure; site check needed.,generated,datagen-1.0.0,42
+WO-G-00032,DMA-DHN-003,2025-11-16T03:14:00Z,pressure_survey,closed,low,194,crew_lead_day,2025-11-17T08:33:00Z,referred_to_dma_review,Survey to confirm pressure profile at critical points.,generated,datagen-1.0.0,42
+WO-G-00033,DMA-DHN-003,2025-11-16T11:42:00Z,pressure_survey,closed,medium,91,crew_lead_day,2025-11-16T14:37:00Z,referred_to_dma_review,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-G-00034,DMA-JTR-002,2025-11-16T20:41:00Z,suspected_leak,closed,medium,-160,crew_lead_night,2025-11-28T01:01:00Z,leak_repaired,Citizen reports of low pressure; site check needed.,generated,datagen-1.0.0,42
+WO-G-00035,DMA-MOT-012,2025-11-17T13:40:00Z,suspected_leak,closed,medium,-145,crew_lead_day,2025-11-27T23:35:00Z,leak_repaired,Night-flow uplift reported by control room; needs verification before excavation.,generated,datagen-1.0.0,42
+WO-8831,DMA-GUL-014,2025-11-18T08:00:00Z,suspected_leak,open,high,36,crew_lead_night,,,,original,,
+WO-G-00036,DMA-UTT-011,2025-11-21T04:48:00Z,meter_audit,closed,high,273,meter_audit_team,2025-11-24T17:47:00Z,no_fault_found,Routine bulk meter audit.,generated,datagen-1.0.0,42
+WO-9012,DMA-MDP-007,2025-11-25T10:00:00Z,pressure_survey,assigned,medium,72,zone_engineer_mirpur,,,,original,,
+WO-G-00037,DMA-MOT-012,2025-11-26T05:06:00Z,pressure_survey,closed,low,161,crew_lead_day,2025-11-26T13:43:00Z,pressure_within_normal_range,Survey to confirm pressure profile at critical points.,generated,datagen-1.0.0,42
+WO-G-00038,DMA-GUL-014,2025-11-27T10:00:00Z,meter_audit,closed,low,115,meter_audit_team,2025-11-30T14:05:00Z,meter_reading_corrected,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00039,DMA-JTR-002,2025-11-28T04:11:00Z,pressure_survey,closed,low,155,crew_lead_day,2025-11-28T08:34:00Z,referred_to_dma_review,Survey to confirm pressure profile at critical points.,generated,datagen-1.0.0,42
+WO-G-00040,DMA-DHN-003,2025-11-28T18:33:00Z,meter_audit,closed,low,45,meter_audit_team,2025-12-03T08:34:00Z,meter_reading_corrected,Metered consumption spike; check billing batch timing.,generated,datagen-1.0.0,42
+WO-G-00041,DMA-MDP-019,2025-11-29T12:46:00Z,pressure_survey,closed,high,317,zone_engineer_mirpur,2025-11-29T21:13:00Z,referred_to_dma_review,Pressure logging requested after low-pressure complaints.,generated,datagen-1.0.0,42
+WO-9100,DMA-DHN-003,2025-11-29T14:00:00Z,meter_audit,open,low,120,null,,,,original,,
+WO-9155,DMA-JTR-002,2025-11-30T06:00:00Z,suspected_leak,open,medium,48,null,,,,original,,

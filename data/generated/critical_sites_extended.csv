@@ -1,0 +1,825 @@
+site_id,name,site_type,dma_id,lat,lon,source,generator_version,seed,dma_assignment,osm_id
+SITE-001,Mohammadpur Community Clinic,clinic,DMA-GUL-014,23.7551,90.3695,original,,,given,
+SITE-002,Beribadh Govt Primary School,school,DMA-GUL-014,23.7578,90.3672,original,,,given,
+SITE-003,Dhanmondi Diagnostic Center,clinic,DMA-DHN-003,23.7450,90.3810,original,,,given,
+SITE-004,Mirpur-10 High School,school,DMA-MDP-007,23.8075,90.3675,original,,,given,
+SITE-005,Jatrabari General Hospital,hospital,DMA-JTR-002,23.7110,90.4420,original,,,given,
+SITE-OSM-node-11067361245,Vision Eye Hospital,hospital,DMA-DHN-003,23.747125,90.385587,osm,datagen-1.0.0,,approximate,node/11067361245
+SITE-OSM-node-11111058556,Scholastica School Uttara Junior Campus,school,DMA-UTT-011,23.862485,90.394955,osm,datagen-1.0.0,,approximate,node/11111058556
+SITE-OSM-node-11111064735,"Scholastica School Junior Campus Uttara Sector-04, Uttara , Dhaka",school,DMA-UTT-011,23.862700,90.402170,osm,datagen-1.0.0,,approximate,node/11111064735
+SITE-OSM-node-11111082004,"Scholastica Junior Campus Dhanmondi, Dhanmondi, Dhaka",school,DMA-DHN-003,23.744561,90.373140,osm,datagen-1.0.0,,approximate,node/11111082004
+SITE-OSM-node-11204043265,General Medical Hospital,hospital,DMA-DHN-003,23.738562,90.388014,osm,datagen-1.0.0,,approximate,node/11204043265
+SITE-OSM-node-11224272811,Dr A G Khan,clinic,DMA-DHN-003,23.737327,90.386867,osm,datagen-1.0.0,,approximate,node/11224272811
+SITE-OSM-node-11282273768,Vet-RX,hospital,DMA-DHN-003,23.738122,90.390827,osm,datagen-1.0.0,,approximate,node/11282273768
+SITE-OSM-node-11443840000,A G Homeo Clinic,clinic,DMA-DHN-003,23.738460,90.391015,osm,datagen-1.0.0,,approximate,node/11443840000
+SITE-OSM-node-11500281571,St. Jacob School,school,DMA-GUL-014,23.761144,90.367825,osm,datagen-1.0.0,,approximate,node/11500281571
+SITE-OSM-node-11500281770,St. Patrick International School,school,DMA-GUL-014,23.762313,90.368395,osm,datagen-1.0.0,,approximate,node/11500281770
+SITE-OSM-node-11716225063,"Asia Digital Eye Hospital, South Jatrabari, West Side of Dholaipar Flyover Toll Plaza, Dhaka",hospital,DMA-JTR-002,23.703855,90.434853,osm,datagen-1.0.0,,approximate,node/11716225063
+SITE-OSM-node-11716248122,"Scholar Pre-Cadet & High School, Dhaka - Barisal Highway, Dhaka",school,DMA-JTR-002,23.706323,90.434556,osm,datagen-1.0.0,,approximate,node/11716248122
+SITE-OSM-node-11716250560,"Al Bayt Hospital, Hospital, Dhaka - Mawa Hwy, Dhaka",hospital,DMA-JTR-002,23.705327,90.434538,osm,datagen-1.0.0,,approximate,node/11716250560
+SITE-OSM-node-11716297664,"Medi Bangla General Hospital, Hospital, New Road, Dhaka",hospital,DMA-JTR-002,23.705668,90.432328,osm,datagen-1.0.0,,approximate,node/11716297664
+SITE-OSM-node-11722235514,"Al-Hakim eye hospital and Phaco Center, Hospital, Haque Plaza, Dhaka",hospital,DMA-JTR-002,23.707011,90.434512,osm,datagen-1.0.0,,approximate,node/11722235514
+SITE-OSM-node-11726749096,"Al Baraka Diagnostic Complex ltd, Hospital, Rahman Plaza, Shahid Faruk Sarak, Jatrabari, Dhaka",hospital,DMA-JTR-002,23.709819,90.433155,osm,datagen-1.0.0,,approximate,node/11726749096
+SITE-OSM-node-11726754389,"Best One Hijama Center, Hospital, Samiullah Plaza, Sahid Faruq Sarak, Dhaka",hospital,DMA-JTR-002,23.710031,90.433215,osm,datagen-1.0.0,,approximate,node/11726754389
+SITE-OSM-node-11734239598,Kabi Nazrul Academy School and College,school,DMA-MDP-019,23.825060,90.353853,osm,datagen-1.0.0,,approximate,node/11734239598
+SITE-OSM-node-11734260558,Aesthetic amd Baby Care,clinic,DMA-MDP-019,23.823621,90.353641,osm,datagen-1.0.0,,approximate,node/11734260558
+SITE-OSM-node-11740489629,"Bangladesh Water Development Board Primary School, South Jatrabari, Dhaka",school,DMA-JTR-002,23.707344,90.435694,osm,datagen-1.0.0,,approximate,node/11740489629
+SITE-OSM-node-11740536192,"Metropolitan School & College, South Jatrabari, Dhaka",school,DMA-JTR-002,23.708510,90.435242,osm,datagen-1.0.0,,approximate,node/11740536192
+SITE-OSM-node-11740567176,Safa Marwa Hospital Jatrabari,hospital,DMA-JTR-002,23.710802,90.433835,osm,datagen-1.0.0,,approximate,node/11740567176
+SITE-OSM-node-11757443021,"Zindabahar Govment Primary School, Zindabahar 2nd Ln, Dhaka",school,DMA-BRD-005,23.713432,90.406088,osm,datagen-1.0.0,,approximate,node/11757443021
+SITE-OSM-node-11765643667,"Hammadia High School, Naya Bazar, Dhaka",school,DMA-BRD-005,23.713843,90.404550,osm,datagen-1.0.0,,approximate,node/11765643667
+SITE-OSM-node-11765657699,"Ahmed Bawany Academy School and College, Kassabtuly/Kasaituly Ln, Dhaka",school,DMA-BRD-005,23.714000,90.404264,osm,datagen-1.0.0,,approximate,node/11765657699
+SITE-OSM-node-11765666261,"Dhaka Mohanagar General Hospital, Babubazar Bridge, Dhaka",hospital,DMA-BRD-005,23.714076,90.405140,osm,datagen-1.0.0,,approximate,node/11765666261
+SITE-OSM-node-11768471102,"Dokhin Muhoshindi Sorkari Prathomik Biddaloy, School, Lal Mohan Saha Street, Thana- Sutrapur, Dhaka",school,DMA-BRD-005,23.713144,90.415000,osm,datagen-1.0.0,,approximate,node/11768471102
+SITE-OSM-node-11768476487,"Muslim Govt. Primary School, Lal Mohan Saha Street, Dhaka",school,DMA-BRD-005,23.713043,90.415410,osm,datagen-1.0.0,,approximate,node/11768476487
+SITE-OSM-node-11768485990,"Dholaikhal Madrasa, Religious school, Goal Ghat Lane, Dhaka",school,DMA-BRD-005,23.713670,90.414070,osm,datagen-1.0.0,,approximate,node/11768485990
+SITE-OSM-node-11780076016,"Mitali Biddyapith High School, Swamibagh Rd, Dhaka",school,DMA-BRD-005,23.716710,90.423309,osm,datagen-1.0.0,,approximate,node/11780076016
+SITE-OSM-node-11782394533,"Bangladesh Oxford School - Wari, Chandi Charan Bosh St, Dhaka",school,DMA-BRD-005,23.719385,90.418169,osm,datagen-1.0.0,,approximate,node/11782394533
+SITE-OSM-node-11786444632,"Evergreen Education School ~ Wari, Joykali Mondir Road, Wari, Dhaka",school,DMA-BRD-005,23.721106,90.417290,osm,datagen-1.0.0,,approximate,node/11786444632
+SITE-OSM-node-11786447990,"Wari Abed High School, Jatrabari Gulistan Flyover, Dhaka",school,DMA-BRD-005,23.720279,90.417966,osm,datagen-1.0.0,,approximate,node/11786447990
+SITE-OSM-node-11801270751,"Ahmed Specialized Hospital, Mazed Sardar Road, Nimtoli Ln, Dhaka",hospital,DMA-BRD-005,23.723680,90.400973,osm,datagen-1.0.0,,approximate,node/11801270751
+SITE-OSM-node-11801300141,"Royal Care & Surgical Hospital, Hussaini Dalan Rd, Dhaka",hospital,DMA-BRD-005,23.723547,90.399804,osm,datagen-1.0.0,,approximate,node/11801300141
+SITE-OSM-node-11801306198,"National Veterinary Hospital, Bangabazar Chakkar, Dhaka",hospital,DMA-BRD-005,23.722726,90.405278,osm,datagen-1.0.0,,approximate,node/11801306198
+SITE-OSM-node-11801311808,"Paranpur A. Rouf Memorial School & College, Hosseni Dalan Road, Dhaka",school,DMA-BRD-005,23.723642,90.399523,osm,datagen-1.0.0,,approximate,node/11801311808
+SITE-OSM-node-11801317395,"Chowdhury General Hospital, Nazimuddin Rd, Dhaka",hospital,DMA-BRD-005,23.723282,90.400372,osm,datagen-1.0.0,,approximate,node/11801317395
+SITE-OSM-node-11821795271,"Burn & Plastic Surgery Unit, Hospital, Secretariate Road, Dhaka Medical College Hospital, Dhaka",hospital,DMA-BRD-005,23.724655,90.399490,osm,datagen-1.0.0,,approximate,node/11821795271
+SITE-OSM-node-11821823342,"Dhaka Medical College Hospital, Government hospital, Secretariat Rd, Dhaka",hospital,DMA-BRD-005,23.726031,90.397656,osm,datagen-1.0.0,,approximate,node/11821823342
+SITE-OSM-node-11824640904,"Popular Medical College, Road No. 2, Dhaka",hospital,DMA-DHN-003,23.738565,90.379751,osm,datagen-1.0.0,,approximate,node/11824640904
+SITE-OSM-node-11824655924,Sandhani Eye Hospital,hospital,DMA-DHN-003,23.734556,90.386457,osm,datagen-1.0.0,,approximate,node/11824655924
+SITE-OSM-node-11824660004,"Nilkhet High School, Katabon Rd, Dhaka",school,DMA-DHN-003,23.733514,90.387686,osm,datagen-1.0.0,,approximate,node/11824660004
+SITE-OSM-node-11824662472,"Shahid Buddhijibi Dr. Amin Uddin Government Primary School, Katabon Rd, Dhaka",school,DMA-DHN-003,23.735758,90.388681,osm,datagen-1.0.0,,approximate,node/11824662472
+SITE-OSM-node-11828173441,"Module General Hospital, Poribagh Rd Number 2, Dhaka",hospital,DMA-DHN-003,23.741501,90.393110,osm,datagen-1.0.0,,approximate,node/11828173441
+SITE-OSM-node-11828200183,"BSMMU Outdoor 1 (Medicine), Hospital, BSMMU, Shahbagh Rd, Dhaka",hospital,DMA-DHN-003,23.738740,90.393815,osm,datagen-1.0.0,,approximate,node/11828200183
+SITE-OSM-node-11828230399,"Bangladesh Endocrine Society (BES), Doctor, Sonargaon Road, Dhaka",clinic,DMA-DHN-003,23.740616,90.391266,osm,datagen-1.0.0,,approximate,node/11828230399
+SITE-OSM-node-11834658965,"Unico Hospitals PLC, Green Rd, Dhaka",hospital,DMA-DHN-003,23.744287,90.384957,osm,datagen-1.0.0,,approximate,node/11834658965
+SITE-OSM-node-11834684953,"Padma General Hospital, Sonargaon Road, Dhaka",hospital,DMA-DHN-003,23.747225,90.392475,osm,datagen-1.0.0,,approximate,node/11834684953
+SITE-OSM-node-11834701214,"SIBL Foundation Hospital, Fattah Plaza, Panthapath, Dhaka",hospital,DMA-DHN-003,23.750680,90.387201,osm,datagen-1.0.0,,approximate,node/11834701214
+SITE-OSM-node-11834701215,"YWCA Higher Secondary Girls School, Green Corner, Green Square Road, Dhaka",school,DMA-DHN-003,23.742983,90.385221,osm,datagen-1.0.0,,approximate,node/11834701215
+SITE-OSM-node-11834703012,"Platinum Hospital Limited, Panthapath, Dhaka",hospital,DMA-DHN-003,23.750391,90.388749,osm,datagen-1.0.0,,approximate,node/11834703012
+SITE-OSM-node-11834727902,"Mukul Dental Clinic, Hospital, Green Square Road, Dhaka",hospital,DMA-DHN-003,23.742586,90.384480,osm,datagen-1.0.0,,approximate,node/11834727902
+SITE-OSM-node-11834735319,"Khan Hasan Adarsha Government Primary School, Sonargaon Road, Dhaka",school,DMA-DHN-003,23.747985,90.390751,osm,datagen-1.0.0,,approximate,node/11834735319
+SITE-OSM-node-11834739127,"National Public School Dhaka, Public educational institution, Central Road, Dhaka",school,DMA-DHN-003,23.741491,90.386127,osm,datagen-1.0.0,,approximate,node/11834739127
+SITE-OSM-node-11834742028,"Green Life Medical College Hospital, Bir Uttam Shafiullah Sarak, Green Rd, Dhaka",hospital,DMA-DHN-003,23.746509,90.385887,osm,datagen-1.0.0,,approximate,node/11834742028
+SITE-OSM-node-11834749924,"Reliance General & Renal Hospital, Corner, Green Rd, Dhaka",hospital,DMA-DHN-003,23.745822,90.386344,osm,datagen-1.0.0,,approximate,node/11834749924
+SITE-OSM-node-11834760356,"Labid hospital Dhanmondi, Hospital, Green Square Road, Dhaka",hospital,DMA-DHN-003,23.742135,90.384638,osm,datagen-1.0.0,,approximate,node/11834760356
+SITE-OSM-node-11888927468,Kamal Ahmed Majumdar School and College,school,DMA-MDP-019,23.817283,90.355632,osm,datagen-1.0.0,,approximate,node/11888927468
+SITE-OSM-node-11888938176,Ruonagar Central Hospital and Diagnoatics Center,hospital,DMA-MDP-019,23.817064,90.356106,osm,datagen-1.0.0,,approximate,node/11888938176
+SITE-OSM-node-11922086094,The International Driving School,school,DMA-DHN-003,23.748207,90.380330,osm,datagen-1.0.0,,approximate,node/11922086094
+SITE-OSM-node-11928192988,"Apollo Hospital Information Center, Health consultant",hospital,DMA-DHN-003,23.752220,90.380690,osm,datagen-1.0.0,,approximate,node/11928192988
+SITE-OSM-node-11932360278,Nahar Academy,school,DMA-MDP-019,23.817226,90.366811,osm,datagen-1.0.0,,approximate,node/11932360278
+SITE-OSM-node-11932386948,IMT Physiotheraphy Centre,clinic,DMA-MDP-019,23.816946,90.366382,osm,datagen-1.0.0,,approximate,node/11932386948
+SITE-OSM-node-11932388164,My Dentist Point,clinic,DMA-MDP-007,23.809356,90.368445,osm,datagen-1.0.0,,approximate,node/11932388164
+SITE-OSM-node-11932388209,Crescent Specialized Dental Service,clinic,DMA-MDP-007,23.809198,90.368188,osm,datagen-1.0.0,,approximate,node/11932388209
+SITE-OSM-node-11932393023,Hearing Care Centre,clinic,DMA-MDP-007,23.809143,90.368216,osm,datagen-1.0.0,,approximate,node/11932393023
+SITE-OSM-node-11932406800,Mars Hearing & Health,clinic,DMA-MDP-007,23.809398,90.368630,osm,datagen-1.0.0,,approximate,node/11932406800
+SITE-OSM-node-11932416801,Madrasa E Baitul Kur'an,school,DMA-MDP-007,23.810431,90.361331,osm,datagen-1.0.0,,approximate,node/11932416801
+SITE-OSM-node-11932421169,Shahid Abu Taleb High School,school,DMA-MDP-007,23.809544,90.369266,osm,datagen-1.0.0,,approximate,node/11932421169
+SITE-OSM-node-11939681874,Sirajia Islamia Madrasa,school,DMA-MDP-007,23.807046,90.355052,osm,datagen-1.0.0,,approximate,node/11939681874
+SITE-OSM-node-11939914491,Islami Bank Hospital,hospital,DMA-MDP-019,23.818786,90.365134,osm,datagen-1.0.0,,approximate,node/11939914491
+SITE-OSM-node-11939931417,Metro Escape,clinic,DMA-MDP-019,23.818332,90.365273,osm,datagen-1.0.0,,approximate,node/11939931417
+SITE-OSM-node-11939935377,Mentors,school,DMA-MDP-019,23.817992,90.365381,osm,datagen-1.0.0,,approximate,node/11939935377
+SITE-OSM-node-11939966029,Delta Health Care,hospital,DMA-MDP-019,23.816466,90.365776,osm,datagen-1.0.0,,approximate,node/11939966029
+SITE-OSM-node-11947042146,DR. AZMAL HOSPITAL LTD.,hospital,DMA-MDP-007,23.808983,90.367225,osm,datagen-1.0.0,,approximate,node/11947042146
+SITE-OSM-node-11947045499,AALOK HEALTHCARE,hospital,DMA-MDP-007,23.809046,90.367457,osm,datagen-1.0.0,,approximate,node/11947045499
+SITE-OSM-node-11947046270,Unique pain and paralysis center,clinic,DMA-MDP-019,23.818292,90.365730,osm,datagen-1.0.0,,approximate,node/11947046270
+SITE-OSM-node-11947092835,Twinkle dental center,clinic,DMA-MDP-019,23.818991,90.365542,osm,datagen-1.0.0,,approximate,node/11947092835
+SITE-OSM-node-11947106144,Reza's dental care,clinic,DMA-MDP-019,23.820584,90.365098,osm,datagen-1.0.0,,approximate,node/11947106144
+SITE-OSM-node-11949225848,Ideal Hearing Centre,clinic,DMA-MDP-007,23.809776,90.368065,osm,datagen-1.0.0,,approximate,node/11949225848
+SITE-OSM-node-11949232737,Shono Bangladesh Hearing,clinic,DMA-MDP-007,23.810093,90.367980,osm,datagen-1.0.0,,approximate,node/11949232737
+SITE-OSM-node-11949302142,Mery Stops,clinic,DMA-MDP-007,23.810598,90.367786,osm,datagen-1.0.0,,approximate,node/11949302142
+SITE-OSM-node-11949305051,Novo Health Care,hospital,DMA-MDP-007,23.814642,90.366309,osm,datagen-1.0.0,,approximate,node/11949305051
+SITE-OSM-node-11949320549,Princess Gallery,clinic,DMA-MDP-007,23.810071,90.368024,osm,datagen-1.0.0,,approximate,node/11949320549
+SITE-OSM-node-11949327413,DigiLab,hospital,DMA-MDP-007,23.811607,90.367565,osm,datagen-1.0.0,,approximate,node/11949327413
+SITE-OSM-node-11951681628,BIAM Model School and College,school,DMA-DHN-003,23.748550,90.396275,osm,datagen-1.0.0,,approximate,node/11951681628
+SITE-OSM-node-11955225643,Siddheswari girls' high school,school,DMA-MOT-012,23.741874,90.410991,osm,datagen-1.0.0,,approximate,node/11955225643
+SITE-OSM-node-11978997959,Mohammadpur Swasthoseba Kendra,hospital,DMA-GUL-014,23.763252,90.361579,osm,datagen-1.0.0,,approximate,node/11978997959
+SITE-OSM-node-11993561811,Cambridge school and college,school,DMA-GUL-014,23.764627,90.359024,osm,datagen-1.0.0,,approximate,node/11993561811
+SITE-OSM-node-12002693645,"Haji Shakhawat Anwara Eye Hospital, Private hospita",hospital,DMA-MOT-012,23.736439,90.408613,osm,datagen-1.0.0,,approximate,node/12002693645
+SITE-OSM-node-12002696339,"SKN Health services, Hospital",hospital,DMA-MOT-012,23.737478,90.407569,osm,datagen-1.0.0,,approximate,node/12002696339
+SITE-OSM-node-12009432533,Retina Glaucoma Center & Superspecialty Eye Hospital,hospital,DMA-DHN-003,23.751752,90.386153,osm,datagen-1.0.0,,approximate,node/12009432533
+SITE-OSM-node-12009447140,Bangladesh ENT Hospital,hospital,DMA-GUL-014,23.755542,90.376201,osm,datagen-1.0.0,,approximate,node/12009447140
+SITE-OSM-node-12012260642,"Neuro ICU, IBN SINA HOSPITAL",hospital,DMA-GUL-014,23.751629,90.368341,osm,datagen-1.0.0,,approximate,node/12012260642
+SITE-OSM-node-12012276822,Bangladesh Medical College Hospital,hospital,DMA-GUL-014,23.750410,90.369892,osm,datagen-1.0.0,,approximate,node/12012276822
+SITE-OSM-node-12012280712,Sunnydale Junior School (I to V),school,DMA-DHN-003,23.749415,90.375310,osm,datagen-1.0.0,,approximate,node/12012280712
+SITE-OSM-node-12012289714,Junior Laboratory High School,school,DMA-DHN-003,23.747698,90.373541,osm,datagen-1.0.0,,approximate,node/12012289714
+SITE-OSM-node-12012290247,Mastermind English Medium School (Junior Section),school,DMA-GUL-014,23.753633,90.376314,osm,datagen-1.0.0,,approximate,node/12012290247
+SITE-OSM-node-12012297419,Green Gems International School,school,DMA-DHN-003,23.745800,90.374359,osm,datagen-1.0.0,,approximate,node/12012297419
+SITE-OSM-node-12012300037,Wisdom International School,school,DMA-GUL-014,23.750421,90.368919,osm,datagen-1.0.0,,approximate,node/12012300037
+SITE-OSM-node-12012303329,Iranian International School,school,DMA-DHN-003,23.739447,90.378692,osm,datagen-1.0.0,,approximate,node/12012303329
+SITE-OSM-node-12012316099,Sunnydale Middle School,school,DMA-DHN-003,23.744435,90.379656,osm,datagen-1.0.0,,approximate,node/12012316099
+SITE-OSM-node-12014757065,Borabo Government Primary School,school,DMA-GUL-014,23.757486,90.360517,osm,datagen-1.0.0,,approximate,node/12014757065
+SITE-OSM-node-12014800180,Rainbow Heart Limited,hospital,DMA-GUL-014,23.750028,90.368696,osm,datagen-1.0.0,,approximate,node/12014800180
+SITE-OSM-node-12014805277,"Al-Noor Eye Hospital, Hospita",hospital,DMA-GUL-014,23.753814,90.365772,osm,datagen-1.0.0,,approximate,node/12014805277
+SITE-OSM-node-12014812711,Dipalok Ideal School,school,DMA-GUL-014,23.758474,90.363011,osm,datagen-1.0.0,,approximate,node/12014812711
+SITE-OSM-node-12014814945,Lalmatia Girls High School and College,school,DMA-GUL-014,23.755588,90.368149,osm,datagen-1.0.0,,approximate,node/12014814945
+SITE-OSM-node-12014822698,Summerfield International School,school,DMA-GUL-014,23.760661,90.368923,osm,datagen-1.0.0,,approximate,node/12014822698
+SITE-OSM-node-12022698666,Al Noor Eye Hospital ( Permanent Building ),hospital,DMA-GUL-014,23.752045,90.358039,osm,datagen-1.0.0,,approximate,node/12022698666
+SITE-OSM-node-12022698797,Child Heaven International School,school,DMA-GUL-014,23.756304,90.360265,osm,datagen-1.0.0,,approximate,node/12022698797
+SITE-OSM-node-12022724181,Drop In Center For Street & Working Children,school,DMA-GUL-014,23.756919,90.357385,osm,datagen-1.0.0,,approximate,node/12022724181
+SITE-OSM-node-12028985686,Willes Little Flower School And College,school,DMA-MOT-012,23.738205,90.407313,osm,datagen-1.0.0,,approximate,node/12028985686
+SITE-OSM-node-12031141752,"T&T Colony Clinic, Government hospital",hospital,DMA-MOT-012,23.734889,90.419197,osm,datagen-1.0.0,,approximate,node/12031141752
+SITE-OSM-node-12031146307,T & T High School,school,DMA-MOT-012,23.733546,90.420041,osm,datagen-1.0.0,,approximate,node/12031146307
+SITE-OSM-node-12033045582,Post Office High School,school,DMA-MOT-012,23.734267,90.420843,osm,datagen-1.0.0,,approximate,node/12033045582
+SITE-OSM-node-12033120147,Uttar Brodol Primary School,school,DMA-MOT-012,23.730726,90.415372,osm,datagen-1.0.0,,approximate,node/12033120147
+SITE-OSM-node-12033292330,Shiddeshwari Girls High School,school,DMA-MOT-012,23.742247,90.411242,osm,datagen-1.0.0,,approximate,node/12033292330
+SITE-OSM-node-12033301617,Aurora Specialized Hospital Ltd.,hospital,DMA-MOT-012,23.739321,90.410507,osm,datagen-1.0.0,,approximate,node/12033301617
+SITE-OSM-node-12039817558,Rajarbag Police Lines School And College,school,DMA-MOT-012,23.742847,90.415083,osm,datagen-1.0.0,,approximate,node/12039817558
+SITE-OSM-node-12039836012,BNK Hospital Limited,hospital,DMA-MOT-012,23.743520,90.416076,osm,datagen-1.0.0,,approximate,node/12039836012
+SITE-OSM-node-12039837605,"The Barakah General Hospital Limited,",hospital,DMA-MOT-012,23.740831,90.419260,osm,datagen-1.0.0,,approximate,node/12039837605
+SITE-OSM-node-12039840239,Safe Ideal School,school,DMA-MOT-012,23.741014,90.418879,osm,datagen-1.0.0,,approximate,node/12039840239
+SITE-OSM-node-12041449368,Ideal Govt. Primary School,school,DMA-MOT-012,23.733185,90.423974,osm,datagen-1.0.0,,approximate,node/12041449368
+SITE-OSM-node-12041452224,Motijheel Colony High School,school,DMA-MOT-012,23.736625,90.422629,osm,datagen-1.0.0,,approximate,node/12041452224
+SITE-OSM-node-12041458611,Motijheel Government Girls High School,school,DMA-MOT-012,23.738301,90.421149,osm,datagen-1.0.0,,approximate,node/12041458611
+SITE-OSM-node-12041458864,"Pan Pacific Hospital,Training & Research Institute Ltd",hospital,DMA-MOT-012,23.738443,90.422006,osm,datagen-1.0.0,,approximate,node/12041458864
+SITE-OSM-node-12041472918,Motijheel Government Boys High School,school,DMA-MOT-012,23.738613,90.420343,osm,datagen-1.0.0,,approximate,node/12041472918
+SITE-OSM-node-12041480718,Ideal School and College,school,DMA-MOT-012,23.735583,90.423070,osm,datagen-1.0.0,,approximate,node/12041480718
+SITE-OSM-node-12043377578,Ramakrishna Mission High School,school,DMA-MOT-012,23.721220,90.422899,osm,datagen-1.0.0,,approximate,node/12043377578
+SITE-OSM-node-12043411274,Bangladesh Bank Medical Center,clinic,DMA-MOT-012,23.726529,90.423050,osm,datagen-1.0.0,,approximate,node/12043411274
+SITE-OSM-node-12045828553,Kamrunnesa Govt. Girls High School,school,DMA-BRD-005,23.719067,90.422637,osm,datagen-1.0.0,,approximate,node/12045828553
+SITE-OSM-node-12055114747,Apollo Hospitals Information Centre,hospital,DMA-MOT-012,23.739891,90.427608,osm,datagen-1.0.0,,approximate,node/12055114747
+SITE-OSM-node-12055114749,"Atish diponkor sarak, Hospital",hospital,DMA-MOT-012,23.737426,90.428823,osm,datagen-1.0.0,,approximate,node/12055114749
+SITE-OSM-node-12055136614,Dharmaragika High School,school,DMA-MOT-012,23.735496,90.430068,osm,datagen-1.0.0,,approximate,node/12055136614
+SITE-OSM-node-12055149772,"Friends Care Hospital Ltd, Hospital",hospital,DMA-MOT-012,23.730610,90.428792,osm,datagen-1.0.0,,approximate,node/12055149772
+SITE-OSM-node-12055156667,"Rowshan Ara Hospital, Hospital",hospital,DMA-MOT-012,23.729248,90.430542,osm,datagen-1.0.0,,approximate,node/12055156667
+SITE-OSM-node-12055182315,Bismillah Driving School,school,DMA-MOT-012,23.733162,90.428911,osm,datagen-1.0.0,,approximate,node/12055182315
+SITE-OSM-node-12056911932,Ispahani Islamia Eye Institute and Hospital,hospital,DMA-DHN-003,23.758461,90.385006,osm,datagen-1.0.0,,approximate,node/12056911932
+SITE-OSM-node-12056943177,Square Hospital,hospital,DMA-DHN-003,23.753028,90.381710,osm,datagen-1.0.0,,approximate,node/12056943177
+SITE-OSM-node-12056985340,Mugda Medical College & Hospital,hospital,DMA-MOT-012,23.732475,90.430027,osm,datagen-1.0.0,,approximate,node/12056985340
+SITE-OSM-node-12057038789,"ICDDRB, Kamalapur Field office",hospital,DMA-JTR-002,23.715549,90.431484,osm,datagen-1.0.0,,approximate,node/12057038789
+SITE-OSM-node-12057082878,Brahmonchiron Government Primary School,school,DMA-JTR-002,23.716684,90.430733,osm,datagen-1.0.0,,approximate,node/12057082878
+SITE-OSM-node-12057091932,Al-Karim General Hospital limited,hospital,DMA-JTR-002,23.713186,90.430621,osm,datagen-1.0.0,,approximate,node/12057091932
+SITE-OSM-node-12057092245,Shaheed Shah Jahan Government Primary School,school,DMA-MOT-012,23.722373,90.428491,osm,datagen-1.0.0,,approximate,node/12057092245
+SITE-OSM-node-12057095383,Rose Garden High School Main Branch,school,DMA-JTR-002,23.716477,90.431002,osm,datagen-1.0.0,,approximate,node/12057095383
+SITE-OSM-node-12075640869,QED,school,DMA-UTT-011,23.870154,90.391050,osm,datagen-1.0.0,,approximate,node/12075640869
+SITE-OSM-node-12082606288,"Millennium Orthopaedic Hospital, Hospital",hospital,DMA-UTT-011,23.861533,90.400471,osm,datagen-1.0.0,,approximate,node/12082606288
+SITE-OSM-node-12086867999,"RMC Hospital, Hospital",hospital,DMA-UTT-011,23.869833,90.399786,osm,datagen-1.0.0,,approximate,node/12086867999
+SITE-OSM-node-12086881885,Averroes International School - Uttara Branch,school,DMA-UTT-011,23.869613,90.399447,osm,datagen-1.0.0,,approximate,node/12086881885
+SITE-OSM-node-12086910705,"Azampur Darul Ulum Madrasa, Religious school",school,DMA-UTT-011,23.868715,90.401632,osm,datagen-1.0.0,,approximate,node/12086910705
+SITE-OSM-node-12103758401,Duaripara Government College,school,DMA-MDP-019,23.824673,90.355136,osm,datagen-1.0.0,,approximate,node/12103758401
+SITE-OSM-node-12104110385,Tongi Gonosastho Hospital,hospital,DMA-UTT-011,23.884355,90.396480,osm,datagen-1.0.0,,approximate,node/12104110385
+SITE-OSM-node-12104120403,"Monnoo textile mills high school,School administration office",school,DMA-UTT-011,23.886408,90.398730,osm,datagen-1.0.0,,approximate,node/12104120403
+SITE-OSM-node-12104121178,Jyoti Hygiene Solution at Ashraf Textile High School,school,DMA-UTT-011,23.885756,90.399349,osm,datagen-1.0.0,,approximate,node/12104121178
+SITE-OSM-node-12140026014,South Asian Scholars School and College,school,DMA-MDP-007,23.807177,90.355583,osm,datagen-1.0.0,,approximate,node/12140026014
+SITE-OSM-node-12186239811,Orchid International School,school,DMA-MDP-007,23.806179,90.356910,osm,datagen-1.0.0,,approximate,node/12186239811
+SITE-OSM-node-12187515520,Fiqh Research Center,school,DMA-MDP-007,23.805682,90.357358,osm,datagen-1.0.0,,approximate,node/12187515520
+SITE-OSM-node-12194295829,Grameen Shikkha Non-Formal Slum School,school,DMA-MDP-007,23.811895,90.377537,osm,datagen-1.0.0,,approximate,node/12194295829
+SITE-OSM-node-12196290690,Unnamed school (OSM node/12196290690),school,DMA-MDP-007,23.814776,90.368890,osm,datagen-1.0.0,,approximate,node/12196290690
+SITE-OSM-node-12196484062,TA-Block Upashthanik Primary School -1,school,DMA-MDP-019,23.815926,90.359693,osm,datagen-1.0.0,,approximate,node/12196484062
+SITE-OSM-node-12196484065,Shikhon kendro,school,DMA-MDP-019,23.815211,90.358254,osm,datagen-1.0.0,,approximate,node/12196484065
+SITE-OSM-node-12196484086,TA-Block Upashthanik Primary School -2,school,DMA-MDP-019,23.815680,90.358712,osm,datagen-1.0.0,,approximate,node/12196484086
+SITE-OSM-node-12196548219,Progress prepratory School,school,DMA-MDP-007,23.818540,90.371679,osm,datagen-1.0.0,,approximate,node/12196548219
+SITE-OSM-node-12196548220,Markajut Tanjil Hifzul Quran Madrasha,school,DMA-MDP-007,23.818321,90.371749,osm,datagen-1.0.0,,approximate,node/12196548220
+SITE-OSM-node-12196593667,Makrajul Hudda,school,DMA-MDP-007,23.814176,90.369595,osm,datagen-1.0.0,,approximate,node/12196593667
+SITE-OSM-node-12196650690,Foyjane Khaja Goribe Newaj,school,DMA-MDP-007,23.818957,90.371909,osm,datagen-1.0.0,,approximate,node/12196650690
+SITE-OSM-node-12196650698,Rowjatul Ulum Madrasa,school,DMA-MDP-007,23.818998,90.372082,osm,datagen-1.0.0,,approximate,node/12196650698
+SITE-OSM-node-12196660752,Hajrat Aisha Mohila Madrasha,school,DMA-MDP-007,23.817268,90.370329,osm,datagen-1.0.0,,approximate,node/12196660752
+SITE-OSM-node-12196751278,Brac Clinic,clinic,DMA-MDP-007,23.817597,90.373386,osm,datagen-1.0.0,,approximate,node/12196751278
+SITE-OSM-node-12196781884,Jamiah Islamiah Hamiussunnah Madrasa,school,DMA-MDP-019,23.811679,90.348605,osm,datagen-1.0.0,,approximate,node/12196781884
+SITE-OSM-node-12196781885,Ananda Niketan Primary School,school,DMA-MDP-019,23.812264,90.348793,osm,datagen-1.0.0,,approximate,node/12196781885
+SITE-OSM-node-12196803239,Radda HmSfp centre,clinic,DMA-MDP-019,23.811808,90.348581,osm,datagen-1.0.0,,approximate,node/12196803239
+SITE-OSM-node-12196886408,Dhaka Ahsania Mission,school,DMA-MDP-007,23.814106,90.376616,osm,datagen-1.0.0,,approximate,node/12196886408
+SITE-OSM-node-12197284174,Madrashatul Madina,school,DMA-MDP-019,23.815403,90.360692,osm,datagen-1.0.0,,approximate,node/12197284174
+SITE-OSM-node-12198377158,PDAP School,school,DMA-MDP-007,23.817726,90.369943,osm,datagen-1.0.0,,approximate,node/12198377158
+SITE-OSM-node-12198377161,Mijamuddin Memmorial Pre School,school,DMA-MDP-007,23.818641,90.369661,osm,datagen-1.0.0,,approximate,node/12198377161
+SITE-OSM-node-12198821903,Markazul Uloom Al Islamia Madrasha,school,DMA-MDP-019,23.828090,90.358684,osm,datagen-1.0.0,,approximate,node/12198821903
+SITE-OSM-node-12198821908,Alokito Mission School,school,DMA-MDP-019,23.827244,90.358551,osm,datagen-1.0.0,,approximate,node/12198821908
+SITE-OSM-node-12198821909,Mosjid Bhittik Shishu O Gonoshikkha Karjokrom,school,DMA-MDP-019,23.826818,90.357188,osm,datagen-1.0.0,,approximate,node/12198821909
+SITE-OSM-node-12198821913,Alo Clinic,clinic,DMA-MDP-019,23.828513,90.356915,osm,datagen-1.0.0,,approximate,node/12198821913
+SITE-OSM-node-12198821930,Brac Primary School,school,DMA-MDP-019,23.827306,90.357206,osm,datagen-1.0.0,,approximate,node/12198821930
+SITE-OSM-node-12198821945,Khadimul Quran Madrasha,school,DMA-MDP-019,23.828364,90.358617,osm,datagen-1.0.0,,approximate,node/12198821945
+SITE-OSM-node-12198821946,Madrashaye Jillul Quran O Atimkhana,school,DMA-MDP-019,23.828312,90.358063,osm,datagen-1.0.0,,approximate,node/12198821946
+SITE-OSM-node-12198821948,Hope Child Day Care & Mother Care Centre,school,DMA-MDP-019,23.827522,90.358193,osm,datagen-1.0.0,,approximate,node/12198821948
+SITE-OSM-node-12198873083,Unnamed school (OSM node/12198873083),school,DMA-MDP-007,23.814332,90.368708,osm,datagen-1.0.0,,approximate,node/12198873083
+SITE-OSM-node-12216061701,Mirpur general hospital,hospital,DMA-MDP-019,23.820766,90.367299,osm,datagen-1.0.0,,approximate,node/12216061701
+SITE-OSM-node-12218492236,Progress preparatory school,school,DMA-MDP-007,23.818616,90.372171,osm,datagen-1.0.0,,approximate,node/12218492236
+SITE-OSM-node-12278512822,Uttara General Hospital,hospital,DMA-UTT-011,23.885340,90.390063,osm,datagen-1.0.0,,approximate,node/12278512822
+SITE-OSM-node-12278513242,Uttara Lake View Specialized Hospital (Pvt.) LTD,hospital,DMA-UTT-011,23.878437,90.394055,osm,datagen-1.0.0,,approximate,node/12278513242
+SITE-OSM-node-12306592742,Unnamed school (OSM node/12306592742),school,DMA-GUL-014,23.757322,90.368996,osm,datagen-1.0.0,,approximate,node/12306592742
+SITE-OSM-node-12438469001,Udvash Jatrabari Branch,school,DMA-JTR-002,23.709468,90.432988,osm,datagen-1.0.0,,approximate,node/12438469001
+SITE-OSM-node-12438469002,Salman Hospital and Diagnosis center,hospital,DMA-JTR-002,23.704345,90.446257,osm,datagen-1.0.0,,approximate,node/12438469002
+SITE-OSM-node-12500525024,"Bangladesh Trauma Specialized Hospital, Hospital",hospital,DMA-GUL-014,23.769599,90.367628,osm,datagen-1.0.0,,approximate,node/12500525024
+SITE-OSM-node-12500528723,"Remedy Care Hospital Limited, Hospital",hospital,DMA-GUL-014,23.768438,90.368641,osm,datagen-1.0.0,,approximate,node/12500528723
+SITE-OSM-node-12666787705,Dr. Lina's Skin & Aesthetics,clinic,DMA-GUL-014,23.748593,90.369725,osm,datagen-1.0.0,,approximate,node/12666787705
+SITE-OSM-node-12809436001,OGSB HOSPITAL ওজিএসবি হাসপাতাল,hospital,DMA-MDP-007,23.808181,90.382150,osm,datagen-1.0.0,,approximate,node/12809436001
+SITE-OSM-node-12823844802,Zara health care hospital diagnostic center জারা হেলথ কেয়ার হাসপাতাল ও ডায়াগনস্টিক সেন্টার,hospital,DMA-MDP-019,23.824811,90.368771,osm,datagen-1.0.0,,approximate,node/12823844802
+SITE-OSM-node-13260941812,UCEP Mirpur Technical School,school,DMA-MDP-007,23.800936,90.358371,osm,datagen-1.0.0,,approximate,node/13260941812
+SITE-OSM-node-13264864139,"Apple Tree International School, International school",school,DMA-MDP-007,23.804986,90.364270,osm,datagen-1.0.0,,approximate,node/13264864139
+SITE-OSM-node-13264876696,"National Healthcare Network, Ibrahim General Hospital, Hospital",hospital,DMA-MDP-007,23.806472,90.367232,osm,datagen-1.0.0,,approximate,node/13264876696
+SITE-OSM-node-13264889801,"Adarsha High School, High school",school,DMA-MDP-007,23.806857,90.370502,osm,datagen-1.0.0,,approximate,node/13264889801
+SITE-OSM-node-13266817855,"FSCD Burn Unite Hospital, Hospital",hospital,DMA-MDP-007,23.808006,90.367865,osm,datagen-1.0.0,,approximate,node/13266817855
+SITE-OSM-node-13266865265,"Radda MCH-FP Centre (Mirpur-10), Hospital",hospital,DMA-MDP-007,23.807346,90.370032,osm,datagen-1.0.0,,approximate,node/13266865265
+SITE-OSM-node-13266871699,"Government Outdoor Dispensary mirpur 10 (GPD), Hospital",hospital,DMA-MDP-007,23.807561,90.370015,osm,datagen-1.0.0,,approximate,node/13266871699
+SITE-OSM-node-13357431001,Al ihsaanah,school,DMA-MDP-007,23.793818,90.365245,osm,datagen-1.0.0,,approximate,node/13357431001
+SITE-OSM-node-13372075002,কসমো স্কুল,school,DMA-MDP-019,23.822551,90.364683,osm,datagen-1.0.0,,approximate,node/13372075002
+SITE-OSM-node-13526108401,Development Research Initiative (dRi),school,DMA-MDP-007,23.804824,90.380697,osm,datagen-1.0.0,,approximate,node/13526108401
+SITE-OSM-node-13526299602,Al-Sharif International School,school,DMA-MDP-007,23.807235,90.375103,osm,datagen-1.0.0,,approximate,node/13526299602
+SITE-OSM-node-13527557801,Hazi Ali Hossain High School,school,DMA-MDP-007,23.807081,90.379643,osm,datagen-1.0.0,,approximate,node/13527557801
+SITE-OSM-node-13527619402,Adarsha high school gate,school,DMA-MDP-007,23.806887,90.370741,osm,datagen-1.0.0,,approximate,node/13527619402
+SITE-OSM-node-13528529501,Hope International School,school,DMA-MDP-007,23.808139,90.373176,osm,datagen-1.0.0,,approximate,node/13528529501
+SITE-OSM-node-13528537601,ERGO Academic Care,school,DMA-MDP-007,23.808163,90.372838,osm,datagen-1.0.0,,approximate,node/13528537601
+SITE-OSM-node-13528606501,শিক্ষানীড় একাডেমিক কোচিং,school,DMA-MDP-007,23.808749,90.372483,osm,datagen-1.0.0,,approximate,node/13528606501
+SITE-OSM-node-13653354301,Maple Leaf International School,school,DMA-GUL-014,23.747346,90.371607,osm,datagen-1.0.0,,approximate,node/13653354301
+SITE-OSM-node-13720464602,Medicine and Dental OPD PG Hospital,hospital,DMA-DHN-003,23.738687,90.393641,osm,datagen-1.0.0,,approximate,node/13720464602
+SITE-OSM-node-13720465401,BMU Surgery OPD,hospital,DMA-DHN-003,23.738696,90.394141,osm,datagen-1.0.0,,approximate,node/13720465401
+SITE-OSM-node-13743283919,"icddr,b diagnostic laboratories at Motijheel",clinic,DMA-BRD-005,23.721411,90.421476,osm,datagen-1.0.0,,approximate,node/13743283919
+SITE-OSM-node-13798510101,GUK EYE HOSPITAL,hospital,DMA-UTT-011,23.873690,90.388337,osm,datagen-1.0.0,,approximate,node/13798510101
+SITE-OSM-node-13813786616,আলোক ডায়াগনোস্টিক সেন্টার,clinic,DMA-MDP-007,23.809753,90.367718,osm,datagen-1.0.0,,approximate,node/13813786616
+SITE-OSM-node-13875153001,"D Block, BMU",hospital,DMA-DHN-003,23.739172,90.394678,osm,datagen-1.0.0,,approximate,node/13875153001
+SITE-OSM-node-13954370219,BRB Hospital,hospital,DMA-DHN-003,23.751869,90.385745,osm,datagen-1.0.0,,approximate,node/13954370219
+SITE-OSM-node-13955183042,Monovubon Center,clinic,DMA-GUL-014,23.758531,90.373154,osm,datagen-1.0.0,,approximate,node/13955183042
+SITE-OSM-node-13986125001,Shaheed Monsur Ali medical college and hospital,hospital,DMA-UTT-011,23.878936,90.392664,osm,datagen-1.0.0,,approximate,node/13986125001
+SITE-OSM-node-14100366601,জামি'আ ইসলামিয়া আশরাফুল উলূম মহিলা মাদ্রাসা ও এতিমখানা,school,DMA-JTR-002,23.705038,90.446452,osm,datagen-1.0.0,,approximate,node/14100366601
+SITE-OSM-node-14100366701,ছন্টেক মহিলা মাদ্রাসা,school,DMA-JTR-002,23.705070,90.446459,osm,datagen-1.0.0,,approximate,node/14100366701
+SITE-OSM-node-14109866201,Labaid Cancer Hospital,hospital,DMA-DHN-003,23.745651,90.385346,osm,datagen-1.0.0,,approximate,node/14109866201
+SITE-OSM-node-14138630769,Dhaka Fertility Center,clinic,DMA-DHN-003,23.752165,90.385023,osm,datagen-1.0.0,,approximate,node/14138630769
+SITE-OSM-node-14150090401,পপুলার ডায়াগনস্টিক সেন্টার,hospital,DMA-GUL-014,23.768990,90.368692,osm,datagen-1.0.0,,approximate,node/14150090401
+SITE-OSM-node-14162005001,IBN SINA TRUST (supply chain management),hospital,DMA-DHN-003,23.745759,90.372694,osm,datagen-1.0.0,,approximate,node/14162005001
+SITE-OSM-node-14219792419,Unnamed hospital (OSM node/14219792419),hospital,DMA-MOT-012,23.721539,90.424489,osm,datagen-1.0.0,,approximate,node/14219792419
+SITE-OSM-node-14245880957,Nitor Hospital,clinic,DMA-DHN-003,23.738820,90.375504,osm,datagen-1.0.0,,approximate,node/14245880957
+SITE-OSM-node-14246337224,Liver Gastric Colorectal Specialized Hospital,hospital,DMA-DHN-003,23.742054,90.373781,osm,datagen-1.0.0,,approximate,node/14246337224
+SITE-OSM-node-14246337225,Professor Dr. Md. Shahidur Rahman,clinic,DMA-DHN-003,23.742026,90.373811,osm,datagen-1.0.0,,approximate,node/14246337225
+SITE-OSM-node-14247677134,Women and Children's General Hospital,hospital,DMA-DHN-003,23.745678,90.372101,osm,datagen-1.0.0,,approximate,node/14247677134
+SITE-OSM-node-14247677161,Justice Amin Ahmed Charity Clinic,clinic,DMA-DHN-003,23.746169,90.371690,osm,datagen-1.0.0,,approximate,node/14247677161
+SITE-OSM-node-14247677172,IBN Sina Cancer Hospital,clinic,DMA-GUL-014,23.746238,90.371076,osm,datagen-1.0.0,,approximate,node/14247677172
+SITE-OSM-node-14247677173,Paediatric Pulmonologist - Dr. MS Khaled,clinic,DMA-GUL-014,23.746273,90.371052,osm,datagen-1.0.0,,approximate,node/14247677173
+SITE-OSM-node-14252416709,Cancer Services and Research Center,clinic,DMA-GUL-014,23.748346,90.369705,osm,datagen-1.0.0,,approximate,node/14252416709
+SITE-OSM-node-14252772900,Apollo Clinic,clinic,DMA-GUL-014,23.749369,90.369005,osm,datagen-1.0.0,,approximate,node/14252772900
+SITE-OSM-node-14252785301,Dr Tamjeed Alam,clinic,DMA-GUL-014,23.749242,90.369099,osm,datagen-1.0.0,,approximate,node/14252785301
+SITE-OSM-node-14252785320,Sikder Medical Hall,hospital,DMA-GUL-014,23.750487,90.368230,osm,datagen-1.0.0,,approximate,node/14252785320
+SITE-OSM-node-14252785325,Dhaka Cancer and General Hospital,clinic,DMA-GUL-014,23.750882,90.368494,osm,datagen-1.0.0,,approximate,node/14252785325
+SITE-OSM-node-14252785346,IBN Sina (Building 6),hospital,DMA-GUL-014,23.751684,90.367844,osm,datagen-1.0.0,,approximate,node/14252785346
+SITE-OSM-node-14252785351,Akij Insaf Diagnostic and Consultation Center,hospital,DMA-GUL-014,23.751604,90.367420,osm,datagen-1.0.0,,approximate,node/14252785351
+SITE-OSM-node-14259291960,South Breeze School (Senior Section),school,DMA-GUL-014,23.754441,90.364844,osm,datagen-1.0.0,,approximate,node/14259291960
+SITE-OSM-node-14259291962,Unnamed school (OSM node/14259291962),school,DMA-GUL-014,23.754909,90.364343,osm,datagen-1.0.0,,approximate,node/14259291962
+SITE-OSM-node-14259291966,Dr Hasan Nazir Uddin,clinic,DMA-GUL-014,23.756008,90.363132,osm,datagen-1.0.0,,approximate,node/14259291966
+SITE-OSM-node-14264129366,Baitush Sharaf Eye Car Center,clinic,DMA-GUL-014,23.759226,90.359113,osm,datagen-1.0.0,,approximate,node/14264129366
+SITE-OSM-node-14268507973,Mohammadpur Prepatory School and College,school,DMA-GUL-014,23.758510,90.363643,osm,datagen-1.0.0,,approximate,node/14268507973
+SITE-OSM-node-14277555723,Laster Medical Center,hospital,DMA-DHN-003,23.738114,90.377028,osm,datagen-1.0.0,,approximate,node/14277555723
+SITE-OSM-node-14286743969,Creative Skills Limited,school,DMA-DHN-003,23.741143,90.382628,osm,datagen-1.0.0,,approximate,node/14286743969
+SITE-OSM-node-14286743970,New Horizons Computer Learning,school,DMA-DHN-003,23.741198,90.382644,osm,datagen-1.0.0,,approximate,node/14286743970
+SITE-OSM-node-14286743975,Creative IT Institute,school,DMA-DHN-003,23.741392,90.382599,osm,datagen-1.0.0,,approximate,node/14286743975
+SITE-OSM-node-14286743976,Brighskills,school,DMA-DHN-003,23.741352,90.382517,osm,datagen-1.0.0,,approximate,node/14286743976
+SITE-OSM-node-14286743977,Unilink Education,school,DMA-DHN-003,23.741390,90.382498,osm,datagen-1.0.0,,approximate,node/14286743977
+SITE-OSM-node-1496128734,American SuperSpecialty Hospital,hospital,DMA-UTT-011,23.870490,90.403546,osm,datagen-1.0.0,,approximate,node/1496128734
+SITE-OSM-node-1723621140,Mother Teresa Catholic School,school,DMA-MDP-019,23.824580,90.363417,osm,datagen-1.0.0,,approximate,node/1723621140
+SITE-OSM-node-1787175313,Ibn Sina Hospital,hospital,DMA-GUL-014,23.751595,90.368919,osm,datagen-1.0.0,,approximate,node/1787175313
+SITE-OSM-node-1936362153,Popular,hospital,DMA-MOT-012,23.741014,90.412348,osm,datagen-1.0.0,,approximate,node/1936362153
+SITE-OSM-node-2320124389,Oxford International School,school,DMA-GUL-014,23.753887,90.370731,osm,datagen-1.0.0,,approximate,node/2320124389
+SITE-OSM-node-2320394258,Samorita Hospital,hospital,DMA-DHN-003,23.752392,90.385329,osm,datagen-1.0.0,,approximate,node/2320394258
+SITE-OSM-node-2454249973,Nabab Katra Govt. Primary School,school,DMA-BRD-005,23.722642,90.400780,osm,datagen-1.0.0,,approximate,node/2454249973
+SITE-OSM-node-2492201727,Holy Heart International School & College,school,DMA-BRD-005,23.716664,90.399309,osm,datagen-1.0.0,,approximate,node/2492201727
+SITE-OSM-node-2492201731,Mowlovibazar Govt. Primary School,school,DMA-BRD-005,23.716736,90.398970,osm,datagen-1.0.0,,approximate,node/2492201731
+SITE-OSM-node-2513005148,IET Govt. Primary School,school,DMA-BRD-005,23.719229,90.402870,osm,datagen-1.0.0,,approximate,node/2513005148
+SITE-OSM-node-2529402082,Eden English School,school,DMA-BRD-005,23.717204,90.402836,osm,datagen-1.0.0,,approximate,node/2529402082
+SITE-OSM-node-2529403544,Unnamed clinic (OSM node/2529403544),clinic,DMA-BRD-005,23.716640,90.402612,osm,datagen-1.0.0,,approximate,node/2529403544
+SITE-OSM-node-2529403962,Unnamed school (OSM node/2529403962),school,DMA-BRD-005,23.716886,90.402529,osm,datagen-1.0.0,,approximate,node/2529403962
+SITE-OSM-node-2530818329,Darut Ta-liz Modrara,school,DMA-BRD-005,23.719965,90.405525,osm,datagen-1.0.0,,approximate,node/2530818329
+SITE-OSM-node-2530818331,Polash Academy,school,DMA-BRD-005,23.719958,90.404957,osm,datagen-1.0.0,,approximate,node/2530818331
+SITE-OSM-node-266105919,Motijheel Model High School and College,school,DMA-MOT-012,23.732957,90.424034,osm,datagen-1.0.0,,approximate,node/266105919
+SITE-OSM-node-266877864,Uttara Adhunik Medical College,hospital,DMA-UTT-011,23.874799,90.396733,osm,datagen-1.0.0,,approximate,node/266877864
+SITE-OSM-node-266885101,Uttara Cresent,hospital,DMA-UTT-011,23.867307,90.396671,osm,datagen-1.0.0,,approximate,node/266885101
+SITE-OSM-node-2697236496,Uttara Community Hospital,hospital,DMA-UTT-011,23.869156,90.404109,osm,datagen-1.0.0,,approximate,node/2697236496
+SITE-OSM-node-2712496060,DPS STS School,school,DMA-UTT-011,23.868717,90.402229,osm,datagen-1.0.0,,approximate,node/2712496060
+SITE-OSM-node-3006174850,Institute of Nuclear Medicine,hospital,DMA-DHN-003,23.739122,90.394261,osm,datagen-1.0.0,,approximate,node/3006174850
+SITE-OSM-node-3015256422,Free Friday Clinic,hospital,DMA-BRD-005,23.730262,90.407265,osm,datagen-1.0.0,,approximate,node/3015256422
+SITE-OSM-node-3070477433,Inara International School,school,DMA-GUL-014,23.756848,90.357496,osm,datagen-1.0.0,,approximate,node/3070477433
+SITE-OSM-node-3104950858,Unnamed clinic (OSM node/3104950858),clinic,DMA-UTT-011,23.884556,90.408193,osm,datagen-1.0.0,,approximate,node/3104950858
+SITE-OSM-node-3294899861,BM Laboratory School,school,DMA-DHN-003,23.738681,90.373430,osm,datagen-1.0.0,,approximate,node/3294899861
+SITE-OSM-node-3296902383,Mollick preparatory school / Singing Academy,school,DMA-DHN-003,23.740136,90.370805,osm,datagen-1.0.0,,approximate,node/3296902383
+SITE-OSM-node-3296935663,Amin Medical Center,clinic,DMA-DHN-003,23.739623,90.370622,osm,datagen-1.0.0,,approximate,node/3296935663
+SITE-OSM-node-3315890011,Ibn Sina Consultation & Diagonastic Center,clinic,DMA-DHN-003,23.739135,90.375944,osm,datagen-1.0.0,,approximate,node/3315890011
+SITE-OSM-node-3315890963,Japan Bangladesh Friendship Hospital,hospital,DMA-DHN-003,23.739545,90.375045,osm,datagen-1.0.0,,approximate,node/3315890963
+SITE-OSM-node-3321019199,Kochi Kantho School,school,DMA-GUL-014,23.746031,90.359861,osm,datagen-1.0.0,,approximate,node/3321019199
+SITE-OSM-node-3321035210,Faizur Rahman Ideal Institute,school,DMA-GUL-014,23.756221,90.356294,osm,datagen-1.0.0,,approximate,node/3321035210
+SITE-OSM-node-3321172255,Urban Primary Health Care Center,hospital,DMA-GUL-014,23.745469,90.362537,osm,datagen-1.0.0,,approximate,node/3321172255
+SITE-OSM-node-3328858519,Naz-E-Noor Hospital,hospital,DMA-GUL-014,23.745850,90.370343,osm,datagen-1.0.0,,approximate,node/3328858519
+SITE-OSM-node-3329002758,Darul Guran Academy,school,DMA-GUL-014,23.746324,90.368519,osm,datagen-1.0.0,,approximate,node/3329002758
+SITE-OSM-node-3330682713,Holy Rose School and College,school,DMA-GUL-014,23.745174,90.369006,osm,datagen-1.0.0,,approximate,node/3330682713
+SITE-OSM-node-3330682715,Lotas National School,school,DMA-GUL-014,23.746377,90.365470,osm,datagen-1.0.0,,approximate,node/3330682715
+SITE-OSM-node-3330682716,Mohammadia Aliya Madrasha,school,DMA-GUL-014,23.747628,90.366036,osm,datagen-1.0.0,,approximate,node/3330682716
+SITE-OSM-node-3330682719,Razemosare National Primary School,school,DMA-GUL-014,23.743871,90.366865,osm,datagen-1.0.0,,approximate,node/3330682719
+SITE-OSM-node-3330682720,Sinnomul Sonkary Prathomik Biddaloy School,school,DMA-GUL-014,23.747489,90.366951,osm,datagen-1.0.0,,approximate,node/3330682720
+SITE-OSM-node-3330682721,West Dhanmondi Ideal School,school,DMA-GUL-014,23.743749,90.367736,osm,datagen-1.0.0,,approximate,node/3330682721
+SITE-OSM-node-3330896655,Al-Haj Abdul Hasem Khan UCEP School,school,DMA-GUL-014,23.747350,90.361342,osm,datagen-1.0.0,,approximate,node/3330896655
+SITE-OSM-node-3330896656,Confidence Ideal School,school,DMA-GUL-014,23.746905,90.361411,osm,datagen-1.0.0,,approximate,node/3330896656
+SITE-OSM-node-3330928332,Jaago Foundation,school,DMA-GUL-014,23.746993,90.362160,osm,datagen-1.0.0,,approximate,node/3330928332
+SITE-OSM-node-3330955264,Dhaka Art College,school,DMA-GUL-014,23.748449,90.363241,osm,datagen-1.0.0,,approximate,node/3330955264
+SITE-OSM-node-3330957054,Cetona Bikash Kendro,school,DMA-GUL-014,23.747070,90.364927,osm,datagen-1.0.0,,approximate,node/3330957054
+SITE-OSM-node-3330957055,Dhaka Real School,school,DMA-GUL-014,23.747101,90.364908,osm,datagen-1.0.0,,approximate,node/3330957055
+SITE-OSM-node-3330957056,Pathsala School,school,DMA-GUL-014,23.748361,90.364252,osm,datagen-1.0.0,,approximate,node/3330957056
+SITE-OSM-node-3330992966,Safe School,school,DMA-GUL-014,23.749268,90.362315,osm,datagen-1.0.0,,approximate,node/3330992966
+SITE-OSM-node-3330995066,Al Hossain Girls High School,school,DMA-GUL-014,23.749513,90.366448,osm,datagen-1.0.0,,approximate,node/3330995066
+SITE-OSM-node-3330995067,Dhaka Pre Laboratory High School,school,DMA-GUL-014,23.749695,90.363530,osm,datagen-1.0.0,,approximate,node/3330995067
+SITE-OSM-node-3330995068,West Dhanmondi Yusuf High School,school,DMA-GUL-014,23.749382,90.366335,osm,datagen-1.0.0,,approximate,node/3330995068
+SITE-OSM-node-3331741677,Zigatola Model Government Primary School,school,DMA-DHN-003,23.737549,90.372423,osm,datagen-1.0.0,,approximate,node/3331741677
+SITE-OSM-node-3332686908,Mollick Preparatory School,school,DMA-DHN-003,23.739911,90.370841,osm,datagen-1.0.0,,approximate,node/3332686908
+SITE-OSM-node-3332706405,Children Gordon High School,school,DMA-GUL-014,23.750529,90.363050,osm,datagen-1.0.0,,approximate,node/3332706405
+SITE-OSM-node-3332706408,Muhammed Arabi Jalfizul Quran School,school,DMA-GUL-014,23.750203,90.362158,osm,datagen-1.0.0,,approximate,node/3332706408
+SITE-OSM-node-3332706409,Shahid Buddhisibi Ideal Acadamy,school,DMA-GUL-014,23.750788,90.361750,osm,datagen-1.0.0,,approximate,node/3332706409
+SITE-OSM-node-3332755941,Safs London School and College,school,DMA-GUL-014,23.750250,90.367775,osm,datagen-1.0.0,,approximate,node/3332755941
+SITE-OSM-node-3332755942,School of Development (SODA),school,DMA-GUL-014,23.750134,90.367722,osm,datagen-1.0.0,,approximate,node/3332755942
+SITE-OSM-node-3528909645,Government Remeta Employee Hospital,hospital,DMA-DHN-003,23.740653,90.374251,osm,datagen-1.0.0,,approximate,node/3528909645
+SITE-OSM-node-3528909646,Radient Rose School,school,DMA-DHN-003,23.742077,90.369492,osm,datagen-1.0.0,,approximate,node/3528909646
+SITE-OSM-node-3528984476,Hieare School,school,DMA-DHN-003,23.741647,90.373150,osm,datagen-1.0.0,,approximate,node/3528984476
+SITE-OSM-node-3528984477,Just International School,school,DMA-DHN-003,23.743671,90.370006,osm,datagen-1.0.0,,approximate,node/3528984477
+SITE-OSM-node-3529010373,Redient Rose School,school,DMA-DHN-003,23.744550,90.371275,osm,datagen-1.0.0,,approximate,node/3529010373
+SITE-OSM-node-3529010374,Vertex Educare,school,DMA-DHN-003,23.740774,90.370636,osm,datagen-1.0.0,,approximate,node/3529010374
+SITE-OSM-node-363468052,Uttara High School and College,school,DMA-UTT-011,23.871201,90.397187,osm,datagen-1.0.0,,approximate,node/363468052
+SITE-OSM-node-364419618,Bangladesh Eye Hospital,hospital,DMA-GUL-014,23.751745,90.367370,osm,datagen-1.0.0,,approximate,node/364419618
+SITE-OSM-node-364425541,Gonoshastha Nagar Hospital,hospital,DMA-DHN-003,23.743483,90.382585,osm,datagen-1.0.0,,approximate,node/364425541
+SITE-OSM-node-3671354272,Meherun Homeo Pharmacy,hospital,DMA-DHN-003,23.737073,90.386652,osm,datagen-1.0.0,,approximate,node/3671354272
+SITE-OSM-node-373077652,Dhanmondi Girls School,school,DMA-DHN-003,23.748974,90.377374,osm,datagen-1.0.0,,approximate,node/373077652
+SITE-OSM-node-3731446676,AL-Barakah General Hospital,hospital,DMA-MOT-012,23.741027,90.418684,osm,datagen-1.0.0,,approximate,node/3731446676
+SITE-OSM-node-3732390817,Al-Helal Hospital,hospital,DMA-MDP-007,23.802763,90.370642,osm,datagen-1.0.0,,approximate,node/3732390817
+SITE-OSM-node-3732776471,Prime Bank Eye Hospitals,hospital,DMA-DHN-003,23.744251,90.372324,osm,datagen-1.0.0,,approximate,node/3732776471
+SITE-OSM-node-3732862292,Eden Multicare Hospital,hospital,DMA-GUL-014,23.747190,90.370439,osm,datagen-1.0.0,,approximate,node/3732862292
+SITE-OSM-node-3734289774,Unnamed hospital (OSM node/3734289774),hospital,DMA-MOT-012,23.737429,90.428586,osm,datagen-1.0.0,,approximate,node/3734289774
+SITE-OSM-node-3734803537,radda,hospital,DMA-MDP-007,23.807559,90.369693,osm,datagen-1.0.0,,approximate,node/3734803537
+SITE-OSM-node-3734921272,Unnamed hospital (OSM node/3734921272),hospital,DMA-UTT-011,23.868216,90.394064,osm,datagen-1.0.0,,approximate,node/3734921272
+SITE-OSM-node-3737236615,Mirpur Shaheen School,school,DMA-MDP-007,23.816138,90.374075,osm,datagen-1.0.0,,approximate,node/3737236615
+SITE-OSM-node-3740064551,Eye hospital,hospital,DMA-MDP-007,23.816653,90.367458,osm,datagen-1.0.0,,approximate,node/3740064551
+SITE-OSM-node-3781576312,Amplifire Coaching Center,school,DMA-MDP-007,23.809036,90.368553,osm,datagen-1.0.0,,approximate,node/3781576312
+SITE-OSM-node-3781578491,Mariam Hannan Memorial Model School,school,DMA-MDP-007,23.809020,90.369259,osm,datagen-1.0.0,,approximate,node/3781578491
+SITE-OSM-node-3781601257,Sarkar Homeo Hall,clinic,DMA-MDP-007,23.809753,90.370037,osm,datagen-1.0.0,,approximate,node/3781601257
+SITE-OSM-node-3797620952,Islami Bank Central Hospital,hospital,DMA-MOT-012,23.737574,90.409824,osm,datagen-1.0.0,,approximate,node/3797620952
+SITE-OSM-node-3797662116,BIRDEM General Hospital 2,hospital,DMA-BRD-005,23.731709,90.406109,osm,datagen-1.0.0,,approximate,node/3797662116
+SITE-OSM-node-3810789982,Alor Pothe Community Learning Centre,school,DMA-MDP-007,23.813917,90.374126,osm,datagen-1.0.0,,approximate,node/3810789982
+SITE-OSM-node-3810804096,Danida Frame School,school,DMA-MDP-007,23.814675,90.373064,osm,datagen-1.0.0,,approximate,node/3810804096
+SITE-OSM-node-3810805552,Marie Stopes Clinic,clinic,DMA-MDP-007,23.813757,90.372573,osm,datagen-1.0.0,,approximate,node/3810805552
+SITE-OSM-node-3810810664,Khankah Kaderia Mukhtaria,school,DMA-MDP-007,23.814609,90.371708,osm,datagen-1.0.0,,approximate,node/3810810664
+SITE-OSM-node-3810811190,Adiba Consultation Centre,clinic,DMA-MDP-007,23.807457,90.379076,osm,datagen-1.0.0,,approximate,node/3810811190
+SITE-OSM-node-3810840933,Cambridge International School and Coaching Centre,school,DMA-MDP-007,23.812936,90.373531,osm,datagen-1.0.0,,approximate,node/3810840933
+SITE-OSM-node-3810906085,Rahmania Hafizia Madrasah and Yatimkhana,school,DMA-MDP-007,23.812986,90.375577,osm,datagen-1.0.0,,approximate,node/3810906085
+SITE-OSM-node-3810910300,Silver Lining International School,school,DMA-MDP-007,23.812098,90.369770,osm,datagen-1.0.0,,approximate,node/3810910300
+SITE-OSM-node-3810917204,Saleha Khatun Memorial School,school,DMA-MDP-007,23.812287,90.370005,osm,datagen-1.0.0,,approximate,node/3810917204
+SITE-OSM-node-3810926785,Apollo Dental Clinic & Medical Care,clinic,DMA-MDP-007,23.810351,90.375268,osm,datagen-1.0.0,,approximate,node/3810926785
+SITE-OSM-node-3810930199,Saberi International School,school,DMA-MDP-007,23.815397,90.371043,osm,datagen-1.0.0,,approximate,node/3810930199
+SITE-OSM-node-3810938213,Tara Medical Centre,hospital,DMA-MDP-007,23.815186,90.371355,osm,datagen-1.0.0,,approximate,node/3810938213
+SITE-OSM-node-3810962885,S. B. F. Model School,school,DMA-MDP-007,23.814900,90.371597,osm,datagen-1.0.0,,approximate,node/3810962885
+SITE-OSM-node-3810970193,The Learning Coaching Centre,school,DMA-MDP-007,23.814434,90.375868,osm,datagen-1.0.0,,approximate,node/3810970193
+SITE-OSM-node-387552314,Lalmatia Girls High School,school,DMA-GUL-014,23.755034,90.368221,osm,datagen-1.0.0,,approximate,node/387552314
+SITE-OSM-node-387552315,Lalmatia Mohila College,school,DMA-GUL-014,23.755715,90.368589,osm,datagen-1.0.0,,approximate,node/387552315
+SITE-OSM-node-387552421,Mokbul Hossain Degree College,school,DMA-GUL-014,23.754077,90.360751,osm,datagen-1.0.0,,approximate,node/387552421
+SITE-OSM-node-3907717965,Uttara Cresent Hospital,hospital,DMA-UTT-011,23.866862,90.395510,osm,datagen-1.0.0,,approximate,node/3907717965
+SITE-OSM-node-3907734182,Yale International School,school,DMA-UTT-011,23.864678,90.394739,osm,datagen-1.0.0,,approximate,node/3907734182
+SITE-OSM-node-395065676,National Hospital,hospital,DMA-BRD-005,23.710653,90.411916,osm,datagen-1.0.0,,approximate,node/395065676
+SITE-OSM-node-4068042738,Unnamed school (OSM node/4068042738),school,DMA-DHN-003,23.741474,90.387702,osm,datagen-1.0.0,,approximate,node/4068042738
+SITE-OSM-node-4142190891,World University of Bangladesh,school,DMA-DHN-003,23.742148,90.383741,osm,datagen-1.0.0,,approximate,node/4142190891
+SITE-OSM-node-4206412116,Medinova Hospital,hospital,DMA-MDP-007,23.806547,90.367452,osm,datagen-1.0.0,,approximate,node/4206412116
+SITE-OSM-node-4272686489,Parashmoni laboratory school.,school,DMA-UTT-011,23.872931,90.396695,osm,datagen-1.0.0,,approximate,node/4272686489
+SITE-OSM-node-4307126059,দারুল উলূম মাদ্রাসা Darul Ulum Madrasa,school,DMA-MDP-007,23.807406,90.378448,osm,datagen-1.0.0,,approximate,node/4307126059
+SITE-OSM-node-4322832177,Active Social welfare Society Health Clinic(একটিভ সোশাল ওয়েলফেয়ার সোসাইটি হেলথ ক্লিনিক),clinic,DMA-MDP-007,23.817432,90.368361,osm,datagen-1.0.0,,approximate,node/4322832177
+SITE-OSM-node-4322832178,Adorsho Dental Care(আদর্শ ডেন্টাল কেয়ার),clinic,DMA-MDP-007,23.817176,90.368300,osm,datagen-1.0.0,,approximate,node/4322832178
+SITE-OSM-node-4322832184,Akumunnessa Eye Clinic(আকুমুন্নেসা আই ক্লিনিক),hospital,DMA-MDP-019,23.818245,90.366055,osm,datagen-1.0.0,,approximate,node/4322832184
+SITE-OSM-node-4322832700,BGMEA Oboitinik School(বিজিএমইএ অবৈতনিক স্কুল),school,DMA-MDP-019,23.819694,90.366790,osm,datagen-1.0.0,,approximate,node/4322832700
+SITE-OSM-node-4322832701,BRAC (nurse)(ব্রাক (নার্স)),clinic,DMA-MDP-019,23.819662,90.367312,osm,datagen-1.0.0,,approximate,node/4322832701
+SITE-OSM-node-4322832703,Baitul Mamur Madrasa Complex,school,DMA-MDP-007,23.817314,90.368085,osm,datagen-1.0.0,,approximate,node/4322832703
+SITE-OSM-node-4322832721,Creative Preparatory School(ক্রিয়েটিভ প্রিপারেটরি স্কুল),school,DMA-MDP-007,23.817246,90.368768,osm,datagen-1.0.0,,approximate,node/4322832721
+SITE-OSM-node-4322832726,Dental and Maxilofacial Surgeon,clinic,DMA-MDP-007,23.816830,90.367641,osm,datagen-1.0.0,,approximate,node/4322832726
+SITE-OSM-node-4322832729,Diamond Academy High School(ডায়মন্ড একাডেমি হাই স্কুল),school,DMA-MDP-007,23.819308,90.370875,osm,datagen-1.0.0,,approximate,node/4322832729
+SITE-OSM-node-4322832748,Greenwich Academy(গ্রীনউইচ একাডেমী),school,DMA-MDP-019,23.818263,90.366152,osm,datagen-1.0.0,,approximate,node/4322832748
+SITE-OSM-node-4322832751,Hamdord Laboratory and Health Centre,clinic,DMA-MDP-019,23.816655,90.366168,osm,datagen-1.0.0,,approximate,node/4322832751
+SITE-OSM-node-4322832759,Holy Dental Clinic,clinic,DMA-MDP-019,23.820397,90.366981,osm,datagen-1.0.0,,approximate,node/4322832759
+SITE-OSM-node-4322832761,Hritage Global School(হেরিটেজ গ্লোবাল স্কুল),school,DMA-MDP-019,23.817780,90.366771,osm,datagen-1.0.0,,approximate,node/4322832761
+SITE-OSM-node-4322832764,Islami Bank Hospital,hospital,DMA-MDP-019,23.819510,90.365486,osm,datagen-1.0.0,,approximate,node/4322832764
+SITE-OSM-node-4322832765,JS International Shhool(জে এস ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.819930,90.367042,osm,datagen-1.0.0,,approximate,node/4322832765
+SITE-OSM-node-4322832766,Jafiya Islam International School(জাফিয়া ইসলাম ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-007,23.816580,90.375328,osm,datagen-1.0.0,,approximate,node/4322832766
+SITE-OSM-node-4322832991,Lucky Pre Cadet School(লাকি প্রি ক্যাডেট স্কুল),school,DMA-MDP-019,23.820773,90.370365,osm,datagen-1.0.0,,approximate,node/4322832991
+SITE-OSM-node-4322832996,Maa Dental Care(মা ডেন্টাল কেয়ার),clinic,DMA-MDP-007,23.816752,90.366507,osm,datagen-1.0.0,,approximate,node/4322832996
+SITE-OSM-node-4322832997,Madrasa Madinatul Ulum Yatimkhana,school,DMA-MDP-019,23.819680,90.370592,osm,datagen-1.0.0,,approximate,node/4322832997
+SITE-OSM-node-4322833000,Mariyam Islamiya Madrasa and School,school,DMA-MDP-019,23.819697,90.369449,osm,datagen-1.0.0,,approximate,node/4322833000
+SITE-OSM-node-4322833010,Millat-E-Islamia Madrasa and School,school,DMA-MDP-007,23.818829,90.369654,osm,datagen-1.0.0,,approximate,node/4322833010
+SITE-OSM-node-4322833012,Mirpur Ideal Cadet High School(মিরপুর আইডিয়াল কাডেট হাই স্কুল),school,DMA-MDP-019,23.820344,90.368507,osm,datagen-1.0.0,,approximate,node/4322833012
+SITE-OSM-node-4322833030,PDAP Clinic(পি ডি এ পি ক্লিনিক),clinic,DMA-MDP-019,23.817210,90.366351,osm,datagen-1.0.0,,approximate,node/4322833030
+SITE-OSM-node-4322833031,PDAP(পি ডি এ পি),school,DMA-MDP-019,23.817236,90.366357,osm,datagen-1.0.0,,approximate,node/4322833031
+SITE-OSM-node-4322833032,Papyrus International School,school,DMA-MDP-019,23.817406,90.366106,osm,datagen-1.0.0,,approximate,node/4322833032
+SITE-OSM-node-4322833034,Pathsala priparetory school and Coaching,school,DMA-MDP-007,23.817217,90.368580,osm,datagen-1.0.0,,approximate,node/4322833034
+SITE-OSM-node-4322833038,Popular Dental Care(পপুলার ডেন্টাল কেয়ার),clinic,DMA-MDP-019,23.820602,90.371119,osm,datagen-1.0.0,,approximate,node/4322833038
+SITE-OSM-node-4322833039,Pre Cadet Child Care Home(প্রি ক্যাডেট চাইল্ড কেয়ার হোম),school,DMA-MDP-019,23.818299,90.366201,osm,datagen-1.0.0,,approximate,node/4322833039
+SITE-OSM-node-4322833040,Prime Bank English Medium School,school,DMA-MDP-019,23.818316,90.366346,osm,datagen-1.0.0,,approximate,node/4322833040
+SITE-OSM-node-4322833395,Sotata Kindergarten School(সততা কিন্ডারগার্টেন স্কুল),school,DMA-MDP-019,23.818942,90.368206,osm,datagen-1.0.0,,approximate,node/4322833395
+SITE-OSM-node-4322833396,Starlit Grammar School and College(স্টারলিট গ্রামার স্কুল এন্ড কলেজ),school,DMA-MDP-019,23.818915,90.367626,osm,datagen-1.0.0,,approximate,node/4322833396
+SITE-OSM-node-4322833401,Sunmoon International School(সানমুন ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.818450,90.367452,osm,datagen-1.0.0,,approximate,node/4322833401
+SITE-OSM-node-4322833404,T M I High School,school,DMA-MDP-019,23.820063,90.368426,osm,datagen-1.0.0,,approximate,node/4322833404
+SITE-OSM-node-4322833413,The salvation army(দি সালভেসান আর্মি),clinic,DMA-MDP-019,23.818547,90.367875,osm,datagen-1.0.0,,approximate,node/4322833413
+SITE-OSM-node-4322833416,Unnamed clinic (OSM node/4322833416),clinic,DMA-MDP-019,23.818909,90.365547,osm,datagen-1.0.0,,approximate,node/4322833416
+SITE-OSM-node-4322833417,Unique Grammar School(ইউনিক গ্রামার স্কুল),school,DMA-MDP-007,23.817775,90.370652,osm,datagen-1.0.0,,approximate,node/4322833417
+SITE-OSM-node-4322833426,ability based learning centre(এবিলিটি বেসড লার্নিং সেন্টার),school,DMA-MDP-007,23.817394,90.375473,osm,datagen-1.0.0,,approximate,node/4322833426
+SITE-OSM-node-4322833430,Physiotherapy Centre,hospital,DMA-MDP-019,23.817702,90.366379,osm,datagen-1.0.0,,approximate,node/4322833430
+SITE-OSM-node-4322833432,shakti foundation(শক্তি ফাউন্ডেশন),clinic,DMA-MDP-007,23.816759,90.366731,osm,datagen-1.0.0,,approximate,node/4322833432
+SITE-OSM-node-4327682464,City Ideal School,school,DMA-JTR-002,23.703068,90.450805,osm,datagen-1.0.0,,approximate,node/4327682464
+SITE-OSM-node-4331663674,BRAC Metarnity Centre(ব্রাক মেটারনিটি সেন্টার),hospital,DMA-MDP-007,23.817344,90.373210,osm,datagen-1.0.0,,approximate,node/4331663674
+SITE-OSM-node-4331663680,Darul Ulum Koraniya Madrasa,school,DMA-MDP-007,23.815943,90.372340,osm,datagen-1.0.0,,approximate,node/4331663680
+SITE-OSM-node-4331663684,Dr. Priyanka Aziz Chamber(ডাঃ প্রিয়াংকা আজিজ চেম্বার),hospital,DMA-MDP-007,23.815505,90.374005,osm,datagen-1.0.0,,approximate,node/4331663684
+SITE-OSM-node-4331663686,Eden Mats (Eden Medical Assistant Training School)(ইডেন ম্যাটস ( ইডেন মেডিকেল এসিস্ট্যান্ট ট্রেনিং স্কুল)),school,DMA-MDP-019,23.820919,90.366413,osm,datagen-1.0.0,,approximate,node/4331663686
+SITE-OSM-node-4331663687,Fakirbari Bogdadiya Kuraniya Madrasa and Islami Pathhagar,school,DMA-MDP-007,23.815259,90.373993,osm,datagen-1.0.0,,approximate,node/4331663687
+SITE-OSM-node-4331663790,Friends Dental Care(ফ্রেন্ডস ডেন্টাল কেয়ার),clinic,DMA-MDP-007,23.816609,90.372602,osm,datagen-1.0.0,,approximate,node/4331663790
+SITE-OSM-node-4331663791,Grameen Shikkha School (GSID group)(গ্রামীন শিক্ষা স্কুল),school,DMA-MDP-007,23.815995,90.372477,osm,datagen-1.0.0,,approximate,node/4331663791
+SITE-OSM-node-4331663794,Icddrb field office(আই সি ডি ডি আর বি ফিল্ড অফিস),clinic,DMA-MDP-007,23.817369,90.373972,osm,datagen-1.0.0,,approximate,node/4331663794
+SITE-OSM-node-4331663800,Joba Shishu Bandhob Shikkha Kendro(জবা শিশু বান্ধব শিক্ষা কেন্দ্র),school,DMA-MDP-007,23.814500,90.375286,osm,datagen-1.0.0,,approximate,node/4331663800
+SITE-OSM-node-4331663803,Layla dental clinic(লায়লা ডেন্টাল ক্লিনিক),clinic,DMA-MDP-019,23.821195,90.365133,osm,datagen-1.0.0,,approximate,node/4331663803
+SITE-OSM-node-4331663808,Madrasah Darus Sunnah,school,DMA-MDP-019,23.824806,90.370265,osm,datagen-1.0.0,,approximate,node/4331663808
+SITE-OSM-node-4331663809,Makki Jamiya Hafijia Madrasa and Etimkhana,school,DMA-MDP-007,23.816443,90.373342,osm,datagen-1.0.0,,approximate,node/4331663809
+SITE-OSM-node-4331663816,Mirpur Ideal School(মিরপুর আইডিয়াল স্কুল),school,DMA-MDP-007,23.817052,90.373879,osm,datagen-1.0.0,,approximate,node/4331663816
+SITE-OSM-node-4331663817,Mirpur Shaheen school(মিরপুর শাহীন স্কুল),school,DMA-MDP-007,23.816055,90.373905,osm,datagen-1.0.0,,approximate,node/4331663817
+SITE-OSM-node-4331663826,Palash Nagar Model School(পলাশ নগর মডেল স্কুল),school,DMA-MDP-007,23.816399,90.377697,osm,datagen-1.0.0,,approximate,node/4331663826
+SITE-OSM-node-4331663828,Progoti High School(প্রগতি উচ্চ বিদ্যালয়),school,DMA-MDP-007,23.817792,90.374329,osm,datagen-1.0.0,,approximate,node/4331663828
+SITE-OSM-node-4331663846,Sultan Mollah Adorsho Uccho Bidyaloy(সুলতান মোল্লা আদর্শ উচ্চ বিদ্যালয়),school,DMA-MDP-019,23.823519,90.370139,osm,datagen-1.0.0,,approximate,node/4331663846
+SITE-OSM-node-4331663852,Universal International School(ইউনিভার্সাল ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-007,23.815439,90.374418,osm,datagen-1.0.0,,approximate,node/4331663852
+SITE-OSM-node-4331663853,Universal International School(ইউনিভার্সেল ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-007,23.815596,90.374266,osm,datagen-1.0.0,,approximate,node/4331663853
+SITE-OSM-node-4333962593,নিূরাণী কিন্ডার গার্ডেন,school,DMA-DHN-003,23.735697,90.386316,osm,datagen-1.0.0,,approximate,node/4333962593
+SITE-OSM-node-4348283298,Unnamed clinic (OSM node/4348283298),clinic,DMA-GUL-014,23.766062,90.369490,osm,datagen-1.0.0,,approximate,node/4348283298
+SITE-OSM-node-4357401918,Unnamed hospital (OSM node/4357401918),hospital,DMA-DHN-003,23.755228,90.380095,osm,datagen-1.0.0,,approximate,node/4357401918
+SITE-OSM-node-4361747694,Modern Physiotherapy,hospital,DMA-DHN-003,23.739498,90.381416,osm,datagen-1.0.0,,approximate,node/4361747694
+SITE-OSM-node-4361797738,Anowara Medical Services,clinic,DMA-DHN-003,23.738735,90.380268,osm,datagen-1.0.0,,approximate,node/4361797738
+SITE-OSM-node-4362992806,Motojogot Center,clinic,DMA-DHN-003,23.741473,90.383012,osm,datagen-1.0.0,,approximate,node/4362992806
+SITE-OSM-node-4363050365,Advanced Laser Cosmetic and Skin Care Center,clinic,DMA-DHN-003,23.741404,90.383021,osm,datagen-1.0.0,,approximate,node/4363050365
+SITE-OSM-node-4364200985,Medona Dental Clinic,clinic,DMA-DHN-003,23.735731,90.384301,osm,datagen-1.0.0,,approximate,node/4364200985
+SITE-OSM-node-4365984245,Unnamed clinic (OSM node/4365984245),clinic,DMA-GUL-014,23.750568,90.368107,osm,datagen-1.0.0,,approximate,node/4365984245
+SITE-OSM-node-4377679429,Parashmoni Labrador school,school,DMA-UTT-011,23.881024,90.389208,osm,datagen-1.0.0,,approximate,node/4377679429
+SITE-OSM-node-4381975631,Family Dentist,hospital,DMA-MOT-012,23.743883,90.416035,osm,datagen-1.0.0,,approximate,node/4381975631
+SITE-OSM-node-4388781962,Nibedita General Hospital,hospital,DMA-BRD-005,23.717942,90.415990,osm,datagen-1.0.0,,approximate,node/4388781962
+SITE-OSM-node-4388841143,Bardem Hospital,hospital,DMA-BRD-005,23.716000,90.416376,osm,datagen-1.0.0,,approximate,node/4388841143
+SITE-OSM-node-4388870973,Health Care,hospital,DMA-BRD-005,23.719424,90.416514,osm,datagen-1.0.0,,approximate,node/4388870973
+SITE-OSM-node-4389406404,Islami Bank Hospital Buding 5,hospital,DMA-MOT-012,23.739668,90.420587,osm,datagen-1.0.0,,approximate,node/4389406404
+SITE-OSM-node-4389421503,Pan pacific Hospital,hospital,DMA-MOT-012,23.738045,90.422260,osm,datagen-1.0.0,,approximate,node/4389421503
+SITE-OSM-node-4407990958,Academia(একাডেমিয়া),school,DMA-MDP-019,23.822002,90.364888,osm,datagen-1.0.0,,approximate,node/4407990958
+SITE-OSM-node-4407990960,Aftab Memorial Academy(আফতাব মেমোরিয়াল একাডেমি),school,DMA-MDP-019,23.821452,90.368447,osm,datagen-1.0.0,,approximate,node/4407990960
+SITE-OSM-node-4407990963,Al Hikmah Hifz Madrasa,school,DMA-MDP-019,23.828406,90.367220,osm,datagen-1.0.0,,approximate,node/4407990963
+SITE-OSM-node-4407990971,Alim International School(আ\'লিম ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.826746,90.368397,osm,datagen-1.0.0,,approximate,node/4407990971
+SITE-OSM-node-4407990972,Ambission International school,school,DMA-MDP-007,23.815987,90.367770,osm,datagen-1.0.0,,approximate,node/4407990972
+SITE-OSM-node-4407990980,Bangladesh Sikkha Niketon High School (বাংলাদেশ আদর্শ শিক্ষা নিকেতন উচ্চ বিদ্যানিকেতন),school,DMA-MDP-019,23.827963,90.369653,osm,datagen-1.0.0,,approximate,node/4407990980
+SITE-OSM-node-4407990988,Bluming Buds Centre for Autistic Children and Blooming Buds International School,school,DMA-MDP-007,23.815856,90.368085,osm,datagen-1.0.0,,approximate,node/4407990988
+SITE-OSM-node-4407994596,Dr Ainul Islam Khan Chamber(ড আইনুল ইসলাম চেম্বার),hospital,DMA-MDP-019,23.823019,90.368893,osm,datagen-1.0.0,,approximate,node/4407994596
+SITE-OSM-node-4407994598,Dr Nighat Rahman Chamber(ড নিঘাত রহমান),hospital,DMA-MDP-019,23.822871,90.368930,osm,datagen-1.0.0,,approximate,node/4407994598
+SITE-OSM-node-4407994599,Dr Sayeda Dil Afroz Chamber(ড সায়েদা দিল আফরোজ),hospital,DMA-MDP-019,23.823088,90.368862,osm,datagen-1.0.0,,approximate,node/4407994599
+SITE-OSM-node-4407994604,EL Dorado Preparatory School(এল ডোরাডো প্রিপারেটরী স্কুল),school,DMA-MDP-019,23.827920,90.366568,osm,datagen-1.0.0,,approximate,node/4407994604
+SITE-OSM-node-4407994610,Fatema nursing home(ফাতেমা নার্সিং হোম),clinic,DMA-MDP-007,23.816526,90.367008,osm,datagen-1.0.0,,approximate,node/4407994610
+SITE-OSM-node-4407994620,Ikra Ideal School(ইকরা আইডিয়াল স্কুল),school,DMA-MDP-007,23.815790,90.367999,osm,datagen-1.0.0,,approximate,node/4407994620
+SITE-OSM-node-4407994625,Jamiya Arabia Ashrafia o Etimkhana,school,DMA-MDP-019,23.828383,90.368889,osm,datagen-1.0.0,,approximate,node/4407994625
+SITE-OSM-node-4407994626,Jamiya Islamia Kashemul Ulum Madrasah,school,DMA-MDP-007,23.815749,90.367665,osm,datagen-1.0.0,,approximate,node/4407994626
+SITE-OSM-node-4407994627,Jamiya Islamiya Kashemul Ulum Madrasa and Etim Khana,school,DMA-MDP-007,23.815858,90.367634,osm,datagen-1.0.0,,approximate,node/4407994627
+SITE-OSM-node-4407994629,Jannat Academy High School(জান্নাত একাডেমী হাই স্কুল),school,DMA-MDP-007,23.815619,90.366991,osm,datagen-1.0.0,,approximate,node/4407994629
+SITE-OSM-node-4407994636,M D C model institute(এম ডি সি মডেল ইন্সটিটিউট),school,DMA-MDP-019,23.823579,90.366197,osm,datagen-1.0.0,,approximate,node/4407994636
+SITE-OSM-node-4407994644,Madrasatul Darul Kuran,school,DMA-MDP-019,23.823374,90.369244,osm,datagen-1.0.0,,approximate,node/4407994644
+SITE-OSM-node-4407994649,Matri Chaya Dustho o Protibondhi Unnoyon school(মাতৃ ছায়া দুস্থ ও প্রতিবন্ধী উন্নয়ন স্কুল),school,DMA-MDP-019,23.823252,90.369106,osm,datagen-1.0.0,,approximate,node/4407994649
+SITE-OSM-node-4407994655,Mirpur Mohila Madrasa,school,DMA-MDP-019,23.828522,90.368859,osm,datagen-1.0.0,,approximate,node/4407994655
+SITE-OSM-node-4407994656,Mirpur Shapla School,school,DMA-MDP-007,23.816251,90.371401,osm,datagen-1.0.0,,approximate,node/4407994656
+SITE-OSM-node-4407994657,Mitu manik kindergarten(মিতু মানিক কিন্ডারগার্টেন),school,DMA-MDP-019,23.827774,90.366621,osm,datagen-1.0.0,,approximate,node/4407994657
+SITE-OSM-node-4407994660,Monoara Dental Care(মনোআরা ডেন্টাল কেয়ার),clinic,DMA-MDP-019,23.828552,90.367919,osm,datagen-1.0.0,,approximate,node/4407994660
+SITE-OSM-node-4407994664,Mysteria School intl(মিস্টেরিয়া স্কুল ইন্টারন্যাশনাল),school,DMA-MDP-019,23.821536,90.365578,osm,datagen-1.0.0,,approximate,node/4407994664
+SITE-OSM-node-4407994665,Nahar academy ucccho biddaloy (নাহার একাডেমী উচ্চ বিদ্যালয়),school,DMA-MDP-019,23.826357,90.364724,osm,datagen-1.0.0,,approximate,node/4407994665
+SITE-OSM-node-4407994673,Oral Dental Care(ওরাল ডেন্টাল কেয়ার),clinic,DMA-MDP-019,23.828239,90.368095,osm,datagen-1.0.0,,approximate,node/4407994673
+SITE-OSM-node-4407994676,Paradise international school,school,DMA-MDP-019,23.827912,90.365717,osm,datagen-1.0.0,,approximate,node/4407994676
+SITE-OSM-node-4407994680,Popular Medicine Corner (পপুলার মেডিসিন কর্নার),hospital,DMA-MDP-019,23.826884,90.366279,osm,datagen-1.0.0,,approximate,node/4407994680
+SITE-OSM-node-4407994683,Rabeya Maternity(রাবেয়া ম্যাটারনিটি),hospital,DMA-MDP-019,23.826563,90.364801,osm,datagen-1.0.0,,approximate,node/4407994683
+SITE-OSM-node-4407994807,Shishir Medical Hall(শিশির মেডিক্যাল হল),hospital,DMA-MDP-019,23.822894,90.368929,osm,datagen-1.0.0,,approximate,node/4407994807
+SITE-OSM-node-4407994816,Tabligul Ulum Madrasa o Etimkhana,school,DMA-MDP-019,23.828954,90.366072,osm,datagen-1.0.0,,approximate,node/4407994816
+SITE-OSM-node-4407994820,Tamirul Ummah Cadet Academy(তামিরুল উম্মাহ ক্যাডেট একাডেমি),school,DMA-MDP-019,23.828119,90.367813,osm,datagen-1.0.0,,approximate,node/4407994820
+SITE-OSM-node-4407994822,The Australasian school and college(দি অস্ট্রেলেশিয়ান স্কুল অ্যান্ড কলেজ),school,DMA-MDP-007,23.815487,90.367143,osm,datagen-1.0.0,,approximate,node/4407994822
+SITE-OSM-node-4407994824,Twinkle Kids Grammer School(টুইংকেল কিডস গ্রামার স্কুল),school,DMA-MDP-007,23.815946,90.371211,osm,datagen-1.0.0,,approximate,node/4407994824
+SITE-OSM-node-4407994831,Esha-Atul Ulum Madrasha,school,DMA-MDP-019,23.822266,90.367446,osm,datagen-1.0.0,,approximate,node/4407994831
+SITE-OSM-node-4407994832,littel angel international school(লিটল এনজেল ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.824268,90.367737,osm,datagen-1.0.0,,approximate,node/4407994832
+SITE-OSM-node-4407994834,shaheed Cadet Academy(শহিদ ক্যাডেট একাডেমি),school,DMA-MDP-019,23.821418,90.369437,osm,datagen-1.0.0,,approximate,node/4407994834
+SITE-OSM-node-4407994835,south- east international school(সাউথ-ইস্ট ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-007,23.815546,90.367430,osm,datagen-1.0.0,,approximate,node/4407994835
+SITE-OSM-node-4432181512,ঝিলের পাড় জামিয়া কিরাতুল হাফিজিয়া মাদ্রাসা,school,DMA-MDP-019,23.828281,90.359014,osm,datagen-1.0.0,,approximate,node/4432181512
+SITE-OSM-node-4432181515,Adorsho Mohila Madrasa,school,DMA-MDP-019,23.822250,90.363286,osm,datagen-1.0.0,,approximate,node/4432181515
+SITE-OSM-node-4432181526,Alif International School(আলিফ ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.826080,90.368546,osm,datagen-1.0.0,,approximate,node/4432181526
+SITE-OSM-node-4432181527,Alok health Care(আলোক হেলথ কেয়ার),hospital,DMA-MDP-019,23.823468,90.364055,osm,datagen-1.0.0,,approximate,node/4432181527
+SITE-OSM-node-4432181528,Alokita Mission School(আলোকিত মিশন স্কুল),school,DMA-MDP-019,23.826760,90.359045,osm,datagen-1.0.0,,approximate,node/4432181528
+SITE-OSM-node-4432181532,Anwara Nursing Home(আনোয়ারা নার্সিং হোম),hospital,DMA-MDP-019,23.826483,90.362732,osm,datagen-1.0.0,,approximate,node/4432181532
+SITE-OSM-node-4432181534,Apple tree international school(এ্যাপল ট্রি ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.824260,90.361760,osm,datagen-1.0.0,,approximate,node/4432181534
+SITE-OSM-node-4432181536,Asia Health Care and Diagonistic Centre(এসিয়া হেলথ কেয়ার অ্যান্ড ডায়াগনিস্টিক সেন্টার),hospital,DMA-MDP-019,23.824303,90.363526,osm,datagen-1.0.0,,approximate,node/4432181536
+SITE-OSM-node-4432181540,BRAC Pre-Primary School(ব্রাক প্রি-প্রাইমারী স্কুল),school,DMA-MDP-019,23.826923,90.357386,osm,datagen-1.0.0,,approximate,node/4432181540
+SITE-OSM-node-4432181553,Brac Maternity Centre(ব্র্যাক মেটার্নিটি সেন্টার),hospital,DMA-MDP-019,23.827731,90.370098,osm,datagen-1.0.0,,approximate,node/4432181553
+SITE-OSM-node-4432181554,CANVAS Educational Institute(ক্যানভাস এডুকেশনাল ইন্সটিটিউট),school,DMA-MDP-019,23.826511,90.360706,osm,datagen-1.0.0,,approximate,node/4432181554
+SITE-OSM-node-4432181555,Candour International School(ক্যানডর ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.825096,90.364994,osm,datagen-1.0.0,,approximate,node/4432181555
+SITE-OSM-node-4432181559,Chowdury Doctors Chamber(চৌধুরী ডক্টরস চেম্বার),hospital,DMA-MDP-019,23.823180,90.364002,osm,datagen-1.0.0,,approximate,node/4432181559
+SITE-OSM-node-4432181561,Cosmic Health And Dental Care(কসমিক হেলথ এন্ড ডেন্টাল কেয়ার),clinic,DMA-MDP-019,23.825205,90.365582,osm,datagen-1.0.0,,approximate,node/4432181561
+SITE-OSM-node-4432181565,Dentist Square(ডেন্টিস্ট স্কয়ার),clinic,DMA-MDP-019,23.824269,90.363335,osm,datagen-1.0.0,,approximate,node/4432181565
+SITE-OSM-node-4432181568,Dhansiri Preparetory School(ধানসিঁড়ি প্রিপারেটরি স্কুল),school,DMA-MDP-019,23.824225,90.362156,osm,datagen-1.0.0,,approximate,node/4432181568
+SITE-OSM-node-4432181574,Duari Para Darussunnah Adorsho Madrasa,school,DMA-MDP-019,23.826311,90.357834,osm,datagen-1.0.0,,approximate,node/4432181574
+SITE-OSM-node-4432181581,Fame International School(ফেইম ইন্টারন্যাশনাল স্কুল),school,DMA-MDP-019,23.822781,90.364006,osm,datagen-1.0.0,,approximate,node/4432181581
+SITE-OSM-node-4432181587,Gonoshasthaya Nagar Hospital mirpur (গণস্বাস্থ্য নগর হাসপাতাল ২ মিরপুর),clinic,DMA-MDP-019,23.821800,90.363930,osm,datagen-1.0.0,,approximate,node/4432181587
+SITE-OSM-node-4432181692,Holy Crisent School and College,school,DMA-MDP-019,23.823694,90.357093,osm,datagen-1.0.0,,approximate,node/4432181692
+SITE-OSM-node-4432181693,Hope Bangladesh Matri Seba Dan Kendro(হোপ বাংলাদেশ মাতৃসেবাদান কেন্দ্র),clinic,DMA-MDP-019,23.827728,90.358202,osm,datagen-1.0.0,,approximate,node/4432181693
+SITE-OSM-node-4432181694,Ibne Abbas Rahmatullah Institute,school,DMA-MDP-019,23.823285,90.357093,osm,datagen-1.0.0,,approximate,node/4432181694
+SITE-OSM-node-4432181696,Ideal Academy School(আইডিয়াল একাডেমী স্কুল),school,DMA-MDP-019,23.826413,90.368609,osm,datagen-1.0.0,,approximate,node/4432181696
+SITE-OSM-node-4432181706,Juvenile English Medium School(জুভেনাইল ইংলিশ মিডিয়াম স্কুল),school,DMA-MDP-019,23.823494,90.361489,osm,datagen-1.0.0,,approximate,node/4432181706
+SITE-OSM-node-4432181714,Khandakar Chamber(খন্দকার চেম্বার),hospital,DMA-MDP-019,23.827887,90.358837,osm,datagen-1.0.0,,approximate,node/4432181714
+SITE-OSM-node-4432181723,M I Dental Care(এম আই ডেন্টাল কেয়ার),clinic,DMA-MDP-019,23.823321,90.364036,osm,datagen-1.0.0,,approximate,node/4432181723
+SITE-OSM-node-4432181727,Madrasa Markatus Sunnah Tahiyatut Tullah,school,DMA-MDP-019,23.823606,90.360267,osm,datagen-1.0.0,,approximate,node/4432181727
+SITE-OSM-node-4432181728,Madrasa Sautul Hera,school,DMA-MDP-019,23.823755,90.357759,osm,datagen-1.0.0,,approximate,node/4432181728
+SITE-OSM-node-4432181729,Madrasatus Sufufa Al- Islamia Dhaka,school,DMA-MDP-019,23.823163,90.357112,osm,datagen-1.0.0,,approximate,node/4432181729
+SITE-OSM-node-4432181732,Markazud Dawah Al Islamia Dhaka,school,DMA-MDP-019,23.827101,90.360837,osm,datagen-1.0.0,,approximate,node/4432181732
+SITE-OSM-node-4432181734,Medic Health Care Ltd.(মেডিক হেলথ কেয়ার লি:),clinic,DMA-MDP-019,23.827858,90.361508,osm,datagen-1.0.0,,approximate,node/4432181734
+SITE-OSM-node-4432181738,Mirpur Cadet Dakhil Madrasa(মিরপুর ক্যাডেট দাখিল মাদ্রাসা),school,DMA-MDP-019,23.827694,90.369960,osm,datagen-1.0.0,,approximate,node/4432181738
+SITE-OSM-node-4432181744,Mosjidul Aman,school,DMA-MDP-019,23.822789,90.362931,osm,datagen-1.0.0,,approximate,node/4432181744
+SITE-OSM-node-4432181745,Mou Rong Primary School,school,DMA-MDP-019,23.822902,90.357626,osm,datagen-1.0.0,,approximate,node/4432181745
+SITE-OSM-node-4432181752,New international needs school(নিউ ইন্টারন্যাশনাল নিডস স্কুল),school,DMA-MDP-019,23.821783,90.363928,osm,datagen-1.0.0,,approximate,node/4432181752
+SITE-OSM-node-4432181753,Noyontara UCLC(নয়নতারা ইউ সি এল সি),school,DMA-MDP-019,23.823581,90.361033,osm,datagen-1.0.0,,approximate,node/4432181753
+SITE-OSM-node-4432181755,Obhijatrik School(অভিযাত্রিক স্কুল),school,DMA-MDP-019,23.822421,90.362118,osm,datagen-1.0.0,,approximate,node/4432181755
+SITE-OSM-node-4432181760,Pallabi Dental Clinic(পল্লবী ডেন্টাল ক্লিনিক),clinic,DMA-MDP-019,23.822973,90.364094,osm,datagen-1.0.0,,approximate,node/4432181760
+SITE-OSM-node-4432181763,Pallabi Ta'limul Kuran Madrasha,school,DMA-MDP-019,23.822170,90.362319,osm,datagen-1.0.0,,approximate,node/4432181763
+SITE-OSM-node-4432181765,Play Land(প্লে ল্যান্ড),school,DMA-MDP-019,23.826345,90.360994,osm,datagen-1.0.0,,approximate,node/4432181765
+SITE-OSM-node-4432181766,Pollobi Degree College(পল্লবী ডিগ্রী কলেজ),school,DMA-MDP-019,23.826877,90.357636,osm,datagen-1.0.0,,approximate,node/4432181766
+SITE-OSM-node-4432181774,Regent Hospital Ltd(রিজেন্ট হসপিটাল লিমিটেড),hospital,DMA-MDP-019,23.827747,90.363862,osm,datagen-1.0.0,,approximate,node/4432181774
+SITE-OSM-node-4432181775,Renaissanace Junior High School(রেনেসাঁ জুনিয়র হাই স্কুল),school,DMA-MDP-019,23.826022,90.366626,osm,datagen-1.0.0,,approximate,node/4432181775
+SITE-OSM-node-4432181791,Sher E Bangla Laboratory School(শের ই বাংলা ল্যাবরেটরি স্কুল),school,DMA-MDP-019,23.826417,90.359276,osm,datagen-1.0.0,,approximate,node/4432181791
+SITE-OSM-node-4432181793,Shishu Niramoy,hospital,DMA-MDP-019,23.822806,90.357626,osm,datagen-1.0.0,,approximate,node/4432181793
+SITE-OSM-node-4432181795,Shurjomukhi Bidyaniketon(সুর্যমুখী বিদ্যানিকেতন),school,DMA-MDP-019,23.826160,90.363326,osm,datagen-1.0.0,,approximate,node/4432181795
+SITE-OSM-node-4432181798,সাউথ পয়েন্ট স্কুল অ্যান্ড কলেজ,school,DMA-MDP-019,23.828174,90.364414,osm,datagen-1.0.0,,approximate,node/4432181798
+SITE-OSM-node-4432181803,Tahsinul Quran Madrasa,school,DMA-MDP-019,23.823711,90.362022,osm,datagen-1.0.0,,approximate,node/4432181803
+SITE-OSM-node-4432181805,Tania Hafij (Mukta) Chamber(তানিয়া হাফিজ (মুক্তা) চেম্বার),clinic,DMA-MDP-019,23.822200,90.362415,osm,datagen-1.0.0,,approximate,node/4432181805
+SITE-OSM-node-4432181809,Trust Model Academy(ট্রাস্ট মডেল একাডেমি),school,DMA-MDP-019,23.822214,90.362806,osm,datagen-1.0.0,,approximate,node/4432181809
+SITE-OSM-node-4432181815,ample education institute(এম্পল এডুকেশন ইন্সটিটিউট),school,DMA-MDP-019,23.825924,90.365426,osm,datagen-1.0.0,,approximate,node/4432181815
+SITE-OSM-node-4432181818,charulata pre school(চারুলতা প্রি স্কুল),school,DMA-MDP-019,23.825388,90.366308,osm,datagen-1.0.0,,approximate,node/4432181818
+SITE-OSM-node-4432181825,Gule Jannat Arifabad Mahila Madrasa,school,DMA-MDP-019,23.820183,90.357073,osm,datagen-1.0.0,,approximate,node/4432181825
+SITE-OSM-node-4432181841,orgate creative academy(অরগেট ক্রিয়েটিভ একাডেমী),school,DMA-MDP-019,23.824899,90.361954,osm,datagen-1.0.0,,approximate,node/4432181841
+SITE-OSM-node-4436717701,Central Police Hospital,clinic,DMA-MOT-012,23.735813,90.417301,osm,datagen-1.0.0,,approximate,node/4436717701
+SITE-OSM-node-4462374792,CARS,school,DMA-BRD-005,23.729176,90.398666,osm,datagen-1.0.0,,approximate,node/4462374792
+SITE-OSM-node-4510512889,Academia,school,DMA-DHN-003,23.745954,90.374085,osm,datagen-1.0.0,,approximate,node/4510512889
+SITE-OSM-node-4517186491,Dhanmondi Tutorial School,school,DMA-DHN-003,23.745796,90.383633,osm,datagen-1.0.0,,approximate,node/4517186491
+SITE-OSM-node-4518419989,Anwar Khan Modern Medical College Hospital,hospital,DMA-DHN-003,23.745296,90.381972,osm,datagen-1.0.0,,approximate,node/4518419989
+SITE-OSM-node-4518976289,Green Life Centre for Rheumatic Care and Research,clinic,DMA-DHN-003,23.746376,90.385869,osm,datagen-1.0.0,,approximate,node/4518976289
+SITE-OSM-node-4524681189,Mohammadpur Infertility Care & Research Centre (ICRC),hospital,DMA-GUL-014,23.762516,90.365400,osm,datagen-1.0.0,,approximate,node/4524681189
+SITE-OSM-node-4527944326,Mohammadpur Preparatory High School (Boy's Section),school,DMA-GUL-014,23.760188,90.370240,osm,datagen-1.0.0,,approximate,node/4527944326
+SITE-OSM-node-4528121493,Mohammadpur Preparatory High School (Girl's Section),school,DMA-GUL-014,23.761894,90.367684,osm,datagen-1.0.0,,approximate,node/4528121493
+SITE-OSM-node-4528171608,YWCA School,school,DMA-GUL-014,23.760488,90.371124,osm,datagen-1.0.0,,approximate,node/4528171608
+SITE-OSM-node-4528473062,"St, Joseph School & College",school,DMA-GUL-014,23.759718,90.370219,osm,datagen-1.0.0,,approximate,node/4528473062
+SITE-OSM-node-4528473421,SFX Green Herald School And College,school,DMA-GUL-014,23.759608,90.367600,osm,datagen-1.0.0,,approximate,node/4528473421
+SITE-OSM-node-4528529075,London Grace School,school,DMA-GUL-014,23.761288,90.371326,osm,datagen-1.0.0,,approximate,node/4528529075
+SITE-OSM-node-4528529076,"Kriya, Drug Rehabilitation Center",clinic,DMA-GUL-014,23.761498,90.371435,osm,datagen-1.0.0,,approximate,node/4528529076
+SITE-OSM-node-4531545620,Mother Care Hospital,hospital,DMA-GUL-014,23.756797,90.374459,osm,datagen-1.0.0,,approximate,node/4531545620
+SITE-OSM-node-4532130990,English,hospital,DMA-MDP-019,23.827649,90.368032,osm,datagen-1.0.0,,approximate,node/4532130990
+SITE-OSM-node-4533184589,Green Life Medical College Hospital,hospital,DMA-DHN-003,23.746141,90.385489,osm,datagen-1.0.0,,approximate,node/4533184589
+SITE-OSM-node-4543723790,Scholars' School & Collage (C1),school,DMA-DHN-003,23.744768,90.376036,osm,datagen-1.0.0,,approximate,node/4543723790
+SITE-OSM-node-4543723791,Scholars's School & Collage (C2),school,DMA-DHN-003,23.744152,90.374691,osm,datagen-1.0.0,,approximate,node/4543723791
+SITE-OSM-node-4543772190,Scholars' School & Collage (C3),school,DMA-GUL-014,23.747373,90.372015,osm,datagen-1.0.0,,approximate,node/4543772190
+SITE-OSM-node-4558061490,PADDO art school,school,DMA-UTT-011,23.863671,90.404964,osm,datagen-1.0.0,,approximate,node/4558061490
+SITE-OSM-node-4561237386,Green Life Medical College,hospital,DMA-DHN-003,23.746554,90.385764,osm,datagen-1.0.0,,approximate,node/4561237386
+SITE-OSM-node-4579879715,Popular Diagnostic Center Ltd Unit-2,hospital,DMA-MDP-007,23.809536,90.368120,osm,datagen-1.0.0,,approximate,node/4579879715
+SITE-OSM-node-4579917601,Preparatory Grammar School,school,DMA-MDP-007,23.810617,90.369392,osm,datagen-1.0.0,,approximate,node/4579917601
+SITE-OSM-node-4580049596,Merry's Stops,clinic,DMA-MDP-007,23.811025,90.367697,osm,datagen-1.0.0,,approximate,node/4580049596
+SITE-OSM-node-4580053002,মিরপুর আদর্শ উচ্চবিদ্যালয়,school,DMA-MDP-007,23.806781,90.370830,osm,datagen-1.0.0,,approximate,node/4580053002
+SITE-OSM-node-4582877889,S@IFURS PANTHOPATH BRANCH,school,DMA-DHN-003,23.750902,90.386855,osm,datagen-1.0.0,,approximate,node/4582877889
+SITE-OSM-node-4584791690,Bangladesh Medical Collegee,school,DMA-GUL-014,23.750558,90.369649,osm,datagen-1.0.0,,approximate,node/4584791690
+SITE-OSM-node-4608145191,Uttara modern hospital,clinic,DMA-UTT-011,23.868912,90.396659,osm,datagen-1.0.0,,approximate,node/4608145191
+SITE-OSM-node-4658439289,DAPS,school,DMA-MDP-007,23.800375,90.356753,osm,datagen-1.0.0,,approximate,node/4658439289
+SITE-OSM-node-4678674890,Square hospital extension bldg,hospital,DMA-DHN-003,23.752314,90.381317,osm,datagen-1.0.0,,approximate,node/4678674890
+SITE-OSM-node-4685660690,Unnamed school (OSM node/4685660690),school,DMA-BRD-005,23.718229,90.416079,osm,datagen-1.0.0,,approximate,node/4685660690
+SITE-OSM-node-4693618889,Unique Physiotherapy,clinic,DMA-MDP-007,23.815457,90.365640,osm,datagen-1.0.0,,approximate,node/4693618889
+SITE-OSM-node-4712434387,Bangladesh Bank High School,school,DMA-MOT-012,23.730920,90.422823,osm,datagen-1.0.0,,approximate,node/4712434387
+SITE-OSM-node-4718786289,Unnamed clinic (OSM node/4718786289),clinic,DMA-GUL-014,23.750340,90.369591,osm,datagen-1.0.0,,approximate,node/4718786289
+SITE-OSM-node-4737206825,Alo Art School,school,DMA-MOT-012,23.737513,90.423663,osm,datagen-1.0.0,,approximate,node/4737206825
+SITE-OSM-node-4743672022,Dentist's Care,clinic,DMA-UTT-011,23.865153,90.401741,osm,datagen-1.0.0,,approximate,node/4743672022
+SITE-OSM-node-4759028221,Mirpur Academy ( মিরপুর একাডেমি ) s2,school,DMA-MDP-007,23.805918,90.371898,osm,datagen-1.0.0,,approximate,node/4759028221
+SITE-OSM-node-4795033621,Infertility Care and Research Centre (ICRC),clinic,DMA-GUL-014,23.768152,90.367354,osm,datagen-1.0.0,,approximate,node/4795033621
+SITE-OSM-node-4838260793,Begum Noorjahan Memorial Girls' High School,school,DMA-GUL-014,23.765559,90.358267,osm,datagen-1.0.0,,approximate,node/4838260793
+SITE-OSM-node-4839320530,Deen Mohd Eye Hospital & Research Centre,hospital,DMA-GUL-014,23.755438,90.376102,osm,datagen-1.0.0,,approximate,node/4839320530
+SITE-OSM-node-4916754193,Bangladesh Institute of Management (BIM),school,DMA-GUL-014,23.757145,90.375358,osm,datagen-1.0.0,,approximate,node/4916754193
+SITE-OSM-node-5004826923,Paddo Art School,school,DMA-UTT-011,23.863514,90.405033,osm,datagen-1.0.0,,approximate,node/5004826923
+SITE-OSM-node-5017837723,Shahjahanpur Railway School,school,DMA-MOT-012,23.741308,90.424394,osm,datagen-1.0.0,,approximate,node/5017837723
+SITE-OSM-node-5171689522,Rotary School and College,school,DMA-MDP-007,23.800377,90.380955,osm,datagen-1.0.0,,approximate,node/5171689522
+SITE-OSM-node-5205948719,oronno school,school,DMA-DHN-003,23.746823,90.376680,osm,datagen-1.0.0,,approximate,node/5205948719
+SITE-OSM-node-5207808850,Tokkhoshila Bidyalaya,school,DMA-GUL-014,23.750946,90.365369,osm,datagen-1.0.0,,approximate,node/5207808850
+SITE-OSM-node-5209798923,kakoli school,school,DMA-DHN-003,23.747515,90.373498,osm,datagen-1.0.0,,approximate,node/5209798923
+SITE-OSM-node-5209803187,Ibn Sina Hospital (head office),hospital,DMA-DHN-003,23.745237,90.372377,osm,datagen-1.0.0,,approximate,node/5209803187
+SITE-OSM-node-5209803627,Unnamed hospital (OSM node/5209803627),hospital,DMA-DHN-003,23.746359,90.372283,osm,datagen-1.0.0,,approximate,node/5209803627
+SITE-OSM-node-5209803878,junior labotary,school,DMA-DHN-003,23.747369,90.373593,osm,datagen-1.0.0,,approximate,node/5209803878
+SITE-OSM-node-5216177321,Kuwait Bangladesh Friendship Government Hospital,hospital,DMA-UTT-011,23.870968,90.403577,osm,datagen-1.0.0,,approximate,node/5216177321
+SITE-OSM-node-5298993124,Transfusion Unit,hospital,DMA-DHN-003,23.740358,90.394958,osm,datagen-1.0.0,,approximate,node/5298993124
+SITE-OSM-node-5298993125,Radiology And Imagine Department,hospital,DMA-DHN-003,23.740335,90.394907,osm,datagen-1.0.0,,approximate,node/5298993125
+SITE-OSM-node-5298993126,Physical Medicine and Rehabilitation Ward,hospital,DMA-DHN-003,23.740364,90.395134,osm,datagen-1.0.0,,approximate,node/5298993126
+SITE-OSM-node-5299015622,Transfusion Medicine Department,hospital,DMA-DHN-003,23.740351,90.395021,osm,datagen-1.0.0,,approximate,node/5299015622
+SITE-OSM-node-5342132622,Shaheed Suhrawardi Medical College Hospital,hospital,DMA-GUL-014,23.768748,90.369521,osm,datagen-1.0.0,,approximate,node/5342132622
+SITE-OSM-node-5356283521,A Mohammodia Medical Center,clinic,DMA-MOT-012,23.733718,90.416093,osm,datagen-1.0.0,,approximate,node/5356283521
+SITE-OSM-node-5359446921,Ideal kindergarten,school,DMA-JTR-002,23.706813,90.433932,osm,datagen-1.0.0,,approximate,node/5359446921
+SITE-OSM-node-5494022722,Swapna Pharmacy,hospital,DMA-GUL-014,23.758175,90.366977,osm,datagen-1.0.0,,approximate,node/5494022722
+SITE-OSM-node-5494175123,Winsom School and College,school,DMA-GUL-014,23.757213,90.369167,osm,datagen-1.0.0,,approximate,node/5494175123
+SITE-OSM-node-5614470623,Matuail Adorsho Kidergarden & High School,school,DMA-JTR-002,23.712332,90.452552,osm,datagen-1.0.0,,approximate,node/5614470623
+SITE-OSM-node-5636427978,Sristy Madokasokti Punorbason Kendra,hospital,DMA-JTR-002,23.711578,90.449399,osm,datagen-1.0.0,,approximate,node/5636427978
+SITE-OSM-node-619037739,Shahid Nabi High School,school,DMA-BRD-005,23.719369,90.422077,osm,datagen-1.0.0,,approximate,node/619037739
+SITE-OSM-node-6192564961,Shantibag High School,school,DMA-MOT-012,23.744076,90.418449,osm,datagen-1.0.0,,approximate,node/6192564961
+SITE-OSM-node-6419013794,T&T University School and College,school,DMA-MOT-012,23.732788,90.419540,osm,datagen-1.0.0,,approximate,node/6419013794
+SITE-OSM-node-6517470807,প্যান প্যাসিফিক হাসপাতাল,hospital,DMA-MOT-012,23.738214,90.422044,osm,datagen-1.0.0,,approximate,node/6517470807
+SITE-OSM-node-6517499159,Railway General Hospital,hospital,DMA-MOT-012,23.736401,90.423588,osm,datagen-1.0.0,,approximate,node/6517499159
+SITE-OSM-node-6556320338,Little Jewels Nursery Infant and Junior School,school,DMA-MOT-012,23.731443,90.410975,osm,datagen-1.0.0,,approximate,node/6556320338
+SITE-OSM-node-6649783923,Shegun Bagicha High School,school,DMA-BRD-005,23.731324,90.408733,osm,datagen-1.0.0,,approximate,node/6649783923
+SITE-OSM-node-6650007510,Central Law College,school,DMA-BRD-005,23.731321,90.408431,osm,datagen-1.0.0,,approximate,node/6650007510
+SITE-OSM-node-6650007511,Mahanagar Law College,school,DMA-BRD-005,23.731282,90.409131,osm,datagen-1.0.0,,approximate,node/6650007511
+SITE-OSM-node-6771369985,Mawla Dental Care,hospital,DMA-DHN-003,23.744613,90.371074,osm,datagen-1.0.0,,approximate,node/6771369985
+SITE-OSM-node-6771640277,Bangladesh Eye Care Hospital,hospital,DMA-DHN-003,23.738963,90.374473,osm,datagen-1.0.0,,approximate,node/6771640277
+SITE-OSM-node-6900269014,Shahid Sohrawardy Medical College and Hospital,hospital,DMA-GUL-014,23.769181,90.371344,osm,datagen-1.0.0,,approximate,node/6900269014
+SITE-OSM-node-6900269015,National Center For Prevention Of Rheumatic Heart Diseases,hospital,DMA-GUL-014,23.768362,90.370751,osm,datagen-1.0.0,,approximate,node/6900269015
+SITE-OSM-node-6900269017,Jamuna General Hospital,clinic,DMA-GUL-014,23.768285,90.368880,osm,datagen-1.0.0,,approximate,node/6900269017
+SITE-OSM-node-6900269018,Prime Hospital,clinic,DMA-GUL-014,23.768231,90.368904,osm,datagen-1.0.0,,approximate,node/6900269018
+SITE-OSM-node-6900269019,Royal Multispecialist Hospital &Diagnostic Centre,clinic,DMA-GUL-014,23.768285,90.368904,osm,datagen-1.0.0,,approximate,node/6900269019
+SITE-OSM-node-6900269020,Dhaka Healthcare Hospital,clinic,DMA-GUL-014,23.768274,90.368810,osm,datagen-1.0.0,,approximate,node/6900269020
+SITE-OSM-node-6900269026,Care Medical College Hospital Ltd,hospital,DMA-GUL-014,23.768898,90.368689,osm,datagen-1.0.0,,approximate,node/6900269026
+SITE-OSM-node-6900269031,College gate Diagnostic Center,clinic,DMA-GUL-014,23.769136,90.368273,osm,datagen-1.0.0,,approximate,node/6900269031
+SITE-OSM-node-6902628616,Bangladesh Modern Homio Hall,clinic,DMA-GUL-014,23.757731,90.370709,osm,datagen-1.0.0,,approximate,node/6902628616
+SITE-OSM-node-6902628625,Community Oncology Center,clinic,DMA-GUL-014,23.757605,90.369039,osm,datagen-1.0.0,,approximate,node/6902628625
+SITE-OSM-node-6902628626,Diabetic Care & Advice,clinic,DMA-GUL-014,23.757290,90.367811,osm,datagen-1.0.0,,approximate,node/6902628626
+SITE-OSM-node-6902628635,Sopna Pharmacy,hospital,DMA-GUL-014,23.758214,90.366985,osm,datagen-1.0.0,,approximate,node/6902628635
+SITE-OSM-node-6902628639,Health Square,clinic,DMA-GUL-014,23.758874,90.366224,osm,datagen-1.0.0,,approximate,node/6902628639
+SITE-OSM-node-6902628659,Dr Md Rezaul Karim,clinic,DMA-GUL-014,23.763573,90.359386,osm,datagen-1.0.0,,approximate,node/6902628659
+SITE-OSM-node-6902628662,Khandakar Doctors Corner and Pharmacy,clinic,DMA-GUL-014,23.764502,90.360960,osm,datagen-1.0.0,,approximate,node/6902628662
+SITE-OSM-node-6902628682,National Diagnostic Complex Specialist Consultant Center,clinic,DMA-GUL-014,23.769394,90.366750,osm,datagen-1.0.0,,approximate,node/6902628682
+SITE-OSM-node-6902628683,Unnamed clinic (OSM node/6902628683),clinic,DMA-GUL-014,23.767975,90.367089,osm,datagen-1.0.0,,approximate,node/6902628683
+SITE-OSM-node-6902632988,BDM Hospital,clinic,DMA-GUL-014,23.768255,90.367992,osm,datagen-1.0.0,,approximate,node/6902632988
+SITE-OSM-node-6902632990,Dhaka Institute Of Medical Technology,clinic,DMA-GUL-014,23.768457,90.368434,osm,datagen-1.0.0,,approximate,node/6902632990
+SITE-OSM-node-6902633001,Popular Facio Dental Clinic,clinic,DMA-GUL-014,23.768055,90.362036,osm,datagen-1.0.0,,approximate,node/6902633001
+SITE-OSM-node-6902633016,Sujon Homeo Clinic,clinic,DMA-GUL-014,23.762067,90.362944,osm,datagen-1.0.0,,approximate,node/6902633016
+SITE-OSM-node-6902633029,Dhaka General Hospital,hospital,DMA-GUL-014,23.767567,90.367349,osm,datagen-1.0.0,,approximate,node/6902633029
+SITE-OSM-node-6902633030,Mononiramoy,hospital,DMA-GUL-014,23.768123,90.366880,osm,datagen-1.0.0,,approximate,node/6902633030
+SITE-OSM-node-6902633031,Health Point Diagnostic,clinic,DMA-GUL-014,23.768112,90.366856,osm,datagen-1.0.0,,approximate,node/6902633031
+SITE-OSM-node-6902633032,Thikana Madakashakti O Monorog Clinic,clinic,DMA-GUL-014,23.769306,90.367200,osm,datagen-1.0.0,,approximate,node/6902633032
+SITE-OSM-node-6902633040,Vital Diagnostic Consultant Center,clinic,DMA-GUL-014,23.769559,90.367114,osm,datagen-1.0.0,,approximate,node/6902633040
+SITE-OSM-node-6906207035,Unnamed school (OSM node/6906207035),school,DMA-BRD-005,23.718737,90.408066,osm,datagen-1.0.0,,approximate,node/6906207035
+SITE-OSM-node-6906320136,Unnamed hospital (OSM node/6906320136),hospital,DMA-BRD-005,23.717797,90.416021,osm,datagen-1.0.0,,approximate,node/6906320136
+SITE-OSM-node-6908669759,"Al Shefa Medicine Centre, Dr Nazmul Islam",clinic,DMA-GUL-014,23.760774,90.357155,osm,datagen-1.0.0,,approximate,node/6908669759
+SITE-OSM-node-6908669765,Doctors Care,clinic,DMA-GUL-014,23.760952,90.357065,osm,datagen-1.0.0,,approximate,node/6908669765
+SITE-OSM-node-6908669784,Dhaka Diagnostic Center,clinic,DMA-GUL-014,23.757184,90.361918,osm,datagen-1.0.0,,approximate,node/6908669784
+SITE-OSM-node-6908693911,Ahammed Pharma,hospital,DMA-GUL-014,23.759013,90.364737,osm,datagen-1.0.0,,approximate,node/6908693911
+SITE-OSM-node-6908693915,Nagar Sastho Kendro,hospital,DMA-GUL-014,23.760754,90.363297,osm,datagen-1.0.0,,approximate,node/6908693915
+SITE-OSM-node-6908693916,Islam's Homio & Harbal Care,clinic,DMA-GUL-014,23.761303,90.362403,osm,datagen-1.0.0,,approximate,node/6908693916
+SITE-OSM-node-6908693927,Adorsha Homio Reacher Complex,clinic,DMA-GUL-014,23.760068,90.365380,osm,datagen-1.0.0,,approximate,node/6908693927
+SITE-OSM-node-6908693929,Modern Harbal Group,clinic,DMA-GUL-014,23.761955,90.365816,osm,datagen-1.0.0,,approximate,node/6908693929
+SITE-OSM-node-6968431018,IBN SINA HOSPITAL,hospital,DMA-GUL-014,23.751528,90.368975,osm,datagen-1.0.0,,approximate,node/6968431018
+SITE-OSM-node-6968431036,Dr Mohammad Kamrujjaman (Ontu),clinic,DMA-GUL-014,23.755485,90.369845,osm,datagen-1.0.0,,approximate,node/6968431036
+SITE-OSM-node-6968431041,Farabi General Hospital,clinic,DMA-GUL-014,23.754357,90.375135,osm,datagen-1.0.0,,approximate,node/6968431041
+SITE-OSM-node-6968431043,Dental Solution,clinic,DMA-GUL-014,23.753098,90.374747,osm,datagen-1.0.0,,approximate,node/6968431043
+SITE-OSM-node-6968431066,Nagar Sastha Kendra,clinic,DMA-GUL-014,23.751609,90.360352,osm,datagen-1.0.0,,approximate,node/6968431066
+SITE-OSM-node-6968440923,Japan City Dental,clinic,DMA-GUL-014,23.765939,90.358764,osm,datagen-1.0.0,,approximate,node/6968440923
+SITE-OSM-node-6968675620,Sukrabad High School,school,DMA-DHN-003,23.753070,90.379441,osm,datagen-1.0.0,,approximate,node/6968675620
+SITE-OSM-node-7132442285,Dr. Abdullah al Mamun,clinic,DMA-MDP-019,23.816665,90.364768,osm,datagen-1.0.0,,approximate,node/7132442285
+SITE-OSM-node-7433554576,Suborna Phermacy,hospital,DMA-BRD-005,23.719759,90.415860,osm,datagen-1.0.0,,approximate,node/7433554576
+SITE-OSM-node-7468105744,ধর্মরাজিক উচ্চ বিদ্যালয়,school,DMA-MOT-012,23.735435,90.429890,osm,datagen-1.0.0,,approximate,node/7468105744
+SITE-OSM-node-7704393571,A.K. School & College (2nd Campus),school,DMA-JTR-002,23.698347,90.444552,osm,datagen-1.0.0,,approximate,node/7704393571
+SITE-OSM-node-7711590605,New Life Int School,school,DMA-MDP-007,23.809502,90.367050,osm,datagen-1.0.0,,approximate,node/7711590605
+SITE-OSM-node-7732902776,Shamsul Islam Ideal School and College,school,DMA-JTR-002,23.701797,90.447381,osm,datagen-1.0.0,,approximate,node/7732902776
+SITE-OSM-node-7746922533,Star Light Pre Cadet School,school,DMA-JTR-002,23.697975,90.448792,osm,datagen-1.0.0,,approximate,node/7746922533
+SITE-OSM-node-7747038148,S.R. Model School,school,DMA-JTR-002,23.698344,90.445264,osm,datagen-1.0.0,,approximate,node/7747038148
+SITE-OSM-node-7787635920,Deshbangla Hospital and Diagnostic Centre,hospital,DMA-JTR-002,23.702574,90.448860,osm,datagen-1.0.0,,approximate,node/7787635920
+SITE-OSM-node-8234544940,Dr Elias Bhuiyan,clinic,DMA-MDP-007,23.809461,90.374717,osm,datagen-1.0.0,,approximate,node/8234544940
+SITE-OSM-node-8234545041,Barakah Homio Centre,clinic,DMA-MDP-007,23.809275,90.376667,osm,datagen-1.0.0,,approximate,node/8234545041
+SITE-OSM-node-8244931863,Unique Pain & Paralysis Centre,hospital,DMA-MDP-019,23.818292,90.365779,osm,datagen-1.0.0,,approximate,node/8244931863
+SITE-OSM-node-8340578498,Dr Suja Uddin Ahmed,clinic,DMA-MDP-007,23.809369,90.372406,osm,datagen-1.0.0,,approximate,node/8340578498
+SITE-OSM-node-8356460312,Mirpur Eye Hospital,hospital,DMA-MDP-007,23.809324,90.368197,osm,datagen-1.0.0,,approximate,node/8356460312
+SITE-OSM-node-8363086015,Al Hera Diagnostic Pvt. Ltd,clinic,DMA-MDP-007,23.809331,90.368216,osm,datagen-1.0.0,,approximate,node/8363086015
+SITE-OSM-node-8389287314,Dr Z H Basunia,clinic,DMA-MDP-019,23.819400,90.364929,osm,datagen-1.0.0,,approximate,node/8389287314
+SITE-OSM-node-8406878312,Save on Healthcare,hospital,DMA-MDP-007,23.806758,90.371272,osm,datagen-1.0.0,,approximate,node/8406878312
+SITE-OSM-node-8535707485,Jamiya Arabia Madinatul Ulum Madrasa,school,DMA-MDP-007,23.809587,90.372917,osm,datagen-1.0.0,,approximate,node/8535707485
+SITE-OSM-node-8601748238,Oxford International School,school,DMA-MDP-007,23.810130,90.372783,osm,datagen-1.0.0,,approximate,node/8601748238
+SITE-OSM-node-8622546852,Charulata International School,school,DMA-MDP-007,23.808602,90.373223,osm,datagen-1.0.0,,approximate,node/8622546852
+SITE-OSM-node-8857848897,Mastermind School Uttara Branch,school,DMA-UTT-011,23.869171,90.388402,osm,datagen-1.0.0,,approximate,node/8857848897
+SITE-OSM-node-9523863298,Holy Vision International School,school,DMA-MDP-007,23.802595,90.378855,osm,datagen-1.0.0,,approximate,node/9523863298
+SITE-OSM-node-9524757083,Mir Nawab Free Protibondhi School,school,DMA-BRD-005,23.721650,90.405879,osm,datagen-1.0.0,,approximate,node/9524757083
+SITE-OSM-node-9526094718,Bongshal Rukon Uddin Tahfijul Kur'an Madrasa,school,DMA-BRD-005,23.718198,90.407141,osm,datagen-1.0.0,,approximate,node/9526094718
+SITE-OSM-node-9526538916,Talimul Kur'an Madrasa,school,DMA-BRD-005,23.713180,90.411669,osm,datagen-1.0.0,,approximate,node/9526538916
+SITE-OSM-node-9528121566,Al Maha Diagnostic Center & Medical Center,clinic,DMA-MOT-012,23.733649,90.415646,osm,datagen-1.0.0,,approximate,node/9528121566
+SITE-OSM-node-9528144386,Best Diagnostic & Medical Center,clinic,DMA-MOT-012,23.733995,90.415850,osm,datagen-1.0.0,,approximate,node/9528144386
+SITE-OSM-node-9528956536,Desh Diagnostic & Medical Centre,clinic,DMA-MOT-012,23.733444,90.415492,osm,datagen-1.0.0,,approximate,node/9528956536
+SITE-OSM-node-9528988918,The Ideal Diagnostic & Medical,clinic,DMA-MOT-012,23.734099,90.415886,osm,datagen-1.0.0,,approximate,node/9528988918
+SITE-OSM-node-9528996422,Bangladesh Diagnostic & Medical Centre,clinic,DMA-MOT-012,23.732588,90.412971,osm,datagen-1.0.0,,approximate,node/9528996422
+SITE-OSM-node-9528997127,Medi Care Diagnostic & Consultations Centre,clinic,DMA-MOT-012,23.732056,90.414255,osm,datagen-1.0.0,,approximate,node/9528997127
+SITE-OSM-node-9528998878,Modern Diagnostic Centre Ltd,clinic,DMA-MOT-012,23.732482,90.415088,osm,datagen-1.0.0,,approximate,node/9528998878
+SITE-OSM-node-9528999625,Euro Asia Diagnostic & Medical Centre,clinic,DMA-MOT-012,23.732304,90.415065,osm,datagen-1.0.0,,approximate,node/9528999625
+SITE-OSM-node-9529535162,Medicus Diagnostic & Medical Centre;Rahat Trade International,clinic,DMA-MOT-012,23.734854,90.417143,osm,datagen-1.0.0,,approximate,node/9529535162
+SITE-OSM-node-9529540775,Asia Diagnostic & Medical Centre,clinic,DMA-MOT-012,23.734759,90.417431,osm,datagen-1.0.0,,approximate,node/9529540775
+SITE-OSM-node-9529695302,Ras Health Care,clinic,DMA-MOT-012,23.731575,90.420738,osm,datagen-1.0.0,,approximate,node/9529695302
+SITE-OSM-node-9530788909,Unnamed clinic (OSM node/9530788909),clinic,DMA-DHN-003,23.733616,90.383925,osm,datagen-1.0.0,,approximate,node/9530788909
+SITE-OSM-node-9576982058,Old City Hearing Centre,clinic,DMA-BRD-005,23.712995,90.411726,osm,datagen-1.0.0,,approximate,node/9576982058
+SITE-OSM-node-9580169352,Oboshorprapto Govt. Employees Hospital,hospital,DMA-DHN-003,23.741566,90.373362,osm,datagen-1.0.0,,approximate,node/9580169352
+SITE-OSM-node-9582340482,Khadija Pre-Cadet & High School,school,DMA-GUL-014,23.745664,90.365233,osm,datagen-1.0.0,,approximate,node/9582340482
+SITE-OSM-node-9589904057,Alif Homeo Hall,clinic,DMA-MDP-007,23.807090,90.369899,osm,datagen-1.0.0,,approximate,node/9589904057
+SITE-OSM-node-9599455994,Homeopathy Pharmacy,clinic,DMA-MDP-007,23.809360,90.370486,osm,datagen-1.0.0,,approximate,node/9599455994
+SITE-OSM-node-9603259145,Mirpur English Version school& college,school,DMA-MDP-007,23.806779,90.373067,osm,datagen-1.0.0,,approximate,node/9603259145
+SITE-OSM-node-9623365111,Lubana General Hospital & Uttara Cardiac Center,hospital,DMA-UTT-011,23.870329,90.390677,osm,datagen-1.0.0,,approximate,node/9623365111
+SITE-OSM-node-9693392349,Kisur Bidya Niketan,school,DMA-MDP-007,23.808304,90.379089,osm,datagen-1.0.0,,approximate,node/9693392349
+SITE-OSM-node-9807891113,Green View Clinic,clinic,DMA-DHN-003,23.744542,90.385005,osm,datagen-1.0.0,,approximate,node/9807891113
+SITE-OSM-node-9807913077,B K Diagnostic,clinic,DMA-DHN-003,23.747729,90.385851,osm,datagen-1.0.0,,approximate,node/9807913077
+SITE-OSM-node-9807922690,Dr. Shariful Alam,clinic,DMA-DHN-003,23.743141,90.384418,osm,datagen-1.0.0,,approximate,node/9807922690
+SITE-OSM-node-9807925200,Thyroid Centre,clinic,DMA-DHN-003,23.743162,90.384425,osm,datagen-1.0.0,,approximate,node/9807925200
+SITE-OSM-node-9807941366,DG Lab,clinic,DMA-DHN-003,23.747696,90.385848,osm,datagen-1.0.0,,approximate,node/9807941366
+SITE-OSM-node-9807941372,Dhanmondi Clinic,clinic,DMA-DHN-003,23.748662,90.386498,osm,datagen-1.0.0,,approximate,node/9807941372
+SITE-OSM-node-9807949855,Dr. Md. Abu Hanif,clinic,DMA-DHN-003,23.743154,90.384419,osm,datagen-1.0.0,,approximate,node/9807949855
+SITE-OSM-node-9807958176,New Mukta Clinic,clinic,DMA-DHN-003,23.743284,90.384473,osm,datagen-1.0.0,,approximate,node/9807958176
+SITE-OSM-node-9807963937,Comfort Doctors Chamber,clinic,DMA-DHN-003,23.749339,90.386448,osm,datagen-1.0.0,,approximate,node/9807963937
+SITE-OSM-node-9811086912,PC LAB,clinic,DMA-MDP-007,23.800271,90.356290,osm,datagen-1.0.0,,approximate,node/9811086912
+SITE-OSM-node-9811265398,Proshanti Hospital Limited,hospital,DMA-MOT-012,23.743603,90.415341,osm,datagen-1.0.0,,approximate,node/9811265398
+SITE-OSM-node-9811606429,Unihealth Specialised Hospital,hospital,DMA-DHN-003,23.750340,90.387093,osm,datagen-1.0.0,,approximate,node/9811606429
+SITE-OSM-node-9811614934,Kishalay Bidya Niketan,school,DMA-MDP-007,23.809101,90.378985,osm,datagen-1.0.0,,approximate,node/9811614934
+SITE-OSM-node-9811639768,Kishalay Bidya Niketon B-2,school,DMA-MDP-007,23.809149,90.378444,osm,datagen-1.0.0,,approximate,node/9811639768
+SITE-OSM-relation-10186731,রাজধানী উচ্চ বিদ্যালয়,school,DMA-GUL-014,23.758056,90.381245,osm,datagen-1.0.0,,approximate,relation/10186731
+SITE-OSM-relation-10186779,Dhanmondi Govt. Boys' High School,school,DMA-GUL-014,23.757679,90.375326,osm,datagen-1.0.0,,approximate,relation/10186779
+SITE-OSM-relation-6370535,Mirpur Bangla High school,school,DMA-MDP-007,23.814207,90.367436,osm,datagen-1.0.0,,approximate,relation/6370535
+SITE-OSM-relation-6397347,Mirpur Development College (M.D.C) Model School and College,school,DMA-MDP-019,23.823532,90.366261,osm,datagen-1.0.0,,approximate,relation/6397347
+SITE-OSM-relation-6502330,Pallabi Majedul Islam Model High School,school,DMA-MDP-019,23.825776,90.361779,osm,datagen-1.0.0,,approximate,relation/6502330
+SITE-OSM-relation-8284239,Armanitola Govt. High School,school,DMA-BRD-005,23.714949,90.402183,osm,datagen-1.0.0,,approximate,relation/8284239
+SITE-OSM-relation-8665454,Birsrestha Motiur Rahman Govt High School,school,DMA-BRD-005,23.719421,90.403937,osm,datagen-1.0.0,,approximate,relation/8665454
+SITE-OSM-relation-8670107,Mahuttuli Govt Primary Boys & Girls School,school,DMA-BRD-005,23.715623,90.401296,osm,datagen-1.0.0,,approximate,relation/8670107
+SITE-OSM-way-103973022,Arafat General Hospital,hospital,DMA-BRD-005,23.724330,90.399094,osm,datagen-1.0.0,,approximate,way/103973022
+SITE-OSM-way-1049690948,Dhaka Medical College Hospital,hospital,DMA-BRD-005,23.725907,90.398045,osm,datagen-1.0.0,,approximate,way/1049690948
+SITE-OSM-way-1085151494,"Islami Bank Hospital, Motijheel",hospital,DMA-MOT-012,23.738000,90.422352,osm,datagen-1.0.0,,approximate,way/1085151494
+SITE-OSM-way-1100986259,Mugda Medical College Hospital,hospital,DMA-MOT-012,23.732513,90.430052,osm,datagen-1.0.0,,approximate,way/1100986259
+SITE-OSM-way-1235803203,Averroes International School Junior Section,school,DMA-GUL-014,23.756541,90.369615,osm,datagen-1.0.0,,approximate,way/1235803203
+SITE-OSM-way-1240697230,CIty Hospital,hospital,DMA-GUL-014,23.753979,90.365484,osm,datagen-1.0.0,,approximate,way/1240697230
+SITE-OSM-way-1240697231,Euro Bangla Heart Hospital,hospital,DMA-GUL-014,23.753579,90.367331,osm,datagen-1.0.0,,approximate,way/1240697231
+SITE-OSM-way-1240697232,Al-Noor Eye Hospital,hospital,DMA-GUL-014,23.753806,90.365708,osm,datagen-1.0.0,,approximate,way/1240697232
+SITE-OSM-way-1242266125,Neonatal-Paediatric and General Hospital,hospital,DMA-GUL-014,23.755416,90.367503,osm,datagen-1.0.0,,approximate,way/1242266125
+SITE-OSM-way-1313769334,Islamee Adarsha Uchcha Bidyalay,school,DMA-MDP-007,23.804837,90.355713,osm,datagen-1.0.0,,approximate,way/1313769334
+SITE-OSM-way-1411409781,"Ideal School & College, Mugda Branch",school,DMA-MOT-012,23.731019,90.428900,osm,datagen-1.0.0,,approximate,way/1411409781
+SITE-OSM-way-1412501855,Sher E Bangla Balika Mahavidyalaya,school,DMA-BRD-005,23.720579,90.418588,osm,datagen-1.0.0,,approximate,way/1412501855
+SITE-OSM-way-1412504397,Bangladesh Shishu Academy,school,DMA-BRD-005,23.728888,90.401118,osm,datagen-1.0.0,,approximate,way/1412504397
+SITE-OSM-way-1412655218,Boston International School,school,DMA-BRD-005,23.714499,90.418720,osm,datagen-1.0.0,,approximate,way/1412655218
+SITE-OSM-way-1412655219,Narinda K. E. Hamid Govt. Primary School,school,DMA-BRD-005,23.714499,90.419015,osm,datagen-1.0.0,,approximate,way/1412655219
+SITE-OSM-way-1506803635,Government Rupnagar Model School and College,school,DMA-MDP-019,23.815203,90.354657,osm,datagen-1.0.0,,approximate,way/1506803635
+SITE-OSM-way-1530347557,Govt. Lalmatia Housing Society High School & College,school,DMA-GUL-014,23.757267,90.371364,osm,datagen-1.0.0,,approximate,way/1530347557
+SITE-OSM-way-1530967946,Mother Care Hospital (Pvt) Ltd.,hospital,DMA-GUL-014,23.756822,90.374576,osm,datagen-1.0.0,,approximate,way/1530967946
+SITE-OSM-way-1556751415,Haji Ali High School,school,DMA-MDP-007,23.806970,90.379523,osm,datagen-1.0.0,,approximate,way/1556751415
+SITE-OSM-way-1562019222,Sazzad's Amazing Dental,hospital,DMA-MOT-012,23.736870,90.410726,osm,datagen-1.0.0,,approximate,way/1562019222
+SITE-OSM-way-1568502560,Popular Medical College,hospital,DMA-DHN-003,23.738634,90.379711,osm,datagen-1.0.0,,approximate,way/1568502560
+SITE-OSM-way-223102062,Shomrita Pvt Hospital,hospital,DMA-DHN-003,23.752467,90.385404,osm,datagen-1.0.0,,approximate,way/223102062
+SITE-OSM-way-234110229,Diabetic Hospital,hospital,DMA-BRD-005,23.721968,90.399034,osm,datagen-1.0.0,,approximate,way/234110229
+SITE-OSM-way-236072231,Unnamed school (OSM way/236072231),school,DMA-BRD-005,23.722655,90.400850,osm,datagen-1.0.0,,approximate,way/236072231
+SITE-OSM-way-262506884,Northern International Medical College & Hospital,hospital,DMA-DHN-003,23.744163,90.372042,osm,datagen-1.0.0,,approximate,way/262506884
+SITE-OSM-way-262513599,IBN Sina Diagonistic and Imaging Centre,hospital,DMA-DHN-003,23.745292,90.372398,osm,datagen-1.0.0,,approximate,way/262513599
+SITE-OSM-way-262527470,Medinova Medical Services,hospital,DMA-DHN-003,23.741533,90.374953,osm,datagen-1.0.0,,approximate,way/262527470
+SITE-OSM-way-263802748,Square Hospitals,hospital,DMA-DHN-003,23.753022,90.381634,osm,datagen-1.0.0,,approximate,way/263802748
+SITE-OSM-way-268587651,Mirpur Govt. Primary School,school,DMA-MDP-007,23.804602,90.361442,osm,datagen-1.0.0,,approximate,way/268587651
+SITE-OSM-way-268587652,National Bangla High School,school,DMA-MDP-007,23.805222,90.362456,osm,datagen-1.0.0,,approximate,way/268587652
+SITE-OSM-way-296100641,Nilkhet Schhol,school,DMA-DHN-003,23.734167,90.387960,osm,datagen-1.0.0,,approximate,way/296100641
+SITE-OSM-way-296578259,Padma General Hospital,hospital,DMA-DHN-003,23.747320,90.392498,osm,datagen-1.0.0,,approximate,way/296578259
+SITE-OSM-way-296797390,PG Outdoor,hospital,DMA-DHN-003,23.740596,90.395288,osm,datagen-1.0.0,,approximate,way/296797390
+SITE-OSM-way-297209648,Mohammadpur Government High School,school,DMA-GUL-014,23.767628,90.363898,osm,datagen-1.0.0,,approximate,way/297209648
+SITE-OSM-way-297209781,Mohammadpur Gov. High School Ground,school,DMA-GUL-014,23.767696,90.363476,osm,datagen-1.0.0,,approximate,way/297209781
+SITE-OSM-way-297224876,Kisholoy Girls' School,school,DMA-GUL-014,23.765945,90.363005,osm,datagen-1.0.0,,approximate,way/297224876
+SITE-OSM-way-297302859,PG Nursing Department,hospital,DMA-DHN-003,23.742412,90.396081,osm,datagen-1.0.0,,approximate,way/297302859
+SITE-OSM-way-297328904,Bangabandhu Government Primary School,school,DMA-GUL-014,23.763726,90.360095,osm,datagen-1.0.0,,approximate,way/297328904
+SITE-OSM-way-298820577,Lyceum International School,school,DMA-GUL-014,23.756189,90.367364,osm,datagen-1.0.0,,approximate,way/298820577
+SITE-OSM-way-298821505,Academia,school,DMA-GUL-014,23.754995,90.364429,osm,datagen-1.0.0,,approximate,way/298821505
+SITE-OSM-way-299229532,Comfort Hospital;Comfort Diagnostic Center,hospital,DMA-DHN-003,23.749201,90.386230,osm,datagen-1.0.0,,approximate,way/299229532
+SITE-OSM-way-299284344,Harun Eye Foundation Hospital,hospital,DMA-DHN-003,23.743160,90.382717,osm,datagen-1.0.0,,approximate,way/299284344
+SITE-OSM-way-302573049,Bushra Dental Clinic,clinic,DMA-GUL-014,23.765730,90.364465,osm,datagen-1.0.0,,approximate,way/302573049
+SITE-OSM-way-322743164,Imperial International School & College,school,DMA-GUL-014,23.745227,90.366137,osm,datagen-1.0.0,,approximate,way/322743164
+SITE-OSM-way-323098339,Northern Medical College & Hospital,hospital,DMA-DHN-003,23.744696,90.371155,osm,datagen-1.0.0,,approximate,way/323098339
+SITE-OSM-way-323107638,AB Bank Academy,school,DMA-DHN-003,23.742644,90.373398,osm,datagen-1.0.0,,approximate,way/323107638
+SITE-OSM-way-323111064,Salvation School,school,DMA-DHN-003,23.742635,90.372463,osm,datagen-1.0.0,,approximate,way/323111064
+SITE-OSM-way-326624837,Marie Stopes,hospital,DMA-DHN-003,23.743413,90.370197,osm,datagen-1.0.0,,approximate,way/326624837
+SITE-OSM-way-332599781,Dolairpar High School,school,DMA-JTR-002,23.702961,90.433903,osm,datagen-1.0.0,,approximate,way/332599781
+SITE-OSM-way-344865244,Central Hospital Limited,hospital,DMA-DHN-003,23.743277,90.384208,osm,datagen-1.0.0,,approximate,way/344865244
+SITE-OSM-way-367202089,Unani and Ayrbedic medical college and hospital,hospital,DMA-MDP-007,23.804466,90.378054,osm,datagen-1.0.0,,approximate,way/367202089
+SITE-OSM-way-367576427,Motijheel Government Boys' High School,school,DMA-MOT-012,23.738894,90.420260,osm,datagen-1.0.0,,approximate,way/367576427
+SITE-OSM-way-367577966,Motijheel Government Girls' High School,school,DMA-MOT-012,23.737976,90.420968,osm,datagen-1.0.0,,approximate,way/367577966
+SITE-OSM-way-367803178,Mirpur Girls Ideal School and College,school,DMA-MDP-007,23.807588,90.371264,osm,datagen-1.0.0,,approximate,way/367803178
+SITE-OSM-way-367803641,Shenpara Porbota primary School,school,DMA-MDP-007,23.807589,90.370470,osm,datagen-1.0.0,,approximate,way/367803641
+SITE-OSM-way-368124242,Madrasah-E-Baitul Mamur,school,DMA-MDP-007,23.804018,90.366855,osm,datagen-1.0.0,,approximate,way/368124242
+SITE-OSM-way-368134714,Dhaka YMCA School,school,DMA-MDP-007,23.805147,90.366856,osm,datagen-1.0.0,,approximate,way/368134714
+SITE-OSM-way-369352053,Baptist Mission Intergrated School,school,DMA-MDP-007,23.804501,90.368628,osm,datagen-1.0.0,,approximate,way/369352053
+SITE-OSM-way-369386801,Monipur High School,school,DMA-MDP-007,23.800199,90.363665,osm,datagen-1.0.0,,approximate,way/369386801
+SITE-OSM-way-369448879,RADDA,hospital,DMA-MDP-007,23.807522,90.369761,osm,datagen-1.0.0,,approximate,way/369448879
+SITE-OSM-way-369449311,Unnamed school (OSM way/369449311),school,DMA-MDP-007,23.804225,90.369316,osm,datagen-1.0.0,,approximate,way/369449311
+SITE-OSM-way-369712205,Aalok Diagnostic Center,hospital,DMA-MDP-007,23.808743,90.368350,osm,datagen-1.0.0,,approximate,way/369712205
+SITE-OSM-way-376336868,Poddo Shishu-Bandhob Sikkha Kendra,school,DMA-MDP-007,23.811614,90.377020,osm,datagen-1.0.0,,approximate,way/376336868
+SITE-OSM-way-376344765,Mirpur Pain Management Centre,clinic,DMA-MDP-007,23.808823,90.373560,osm,datagen-1.0.0,,approximate,way/376344765
+SITE-OSM-way-376353546,GHT OKAIDI Health Clinic,clinic,DMA-MDP-007,23.814831,90.373244,osm,datagen-1.0.0,,approximate,way/376353546
+SITE-OSM-way-377702274,Alhajj Abbas Uddin High School,school,DMA-MDP-007,23.813057,90.376354,osm,datagen-1.0.0,,approximate,way/377702274
+SITE-OSM-way-381000283,Rajuk field,school,DMA-UTT-011,23.869632,90.401846,osm,datagen-1.0.0,,approximate,way/381000283
+SITE-OSM-way-386391018,Motherland Int'L School,school,DMA-GUL-014,23.763525,90.360847,osm,datagen-1.0.0,,approximate,way/386391018
+SITE-OSM-way-399487720,ঢাকা আইডিয়াল স্কুল,school,DMA-MDP-019,23.816206,90.354355,osm,datagen-1.0.0,,approximate,way/399487720
+SITE-OSM-way-409832434,Wheaton International School,school,DMA-GUL-014,23.757078,90.370133,osm,datagen-1.0.0,,approximate,way/409832434
+SITE-OSM-way-432426393,Unnamed school (OSM way/432426393),school,DMA-MDP-007,23.804333,90.368731,osm,datagen-1.0.0,,approximate,way/432426393
+SITE-OSM-way-438488906,Dhanmondi Oro-Dental Surgery,clinic,DMA-DHN-003,23.738054,90.379389,osm,datagen-1.0.0,,approximate,way/438488906
+SITE-OSM-way-438548318,Labaid Specialized Hospital,hospital,DMA-DHN-003,23.741994,90.383036,osm,datagen-1.0.0,,approximate,way/438548318
+SITE-OSM-way-438552972,Lab Aid Cardiac Hospital,hospital,DMA-DHN-003,23.741635,90.383329,osm,datagen-1.0.0,,approximate,way/438552972
+SITE-OSM-way-438602398,Saalim Wisdom School,school,DMA-DHN-003,23.741649,90.381994,osm,datagen-1.0.0,,approximate,way/438602398
+SITE-OSM-way-438718938,Laser Skin,clinic,DMA-DHN-003,23.742893,90.382153,osm,datagen-1.0.0,,approximate,way/438718938
+SITE-OSM-way-438720623,Gonosastho Pharisaical,clinic,DMA-DHN-003,23.742081,90.384835,osm,datagen-1.0.0,,approximate,way/438720623
+SITE-OSM-way-439208009,Kamrunnesa Govt Girls School,school,DMA-BRD-005,23.718994,90.422627,osm,datagen-1.0.0,,approximate,way/439208009
+SITE-OSM-way-441230696,Bangladesh Oxford International School,school,DMA-BRD-005,23.713918,90.418710,osm,datagen-1.0.0,,approximate,way/441230696
+SITE-OSM-way-441234796,Narinda Govt. Primary Girls School,school,DMA-BRD-005,23.713031,90.418582,osm,datagen-1.0.0,,approximate,way/441234796
+SITE-OSM-way-442294968,Chetona Model Academy,school,DMA-MDP-007,23.806733,90.355611,osm,datagen-1.0.0,,approximate,way/442294968
+SITE-OSM-way-442878397,Narinda Govt. High School,school,DMA-BRD-005,23.714677,90.420951,osm,datagen-1.0.0,,approximate,way/442878397
+SITE-OSM-way-445784732,Ananda Niketon European School,school,DMA-GUL-014,23.763657,90.361989,osm,datagen-1.0.0,,approximate,way/445784732
+SITE-OSM-way-447190950,Siddheshwari Girls High School,school,DMA-MOT-012,23.742188,90.411173,osm,datagen-1.0.0,,approximate,way/447190950
+SITE-OSM-way-447737249,Wills Little Flower School and College,school,DMA-MOT-012,23.738203,90.407626,osm,datagen-1.0.0,,approximate,way/447737249
+SITE-OSM-way-451852026,Unnamed school (OSM way/451852026),school,DMA-MDP-007,23.804713,90.368594,osm,datagen-1.0.0,,approximate,way/451852026
+SITE-OSM-way-457497096,Averroes International School,school,DMA-GUL-014,23.757374,90.369013,osm,datagen-1.0.0,,approximate,way/457497096
+SITE-OSM-way-468165190,Unnamed school (OSM way/468165190),school,DMA-DHN-003,23.739823,90.378486,osm,datagen-1.0.0,,approximate,way/468165190
+SITE-OSM-way-499602741,Malekabanu Ideal School,school,DMA-UTT-011,23.878112,90.401670,osm,datagen-1.0.0,,approximate,way/499602741
+SITE-OSM-way-500402303,Averroes International School - Girls Campus,school,DMA-GUL-014,23.757143,90.369184,osm,datagen-1.0.0,,approximate,way/500402303
+SITE-OSM-way-506036969,Mangrove,school,DMA-GUL-014,23.754154,90.369051,osm,datagen-1.0.0,,approximate,way/506036969
+SITE-OSM-way-558041930,Monipur High School & College Branch-1,school,DMA-MDP-019,23.812564,90.355599,osm,datagen-1.0.0,,approximate,way/558041930
+SITE-OSM-way-560966913,Mohammadpur Girls High School,school,DMA-GUL-014,23.762122,90.360808,osm,datagen-1.0.0,,approximate,way/560966913
+SITE-OSM-way-560981839,Lalmatia Jamia Madrasha,school,DMA-GUL-014,23.756029,90.365657,osm,datagen-1.0.0,,approximate,way/560981839
+SITE-OSM-way-590948589,Jatrabari Ideal High School,school,DMA-JTR-002,23.711218,90.429858,osm,datagen-1.0.0,,approximate,way/590948589
+SITE-OSM-way-614449785,Hercules International School,school,DMA-GUL-014,23.763644,90.361696,osm,datagen-1.0.0,,approximate,way/614449785
+SITE-OSM-way-629145281,Northern International School,school,DMA-GUL-014,23.761598,90.370205,osm,datagen-1.0.0,,approximate,way/629145281
+SITE-OSM-way-769866326,Monipur High School & College (Girls Section),school,DMA-MDP-007,23.800564,90.365275,osm,datagen-1.0.0,,approximate,way/769866326
+SITE-OSM-way-828864832,Unnamed school (OSM way/828864832),school,DMA-JTR-002,23.698326,90.444374,osm,datagen-1.0.0,,approximate,way/828864832
+SITE-OSM-way-830299082,Unnamed school (OSM way/830299082),school,DMA-JTR-002,23.704052,90.445520,osm,datagen-1.0.0,,approximate,way/830299082
+SITE-OSM-way-834548540,Unnamed school (OSM way/834548540),school,DMA-DHN-003,23.742796,90.379926,osm,datagen-1.0.0,,approximate,way/834548540
+SITE-OSM-way-976597757,Ahsania mission cancer hospital,hospital,DMA-MDP-007,23.803657,90.377332,osm,datagen-1.0.0,,approximate,way/976597757
+SITE-OSM-way-97801424,Government Laboratory High School,school,DMA-DHN-003,23.736666,90.381380,osm,datagen-1.0.0,,approximate,way/97801424

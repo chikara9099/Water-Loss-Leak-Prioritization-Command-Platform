@@ -1,0 +1,120 @@
+{
+  "holdout_event_ids": [
+    "EV-BILL-019",
+    "EV-BILL-020",
+    "EV-BILL-021",
+    "EV-BILL-022",
+    "EV-BILL-023",
+    "EV-BILL-024",
+    "EV-FEED-015",
+    "EV-FEED-016",
+    "EV-FEED-017",
+    "EV-FEED-018",
+    "EV-FEED-023",
+    "EV-FEED-024",
+    "EV-FEED-031",
+    "EV-LEAK-008",
+    "EV-LEAK-009",
+    "EV-VIRAL-004"
+  ],
+  "holdout_injection": {
+    "assumptions": [
+      "metered_consumption_kl = last original value for the DMA",
+      "inflow_kl = last original inflow + 24*(night-flow excess)/1.15",
+      "data_quality_flags = ok"
+    ],
+    "completed_file": "data/generated/holdout_injection_completed.csv",
+    "source": "<DATA_PACK>/samples/holdout_injection.csv",
+    "usage": "Load dma_metrics_extended.csv via load_for_inference, then append the completed rows (minus ground_truth_tag) as new observations; compare the detector output on DMA-BRD-005 (expected physical_leak_onset) and DMA-UTT-011 (negative control)."
+  },
+  "holdout_report_clusters": [
+    "CL-EV-LEAK-007",
+    "CL-EV-LEAK-008",
+    "CL-EV-LEAK-009",
+    "CL-VIRAL-04"
+  ],
+  "method": "time-based per DMA: train = first ~80% of generated days, holdout = last ~20%. Events / report clusters are held out when they START inside the holdout period.",
+  "metrics": {
+    "DMA-BRD-005": {
+      "holdout": [
+        "2025-11-13T00:00:00Z",
+        "2025-11-30T00:00:00Z"
+      ],
+      "train": [
+        "2025-09-02T00:00:00Z",
+        "2025-11-12T00:00:00Z"
+      ]
+    },
+    "DMA-DHN-003": {
+      "holdout": [
+        "2025-11-10T00:00:00Z",
+        "2025-11-27T00:00:00Z"
+      ],
+      "train": [
+        "2025-08-30T00:00:00Z",
+        "2025-11-09T00:00:00Z"
+      ]
+    },
+    "DMA-GUL-014": {
+      "holdout": [
+        "2025-11-10T00:00:00Z",
+        "2025-11-27T00:00:00Z"
+      ],
+      "train": [
+        "2025-08-30T00:00:00Z",
+        "2025-11-09T00:00:00Z"
+      ]
+    },
+    "DMA-JTR-002": {
+      "holdout": [
+        "2025-11-13T00:00:00Z",
+        "2025-11-30T00:00:00Z"
+      ],
+      "train": [
+        "2025-09-02T00:00:00Z",
+        "2025-11-12T00:00:00Z"
+      ]
+    },
+    "DMA-MDP-007": {
+      "holdout": [
+        "2025-11-10T00:00:00Z",
+        "2025-11-27T00:00:00Z"
+      ],
+      "train": [
+        "2025-08-30T00:00:00Z",
+        "2025-11-09T00:00:00Z"
+      ]
+    },
+    "DMA-MDP-019": {
+      "holdout": [
+        "2025-11-13T00:00:00Z",
+        "2025-11-30T00:00:00Z"
+      ],
+      "train": [
+        "2025-09-02T00:00:00Z",
+        "2025-11-12T00:00:00Z"
+      ]
+    },
+    "DMA-MOT-012": {
+      "holdout": [
+        "2025-11-13T00:00:00Z",
+        "2025-11-30T00:00:00Z"
+      ],
+      "train": [
+        "2025-09-02T00:00:00Z",
+        "2025-11-12T00:00:00Z"
+      ]
+    },
+    "DMA-UTT-011": {
+      "holdout": [
+        "2025-11-13T00:00:00Z",
+        "2025-11-30T00:00:00Z"
+      ],
+      "train": [
+        "2025-09-02T00:00:00Z",
+        "2025-11-12T00:00:00Z"
+      ]
+    }
+  },
+  "note": "ground_truth_tag and data/labels/* are evaluation-only."
+}

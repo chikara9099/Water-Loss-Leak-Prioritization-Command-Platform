@@ -1,0 +1,33 @@
+{
+  "about": "Rules the platform backend MUST follow for the Data_Pack inconsistencies found by `python -m datagen audit` (docs/DATA_PACK_AUDIT.md). 'covers' lists audit finding-id prefixes. 'check' says how it is enforced: a test in tests/contract (runs against PLATFORM_ADAPTER), an evaluation rule, or documentation only.",
+  "rules": [
+    {"id": "C01", "covers": ["I09"], "check": "tests/contract::test_invalid_rows_rejected_and_logged, test_invalid_never_overwrites_valid",
+     "rule": "Validate every ingested row against the schema and dma_master BEFORE merging. Rejected rows are logged with a reason and never stored, so an invalid row can never overwrite a valid row with the same (dma_id, ts), whatever the ingest order."},
+    {"id": "C02", "covers": ["I08"], "check": "tests/contract::test_intraday_overlay_is_point_check",
+     "rule": "A daily row (ts T00:00:00Z) is the value of record for that day. An intraday overlay row (e.g. scenario B 18:00Z) is stored as a point-in-time check and does not replace the daily values."},
+    {"id": "C03", "covers": ["I05"], "check": "tests/contract::test_role_resolves_to_one_crew",
+     "rule": "assignee_role is a role, not a crew. Resolve role -> crew by (crew_type needed, status=available, shift covering the time). Never assign to a busy or off-shift crew."},
+    {"id": "C04", "covers": ["I03"], "check": "tests/contract::test_work_order_update_preserves_owner_and_audits",
+     "rule": "sla_hours_remaining is a given field. Store it as received; do not recompute it from opened_at and an assumed SLA table. Partial updates (scenario E) merge by wo_id, keep unchanged fields (owner) and append an audit entry."},
+    {"id": "C05", "covers": ["G07"], "check": "tests/contract::test_feed_status_and_retained_values",
+     "rule": "Per-DMA feed state comes from pressure_feed_status sensors[] (live/stale/offline; offline has no flag token). Flag-only overlays keep the last known metric values and their ORIGINAL timestamps, add the flags, and lower confidence for that DMA."},
+    {"id": "C06", "covers": ["I07"], "check": "tests/contract::test_ground_truth_never_exposed",
+     "rule": "ground_truth_tag is evaluation-only: it is never stored in, or returned by, inference/ranking paths. For evaluation, '' and 'ok' both mean 'no event'."},
+    {"id": "C07", "covers": ["I01", "I06a"], "check": "evaluation",
+     "rule": "Score detectors against data/labels/events.csv windows (including EV-ORIG-* annotations), not against per-row tags. The DMA-GUL-014 leak starts 2025-11-29 (signal), not 2025-12-01 (tag); a detection on 11-29/11-30 is a true positive."},
+    {"id": "C08", "covers": ["I06b"], "check": "tests/contract::test_multi_cause_day (optional adapter method)",
+     "rule": "More than one pattern can be active for a DMA-day. On DMA-MDP-007 2025-12-03 the platform must be able to report both the heat surge and the ongoing leak (multi-cause narrative), not only the row's single tag."},
+    {"id": "C09", "covers": ["G08", "I02"], "check": "tests/contract::test_unsupported_suspected_leak_is_verification_first (optional adapter method)",
+     "rule": "A suspected_leak work order without metric or pressure evidence (WO-9155) is verification-first with low confidence; it is never auto-escalated. Work-order age is not evidence of leak duration."},
+    {"id": "C10", "covers": ["Q01"], "check": "evaluation",
+     "rule": "Detect report language from the text (script + Banglish lexicon); do not trust the language field."},
+    {"id": "C11", "covers": ["R01", "Q02"], "check": "evaluation",
+     "rule": "Deduplicate reports by incident (place + time window + text similarity), not by identical intent; duplicate_of is set only on some duplicates and may link different intents."},
+    {"id": "C12", "covers": ["R02"], "check": "evaluation",
+     "rule": "When evaluating text -> DMA mapping, ignore the landmark field (it is filled even when the text names no place). The platform may use it as a weak hint at inference, but must show it as reporter metadata."},
+    {"id": "C13", "covers": ["I04"], "check": "documentation",
+     "rule": "A meter audit opened before a billing spike is plausible; do not infer causality from work-order order alone."},
+    {"id": "C14", "covers": ["G01", "G02", "G03", "G04", "G05", "G06"], "check": "tests/contract::test_extended_sources_labelled",
+     "rule": "Fill coverage gaps from data/generated/*_extended files and keep their `source` column. The UI must label generated/synthetic/approximate data (e.g. synthetic DMA squares, OSM-approximate sites, planned crew rosters) and never present it as surveyed fact."}
+  ]
+}

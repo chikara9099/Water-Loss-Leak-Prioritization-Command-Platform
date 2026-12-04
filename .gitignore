@@ -5,6 +5,18 @@ __pycache__/
 .pytest_cache/
 node_modules/
 ui/dist/
-data/generated/*
-!data/generated/.gitkeep
 Data_Pack/__MACOSX/
+
+# --- datagen ---------------------------------------------------------------
+# data/generated, data/labels and data/external/derived ARE committed: they are small
+# (< 1 MB together), deterministic (seed 42, public mode) and let teammates use the data
+# without re-downloading ~330 MB. Rebuild: python -m datagen build --seed 42 --mode public
+# Raw public downloads are large and re-creatable -> never committed:
+#   python -m datagen fetch --yorkshire-areas E1 W1 --istanbul-csv <Kaggle CSV>
+data/external/raw/
+*.part
+# local flat copy of the data pack; the repo copy is Data_Pack/Data_Pack/ (identical)
+/Data_Pack/README.md
+/Data_Pack/samples/
+/Data_Pack/scenarios/
+/Data_Pack/schemas/

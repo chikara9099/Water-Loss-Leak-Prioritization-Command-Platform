@@ -9,7 +9,9 @@
 | `backend/app/common/` | shared | row format (`schema.py`), sim clock (`clock.py`) |
 | `backend/tests/` | all | pytest |
 | `ui/` | frontend | React app |
-| `data/` | backend | generator, external data, generated rows |
+| `data/` | backend | generated rows (`data/generated`), eval labels (`data/labels`), public-data calibration (`data/external/derived`) |
+| `datagen/` | data | reproducible data generator + Data_Pack audit (`python -m datagen ...`) |
+| `tests/datagen/`, `tests/contract/` | data / backend | generator tests; **platform ingest contract** the backend must pass |
 | `ops/` | backend | prometheus, grafana, k6 |
 | `docs/` | all | roadmap, plan, data note |
 
@@ -20,3 +22,34 @@ cp .env.example .env
 docker compose up --build
 make health
 ```
+
+## Data (extended dataset)
+
+The generated data is committed and ready to use. Read it through
+`datagen.io.load_for_inference(entity)`; it drops `ground_truth_tag` and never touches labels.
+
+| Path | What |
+|---|---|
+| `data/generated/*_extended.csv` | Original Data_Pack rows (`source=original`, values unchanged) + 90-day generated history and events (`generated` / `derived_yorkshire` / `llm_generated` / `osm`) |
+| `data/generated/dma_boundaries_extended.geojson`, `crews_extended.csv` | Gap fills: polygons for all 8 DMAs, crew roster for the scenario days |
+| `data/labels/` | **Evaluation only**: events (incl. `EV-ORIG-*` annotations of the original data), report labels, splits |
+
+```
+pip install -r requirements-datagen.txt
+python -m datagen build --seed 42 --mode public   # rebuild (uses committed data/external/derived)
+python -m datagen validate                        # 0 schema failures, 0 invariant violations
+python -m datagen audit                           # Data_Pack inconsistency audit
+pytest tests                                      # datagen + platform contract
+```
+
+Raw public downloads (~330 MB) are not committed. Re-create them with
+`python -m datagen fetch --yorkshire-areas E1 W1 --istanbul-csv <Kaggle CSV>`.
+
+**Backend:** implement the contract adapter and run
+`PLATFORM_ADAPTER=<module>:<Class> pytest tests/contract`.
+
+**Docs:**
+* `docs/DATA_NOTE.md`: method, assumptions, limitations, models used.
+* `docs/DATA_PACK_AUDIT.md`: Data_Pack issues and rules C01–C14.
+* `docs/DATA_SOURCES.md`: data sources and licences.
+* `docs/schema_extensions.md`: columns and conventions.

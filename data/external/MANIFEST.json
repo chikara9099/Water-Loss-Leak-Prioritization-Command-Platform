@@ -1,0 +1,444 @@
+{
+  "entries": {
+    "banglatlit/asche": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 5320,
+      "fetched_at": "2026-12-04T05:30:17Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_asche.json",
+      "sha256": "61dad6aa463cc4d52ef91a96e6773731bd774cce73250dc042ebb199c868b745",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=asche&offset=0&length=100"
+    },
+    "banglatlit/ase": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 3648,
+      "fetched_at": "2026-12-04T05:30:16Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_ase.json",
+      "sha256": "fe0916ba802b38859ed36446008f4be5f864df8206d437943ca2c79e9738f5e9",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=ase&offset=0&length=100"
+    },
+    "banglatlit/ashche": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 5208,
+      "fetched_at": "2026-12-04T05:30:46Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_ashche.json",
+      "sha256": "09ac7c2b004492e21042d856544f8ab084098addd68a839913761ce86d14942f",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=ashche&offset=0&length=100"
+    },
+    "banglatlit/ashe": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 5683,
+      "fetched_at": "2026-12-04T05:30:13Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_ashe.json",
+      "sha256": "458d74c8d421d895af55adede6cd5391d6c9f761093f8b99a4efce43012347d3",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=ashe&offset=0&length=100"
+    },
+    "banglatlit/cap": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 9636,
+      "fetched_at": "2026-12-04T05:27:40Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_cap.json",
+      "sha256": "2a351d3ec342c07c5988ddbf9ed9cb63ef1367a923de288cefa543ca878ce234",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=cap&offset=0&length=100"
+    },
+    "banglatlit/chaap": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 961,
+      "fetched_at": "2026-12-04T05:26:50Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_chaap.json",
+      "sha256": "aa11978b25285b85a20c011f274a1b0dd0aeaf291915d9ae166578f29e73dcf0",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=chaap&offset=0&length=100"
+    },
+    "banglatlit/chap": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 12810,
+      "fetched_at": "2026-12-04T05:26:48Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_chap.json",
+      "sha256": "24b8382fa9f7f41bbb5e0275ed570b55dffb7758abfc095854c51064afeea0a3",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=chap&offset=0&length=100"
+    },
+    "banglatlit/chapp": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 38,
+      "fetched_at": "2026-12-04T05:27:22Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_chapp.json",
+      "sha256": "96645643586dfe78de78c2a96c27abcdbf6950d8b510c54d02087e383e5597be",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=chapp&offset=0&length=100"
+    },
+    "banglatlit/kam": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 7056,
+      "fetched_at": "2026-12-04T05:28:53Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_kam.json",
+      "sha256": "5700c42b0acb60348e2771a2f43d069c44be0540c13b6591101f8b8929affcc1",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=kam&offset=0&length=100"
+    },
+    "banglatlit/kom": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 3379,
+      "fetched_at": "2026-12-04T05:28:47Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_kom.json",
+      "sha256": "e1aa76d49ba463820ea4287f7b5902d5c9d0b2013ff7882820adfa53f7e1235a",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=kom&offset=0&length=100"
+    },
+    "banglatlit/kum": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 322,
+      "fetched_at": "2026-12-04T05:29:33Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_kum.json",
+      "sha256": "496ecd008f13cef0ddaca06c8b1abdd42b2d2cf0e5a489859fe916af8a34f74b",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=kum&offset=0&length=100"
+    },
+    "banglatlit/mayla": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 38,
+      "fetched_at": "2026-12-04T05:29:57Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_mayla.json",
+      "sha256": "96645643586dfe78de78c2a96c27abcdbf6950d8b510c54d02087e383e5597be",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=mayla&offset=0&length=100"
+    },
+    "banglatlit/moila": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 374,
+      "fetched_at": "2026-12-04T05:29:54Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_moila.json",
+      "sha256": "601b10e8d0380bb621bb8f55b7ea07b0c03dc55c0f017b56152b795dc55e2ec4",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=moila&offset=0&length=100"
+    },
+    "banglatlit/moyla": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 4561,
+      "fetched_at": "2026-12-04T05:29:47Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_moyla.json",
+      "sha256": "0c3881672c7fabef067af5272fecc85189dbc8710832e932a5297650f3e1652c",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=moyla&offset=0&length=100"
+    },
+    "banglatlit/nae": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 834,
+      "fetched_at": "2026-12-04T05:28:44Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_nae.json",
+      "sha256": "2b2c230dc4a5027af237b0389a5b9600a1be9e78a93a01374456ac6c5452d562",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=nae&offset=0&length=100"
+    },
+    "banglatlit/nai": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 4754,
+      "fetched_at": "2026-12-04T05:27:42Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_nai.json",
+      "sha256": "d0606545b47aaa0d92842bc87cda2f0aef18ac22a622f535c79f63d7990b8d89",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=nai&offset=0&length=100"
+    },
+    "banglatlit/nay": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 4955,
+      "fetched_at": "2026-12-04T05:28:26Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_nay.json",
+      "sha256": "8591b6392d11454e6567bd90131c7d8ccb17980d7db6839e50cb228d616c2004",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=nay&offset=0&length=100"
+    },
+    "banglatlit/nei": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 4068,
+      "fetched_at": "2026-12-04T05:27:46Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_nei.json",
+      "sha256": "aa92994cb4af19972d0a123475a4f7e6cc35c05182168219ac9e7c05a7652cb3",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=nei&offset=0&length=100"
+    },
+    "banglatlit/paani": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 1247,
+      "fetched_at": "2026-12-04T05:26:23Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_paani.json",
+      "sha256": "48f492114470fb9d938448a49bdcacca6a3d74afbcce23e64d88e962c3948b28",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=paani&offset=0&length=100"
+    },
+    "banglatlit/panee": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 38,
+      "fetched_at": "2026-12-04T05:26:41Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_panee.json",
+      "sha256": "96645643586dfe78de78c2a96c27abcdbf6950d8b510c54d02087e383e5597be",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=panee&offset=0&length=100"
+    },
+    "banglatlit/pani": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 6443,
+      "fetched_at": "2026-12-04T05:24:21Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_pani.json",
+      "sha256": "15e8c921ceeb9ff5a43ac6e26171f724d9b2490e8078cf43c8487848eb5ccbfb",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=pani&offset=0&length=100"
+    },
+    "banglatlit/pany": {
+      "attribution": "Fahim et al. (2024). BanglaTLit: A Benchmark Dataset for Back-Transliteration of Romanized Bangla. Findings of EMNLP 2024. hf: aplycaebous/BanglaTLit",
+      "bytes": 38,
+      "fetched_at": "2026-12-04T05:26:35Z",
+      "license": "MIT (per Hugging Face dataset card)",
+      "path": "raw/banglatlit/search_pany.json",
+      "sha256": "96645643586dfe78de78c2a96c27abcdbf6950d8b510c54d02087e383e5597be",
+      "source": "banglatlit",
+      "url": "https://datasets-server.huggingface.co/search?dataset=aplycaebous%2FBanglaTLit&config=default&split=train&query=pany&offset=0&length=100"
+    },
+    "battledim/2018_Fixed_Leakages_Report.txt": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 317,
+      "fetched_at": "2026-12-04T05:21:05Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/2018_Fixed_Leakages_Report.txt",
+      "sha256": "5dba254c623b867a0a91150e2b5539842ca05a989fde6cf2754065d5b415a8f3",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/2018_Fixed_Leakages_Report.txt/content"
+    },
+    "battledim/2018_Leakages.csv": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 6234468,
+      "fetched_at": "2026-12-04T05:21:41Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/2018_Leakages.csv",
+      "sha256": "e1abd9d549a18880d8ae704dc90c06c8a3d5aecbd2541fa091548ef392084ba6",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/2018_Leakages.csv/content"
+    },
+    "battledim/2018_SCADA_Flows.csv": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 4023420,
+      "fetched_at": "2026-12-04T05:21:18Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/2018_SCADA_Flows.csv",
+      "sha256": "7f7e8625c9d92b083ee079a54cffb9ef803876de1e35017c1da0455968daf3ff",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/2018_SCADA_Flows.csv/content"
+    },
+    "battledim/2018_SCADA_Pressures.csv": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 22593812,
+      "fetched_at": "2026-12-04T05:21:38Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/2018_SCADA_Pressures.csv",
+      "sha256": "7782d890a7195699be94ddc01cba392da7ca285908afff619065a9616e04dcae",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/2018_SCADA_Pressures.csv/content"
+    },
+    "battledim/README.txt": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 5303,
+      "fetched_at": "2026-12-04T05:21:03Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/README.txt",
+      "sha256": "e6a3e83bdf7f116c47c72640de6e4785fd3437b96428448adf9ca76f066f2226",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/README.txt/content"
+    },
+    "battledim/dataset_configuration.yaml": {
+      "attribution": "Vrachimis, S.G. et al. (2020). Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods. Zenodo. doi:10.5281/zenodo.4017658",
+      "bytes": 3926,
+      "fetched_at": "2026-12-04T05:21:04Z",
+      "license": "CC BY 4.0",
+      "path": "raw/battledim/dataset_configuration.yaml",
+      "sha256": "23471d8989d82c66a4909816ea248f7588d8ccc910e142265a7ea48db940b6a0",
+      "source": "battledim",
+      "url": "https://zenodo.org/api/records/4017659/files/dataset_configuration.yaml/content"
+    },
+    "istanbul/manual": {
+      "attribution": "Istanbul Metropolitan Municipality (IBB) Open Data Portal, via Kaggle: fatihardazengin/istanbul-daily-water-intake-and-consumption-data (manually supplied)",
+      "bytes": 221900,
+      "fetched_at": "2026-12-04T06:05:33Z",
+      "license": "Istanbul Metropolitan Municipality Open Data License (per Kaggle dataset page)",
+      "path": "raw/Istanbul_BarrageIntakeandConsumption.csv",
+      "sha256": "fb3d3587b254298f0c1458189ed522f0d8d20e10911cfc21f1e3e99c8ed075c7",
+      "source": "istanbul",
+      "supplied": "manually by user",
+      "url": "https://www.kaggle.com/datasets/fatihardazengin/istanbul-daily-water-intake-and-consumption-data"
+    },
+    "nyc311/descriptor_counts": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 1114,
+      "fetched_at": "2026-12-04T05:23:20Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/dep_water_descriptor_counts_2024.json",
+      "sha256": "1928e28e82412ba39a01b66fb5882644cc66d1e5aed9a694f2e781bb80758c63",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=descriptor%2C+count%28%2A%29+as+n&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27&%24group=descriptor&%24order=n+DESC&%24limit=200"
+    },
+    "nyc311/durations/Dirty_Water__WE_": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 475002,
+      "fetched_at": "2026-12-04T05:24:16Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/durations_Dirty_Water__WE_.json",
+      "sha256": "d825fb00d0144ec429d18fef8d1c21e2c2255283eb0389bb445a113d044d00cd",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=created_date%2C+closed_date&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27+AND+descriptor%3D%27Dirty+Water+%28WE%29%27+AND+status%3D%27Closed%27+AND+closed_date+IS+NOT+NULL&%24order=created_date&%24limit=5000"
+    },
+    "nyc311/durations/LOW_WATER_PRESSURE___WLWP": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 146302,
+      "fetched_at": "2026-12-04T05:23:33Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/durations_LOW_WATER_PRESSURE___WLWP.json",
+      "sha256": "3ddd8aa333083f21015bcdab8d6d1ae7205e27fd69da07c38239a31f4b9c07d9",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=created_date%2C+closed_date&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27+AND+descriptor%3D%27LOW+WATER+PRESSURE+-+WLWP%27+AND+status%3D%27Closed%27+AND+closed_date+IS+NOT+NULL&%24order=created_date&%24limit=5000"
+    },
+    "nyc311/durations/Leak__Use_Comments___WA2_": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 475002,
+      "fetched_at": "2026-12-04T05:23:54Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/durations_Leak__Use_Comments___WA2_.json",
+      "sha256": "f74cc0496df91a02e8bd51c0112ed6bb341021fabcfa9e89d6d2b869092b43c8",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=created_date%2C+closed_date&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27+AND+descriptor%3D%27Leak+%28Use+Comments%29+%28WA2%29%27+AND+status%3D%27Closed%27+AND+closed_date+IS+NOT+NULL&%24order=created_date&%24limit=5000"
+    },
+    "nyc311/durations/No_Water__WNW_": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 290322,
+      "fetched_at": "2026-12-04T05:23:32Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/durations_No_Water__WNW_.json",
+      "sha256": "aed0d9a44889ff91e655f08562b06815d155d1f19495bc00772710d577d42805",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=created_date%2C+closed_date&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27+AND+descriptor%3D%27No+Water+%28WNW%29%27+AND+status%3D%27Closed%27+AND+closed_date+IS+NOT+NULL&%24order=created_date&%24limit=5000"
+    },
+    "nyc311/durations/Possible_Water_Main_Break__Use_Comments_": {
+      "attribution": "NYC OpenData, 311 Service Requests from 2010 to Present (erm2-nwe9), City of New York. Aggregates only; no addresses or free text retained.",
+      "bytes": 433962,
+      "fetched_at": "2026-12-04T05:23:57Z",
+      "license": "NYC Open Data Terms of Use (public data, free reuse)",
+      "path": "raw/nyc311/durations_Possible_Water_Main_Break__Use_Comments_.json",
+      "sha256": "6ee1b8047437fba660e037bbf1a7ec24a1bd4a9de192c5458052724464a30bbf",
+      "source": "nyc311",
+      "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=created_date%2C+closed_date&%24where=agency%3D%27DEP%27+AND+complaint_type%3D%27Water+System%27+AND+created_date+between+%272024-01-01T00%3A00%3A00%27+and+%272024-12-31T23%3A59%3A59%27+AND+descriptor%3D%27Possible+Water+Main+Break+%28Use+Comments%29+%28WA1%29%27+AND+status%3D%27Closed%27+AND+closed_date+IS+NOT+NULL&%24order=created_date&%24limit=5000"
+    },
+    "open_meteo/dhaka_daily": {
+      "attribution": "Weather data by Open-Meteo.com (ERA5 reanalysis, Copernicus/ECMWF). Zippenfenig, P. (2023). Open-Meteo.com Weather API. doi:10.5281/zenodo.7970649",
+      "bytes": 16468,
+      "fetched_at": "2026-12-04T05:19:34Z",
+      "license": "CC BY 4.0 (free API tier: non-commercial use)",
+      "path": "raw/open_meteo/dhaka_daily_2024-11-28_2025-12-03.json",
+      "sha256": "fff084776bcfe90ff67aa89f09f12f844203ea6ad5d05c4ba7930a1d149cb89a",
+      "source": "open_meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=23.76&longitude=90.38&start_date=2024-11-28&end_date=2025-12-03&daily=temperature_2m_max%2Ctemperature_2m_mean%2Cprecipitation_sum&timezone=Asia%2FDhaka",
+      "window": [
+        "2024-11-28",
+        "2025-12-03"
+      ]
+    },
+    "open_meteo/istanbul_daily": {
+      "attribution": "Weather data by Open-Meteo.com (ERA5 reanalysis, Copernicus/ECMWF). Zippenfenig, P. (2023). Open-Meteo.com Weather API. doi:10.5281/zenodo.7970649",
+      "bytes": 163018,
+      "fetched_at": "2026-12-04T06:05:35Z",
+      "license": "CC BY 4.0 (free API tier: non-commercial use)",
+      "path": "raw/open_meteo/istanbul_daily_2011-01-01_2024-02-18.json",
+      "sha256": "2c9235b306e520f0a9bc65afe0332c39887cedb4cab4f4a513259d5c18585c54",
+      "source": "open_meteo",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.01&longitude=28.98&start_date=2011-01-01&end_date=2024-02-18&daily=temperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FIstanbul",
+      "window": [
+        "2011-01-01",
+        "2024-02-18"
+      ]
+    },
+    "osm/critical_sites": {
+      "attribution": "(c) OpenStreetMap contributors, data available under the Open Database License",
+      "bytes": 268325,
+      "fetched_at": "2026-12-04T05:20:17Z",
+      "license": "ODbL 1.0",
+      "path": "raw/osm/critical_sites_overpass.json",
+      "sha256": "6e484a4d3c24721d4ec0180ec195ba1ef2aef7aa06641a1e0bc7e033e4813063",
+      "source": "osm_overpass",
+      "url": "https://overpass-api.de/api/interpreter  [query: amenity school|hospital|clinic|doctors within 1500 m of each DMA centroid]"
+    },
+    "osm/places": {
+      "attribution": "(c) OpenStreetMap contributors, data available under the Open Database License",
+      "bytes": 141129,
+      "fetched_at": "2026-12-04T05:32:50Z",
+      "license": "ODbL 1.0",
+      "path": "raw/osm/places_overpass_v2.json",
+      "sha256": "281acc57c9c34ce3eae115fff0905a568f0c172a2a9593523f1be01fd44e5914",
+      "source": "osm_overpass",
+      "url": "https://overpass-api.de/api/interpreter  [query: place neighbourhood|suburb|quarter within 3000 m of each DMA centroid]"
+    },
+    "yorkshire/DMA Property Count 2016_2017.csv": {
+      "attribution": "Yorkshire Water, Leakage DMA 15 Minute Data 2016/17, via Datamill North (datamillnorth.org/dataset/yorkshire-water-leakage-dma-15-minute-data)",
+      "bytes": 39098,
+      "fetched_at": "2026-12-04T05:52:15Z",
+      "license": "CC BY 4.0 (per Datamill North dataset page)",
+      "path": "raw/yorkshire/DMA Property Count 2016_2017.csv",
+      "sha256": "32fa20aad2bd0530a14952f6cfa54b3f2be59d8dd8e1c163f5a0bba1aff40ae8",
+      "source": "yorkshire",
+      "url": "https://datamillnorth.org/download/2zlgn/730cc173-e932-4dcb-9d01-f01f6233f40a/DMA%20Property%20Count%202016_2017.csv"
+    },
+    "yorkshire/E1 2016_2017.csv": {
+      "attribution": "Yorkshire Water, Leakage DMA 15 Minute Data 2016/17, via Datamill North (datamillnorth.org/dataset/yorkshire-water-leakage-dma-15-minute-data)",
+      "bytes": 161196063,
+      "fetched_at": "2026-12-04T05:51:43Z",
+      "license": "CC BY 4.0 (per Datamill North dataset page)",
+      "path": "raw/yorkshire/E1 2016_2017.csv",
+      "sha256": "74e65fda1352787eb8b56579ba33f1b2743f2791460cfffa1c0f6eb3422a817a",
+      "source": "yorkshire",
+      "url": "https://datamillnorth.org/download/2zlgn/105d2790-e720-4c57-b924-9c922f339ed6/E1%202016_2017.csv"
+    },
+    "yorkshire/Mains Repairs 2016-17.csv": {
+      "attribution": "Yorkshire Water, Leakage DMA 15 Minute Data 2016/17, via Datamill North (datamillnorth.org/dataset/yorkshire-water-leakage-dma-15-minute-data)",
+      "bytes": 85226,
+      "fetched_at": "2026-12-04T05:52:15Z",
+      "license": "CC BY 4.0 (per Datamill North dataset page)",
+      "path": "raw/yorkshire/Mains Repairs 2016-17.csv",
+      "sha256": "20036a2cccbb28a840529390732403153622815d44f170cf64d3cc4434d78280",
+      "source": "yorkshire",
+      "url": "https://datamillnorth.org/download/2zlgn/d68be986-2edf-4253-9911-8fe528177579/Mains%20Repairs%202016-17.csv"
+    },
+    "yorkshire/W1 2016_2017.csv": {
+      "attribution": "Yorkshire Water, Leakage DMA 15 Minute Data 2016/17, via Datamill North (datamillnorth.org/dataset/yorkshire-water-leakage-dma-15-minute-data)",
+      "bytes": 151065783,
+      "fetched_at": "2026-12-04T05:52:15Z",
+      "license": "CC BY 4.0 (per Datamill North dataset page)",
+      "path": "raw/yorkshire/W1 2016_2017.csv",
+      "sha256": "d3b815a95c4af9e7ac66b0296ab084acb21cf80629090709ef704cce7191dfc5",
+      "source": "yorkshire",
+      "url": "https://datamillnorth.org/download/2zlgn/6b20517c-7302-4bac-b06d-6ecfed46fba8/W1%202016_2017.csv"
+    }
+  },
+  "failures": {}
+}

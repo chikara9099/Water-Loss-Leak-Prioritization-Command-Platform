@@ -1,0 +1,112 @@
+{
+  "calibration_sources": {
+    "banglish_variants": "banglatlit",
+    "consumption_noise": "yorkshire",
+    "critical_sites": "osm",
+    "leaks": "yorkshire_repairs(size)+battledim(shape,ramp,repair)",
+    "noise_params": {
+      "ar_phi": 0.47021062407416864,
+      "sigma": 0.03965027802096605,
+      "t_df": 4.818732107447452
+    },
+    "pressure": "default",
+    "pressure_params": {
+      "alpha": 0.8,
+      "benign_share": 0.15
+    },
+    "pressure_reference_not_applied": {
+      "battledim_alpha": 0.09951874335649358,
+      "battledim_benign_share_raw": 0.5737704918032787
+    },
+    "report_intent_prior": "nyc311_blend",
+    "unknown_landmarks": "osm+builtin",
+    "weather": "open_meteo",
+    "weather_response": {
+      "beta_temp_per_c": 0.006430683457578012,
+      "rain_factor": 0.9681912789886697,
+      "source": "istanbul"
+    },
+    "weekday_factors": "yorkshire",
+    "work_order_close_times": "nyc311"
+  },
+  "days": 90,
+  "generator_version": "datagen-1.0.0",
+  "metrics_stats": {
+    "billing_events": 24,
+    "feed_events": 31,
+    "heat_events": 24,
+    "heat_spells": [
+      [
+        "2025-09-09T00:00:00Z",
+        "2025-09-11T00:00:00Z",
+        2.28
+      ],
+      [
+        "2025-10-19T00:00:00Z",
+        "2025-10-24T00:00:00Z",
+        2.4
+      ],
+      [
+        "2025-10-25T00:00:00Z",
+        "2025-10-30T00:00:00Z",
+        2.77
+      ]
+    ],
+    "invariant_clips": 0,
+    "leaks": 9,
+    "noise_profile_per_dma": {
+      "DMA-BRD-005": {
+        "ar_phi": 0.593,
+        "profile": "E1-1844",
+        "sigma": 0.0384,
+        "t_df": 6.63
+      },
+      "DMA-DHN-003": {
+        "ar_phi": 0.211,
+        "profile": "E1-379",
+        "sigma": 0.029,
+        "t_df": 4.56
+      },
+      "DMA-GUL-014": {
+        "ar_phi": 0.582,
+        "profile": "W1-681",
+        "sigma": 0.0233,
+        "t_df": 9.51
+      },
+      "DMA-JTR-002": {
+        "ar_phi": 0.446,
+        "profile": "E1-2189",
+        "sigma": 0.0366,
+        "t_df": 4.89
+      },
+      "DMA-MDP-007": {
+        "ar_phi": 0.403,
+        "profile": "E1-831",
+        "sigma": 0.0504,
+        "t_df": 5.06
+      },
+      "DMA-MDP-019": {
+        "ar_phi": 0.612,
+        "profile": "E1-1259",
+        "sigma": 0.0389,
+        "t_df": 5.03
+      },
+      "DMA-MOT-012": {
+        "ar_phi": 0.175,
+        "profile": "W1-2203",
+        "sigma": 0.0422,
+        "t_df": 4.07
+      },
+      "DMA-UTT-011": {
+        "ar_phi": 0.464,
+        "profile": "W1-1662",
+        "sigma": 0.0399,
+        "t_df": 4.42
+      }
+    },
+    "t_ref": 29.31
+  },
+  "mode": "public",
+  "public_fallbacks": [],
+  "seed": 42
+}
