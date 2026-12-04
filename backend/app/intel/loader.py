@@ -1,0 +1,124 @@
+# Temporary CSV reader for intel work.
+# Gives rows in the format of app/common/schema.py.
+# Later the intel service gets the same rows from the database instead.
+import csv
+import json
+import os
+from pathlib import Path
+
+from app.common.schema import DAILY, INTRADAY_CHECK, FLAGS_ONLY
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA_PACK_DIR = Path(os.getenv("DATA_PACK_DIR", ROOT / "Data_Pack" / "Data_Pack"))
+
+
+def to_float(text):
+    if text is None or text.strip() == "" or text.strip() == "null":
+        return None
+    return float(text)
+
+
+def split_flags(text):
+    if text is None or text.strip() == "":
+        return ["ok"]
+    return [f.strip() for f in text.split("|") if f.strip()]
+
+
+def read_metrics_csv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            ts = r["ts"]
+            if ts.endswith("T00:00:00Z"):
+                obs_type = DAILY
+            else:
+                obs_type = INTRADAY_CHECK
+            rows.append({
+                "dma_id": r["dma_id"],
+                "ts": ts,
+                "obs_type": obs_type,
+                "metered_consumption_kl": to_float(r["metered_consumption_kl"]),
+                "night_flow_kl_h": to_float(r["night_flow_kl_h"]),
+                "inflow_kl": to_float(r.get("inflow_kl")),
+                "flags": split_flags(r["data_quality_flags"]),
+                "is_generated": False,
+                "source": "data_pack",
+            })
+    return rows
+
+
+def read_labels(path):
+    # only for tests, never for scoring
+    labels = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("ground_truth_tag"):
+                labels[(r["dma_id"], r["ts"])] = r["ground_truth_tag"]
+    return labels
+
+
+def read_flag_overlay(path):
+    # scenario C: flags only, metric values stay as they were
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    rows = []
+    for o in data["dma_metric_overlay"]:
+        rows.append({
+            "dma_id": o["dma_id"],
+            "ts": o["ts"],
+            "obs_type": FLAGS_ONLY,
+            "metered_consumption_kl": None,
+            "night_flow_kl_h": None,
+            "inflow_kl": None,
+            "flags": list(o["data_quality_flags"]),
+            "is_generated": False,
+            "source": "data_pack",
+        })
+    return rows
+
+
+def read_holdout(path, rows):
+    # holdout has night flow only. Same blind rule for every row:
+    # consumption = last known value, inflow left empty, flag estimated.
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            last = None
+            for x in rows:
+                if x["dma_id"] == r["dma_id"] and x["obs_type"] == DAILY and x["ts"] < r["ts"]:
+                    if last is None or x["ts"] > last["ts"]:
+                        last = x
+            out.append({
+                "dma_id": r["dma_id"],
+                "ts": r["ts"],
+                "obs_type": DAILY,
+                "metered_consumption_kl": last["metered_consumption_kl"] if last else None,
+                "night_flow_kl_h": float(r["night_flow_kl_h"]),
+                "inflow_kl": None,
+                "flags": ["estimated"],
+                "is_generated": False,
+                "source": "holdout_filled",
+            })
+    return out
+
+
+def load_base_metrics():
+    return read_metrics_csv(DATA_PACK_DIR / "samples" / "dma_metrics.csv")
+
+
+def scenario_path(name):
+    folders = {
+        "a": "scenario_a_billing_spike/dma_metrics_overlay.csv",
+        "b": "scenario_b_report_flood/dma_metrics_overlay.csv",
+        "c": "scenario_c_stale_pressure/pressure_feed_status.json",
+        "d": "scenario_d_combined_stress/dma_metrics_overlay.csv",
+        "e": "scenario_e_case_closure/dma_metrics_normalize.csv",
+    }
+    return DATA_PACK_DIR / "scenarios" / folders[name]
+
+
+def load_scenario_metrics(name):
+    path = scenario_path(name)
+    if name == "c":
+        return read_flag_overlay(path)
+    return read_metrics_csv(path)
