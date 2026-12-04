@@ -107,7 +107,7 @@ field is listed in `cited_fields` so the UI can show where each number came from
 
 ## 8. Known false positives and limits
 
-Documented in detail in `docs/VALIDATION.md` and `docs/ARCHITECTURE.md` section 9. The main ones:
+Documented in detail in `docs/VALIDATION.md`. The main ones:
 
 * **Billing spikes and demand surges** look like loss. F2 and F3 label them, but a billing batch on the
   same day as a small leak can hide the leak until night flow moves.

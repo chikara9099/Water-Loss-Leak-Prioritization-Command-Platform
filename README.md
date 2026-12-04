@@ -66,6 +66,9 @@ Raw public downloads (~330 MB) are not committed. Re-create them with
 `PLATFORM_ADAPTER=<module>:<Class> pytest tests/contract`.
 
 **Docs:**
+* `docs/RESPONSIBLE_DESIGN.md`: human review boundaries, failing safely, wording, privacy, known false positives.
+* `docs/DEMO_SCRIPT.md`: live demo script.
+* `docs/ARCHITECTURE.md`: architecture diagrams (ingest → roles → fusion → app → monitoring, deployment, queue request with fallback, case lifecycle).
 * `docs/DATA_NOTE.md`: method, assumptions, limitations, models used.
 * `docs/DATA_PACK_AUDIT.md`: Data_Pack issues and rules C01–C14.
 * `docs/DATA_SOURCES.md`: data sources and licences.

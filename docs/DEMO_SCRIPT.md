@@ -24,7 +24,7 @@ The judges pick scenario B or C. Both are here; if scores are tied they may ask 
 > a written policy, and gives a ranked queue that says how sure it is. It suggests; people decide.
 > Nothing is dispatched automatically."
 
-Show the architecture picture in `docs/ARCHITECTURE.md` section 2 if a screen is free.
+Show the architecture picture in `docs/ARCHITECTURE.md` section 1 if a screen is free.
 
 ## 2. Baseline queue (1 min)
 
