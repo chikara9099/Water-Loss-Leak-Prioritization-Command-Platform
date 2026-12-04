@@ -1,0 +1,396 @@
+# R3: Citizen reports role (Bangla / English / Banglish).
+# Finds the DMA of each report, its symptom and language, groups copies of the
+# same message, and turns what is left into a damped report signal per DMA.
+import math
+import re
+import unicodedata
+from datetime import datetime, timezone
+
+ROLE_VERSION = "reports-1.0"
+
+BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+# Bangla endings that can stick to a place name: বেড়িবাধে, ২৭-এ, ১২তে
+BN_SUFFIXES = ["ে", "এ", "তে", "র", "য়", "য়"]
+
+BANGLISH_WORDS = {"pani", "kom", "nai", "nei", "e", "matro", "chap", "ase", "na", "ashe", "te", "jonno", "khub"}
+
+# symptom words in three scripts
+CONCEPTS = {
+    "water": ["পানি", "জল", "pani", "water", "wasa line"],
+    "none": ["নেই", "নাই", "আসে না", "nai", "nei", "no water", "dry", "ase na"],
+    "pressure": ["চাপ", "pressure", "chap", "shower"],
+    "low": ["কম", "low", "kom", "trickle"],
+    "flood": ["জলাবদ্ধতা", "waterlogging", "jolaboddhota", "flood"],
+    "leak": ["লিক", "leak", "pipe fata", "পাইপ ফাটা", "burst"],
+}
+
+CHANNEL_WEIGHT = {"social": 0.5, "app": 1.0, "call_center": 1.0, "ward_booth": 1.0}
+
+COPY_SIMILARITY = 0.8      # cosine on char 3-grams to call two texts the same message
+INCIDENT_MINUTES = 30      # same DMA + same symptom inside this window = one incident
+HALF_LIFE_HOURS = 12.0     # report weight halves every 12 hours
+SCORE_SCALE = 2.5
+NEAREST_KM = 1.5
+
+
+def parse_ts(text):
+    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def normalize(text):
+    text = unicodedata.normalize("NFC", text or "")
+    text = text.lower().translate(BN_DIGITS)
+    text = re.sub(r"[-_/,.;:!?()\"'।]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# ---------- language ----------
+
+def bangla_share(text):
+    letters = [ch for ch in text if ch.isalpha()]
+    if not letters:
+        return 0.0
+    bn = sum(1 for ch in letters if "ঀ" <= ch <= "৿")
+    return bn / len(letters)
+
+
+def detect_language(text):
+    share = bangla_share(text)
+    if share > 0.8:
+        return "bn"
+    if share > 0.2:
+        return "mixed"
+    words = set(normalize(text).split())
+    if len(words & BANGLISH_WORDS) >= 2:
+        return "banglish"
+    return "en"
+
+
+def label_is_wrong(label, detected):
+    if detected == "banglish":
+        return label != "mixed"
+    return label != detected
+
+
+# ---------- location ----------
+
+def build_alias_list(gazetteer):
+    aliases = []
+    for g in gazetteer:
+        for a in g["aliases"]:
+            aliases.append((normalize(a), g["dma_id"], g["landmark"]))
+    # longest first, so "mirpur 12" wins over a shorter alias
+    aliases.sort(key=lambda x: -len(x[0]))
+    return aliases
+
+
+def ends_cleanly(rest):
+    if rest == "" or rest.startswith(" "):
+        return True
+    for sfx in BN_SUFFIXES:
+        if rest.startswith(sfx) and (rest[len(sfx):] == "" or rest[len(sfx):].startswith(" ")):
+            return True
+    return False
+
+
+def find_aliases(text, aliases):
+    # whole-word matches only, numbers must match exactly
+    t = " " + normalize(text) + " "
+    hits = []
+    for alias, dma_id, landmark in aliases:
+        start = 0
+        while True:
+            i = t.find(" " + alias, start)
+            if i < 0:
+                break
+            end = i + 1 + len(alias)
+            if ends_cleanly(t[end:]):
+                next_word = t[end:].split()[0] if t[end:].split() else ""
+                approximate = next_word.isdigit()
+                hits.append({"alias": alias, "dma_id": dma_id, "landmark": landmark, "approximate": approximate})
+                # blank it out so a shorter alias inside it is not matched again
+                t = t[:i + 1] + " " * len(alias) + t[end:]
+            start = end
+    return hits
+
+
+def ambiguous_words(aliases):
+    # first words shared by aliases of different DMAs, like "mirpur"
+    owners = {}
+    for alias, dma_id, _ in aliases:
+        first = alias.split()[0]
+        if first != alias:
+            owners.setdefault(first, set()).add(dma_id)
+    return {w: sorted(d) for w, d in owners.items() if len(d) >= 2}
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = p2 - p1
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def locate(report, aliases, master):
+    notes = []
+    text_hits = find_aliases(report["text"], aliases)
+    text_dmas = sorted({h["dma_id"] for h in text_hits})
+    approximate = any(h["approximate"] for h in text_hits)
+
+    hint = report.get("dma_id_hint")
+    if hint and hint not in master:
+        notes.append("dma_id_hint %s not in master, ignored" % hint)
+        hint = None
+
+    if hint:
+        if text_dmas and hint not in text_dmas:
+            notes.append("text mentions %s but hint says %s" % (",".join(text_dmas), hint))
+        return {"dma_id": hint, "method": "hint", "approximate": False, "needs_review": False,
+                "candidates": [], "notes": notes}
+
+    if len(text_dmas) == 1:
+        return {"dma_id": text_dmas[0], "method": "text_alias", "approximate": approximate,
+                "needs_review": approximate, "candidates": [], "notes": notes}
+    if len(text_dmas) > 1:
+        return {"dma_id": None, "method": "none", "approximate": False, "needs_review": True,
+                "candidates": text_dmas, "notes": notes + ["text mentions more than one DMA"]}
+
+    if report.get("landmark"):
+        lm_dmas = sorted({h["dma_id"] for h in find_aliases(report["landmark"], aliases)})
+        if len(lm_dmas) == 1:
+            return {"dma_id": lm_dmas[0], "method": "landmark_field", "approximate": False,
+                    "needs_review": False, "candidates": [], "notes": notes}
+
+    if report.get("lat") is not None and report.get("lon") is not None:
+        best, best_km = None, None
+        for dma_id, m in master.items():
+            km = distance_km(report["lat"], report["lon"], m["lat"], m["lon"])
+            if best_km is None or km < best_km:
+                best, best_km = dma_id, km
+        if best_km is not None and best_km <= NEAREST_KM:
+            return {"dma_id": best, "method": "nearest_centroid", "approximate": True,
+                    "needs_review": False, "candidates": [], "notes": notes + ["%.1f km from centroid" % best_km]}
+
+    candidates = []
+    words = normalize(report["text"]).split()
+    for w, dmas in ambiguous_words(aliases).items():
+        if w in words:
+            candidates.extend(dmas)
+    if candidates:
+        notes.append("place name is ambiguous")
+    return {"dma_id": None, "method": "none", "approximate": False, "needs_review": True,
+            "candidates": sorted(set(candidates)), "notes": notes}
+
+
+# ---------- symptom ----------
+
+def concepts_in(text):
+    t = " " + normalize(text) + " "
+    found = set()
+    for name, words in CONCEPTS.items():
+        for w in words:
+            if w.isascii():
+                # latin words must be whole words: "flow" is not "low"
+                if re.search(r"\b" + re.escape(w) + r"\b", t):
+                    found.add(name)
+            elif w in t:
+                # bangla endings stick to the word, so a plain search is fine
+                found.add(name)
+    return found
+
+
+def symptom_of(text):
+    c = concepts_in(text)
+    if "flood" in c:
+        return "ambiguous"
+    if "leak" in c:
+        return "visible_leak"
+    if "none" in c:
+        return "no_water"
+    if "low" in c or "pressure" in c:
+        return "low_pressure"
+    return "unclear"
+
+
+# ---------- copies (level 1) ----------
+
+def char_grams(text, n=3):
+    t = " " + text + " "
+    grams = {}
+    for i in range(len(t) - n + 1):
+        g = t[i:i + n]
+        grams[g] = grams.get(g, 0) + 1
+    return grams
+
+
+def tfidf_vectors(texts):
+    grams = [char_grams(normalize(t)) for t in texts]
+    doc_freq = {}
+    for g in grams:
+        for k in g:
+            doc_freq[k] = doc_freq.get(k, 0) + 1
+    n = len(texts)
+    vectors = []
+    for g in grams:
+        v = {k: c * (math.log((1 + n) / (1 + doc_freq[k])) + 1) for k, c in g.items()}
+        size = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        vectors.append({k: x / size for k, x in v.items()})
+    return vectors
+
+
+def cosine(a, b):
+    return sum(x * b.get(k, 0.0) for k, x in a.items())
+
+
+def group_copies(reports):
+    # explicit duplicate_of first, then near-identical text (same script only works)
+    parent = {r["report_id"]: r["report_id"] for r in reports}
+
+    def root(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    def join(a, b):
+        ra, rb = root(a), root(b)
+        if ra != rb:
+            # keep the older report as the group id
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    for r in reports:
+        if r["duplicate_of"] and r["duplicate_of"] in parent:
+            join(r["report_id"], r["duplicate_of"])
+
+    vectors = tfidf_vectors([r["text"] for r in reports])
+    for i in range(len(reports)):
+        for j in range(i):
+            if cosine(vectors[i], vectors[j]) >= COPY_SIMILARITY:
+                join(reports[i]["report_id"], reports[j]["report_id"])
+
+    groups = {}
+    for r in reports:
+        groups.setdefault(root(r["report_id"]), []).append(r)
+    return groups
+
+
+# ---------- incidents (level 2) ----------
+
+def group_incidents(messages):
+    # messages = one entry per distinct message, already with dma and symptom
+    incidents = []
+    for m in sorted(messages, key=lambda x: x["first_ts"]):
+        placed = False
+        for inc in incidents:
+            if inc["symptom"] != m["symptom"]:
+                continue
+            gap = (parse_ts(m["first_ts"]) - parse_ts(inc["first_ts"])).total_seconds() / 60
+            if 0 <= gap <= INCIDENT_MINUTES:
+                inc["messages"].append(m["group_id"])
+                placed = True
+                break
+        if not placed:
+            incidents.append({"symptom": m["symptom"], "first_ts": m["first_ts"], "messages": [m["group_id"]]})
+    return incidents
+
+
+# ---------- main ----------
+
+def analyse_reports(reports, gazetteer, master, now_ts):
+    now = parse_ts(now_ts)
+    aliases = build_alias_list(gazetteer)
+
+    enriched = []
+    for r in reports:
+        if parse_ts(r["ts"]) > now:
+            continue
+        loc = locate(r, aliases, master)
+        detected = detect_language(r["text"])
+        item = dict(r)
+        item["location"] = loc
+        item["dma_id"] = loc["dma_id"]
+        item["symptom"] = symptom_of(r["text"])
+        item["language_detected"] = detected
+        item["language_label_wrong"] = label_is_wrong(r["language"], detected)
+        enriched.append(item)
+
+    review = [x for x in enriched if x["dma_id"] is None or x["location"]["needs_review"]]
+
+    by_dma = {}
+    for x in enriched:
+        if x["dma_id"] is not None:
+            by_dma.setdefault(x["dma_id"], []).append(x)
+
+    results = {}
+    for dma_id in master:
+        results[dma_id] = score_dma_reports(by_dma.get(dma_id, []), dma_id, now)
+
+    return {"by_dma": results, "needs_review": review, "reports": enriched}
+
+
+def score_dma_reports(items, dma_id, now):
+    if not items:
+        return {"role": "reports", "version": ROLE_VERSION, "dma_id": dma_id, "score": 0.0,
+                "raw_count": 0, "distinct_count": 0, "incident_count": 0, "effective_weight": 0.0,
+                "social_share": 0.0, "messages": [], "incidents": [], "evidence": []}
+
+    groups = group_copies(items)
+    messages = []
+    weight = 0.0
+    for group_id, rows in groups.items():
+        rows = sorted(rows, key=lambda x: x["ts"])
+        first = rows[0]
+        newest_age_h = min((now - parse_ts(x["ts"])).total_seconds() / 3600 for x in rows)
+        channel_w = max(CHANNEL_WEIGHT.get(x["channel"], 1.0) for x in rows)
+        clarity = 0.5 if first["symptom"] in ("ambiguous", "unclear") else 1.0
+        copies_w = 1 + 0.25 * math.log(len(rows))
+        fade = 0.5 ** (newest_age_h / HALF_LIFE_HOURS)
+        w = channel_w * clarity * copies_w * fade
+        weight += w
+        messages.append({
+            "group_id": group_id,
+            "report_ids": [x["report_id"] for x in rows],
+            "copies": len(rows),
+            "channels": sorted({x["channel"] for x in rows}),
+            "symptom": first["symptom"],
+            "text": first["text"],
+            "first_ts": first["ts"],
+            "weight": round(w, 3),
+        })
+
+    incidents = group_incidents(messages)
+    social = sum(1 for x in items if x["channel"] == "social") / len(items)
+    score = 1 - math.exp(-weight / SCORE_SCALE)
+
+    symptoms = {}
+    for m in messages:
+        symptoms[m["symptom"]] = symptoms.get(m["symptom"], 0) + 1
+
+    evidence = [
+        "%d reports -> %d distinct messages -> %d incidents" % (len(items), len(messages), len(incidents)),
+        "%.0f%% from social media" % (100 * social),
+        "symptoms: " + ", ".join("%s %d" % (k, v) for k, v in sorted(symptoms.items())),
+    ]
+    first_ts = min(x["ts"] for x in items)
+    last_ts = max(x["ts"] for x in items)
+    evidence.append("between %s and %s" % (first_ts, last_ts))
+
+    return {
+        "role": "reports",
+        "version": ROLE_VERSION,
+        "dma_id": dma_id,
+        "score": round(score, 3),
+        "raw_count": len(items),
+        "distinct_count": len(messages),
+        "incident_count": len(incidents),
+        "effective_weight": round(weight, 2),
+        "social_share": round(social, 2),
+        "symptoms": symptoms,
+        "messages": sorted(messages, key=lambda m: m["first_ts"]),
+        "incidents": incidents,
+        "evidence": evidence,
+    }

@@ -122,3 +122,78 @@ def load_scenario_metrics(name):
     if name == "c":
         return read_flag_overlay(path)
     return read_metrics_csv(path)
+
+
+def empty_to_none(text):
+    if text is None:
+        return None
+    text = text.strip()
+    if text == "" or text == "null":
+        return None
+    return text
+
+
+def read_reports_csv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "report_id": r["report_id"],
+                "ts": r["ts"],
+                "channel": r["channel"],
+                "text": r["text"],
+                "language": r["language"],
+                "landmark": empty_to_none(r.get("landmark")),
+                "dma_id_hint": empty_to_none(r.get("dma_id_hint")),
+                "lat": to_float(r.get("lat")),
+                "lon": to_float(r.get("lon")),
+                "duplicate_of": empty_to_none(r.get("duplicate_of")),
+            })
+    return rows
+
+
+def read_gazetteer(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "landmark_id": r["landmark_id"],
+                "landmark": r["landmark"],
+                "aliases": [a.strip() for a in r["aliases"].split("|") if a.strip()],
+                "dma_id": r["dma_id"],
+                "lat": float(r["lat"]),
+                "lon": float(r["lon"]),
+            })
+    return rows
+
+
+def read_dma_master(path):
+    rows = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows[r["dma_id"]] = {
+                "dma_id": r["dma_id"],
+                "name": r["name"],
+                "zone_code": r["zone_code"],
+                "lat": float(r["centroid_lat"]),
+                "lon": float(r["centroid_lon"]),
+                "population_est": int(r["population_est"]) if r["population_est"] else None,
+                "pipe_km_est": to_float(r["pipe_km_est"]),
+            }
+    return rows
+
+
+def load_base_reports():
+    return read_reports_csv(DATA_PACK_DIR / "samples" / "citizen_reports.csv")
+
+
+def load_burst_reports():
+    return read_reports_csv(DATA_PACK_DIR / "scenarios" / "scenario_b_report_flood" / "citizen_reports_burst.csv")
+
+
+def load_gazetteer():
+    return read_gazetteer(DATA_PACK_DIR / "samples" / "landmark_gazetteer.csv")
+
+
+def load_dma_master():
+    return read_dma_master(DATA_PACK_DIR / "samples" / "dma_master.csv")
