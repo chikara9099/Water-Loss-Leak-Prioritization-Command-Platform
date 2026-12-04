@@ -1,0 +1,157 @@
+# R2: Hydraulic / stress role.
+# Pressure events + open work orders, and how fresh the pressure feed is.
+# Stale feed: the pressure part is frozen at the last live time.
+# Offline feed: the role says it cannot judge this DMA.
+from datetime import datetime, timezone
+
+ROLE_VERSION = "hydraulic-1.0"
+
+SEVERITY = {"low": 0.3, "medium": 0.6, "high": 1.0}
+WO_TYPE = {"suspected_leak": 1.0, "pressure_survey": 0.6, "meter_audit": 0.3, "illegal_connection_review": 0.3}
+WO_FULL_AGE_DAYS = 14.0
+ENDED_HALF_LIFE_HOURS = 24.0
+PRESSURE_WEIGHT = 0.6
+WO_WEIGHT = 0.4
+FRESHNESS = {"live": 1.0, "stale": 0.4, "offline": 0.0}
+
+
+def parse_ts(text):
+    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def clip(x, low=0.0, high=1.0):
+    return max(low, min(high, x))
+
+
+def feed_for_dma(dma_id, feed, pressure_events):
+    # scenario C sensor status wins, else the status written on the pressure events, else live
+    if feed:
+        for s in feed["sensors"]:
+            if s["dma_id"] == dma_id:
+                return {"status": s["feed_status"], "last_live_at": s["last_live_at"], "sensor_id": s["sensor_id"]}
+    for e in pressure_events:
+        if e["dma_id"] == dma_id and e.get("feed_status"):
+            return {"status": e["feed_status"], "last_live_at": None, "sensor_id": e.get("sensor_id")}
+    return {"status": "live", "last_live_at": None, "sensor_id": None}
+
+
+def pressure_part(events, as_of):
+    best = 0.0
+    best_event = None
+    lines = []
+    for e in events:
+        start = parse_ts(e["ts_start"])
+        if start > as_of:
+            continue
+        sev = SEVERITY.get(e["severity"], 0.3)
+        if e["ts_end"] is None or parse_ts(e["ts_end"]) > as_of:
+            value = sev
+            hours_open = (as_of - start).total_seconds() / 3600
+            lines.append("%s %s pressure event open %.1fh at %s kPa" % (e["event_id"], e["severity"], hours_open, fmt_kpa(e)))
+        else:
+            age = (as_of - parse_ts(e["ts_end"])).total_seconds() / 3600
+            value = sev * 0.5 ** (age / ENDED_HALF_LIFE_HOURS)
+            lines.append("%s %s pressure event ended %.0fh ago (%s kPa)" % (e["event_id"], e["severity"], age, fmt_kpa(e)))
+        if value > best:
+            best = value
+            best_event = e["event_id"]
+    return best, best_event, lines
+
+
+def fmt_kpa(e):
+    if e.get("pressure_kpa") is None:
+        return "?"
+    return "%.0f" % e["pressure_kpa"]
+
+
+def work_order_part(orders, now):
+    best = 0.0
+    best_wo = None
+    lines = []
+    open_orders = []
+    for wo in orders:
+        if wo["status"] == "closed":
+            lines.append("%s closed (%s)" % (wo["wo_id"], wo.get("resolution_code") or "no code"))
+            continue
+        opened = parse_ts(wo["opened_at"])
+        if opened > now:
+            continue
+        age_days = (now - opened).total_seconds() / 86400
+        value = WO_TYPE.get(wo["type"], 0.3) * clip(age_days / WO_FULL_AGE_DAYS)
+        open_orders.append({
+            "wo_id": wo["wo_id"],
+            "type": wo["type"],
+            "status": wo["status"],
+            "age_days": round(age_days, 1),
+            "sla_hours_remaining": wo.get("sla_hours_remaining"),
+            "assignee_role": wo.get("assignee_role"),
+            "priority_hint": wo.get("priority_hint"),
+        })
+        owner = wo.get("assignee_role") or "unassigned"
+        lines.append("%s %s, status %s, %.0f days old, owner %s" % (wo["wo_id"], wo["type"], wo["status"], age_days, owner))
+        if value > best:
+            best = value
+            best_wo = wo["wo_id"]
+    return best, best_wo, lines, open_orders
+
+
+def score_dma(dma_id, pressure_events, work_orders, feed, now_ts):
+    now = parse_ts(now_ts)
+    events = [e for e in pressure_events if e["dma_id"] == dma_id]
+    orders = [w for w in work_orders if w["dma_id"] == dma_id]
+    fs = feed_for_dma(dma_id, feed, pressure_events)
+    status = fs["status"]
+
+    evidence = []
+    stale_minutes = None
+    as_of = now
+    if status == "stale" and fs["last_live_at"]:
+        as_of = parse_ts(fs["last_live_at"])
+        stale_minutes = int((now - as_of).total_seconds() // 60)
+        evidence.append("pressure feed %s stale since %s (%dh%02dm): pressure part frozen"
+                        % (fs["sensor_id"], fs["last_live_at"], stale_minutes // 60, stale_minutes % 60))
+    elif status == "offline":
+        if fs["last_live_at"]:
+            stale_minutes = int((now - parse_ts(fs["last_live_at"])).total_seconds() // 60)
+        evidence.append("pressure feed %s offline since %s: cannot judge pressure"
+                        % (fs["sensor_id"], fs["last_live_at"] or "unknown"))
+
+    if status == "offline":
+        p_value, p_event, p_lines = 0.0, None, []
+    else:
+        p_value, p_event, p_lines = pressure_part(events, as_of)
+
+    w_value, w_id, w_lines, open_orders = work_order_part(orders, now)
+
+    evidence.extend(p_lines)
+    evidence.extend(w_lines)
+
+    score = PRESSURE_WEIGHT * p_value + WO_WEIGHT * w_value
+
+    return {
+        "role": "hydraulic",
+        "version": ROLE_VERSION,
+        "dma_id": dma_id,
+        "score": round(score, 3),
+        "available": status != "offline",
+        "pressure_score": round(p_value, 3),
+        "pressure_event": p_event,
+        "work_order_score": round(w_value, 3),
+        "work_order": w_id,
+        "open_work_orders": open_orders,
+        "feed_status": status,
+        "freshness": FRESHNESS.get(status, 1.0),
+        "sensor_id": fs["sensor_id"],
+        "last_live_at": fs["last_live_at"],
+        "stale_minutes": stale_minutes,
+        "as_of": as_of.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "evidence": evidence,
+    }
+
+
+def analyse_hydraulic(pressure_events, work_orders, feed, dma_ids, now_ts):
+    by_dma = {}
+    for dma_id in dma_ids:
+        by_dma[dma_id] = score_dma(dma_id, pressure_events, work_orders, feed, now_ts)
+    global_status = feed["global_ingest_status"] if feed else "ok"
+    return {"by_dma": by_dma, "global_ingest_status": global_status}

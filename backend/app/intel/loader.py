@@ -197,3 +197,77 @@ def load_gazetteer():
 
 def load_dma_master():
     return read_dma_master(DATA_PACK_DIR / "samples" / "dma_master.csv")
+
+
+def read_pressure_csv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "event_id": r["event_id"],
+                "dma_id": r["dma_id"],
+                "ts_start": r["ts_start"],
+                "ts_end": empty_to_none(r.get("ts_end")),
+                "severity": r["severity"],
+                "pressure_kpa": to_float(r.get("pressure_kpa")),
+                "sensor_id": empty_to_none(r.get("sensor_id")),
+                "feed_status": empty_to_none(r.get("feed_status")) or "live",
+            })
+    return rows
+
+
+def read_work_orders_csv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append({
+                "wo_id": r["wo_id"],
+                "dma_id": r["dma_id"],
+                "opened_at": r["opened_at"],
+                "type": r["type"],
+                "status": r["status"],
+                "priority_hint": empty_to_none(r.get("priority_hint")),
+                "sla_hours_remaining": to_float(r.get("sla_hours_remaining")),
+                "assignee_role": empty_to_none(r.get("assignee_role")),
+                "closed_at": empty_to_none(r.get("closed_at")),
+                "resolution_code": empty_to_none(r.get("resolution_code")),
+                "notes": empty_to_none(r.get("notes")),
+            })
+    return rows
+
+
+def read_feed_status(path):
+    # scenario C file: sensor status + global ingest status
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return {"global_ingest_status": data["global_ingest_status"], "sensors": list(data["sensors"])}
+
+
+def merge_work_order_update(work_orders, update):
+    # temporary copy of the scenario E merge: keep other fields, change only what the update has
+    out = []
+    for wo in work_orders:
+        wo = dict(wo)
+        if wo["wo_id"] == update["wo_id"]:
+            for key in ["status", "closed_at", "resolution_code", "notes"]:
+                if key in update:
+                    wo[key] = update[key]
+        out.append(wo)
+    return out
+
+
+def load_pressure_events():
+    return read_pressure_csv(DATA_PACK_DIR / "samples" / "pressure_events.csv")
+
+
+def load_work_orders():
+    return read_work_orders_csv(DATA_PACK_DIR / "samples" / "work_orders.csv")
+
+
+def load_feed_status():
+    return read_feed_status(scenario_path("c"))
+
+
+def load_work_order_update():
+    with open(DATA_PACK_DIR / "scenarios" / "scenario_e_case_closure" / "work_order_update.json", encoding="utf-8") as f:
+        return json.load(f)

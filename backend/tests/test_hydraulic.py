@@ -1,0 +1,107 @@
+from app.intel import loader
+from app.intel.hydraulic import analyse_hydraulic, score_dma
+
+NOW = "2025-12-01T18:00:00Z"
+DMAS = list(loader.load_dma_master().keys())
+
+
+def run(now=NOW, feed=None, work_orders=None, pressure=None):
+    if pressure is None:
+        pressure = loader.load_pressure_events()
+    if work_orders is None:
+        work_orders = loader.load_work_orders()
+    return analyse_hydraulic(pressure, work_orders, feed, DMAS, now)
+
+
+def test_gul_open_event_and_old_work_order():
+    r = run()["by_dma"]["DMA-GUL-014"]
+    assert r["pressure_event"] == "PE-4401"
+    assert r["pressure_score"] == 0.6
+    assert r["work_order"] == "WO-8831"
+    assert r["work_order_score"] > 0.9
+    assert 0.7 < r["score"] < 0.8
+    text = " ".join(r["evidence"])
+    assert "PE-4401" in text and "WO-8831" in text and "13 days old" in text
+
+
+def test_mdp_ended_event_fades():
+    r = run()["by_dma"]["DMA-MDP-007"]
+    assert r["pressure_event"] == "PE-4402"
+    assert 0.5 < r["pressure_score"] < 0.6
+    later = run("2025-12-03T18:00:00Z")["by_dma"]["DMA-MDP-007"]
+    assert later["pressure_score"] < r["pressure_score"] / 3
+
+
+def test_dhn_is_quiet():
+    r = run()["by_dma"]["DMA-DHN-003"]
+    assert r["score"] < 0.15
+
+
+def test_no_data_scores_zero():
+    r = run()["by_dma"]["DMA-UTT-011"]
+    assert r["score"] == 0.0
+    assert r["available"] is True
+    assert r["feed_status"] == "live"
+
+
+def test_future_event_ignored():
+    r = run("2025-12-01T13:00:00Z")["by_dma"]["DMA-GUL-014"]
+    assert r["pressure_event"] is None
+    assert r["pressure_score"] == 0.0
+
+
+def test_unassigned_null_owner():
+    r = run()["by_dma"]["DMA-JTR-002"]
+    assert r["open_work_orders"][0]["assignee_role"] is None
+    assert "owner unassigned" in " ".join(r["evidence"])
+
+
+def test_scenario_c_feed_states():
+    out = run(feed=loader.load_feed_status())
+    assert out["global_ingest_status"] == "degraded"
+
+    gul = out["by_dma"]["DMA-GUL-014"]
+    assert gul["feed_status"] == "stale"
+    assert gul["available"] is True
+    assert gul["freshness"] == 0.4
+    assert gul["as_of"] == "2025-12-01T14:32:00Z"
+    assert gul["stale_minutes"] == 208
+    # PE-4401 started 14:00, so it was already open at the last live time
+    assert gul["pressure_event"] == "PE-4401"
+    assert "stale since 2025-12-01T14:32:00Z (3h28m)" in gul["evidence"][0]
+
+    mdp = out["by_dma"]["DMA-MDP-007"]
+    assert mdp["feed_status"] == "offline"
+    assert mdp["available"] is False
+    assert mdp["pressure_score"] == 0.0
+    assert "offline since 2025-12-01T10:05:00Z" in mdp["evidence"][0]
+
+    dhn = out["by_dma"]["DMA-DHN-003"]
+    assert dhn["feed_status"] == "live"
+    assert dhn["freshness"] == 1.0
+
+
+def test_stale_feed_freezes_pressure():
+    # an event that starts after the last live time must not be seen
+    feed = {"global_ingest_status": "degraded",
+            "sensors": [{"sensor_id": "S1", "dma_id": "DMA-UTT-011", "feed_status": "stale",
+                         "last_live_at": "2025-12-01T12:00:00Z"}]}
+    pressure = loader.load_pressure_events() + [{
+        "event_id": "PE-X", "dma_id": "DMA-UTT-011", "ts_start": "2025-12-01T15:00:00Z", "ts_end": None,
+        "severity": "high", "pressure_kpa": 90.0, "sensor_id": "S1", "feed_status": "live"}]
+    r = score_dma("DMA-UTT-011", pressure, loader.load_work_orders(), feed, NOW)
+    assert r["pressure_score"] == 0.0
+    live = score_dma("DMA-UTT-011", pressure, loader.load_work_orders(), None, NOW)
+    assert live["pressure_score"] == 1.0
+
+
+def test_scenario_e_closed_work_order():
+    before = run()["by_dma"]["DMA-GUL-014"]
+    wos = loader.merge_work_order_update(loader.load_work_orders(), loader.load_work_order_update())
+    closed = [w for w in wos if w["wo_id"] == "WO-8831"][0]
+    assert closed["status"] == "closed"
+    assert closed["assignee_role"] == "crew_lead_night"
+    after = run(work_orders=wos)["by_dma"]["DMA-GUL-014"]
+    assert after["work_order_score"] == 0.0
+    assert after["score"] < before["score"]
+    assert "WO-8831 closed (leak_repaired)" in " ".join(after["evidence"])
