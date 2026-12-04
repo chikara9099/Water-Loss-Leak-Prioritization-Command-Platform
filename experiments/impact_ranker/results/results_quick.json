@@ -1,0 +1,50 @@
+{
+ "ranker (rank_score)": {
+  "hit@1": 0.51,
+  "hit@3": 0.94,
+  "recall@3": 0.72,
+  "MRR": 0.72,
+  "nuisance_in_top3": 0.36,
+  "days": 83
+ },
+ "priority, no confidence": {
+  "hit@1": 0.51,
+  "hit@3": 0.94,
+  "recall@3": 0.72,
+  "MRR": 0.72,
+  "nuisance_in_top3": 0.36,
+  "days": 83
+ },
+ "likelihood only": {
+  "hit@1": 0.51,
+  "hit@3": 0.94,
+  "recall@3": 0.72,
+  "MRR": 0.72,
+  "nuisance_in_top3": 0.37,
+  "days": 83
+ },
+ "consequence only": {
+  "hit@1": 0.43,
+  "hit@3": 0.87,
+  "recall@3": 0.51,
+  "MRR": 0.62,
+  "nuisance_in_top3": 0.47,
+  "days": 83
+ },
+ "loss volume only": {
+  "hit@1": 0.89,
+  "hit@3": 1.0,
+  "recall@3": 0.78,
+  "MRR": 0.94,
+  "nuisance_in_top3": 0.31,
+  "days": 83
+ },
+ "random": {
+  "hit@1": 0.29,
+  "hit@3": 0.66,
+  "recall@3": 0.37,
+  "MRR": 0.52,
+  "nuisance_in_top3": 0.46,
+  "days": 83
+ }
+}

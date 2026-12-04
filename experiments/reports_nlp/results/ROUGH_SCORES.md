@@ -48,3 +48,18 @@ the cross-lingual ones, with no gain from embeddings at the thresholds chosen he
   The review flag catches only 41% of reports that should go to review (precision 78%).
 - **Language:** the current rules get 96% right. A character TF-IDF classifier scores 100%, but the synthetic
   text makes that easy. The `language` column in the data is right 91% of the time.
+
+## Real Data_Pack citizen reports (15 rows: 5 samples + 10 scenario-B burst)
+
+Hand labels, 13 of 15 usable (B-0006 and B-0009 are genuinely unclear). Models trained on the 302 synthetic reports.
+Far too few rows for real numbers; treat as a sanity check.
+
+| Model | Correct |
+|---|---|
+| Current rules (`symptom_of`) | 13/13 |
+| TF-IDF masked / e5-small / TF-IDF+mpnet | 12/13 |
+| MiniLM-L12 | 12/13 |
+
+- Every model misses the same one: RPT-1020 "Dhanmondi road e matro trickle" (true low_pressure; models say other, MiniLM says visible_leak). "trickle" never appears in the synthetic training text.
+- The rules get all 13 because these short, keyword-heavy texts are what they were written for. The synthetic set is harder (rules 0.57 there).
+- Copies in scenario B: the 6 "no water at Dhanmondi 27" messages are linked only where the wording is the same; the English/Bangla variants are not (see above).
